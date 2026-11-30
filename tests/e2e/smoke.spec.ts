@@ -137,6 +137,21 @@ test('product panel is replaced, not duplicated, on SPA navigation', async ({ pa
   await expect(page.locator('foodish-panel section.panel')).toBeVisible();
 });
 
+/** Gap between the first anchor's edges and its badge, in CSS pixels. */
+const cornerOffsets = (page: Page, anchor: string) =>
+  page.evaluate((sel) => {
+    const box = document.querySelector(sel)?.getBoundingClientRect();
+    const badge = document
+      .querySelector(`${sel} > foodish-badge`)
+      ?.shadowRoot?.querySelector('.badge')
+      ?.getBoundingClientRect();
+    if (!box || !badge) return null;
+    const right = Math.round(box.right - badge.right);
+    return badge.top - box.top < box.height / 2
+      ? { top: Math.round(badge.top - box.top), right }
+      : { bottom: Math.round(box.bottom - badge.bottom), right };
+  }, anchor);
+
 const tileBadge = (page: Page, tile: string, sku: string) =>
   page.locator(`${tile}[data-foodish-sku="${sku}"] foodish-badge .badge`);
 
@@ -161,13 +176,19 @@ test('tile badges render on a Coles list page', async ({
   await expect(missing).toHaveAttribute('data-state', 'missing');
   await expect(missing).toHaveAttribute('aria-label', 'Foodish, not rated: Not yet in Foodish');
 
-  // No badge anchor in the bundled rules: the badge is the tile's first child (top-right).
+  // The bundled badgeAnchor pins the badge to the image wrapper's top-right corner.
   expect(
-    await page.evaluate(
-      (sel) => [...document.querySelectorAll(sel)].map((t) => t.firstElementChild?.localName),
-      tile,
+    await page.evaluate(() =>
+      [...document.querySelectorAll('[class*="ProductTileImageWrapper"]')].map((w) => {
+        const host = w.firstElementChild as HTMLElement | null;
+        return `${host?.localName} ${host?.dataset.placement} ${host?.hasAttribute('data-flow')}`;
+      }),
     ),
-  ).toEqual(['foodish-badge', 'foodish-badge']);
+  ).toEqual(['foodish-badge top-right false', 'foodish-badge top-right false']);
+  expect(await cornerOffsets(page, '[class*="ProductTileImageWrapper"]')).toEqual({
+    top: 6,
+    right: 6,
+  });
 
   // Keyboard: the badge is focusable and focus shows its one line.
   await known.focus();
@@ -191,7 +212,9 @@ test('tile badges render on a Coles list page', async ({
   await expect(page.locator('foodish-badge')).toHaveCount(3);
   expect(
     await firstHost.evaluate(
-      (h) => h.isConnected && h.parentElement?.getAttribute('data-foodish-sku') === '100002',
+      (h) =>
+        h.isConnected &&
+        h.closest('[data-foodish-sku]')?.getAttribute('data-foodish-sku') === '100002',
     ),
   ).toBe(true);
 
@@ -213,6 +236,12 @@ test('tile badges render on a Woolworths list page', async ({
   await expect(tileBadge(page, tile, '100003')).toHaveAttribute('data-state', 'amber');
   await expect(tileBadge(page, tile, '9999993')).toHaveAttribute('data-state', 'missing');
   await expect(page.locator('foodish-badge')).toHaveCount(2);
+  // Pinned to the image container's bottom-right (its top-right holds the site's list button),
+  // and inside the flex-column tile rather than collapsed outside it.
+  expect(await cornerOffsets(page, '[class*="product-tile_component_image-container"]')).toEqual({
+    bottom: 6,
+    right: 6,
+  });
 });
 
 // Placeholders for UI that doesn't exist yet. Fill these in as the features land.

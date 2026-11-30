@@ -6,12 +6,20 @@
 // that as unknown (grey), never as a clean result.
 
 import { type AdditiveEntry, lookup } from '@/src/evidence';
+import { CLASS_SPELLINGS, FUNCTIONAL_CLASSES, type FunctionalClass } from '@/src/evidence/classes';
 import { normaliseCode, normaliseName } from '@/src/evidence/normalise';
-import { FUNCTIONAL_CLASSES } from '@/src/evidence/schema';
-import { matchMarker } from './markers';
-import { groups, headText, type RawItem, TokeniseError, tokenise } from './tokenise';
+import { isFortificant, isFortificantGroup, isPreamble } from './label-text';
+import { matchMarkers } from './markers';
+import {
+  firstSentenceEnd,
+  groups,
+  headText,
+  type RawItem,
+  TokeniseError,
+  tokenise,
+} from './tokenise';
 
-export type FunctionalClass = (typeof FUNCTIONAL_CLASSES)[number];
+export type { FunctionalClass };
 
 export interface AdditiveRef {
   /** Canonical INS number, e.g. "322(i)". */
@@ -32,6 +40,12 @@ export interface IngredientToken {
   novaMarker?: { id: string; group: 2 | 3 | 4 };
   /** The FSANZ functional class when the token names one ("Emulsifiers" → emulsifier). */
   classLabel?: FunctionalClass;
+  /**
+   * A recognised vitamin or mineral added to fortify the food (data/fortificants.yaml),
+   * or a "Vitamins (…)" / "Minerals (…)" heading whose items all are. Neutral for NOVA.
+   * An additive that is also a vitamin ("Riboflavin" in a vitamins list) keeps `additive`.
+   */
+  fortificant?: true;
 }
 
 export interface ProposedMarker {
@@ -56,7 +70,11 @@ export interface ParsedIngredients {
   unresolvedAdditiveLike: string[];
   /** Matches on `status: proposed` markers (#31): for display only, not for scoring. */
   proposedMarkers: ProposedMarker[];
-  /** Other sentences after an allergen statement, e.g. "Made in Australia…". */
+  /**
+   * Sentences that are not ingredients: a leading preamble removed before parsing
+   * (data/preambles.yaml, e.g. "Made in Australia from …"), then other sentences after
+   * an allergen statement. In label order, without the full stop.
+   */
   notes: string[];
 }
 
@@ -109,15 +127,10 @@ function resolveName(text: string): AdditiveEntry | undefined {
 
 // ── Functional classes ───────────────────────────────────────────────────────
 
-const CLASS_SPELLINGS = new Map<string, FunctionalClass>([
+/** Every class name and label spelling (src/evidence/classes.ts), normalised. */
+const CLASS_NAMES = new Map<string, FunctionalClass>([
   ...FUNCTIONAL_CLASSES.map((c) => [normaliseName(c), c] as const),
-  ['anti caking agent', 'anticaking agent'],
-  ['color', 'colour'],
-  ['colouring', 'colour'],
-  ['coloring', 'colour'],
-  ['stabilizer', 'stabiliser'],
-  ['flavor enhancer', 'flavour enhancer'],
-  ['acid', 'food acid'],
+  ...Object.entries(CLASS_SPELLINGS),
 ]);
 const CLASS_MODIFIER = /^(?:natural|artificial|added|permitted)\s+/;
 
@@ -125,7 +138,7 @@ const CLASS_MODIFIER = /^(?:natural|artificial|added|permitted)\s+/;
 function classOf(text: string): FunctionalClass | undefined {
   const name = normaliseName(text).replace(CLASS_MODIFIER, '');
   const singular = name.endsWith('s') ? name.slice(0, -1) : name;
-  return CLASS_SPELLINGS.get(name) ?? CLASS_SPELLINGS.get(singular);
+  return CLASS_NAMES.get(name) ?? CLASS_NAMES.get(singular);
 }
 
 /** "Colour 102", "Mineral Salt: 341" → [class, ins]. */
@@ -167,8 +180,11 @@ class Unparsed extends Error {
 
 /** Parse a label's ingredient text (ExtractedProduct.ingredientsRaw). */
 export function parseIngredients(raw: string | null | undefined): IngredientsParse {
-  const text = clean(raw ?? '');
-  if (!text) return { status: 'unparsed', reason: 'empty' };
+  const cleaned = clean(raw ?? '');
+  if (!cleaned) return { status: 'unparsed', reason: 'empty' };
+  const notes: string[] = [];
+  const text = stripPreambles(cleaned, notes);
+  if (!text) return { status: 'unparsed', reason: 'not_an_ingredient_list' };
   if (PLACEHOLDER.test(text) || /[<>]/.test(text) || !/\p{L}/u.test(text)) {
     return { status: 'unparsed', reason: 'not_an_ingredient_list' };
   }
@@ -190,7 +206,7 @@ export function parseIngredients(raw: string | null | undefined): IngredientsPar
     mayContain: [],
     unresolvedAdditiveLike: [],
     proposedMarkers: [],
-    notes: [],
+    notes,
   };
   const builder = new Builder(out);
 
@@ -223,13 +239,33 @@ export function parseIngredients(raw: string | null | undefined): IngredientsPar
 }
 
 function clean(raw: string): string {
-  return raw
-    .normalize('NFKC')
-    .replace(/[​-‍﻿]/g, '')
-    .replace(/\s+/g, ' ')
+  return withoutHeading(raw.normalize('NFKC').replace(/[​-‍﻿]/g, '').replace(/\s+/g, ' ').trim());
+}
+
+/** "Ingredients: Oats" → "Oats". */
+function withoutHeading(text: string): string {
+  return text
     .trim()
     .replace(/^ingredients?\s*[:\-–]\s*/i, '')
     .trim();
+}
+
+/**
+ * Remove leading non-ingredient sentences ("Made in Australia from at least 90%
+ * Australian ingredients.") into `notes`, one sentence at a time, from the start only.
+ * An allergen statement is never a preamble. Returns what is left ('' if the whole
+ * text was preamble).
+ */
+function stripPreambles(text: string, notes: string[]): string {
+  let rest = text;
+  while (rest) {
+    const end = firstSentenceEnd(rest);
+    const sentence = (end < 0 ? rest : rest.slice(0, end)).trim();
+    if (!isPreamble(sentence) || trailerOf(sentence)) break;
+    notes.push(sentence);
+    rest = end < 0 ? '' : withoutHeading(rest.slice(end + 1));
+  }
+  return rest;
 }
 
 function trailerOf(raw: string): { mode: 'contains' | 'mayContain'; rest: string } | undefined {
@@ -283,6 +319,15 @@ function render(parts: RawItem['parts']): string {
     .join('')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+/**
+ * "Vitamins (Thiamin, Riboflavin, B12)": mark the items that are fortificants in a
+ * vitamins or minerals list, and the heading too when every item is one.
+ */
+function markFortificantGroup(heading: IngredientToken, items: IngredientToken[]): void {
+  for (const item of items) if (isFortificant(item.text, true)) item.fortificant = true;
+  if (items.every((item) => item.fortificant)) heading.fortificant = true;
 }
 
 function parsePercent(text: string): number {
@@ -341,14 +386,18 @@ class Builder {
     const named = ins && !token.text.includes(ins) ? `${token.text} (${ins})` : token.text;
     if (reportable) this.report(parent ? `${parent.text} (${named})` : named);
 
-    const marker = matchMarker(head, token.additive?.ins);
-    if (marker?.proposed) this.propose(marker.id, marker.group, token.text);
-    else if (marker) token.novaMarker = { id: marker.id, group: marker.group };
+    // A proposed marker is reported without hiding an accepted one on the same token.
+    for (const marker of matchMarkers(head, token.additive?.ins)) {
+      if (marker.proposed) this.propose(marker.id, marker.group, token.text);
+      else token.novaMarker ??= { id: marker.id, group: marker.group };
+    }
 
+    if (isFortificant(head, false)) token.fortificant = true;
     if (childItems.length > 0) {
       const under = token.classLabel ? { text: token.text } : null;
       const describing = describes || (!!token.additive && !token.classLabel);
       token.children = childItems.map((c) => this.token(c, under, describing));
+      if (isFortificantGroup(head)) markFortificantGroup(token, token.children);
     }
     return token;
   }

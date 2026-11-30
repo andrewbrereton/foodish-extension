@@ -9,14 +9,22 @@
  * layout). Retailer CSS still can't reach it. The cost per badge is one host element and a
  * <style> whose identical text browsers parse once and share.
  */
-import type { PanelPlacement } from '@/src/extract';
+import type { BadgePlacement } from '@/src/extract';
 import type { BadgeModel, BadgeState } from './model';
 import { BADGE_CSS } from './styles';
 
 export const BADGE_TAG = 'foodish-badge';
 const SVG = 'http://www.w3.org/2000/svg';
 
-export type BadgePosition = PanelPlacement['position'] | 'corner';
+/** `corner` is the tile's own top-right corner (no anchor matched). */
+export type BadgePosition = BadgePlacement['position'] | 'corner';
+
+/** The `data-placement` a position gets: a pinned corner, or inline in the flow. */
+function placementFor(position: BadgePosition): 'top-right' | 'bottom-right' | 'inline' {
+  if (position === 'corner' || position === 'top-right') return 'top-right';
+  if (position === 'bottom-right') return 'bottom-right';
+  return 'inline';
+}
 
 /** A distinct shape per state, so a badge reads without colour vision (non-negotiable 7). */
 function shapeFor(doc: Document, state: BadgeState): SVGElement {
@@ -65,7 +73,7 @@ export function createBadge(
   position: BadgePosition,
 ): HTMLElement {
   const host = doc.createElement(BADGE_TAG);
-  host.dataset.placement = position === 'corner' ? 'corner' : 'inline';
+  host.dataset.placement = placementFor(position);
   const root = host.attachShadow({ mode: 'open' });
 
   const style = doc.createElement('style');
@@ -108,15 +116,32 @@ export function createBadge(
   return host;
 }
 
-/** Insert a badge host for `tile`: at the anchor if one matched, else the tile's top-right. */
-export function placeBadge(host: HTMLElement, tile: Element, anchor: PanelPlacement | null): void {
-  if (!anchor) {
-    tile.prepend(host);
+/**
+ * Insert a badge host for `tile`: at the anchor if one matched, else the tile's top-right.
+ *
+ * A corner badge is absolutely positioned against the box it is put in, so it never takes
+ * part in the tile's flex or grid layout (in Woolworths' flex-column tile an in-flow host
+ * collapses to zero width and the badge lands outside the tile). If that box is not
+ * positioned, the badge would attach to some outer box instead, so it falls back to an
+ * in-flow top-right host (`data-flow`), which works in block and grid tiles.
+ */
+export function placeBadge(host: HTMLElement, tile: Element, anchor: BadgePlacement | null): void {
+  const position = anchor?.position ?? 'corner';
+  const target = anchor?.element ?? tile;
+  if (placementFor(position) !== 'inline') {
+    const view = target.ownerDocument.defaultView;
+    const pos = view?.getComputedStyle(target).position ?? '';
+    const positioned = pos !== '' && pos !== 'static';
+    if (positioned) delete host.dataset.flow;
+    else {
+      host.dataset.placement = 'top-right';
+      host.dataset.flow = '';
+    }
+    target.prepend(host);
     return;
   }
-  const { element, position } = anchor;
-  if (position === 'after') element.after(host);
-  else if (position === 'before') element.before(host);
-  else if (position === 'first') element.prepend(host);
-  else element.append(host);
+  if (position === 'after') target.after(host);
+  else if (position === 'before') target.before(host);
+  else if (position === 'first') target.prepend(host);
+  else target.append(host);
 }

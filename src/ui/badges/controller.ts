@@ -5,10 +5,13 @@
  *
  * Infinite scroll and SPA navigation are handled without re-scanning the page:
  *
- * - The page is scanned once per list-page navigation. The tiles found give the results
- *   container (their lowest common ancestor), and one MutationObserver watches only that
- *   subtree. Until any tile exists (Woolworths renders its results client-side) the observer
- *   watches <body>, and narrows to the container as soon as tiles appear.
+ * - The page is scanned once per list-page navigation, and one MutationObserver watches only
+ *   the results container. That is the first `resultsContainer` rule match that holds a tile
+ *   (the main grid, so a carousel or sponsored strip that renders first can't capture the
+ *   observer), else the tiles' lowest common ancestor. Until any tile exists (Woolworths
+ *   renders its results client-side) the observer watches <body>, and narrows as soon as
+ *   tiles appear. If it narrowed to the tiles' ancestor and a rule's container later fills
+ *   in, the once-a-second check below switches to it.
  * - Mutation records only queue the nodes they added (plus, for in-place changes, the node
  *   they touched). After a short debounce, only those nodes are searched for tiles: a node
  *   that is a tile, tiles inside it, or the tile it was added into. Nothing else is re-read.
@@ -26,6 +29,7 @@ import {
   itemSelectors,
   type PageSnapshot,
   readItemFields,
+  resultsContainerSelectors,
 } from '@/src/extract';
 import { DEFAULT_SETTINGS, type ScoreSettings } from '@/src/score';
 import { lookupBySkus, MAX_BATCH_SKUS } from '@/src/store';
@@ -73,6 +77,14 @@ function commonAncestor(a: Element, b: Element): Element | null {
   let node: Element | null = a;
   while (node && !node.contains(b)) node = node.parentElement;
   return node;
+}
+
+function queryOne(root: ParentNode, selector: string): Element | null {
+  try {
+    return root.querySelector(selector);
+  } catch {
+    return null; // an invalid selector in remote rules
+  }
 }
 
 function queryAll(root: ParentNode, selector: string): Element[] {
@@ -131,6 +143,8 @@ export function createListBadges(
   /** The items selector in use, once a tile has been seen; until then every rule is tried. */
   let selector: string | null = null;
   let container: Element | null = null;
+  /** Whether `container` came from a resultsContainer rule (else the tiles' ancestor). */
+  let fromRule = false;
   let observer: MutationObserver | null = null;
   let checkTimer: ReturnType<typeof setInterval> | undefined;
   let debounceTimer: ReturnType<typeof setTimeout> | undefined;
@@ -145,6 +159,15 @@ export function createListBadges(
   let generation = 0;
 
   const rulesSelectors = () => itemSelectors(retailer, 'list', deps.rules);
+  /** The first resultsContainer rule match that holds a tile, or null. */
+  function ruleContainer(): Element | null {
+    const tileSelectors = selector ? [selector] : rulesSelectors();
+    for (const sel of resultsContainerSelectors(retailer, deps.rules)) {
+      const el = queryOne(deps.doc, sel);
+      if (el && tileSelectors.some((t) => queryOne(el, t))) return el;
+    }
+    return null;
+  }
   const settingsNow = () => settings ?? { ...DEFAULT_SETTINGS, watchlist: [] };
 
   function render(tile: Element, entry: Tracked, lookup: RecordLookup) {
@@ -257,8 +280,15 @@ export function createListBadges(
     });
   }
 
-  /** Narrow the observer to the tiles' common ancestor. */
+  /** Narrow the observer to the rules' results container, else the tiles' common ancestor. */
   function scopeTo(tiles: Element[]) {
+    const results = ruleContainer();
+    if (results) {
+      fromRule = true;
+      if (results !== container) observe(results, true);
+      return;
+    }
+    fromRule = false;
     const first = tiles[0];
     const last = tiles[tiles.length - 1];
     if (!first || !last) return;
@@ -343,11 +373,18 @@ export function createListBadges(
       }
     }
     container = null;
+    fromRule = false;
     if (tiles.length > 0) scopeTo(tiles);
     else observe(body, false);
     if (checkTimer === undefined) {
       checkTimer = setInterval(() => {
-        if (active && container && !container.isConnected) start();
+        if (!active || !container) return;
+        if (!container.isConnected) start();
+        // Narrowed to the first tiles (say, a carousel) before the main grid had any.
+        else if (!fromRule) {
+          const results = ruleContainer();
+          if (results && results !== container) start();
+        }
       }, containerCheckMs);
     }
     const gen = generation;

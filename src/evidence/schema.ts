@@ -6,45 +6,10 @@
 // scripts/validate-data.ts.
 
 import { z } from 'zod';
+import { FUNCTIONAL_CLASSES } from './classes.ts';
 import { entryKeys, lookupKey } from './normalise.ts';
 
-/**
- * Functional classes, in FSANZ wording and Australian spelling (Food Standards Code
- * Schedule 14, plus the class names labels commonly use: food acid, mineral salt,
- * vegetable gum).
- */
-export const FUNCTIONAL_CLASSES = [
-  'acidity regulator',
-  'alkali',
-  'anticaking agent',
-  'antioxidant',
-  'bleaching agent',
-  'bulking agent',
-  'colour',
-  'colour fixative',
-  'emulsifier',
-  'emulsifying salt',
-  'enzyme',
-  'firming agent',
-  'flavour enhancer',
-  'flour treatment agent',
-  'foaming agent',
-  'food acid',
-  'gelling agent',
-  'glazing agent',
-  'humectant',
-  'intense sweetener',
-  'mineral salt',
-  'packaging gas',
-  'preservative',
-  'propellant',
-  'raising agent',
-  'sequestrant',
-  'stabiliser',
-  'sweetener',
-  'thickener',
-  'vegetable gum',
-] as const;
+export { FUNCTIONAL_CLASSES } from './classes.ts';
 
 export const REGULATORY_STATUSES = [
   'permitted',

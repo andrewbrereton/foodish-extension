@@ -69,6 +69,37 @@ describe('findProduct', () => {
     expect(findProduct(ld({ gtin13: gtin, name: 'X' }), 'coles')).toEqual({ name: 'X' });
   });
 
+  describe('GTINs given as JSON numbers (#42)', () => {
+    it.each<[string, number, string]>([
+      // Real GTINs from the fixtures, as a retailer could publish them as numbers.
+      ['a Coles EAN-13 (arancini fixture)', 9310645487670, '9310645487670'],
+      ['a Woolworths GTIN-14 (broccolini fixture)', 19339687445582, '19339687445582'],
+      ['a UPC-A that lost its leading zero', 36000291452, '0036000291452'],
+      ['a GTIN-14 with indicator 0, read as 13 digits', 9312345678907, '9312345678907'],
+      ['a GTIN-8, padded to 13', 12345670, '0000012345670'],
+    ])('keeps %s', (_, gtin, expected) => {
+      expect(findProduct(ld({ gtin, name: 'X' }), 'coles')?.gtin).toBe(expected);
+    });
+
+    it.each<[string, number]>([
+      ['a bad check digit', 9310645487671],
+      ['more than 14 digits', 193396874455820],
+      ['a fraction', 9310645487670.5],
+      ['zero', 0],
+      ['negative', -9310645487670],
+    ])('drops %s, and the next alternative gets a chance', (_, gtin) => {
+      expect(findProduct(ld({ gtin, name: 'X' }), 'coles')).toEqual({ name: 'X' });
+      expect(findProduct(ld({ gtin, gtin13: '9301234567897' }), 'coles')?.gtin).toBe(
+        '9301234567897',
+      );
+    });
+
+    it('reads a string exactly as published (only trimmed), never padded', () => {
+      expect(findProduct(ld({ gtin: ' 09312345678907 ' }), 'coles')?.gtin).toBe('09312345678907');
+      expect(findProduct(ld({ gtin: '36000291452', name: 'X' }), 'coles')).toEqual({ name: 'X' });
+    });
+  });
+
   it('ignores non-JSON-LD alternatives (an h1 is not identity)', () => {
     const doc = html(
       '<html><head><script type="application/ld+json">{"@type":"Product"}</script></head><body><h1>Heading</h1></body></html>',

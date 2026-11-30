@@ -99,6 +99,22 @@ export function tokenise(text: string): RawItem[] {
   return list(null);
 }
 
+/**
+ * Index of the full stop that ends the first top-level sentence of `text`, or -1 if
+ * there is none. Full stops inside brackets or numbers don't count; brackets are
+ * only counted, not checked (tokenise does that).
+ */
+export function firstSentenceEnd(text: string): number {
+  let depth = 0;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i] as string;
+    if (c in OPEN) depth++;
+    else if (CLOSE.has(c)) depth = Math.max(0, depth - 1);
+    else if (c === '.' && depth === 0 && isSentenceStop(text, i)) return i;
+  }
+  return -1;
+}
+
 /** A full stop ends a sentence unless it sits inside a number ("2.5%"). */
 function isSentenceStop(text: string, i: number): boolean {
   const prev = text[i - 1] ?? '';

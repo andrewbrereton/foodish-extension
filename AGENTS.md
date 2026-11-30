@@ -60,6 +60,8 @@ data/                     CC BY-SA 4.0 (see data/LICENSE)
   nova-markers.yaml       UPF marker classes and ingredients
   extract-rules.json      bundled default rules; the R2 copy overrides it at runtime
   presets.yaml            watch-list presets (artificial colours, sulphites, benzoates, …)
+  fortificants.yaml       vitamins and minerals that are neutral for NOVA
+  preambles.yaml          leading non-ingredient sentences ("Made in Australia …")
 docs/
   methodology.md          public methodology: NOVA rules, evidence ladder, thresholds, cart formula
 tests/
@@ -85,7 +87,7 @@ tests/
 - **Schema:** `src/evidence/schema.ts` (zod) defines an entry; the header of `data/additives.yaml` restates the rules. `src/evidence/index.ts` exposes `lookup()` over a build-time index (number, E-number, name and alias, normalised for case, spaces, brackets and class prefixes like "colour (102)"). YAML is parsed at build time by `scripts/yaml-plugin.ts`, so no YAML parser ships in the extension.
 - **Citation strength:** every entry needs at least one citation. Level N ≥ 1 needs at least one citation of matching or stronger type: 3 → `trial`; 2 → `cohort`, `review` or `meta-analysis` (or a trial); 1 → `animal` or `in-vitro` (or anything stronger). Level 0 may rest on `regulatory` citations alone. Citations need a DOI (bare, `10.x/...`) or an https URL; never invent a DOI.
 - INS numbers, names and aliases must be unique after normalisation, so each label spelling resolves to exactly one entry. Summaries are 80 words or fewer.
-- Validate with `pnpm validate:data` (`scripts/validate-data.ts`, run by Node's built-in type stripping), which runs in CI. `nova-markers.yaml` is checked by `src/score/nova-markers-schema.ts`. `fresh-categories.yaml` is checked by `src/score/fresh-categories-schema.ts`. `presets.yaml` (watch-list presets) is checked by `src/score/presets-schema.ts`. Other files in `data/` without a registered schema get generic checks: valid YAML, any `citations` match the citation schema, any `url` is https. Register a schema in the `SCHEMAS` map in that script when one exists.
+- Validate with `pnpm validate:data` (`scripts/validate-data.ts`, run by Node's built-in type stripping), which runs in CI. `nova-markers.yaml` is checked by `src/score/nova-markers-schema.ts`. `fresh-categories.yaml` is checked by `src/score/fresh-categories-schema.ts`. `presets.yaml` (watch-list presets) is checked by `src/score/presets-schema.ts`. `fortificants.yaml` and `preambles.yaml` (label text that is not an ingredient) are checked by `src/parse/label-text-schema.ts`. Other files in `data/` without a registered schema get generic checks: valid YAML, any `citations` match the citation schema, any `url` is https. Register a schema in the `SCHEMAS` map in that script when one exists.
 
 ## Fixtures and retailer content
 

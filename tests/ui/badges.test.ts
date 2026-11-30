@@ -34,6 +34,15 @@ function loadIntoDocument(file: string) {
   );
 }
 
+/** The bundled badge anchors, checked live on 2026-12-01. */
+const ANCHOR = {
+  coles: { selector: '[class*="ProductTileImageWrapper"]', position: 'top-right' },
+  woolworths: {
+    selector: '[class*="product-tile_component_image-container"]',
+    position: 'bottom-right',
+  },
+} as const;
+
 const expectedSkus = (retailer: Retailer): string[] =>
   (
     JSON.parse(readFileSync(join(FIXTURES, LIST[retailer], 'expected.json'), 'utf8')) as {
@@ -224,7 +233,7 @@ describe.each(['coles', 'woolworths'] as const)('%s list fixture', (retailer) =>
     );
   });
 
-  it('badges every tile in its top-right corner and marks it processed', async () => {
+  it('badges every tile at the bundled badge anchor and marks it processed', async () => {
     loadIntoDocument(join(FIXTURES, LIST[retailer], 'page.html'));
     const [first, ...rest] = expectedSkus(retailer);
     const db = { [`${retailer}:${first}`]: rec(`${retailer}:${first}`, 'Rolled Oats (100%).') };
@@ -236,9 +245,12 @@ describe.each(['coles', 'woolworths'] as const)('%s list fixture', (retailer) =>
     expect(tiles.map((t) => t.getAttribute(PROCESSED_ATTR))).toEqual([first, ...rest]);
     // One batch for the whole page.
     expect(lookups).toEqual([[first, ...rest]]);
+    const anchor = ANCHOR[retailer];
     for (const tile of tiles) {
-      expect(tile.firstElementChild?.localName).toBe(BADGE_TAG);
-      expect(badgeOf(tile).host?.dataset.placement).toBe('corner');
+      expect(tile.querySelector(anchor.selector)?.firstElementChild?.localName).toBe(BADGE_TAG);
+      // The fixture has no stylesheet, so the anchor is not positioned: the in-flow fallback.
+      expect(badgeOf(tile).host?.dataset.placement).toBe('top-right');
+      expect(badgeOf(tile).host?.hasAttribute('data-flow')).toBe(true);
     }
     expect(badgeOf(tiles[0] as Element).badge?.dataset.state).toBe('green');
     for (const tile of tiles.slice(1)) expect(badgeOf(tile).badge?.dataset.state).toBe('missing');
@@ -272,9 +284,40 @@ describe('badge anchors from the rules', () => {
     badges.dispose();
   });
 
+  it.each(['top-right', 'bottom-right'] as const)(
+    'pins a %s badge to a positioned anchor, out of the flow',
+    async (position) => {
+      loadIntoDocument(join(FIXTURES, LIST.coles, 'page.html'));
+      for (const el of document.querySelectorAll<HTMLElement>('.product__image_area')) {
+        el.style.position = 'relative';
+      }
+      const rules = withAnchor([{ selector: '.product__image_area', position }]);
+      const badges = createListBadges('coles', deps('coles', {}, { rules }));
+      badges.update(listPage('coles'));
+      await badges.flush();
+      const areas = [...document.querySelectorAll('.product__image_area')];
+      expect(areas.length).toBeGreaterThan(0);
+      for (const area of areas) {
+        const host = area.firstElementChild as HTMLElement;
+        expect(host.localName).toBe(BADGE_TAG);
+        expect(host.dataset.placement).toBe(position);
+        expect(host.hasAttribute('data-flow')).toBe(false);
+      }
+      badges.dispose();
+    },
+  );
+
+  it('uses the bundled corner anchors for both retailers', () => {
+    for (const retailer of ['coles', 'woolworths'] as const) {
+      const [first] = bundled.retailers[retailer].list.badgeAnchor;
+      expect(first).toMatchObject({ ...ANCHOR[retailer], verified: true });
+    }
+  });
+
   it('rejects an anchor list that is not data', () => {
     expect(() => withAnchor([{ selector: 'h2', position: 'replace' }])).toThrow();
     expect(() => withAnchor([])).toThrow();
+    expect(() => withAnchor([{ selector: 'h2', position: 'top-left' }])).toThrow();
   });
 });
 
@@ -410,6 +453,92 @@ describe('incremental processing', () => {
     await badges.flush();
     expect(shell.getAttribute(PROCESSED_ATTR)).toBe('1000002');
     badges.dispose();
+  });
+
+  describe('with a resultsContainer rule', () => {
+    const withContainer = (selector: string) => {
+      const input = structuredClone(bundled) as ExtractRulesInput;
+      const list = input.retailers.coles?.list as Record<string, unknown>;
+      list.resultsContainer = [{ selector: '.not-there' }, { selector }];
+      return ExtractRules.parse(input);
+    };
+    const strip = (skus: string[]) => {
+      const el = document.createElement('div');
+      el.className = 'carousel';
+      el.append(...skus.map(tile));
+      document.body.append(el);
+      return el;
+    };
+
+    it('observes the main grid, not a strip that rendered first', async () => {
+      const carousel = strip(['1000001']);
+      const results = grid(['1000002']);
+      const rules = withContainer('#results');
+      const badges = createListBadges('coles', deps('coles', db, { rules }));
+      badges.update(listPage('coles'));
+      await badges.flush();
+      // The first scan badges every tile on the page.
+      expect(lookups).toEqual([['1000001', '1000002']]);
+      results.append(tile('1000003'));
+      carousel.append(tile('1000004'));
+      await tick();
+      await badges.flush();
+      expect(lookups).toEqual([['1000001', '1000002'], ['1000003']]);
+      badges.dispose();
+    });
+
+    it('switches to the grid when it fills in after a strip narrowed the observer', async () => {
+      vi.useFakeTimers();
+      try {
+        const rules = withContainer('#results');
+        const badges = createListBadges(
+          'coles',
+          deps('coles', db, { rules, containerCheckMs: 50 }),
+        );
+        badges.update(listPage('coles'));
+        await badges.flush();
+        // Client-side rendering: a carousel's tiles arrive first, then the (empty) grid.
+        strip(['1000001']);
+        const results = grid([]);
+        await vi.advanceTimersByTimeAsync(0);
+        await badges.flush();
+        expect(lookups).toEqual([['1000001']]);
+        // The observer narrowed to the carousel, so these arrive unseen...
+        results.append(tile('1000002'));
+        await vi.advanceTimersByTimeAsync(0);
+        await badges.flush();
+        expect(lookups).toEqual([['1000001']]);
+        // ...until the container check sees the grid holds a tile and rescans.
+        await vi.advanceTimersByTimeAsync(60);
+        await badges.flush();
+        expect(lookups).toEqual([['1000001'], ['1000002']]);
+        results.append(tile('1000003'));
+        await vi.advanceTimersByTimeAsync(0);
+        await badges.flush();
+        expect(lookups).toEqual([['1000001'], ['1000002'], ['1000003']]);
+        badges.dispose();
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it("falls back to the tiles' container when the rule matches nothing with tiles", async () => {
+      const empty = document.createElement('div');
+      empty.className = 'empty';
+      document.body.append(empty);
+      const results = grid(['1000001']);
+      const rules = withContainer('.empty');
+      const badges = createListBadges('coles', deps('coles', db, { rules }));
+      badges.update(listPage('coles'));
+      await badges.flush();
+      results.append(tile('1000002'));
+      empty.append(tile('1000003'));
+      await tick();
+      await badges.flush();
+      // Scoped to #results (the current behaviour); .empty only gained a tile later.
+      expect(lookups).toEqual([['1000001'], ['1000002']]);
+      badges.dispose();
+    });
   });
 
   it('keeps badges across list-to-list navigation and removes them on other pages', async () => {

@@ -3,50 +3,15 @@
 // Keep this file free of path aliases and runtime dependencies: Node runs it
 // directly (type stripping) in `pnpm validate:data`.
 
+import { CLASS_SPELLINGS, FUNCTIONAL_CLASSES } from './classes.ts';
+
 /**
  * Words that labels put in front of an additive, as in "colour (102)",
- * "Emulsifiers (Soy Lecithin)" or "Acidity Regulator (Malic Acid)". Matched after
- * normalisation (lower case, punctuation to spaces) and after a trailing plural "s"
- * is dropped. Includes US spellings and common label-only terms such as "food acid".
+ * "Emulsifiers (Soy Lecithin)" or "Acidity Regulator (Malic Acid)": every functional
+ * class name and its other label spellings (classes.ts). Matched after normalisation
+ * (lower case, punctuation to spaces) and after a trailing plural "s" is dropped.
  */
-const LABEL_PREFIXES = new Set([
-  'acid',
-  'acidity regulator',
-  'alkali',
-  'anticaking agent',
-  'anti caking agent',
-  'antioxidant',
-  'bleaching agent',
-  'bulking agent',
-  'color',
-  'colour',
-  'colouring',
-  'coloring',
-  'colour fixative',
-  'emulsifier',
-  'emulsifying salt',
-  'enzyme',
-  'firming agent',
-  'flavor enhancer',
-  'flavour enhancer',
-  'flour treatment agent',
-  'foaming agent',
-  'food acid',
-  'gelling agent',
-  'glazing agent',
-  'humectant',
-  'intense sweetener',
-  'mineral salt',
-  'preservative',
-  'propellant',
-  'raising agent',
-  'sequestrant',
-  'stabilizer',
-  'stabiliser',
-  'sweetener',
-  'thickener',
-  'vegetable gum',
-]);
+const LABEL_PREFIXES = new Set<string>([...FUNCTIONAL_CLASSES, ...Object.keys(CLASS_SPELLINGS)]);
 
 const CODE = /^(?:ins|e)?\s*-?\s*(\d{3,4})\s*([a-z])?\s*(?:\(\s*([ivx]+)\s*\)|\s?([ivx]+))?$/;
 

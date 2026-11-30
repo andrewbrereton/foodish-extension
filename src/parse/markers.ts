@@ -8,7 +8,7 @@
 // ("Natural Vanilla Flavour" → flavour, "Canola Lecithin" → emulsifier);
 // ingredient markers never do ("Peanut Butter" is not butter). An accepted
 // `not_markers` term blocks both. A resolved INS number matches a marker's `ins`
-// list first.
+// list too; both the number match and the text match are reported.
 
 import type { z } from 'zod';
 import markersData from '@/data/nova-markers.yaml';
@@ -63,24 +63,35 @@ export function buildMarkerIndex(file: MarkersFile): {
   return { terms, ins };
 }
 
+type MarkerIndex = ReturnType<typeof buildMarkerIndex>;
+
 const index = buildMarkerIndex(markersData as MarkersFile);
 
-/** Find the NOVA marker a token indicates, by INS number or by its text. */
-export function matchMarker(text: string, ins?: string): MarkerRef | undefined {
-  if (ins) {
-    const hit = index.ins.get(ins);
-    if (hit) return hit;
-  }
+/**
+ * Every NOVA marker a token indicates: the one its INS number names, then the one its
+ * text names, without duplicates. Both are returned so a proposed marker matched by
+ * number can't hide an accepted marker matched by text (or the reverse).
+ */
+export function matchMarkers(text: string, ins?: string, idx: MarkerIndex = index): MarkerRef[] {
+  const out: MarkerRef[] = [];
+  const byIns = ins ? idx.ins.get(ins) : undefined;
+  if (byIns) out.push(byIns);
+  const byText = matchText(text, idx);
+  if (byText && byText.id !== byIns?.id) out.push(byText);
+  return out;
+}
+
+function matchText(text: string, idx: MarkerIndex): MarkerRef | undefined {
   const name = normaliseName(text);
   if (!name) return undefined;
   for (const key of variants(name)) {
-    if (index.terms.has(key)) return index.terms.get(key) ?? undefined;
+    if (idx.terms.has(key)) return idx.terms.get(key) ?? undefined;
   }
   const words = name.split(' ');
   for (let k = 1; k < words.length; k++) {
     for (const key of variants(words.slice(k).join(' '))) {
-      if (!index.terms.has(key)) continue;
-      const ref = index.terms.get(key);
+      if (!idx.terms.has(key)) continue;
+      const ref = idx.terms.get(key);
       if (ref === null) return undefined;
       if (ref?.kind === 'additive_class') return ref;
     }
