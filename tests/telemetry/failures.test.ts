@@ -23,7 +23,9 @@ const REPORT_KEYS = [
   'rulesVersion',
 ];
 
-function setup(opts: { fetch?: typeof fetch; rulesVersion?: string } = {}) {
+function setup(
+  opts: { fetch?: typeof fetch; rulesVersion?: string; canSend?: () => Promise<boolean> } = {},
+) {
   const store = memoryStore();
   const fetchMock = vi.fn(opts.fetch ?? (async () => new Response(null, { status: 204 })));
   let rulesVersion = opts.rulesVersion ?? '2026-11-01';
@@ -32,6 +34,7 @@ function setup(opts: { fetch?: typeof fetch; rulesVersion?: string } = {}) {
     extVersion: '1.2.3',
     getRulesVersion: () => rulesVersion,
     fetch: fetchMock as unknown as typeof fetch,
+    canSend: opts.canSend ?? (async () => true),
   });
   return {
     store,
@@ -223,6 +226,31 @@ describe('failure telemetry flush', () => {
     // Highest counts are kept first.
     expect(body.filter((r) => r.rulesVersion === 'r2')).toHaveLength(78);
     expect(await store.load()).toEqual({});
+  });
+});
+
+describe('failure telemetry consent', () => {
+  it('does not count failures without consent', async () => {
+    const { telemetry, store } = setup({ canSend: async () => false });
+    await telemetry.record(ingredients);
+    expect(await store.load()).toEqual({});
+  });
+
+  it('drops collected counts unsent when consent is withdrawn before the flush', async () => {
+    let consent = true;
+    const { telemetry, store, fetchMock } = setup({ canSend: async () => consent });
+    await telemetry.record(ingredients);
+    consent = false;
+    await telemetry.flush();
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(await store.load()).toEqual({});
+  });
+
+  it('sends when consent is given', async () => {
+    const { telemetry, fetchMock } = setup({ canSend: async () => true });
+    await telemetry.record(ingredients);
+    await telemetry.flush();
+    expect(fetchMock).toHaveBeenCalledOnce();
   });
 });
 

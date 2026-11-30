@@ -114,7 +114,7 @@ Example: a cart has 2 × 500 g of a NOVA 4 cereal at 1600 kJ/100 g (16 000 kJ) a
 
 ## Data verification (outline)
 
-Product data comes from what contributors' browsers read on retailer pages, if they have opted in. No personal data is sent. A new or changed product record goes live only when independent contributors have sent matching data. Until then it is shown as pending. The exact agreement rules are not published, to make the system harder to game. Every confirmed change is listed at [foodish.fyi/changes](https://foodish.fyi/changes).
+Product data comes from what contributors' browsers read on retailer pages, while contribution is on (the default, which the welcome screen explains and lets them turn off). No personal data is sent. A new or changed product record goes live only when independent contributors have sent matching data. Until then it is shown as pending. The exact agreement rules are not published, to make the system harder to game. Every confirmed change is listed at [foodish.fyi/changes](https://foodish.fyi/changes).
 
 ## Known limitations
 

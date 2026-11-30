@@ -32,6 +32,7 @@
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.11",
     "fake-indexeddb": "^6.2.8",
+    "happy-dom": "^21.0.4",
     "linkedom": "0.18.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2",

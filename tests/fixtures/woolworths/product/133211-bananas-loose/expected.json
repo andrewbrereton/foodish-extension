@@ -1,0 +1,26 @@
+{
+  "_source": "https://www.woolworths.com.au/shop/productdetails/133211 (captured 2026-11-30)",
+  "gtin": "9300633627164",
+  "sku": "133211",
+  "name": "Cavendish Bananas each",
+  "brand": null,
+  "price": 0.63,
+  "packSize": {
+    "value": 1,
+    "unit": "each"
+  },
+  "servingSize": null,
+  "ingredientsRaw": null,
+  "ingredientsIsImage": false,
+  "allergens": {
+    "contains": [],
+    "mayContain": []
+  },
+  "nutrition": null,
+  "hsr": 5,
+  "_notes": [
+    "Loose produce still has a GTIN-13 at Woolworths (Coles bananas have gtin null).",
+    "ld+json name has stray spaces (' Cavendish Bananas  each'); trim collapses them.",
+    "No brand in ld+json; Product.Brand is null."
+  ]
+}

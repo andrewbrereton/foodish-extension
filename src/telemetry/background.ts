@@ -1,3 +1,4 @@
+import { canSendTelemetry } from './consent';
 import {
   type CountStore,
   createFailureTelemetry,
@@ -41,6 +42,7 @@ export function setupFailureTelemetry(options?: {
     extVersion: browser.runtime.getManifest().version,
     getRulesVersion: options?.getRulesVersion ?? (() => RULES_VERSION_UNKNOWN),
     fetch: (input, init) => fetch(input, init),
+    canSend: canSendTelemetry,
   });
 
   browser.runtime.onMessage.addListener((message: unknown, sender) => {

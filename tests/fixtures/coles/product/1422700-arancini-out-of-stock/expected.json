@@ -1,0 +1,52 @@
+{
+  "_source": "https://www.coles.com.au/product/coles-finest-cacio-e-pepe-arancini-8-pack-200g-1422700 (captured 2026-11-30)",
+  "gtin": "9310645487670",
+  "sku": "1422700",
+  "name": "Coles Finest Cacio E Pepe Arancini 8 Pack | 200g",
+  "brand": "Coles Finest",
+  "price": null,
+  "packSize": {
+    "value": 200,
+    "unit": "g"
+  },
+  "servingSize": {
+    "value": 50,
+    "unit": "g"
+  },
+  "ingredientsRaw": "INGREDIENTS: Rice Mixture (65%) [Arborio Rice (90%), Parmesan Cheese (Milk), Olive Oil, Stock Powder], Cacio e Pepe Sauce (18%) [Milk, Parmesan Cheese (15%) (Milk), Wheat Flour (Thiamin, Folic Acid), Butter (Cream (Milk)), Beef Gelatine, Grana Padano Cheese (1.0%) (Milk, Salt, Animal Rennet, Preservative (1105 (Egg))), Salt, Cracked Black Pepper (1.0%), Ground Black Pepper], Batter [Water, Wheat Flour (Thiamin, Folic Acid), Wheaten Cornflour (Wheat), Guar Gum, Egg Powder, Ground Black Pepper], Crumb [Herb Crumbs (Wheat Flour, Sugar, Salt, Herbs and Spices {Pepper, Rosemary, Sage, Parsley Extract}, Dehydrated Vegetables {Onion, Garlic}, Yeast Extract, Yeast, Canola Oil, Natural Flavours), Buckwheat Crumb (Wheat Flour, Buckwheat Flour {Wheat, Barley, Soybean}, Gluten (Wheat), Yeast, Salt, Canola Oil, Sugar, Natural Colours (150a, Turmeric, Paprika Oleoresins), Parsley Flake], Canola Oil.",
+  "ingredientsIsImage": false,
+  "allergens": {
+    "contains": ["Egg", "Gluten", "Milk", "Soy", "Wheat"],
+    "mayContain": ["Pine Nut", "Sesame"]
+  },
+  "nutrition": {
+    "basis": "100g",
+    "per100": {
+      "energyKj": 1060,
+      "proteinG": 5.9,
+      "fatTotalG": 11.9,
+      "fatSaturatedG": 2.5,
+      "carbohydrateG": 30.2,
+      "sugarsG": 1.6,
+      "dietaryFibreG": 0.7,
+      "sodiumMg": 614
+    },
+    "perServe": {
+      "energyKj": 530,
+      "proteinG": 2.95,
+      "fatTotalG": 5.95,
+      "fatSaturatedG": 1.25,
+      "carbohydrateG": 15.1,
+      "sugarsG": 0.8,
+      "dietaryFibreG": 0.35,
+      "sodiumMg": 307
+    }
+  },
+  "hsr": null,
+  "_notes": [
+    "Out of stock when captured: ld+json offers have no price and pageProps.product.pricing is null.",
+    "Allergens are ONE string: 'Contains Egg, Gluten, Milk, Soy, Wheat<br/>May Contain Pine Nut, Sesame'. Splitting contains vs may-contain needs a post-processor the format doesn't have.",
+    "servingSize is 'Approx. 50g (2 pieces)': parsePackSize anchors at the start and returns null for it.",
+    "ingredientsRaw keeps the leading 'INGREDIENTS: ' exactly as published."
+  ]
+}

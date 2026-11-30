@@ -3,7 +3,7 @@
  *
  * Content scripts report "field X failed on a <retailer> <pageType> page". The background
  * aggregates those into counts keyed by retailer|pageType|field|rulesVersion|extVersion
- * and POSTs them at most hourly. A report carries exactly the FailureReport fields from
+ * and POSTs them at most hourly, only while the user consents (see consent.ts). A report carries exactly the FailureReport fields from
  * src/contract: no URL, SKU, token, timestamp or anything else. A failed send is dropped,
  * not retried.
  */
@@ -41,6 +41,8 @@ export interface FailureTelemetryDeps {
   /** Version label of the extract rules currently in use. */
   getRulesVersion: () => string | Promise<string>;
   fetch: typeof fetch;
+  /** Whether the user currently consents to sending failure counts (consent.ts). */
+  canSend: () => Promise<boolean>;
 }
 
 export function failureKey(r: Omit<FailureReport, 'contractVersion' | 'count'>): string {
@@ -70,12 +72,13 @@ export function createFailureTelemetry(deps: FailureTelemetryDeps) {
     return run;
   }
 
-  /** Count one failure. Invalid events are ignored. */
+  /** Count one failure. Invalid events, and events without consent, are ignored. */
   function record(event: unknown): Promise<void> {
     const parsed = FailureEvent.safeParse(event);
     if (!parsed.success) return Promise.resolve();
     const { retailer, pageType, field } = parsed.data;
     return serial(async () => {
+      if (!(await deps.canSend())) return;
       const report: FailureReport = {
         contractVersion: CONTRACT_VERSION,
         retailer,
@@ -96,12 +99,14 @@ export function createFailureTelemetry(deps: FailureTelemetryDeps) {
 
   /**
    * Send the counts collected since the last flush and clear them. The counts are cleared
-   * before sending, so a network failure drops them (no retry backlog).
+   * before sending, so a network failure drops them (no retry backlog). Without consent
+   * (checked at send time, as it can be withdrawn at any moment) they are dropped unsent.
    */
   function flush(): Promise<void> {
     return serial(async () => {
       const counts = await deps.store.load();
       await deps.store.save({});
+      if (!(await deps.canSend())) return;
       const payload = buildPayload(counts);
       if (payload.length === 0) return;
       try {

@@ -1,11 +1,14 @@
 import { startPageWatcher } from '@/src/extract/content';
+import { createProductPanel } from '@/src/ui/panel';
 
 export default defineContentScript({
-  matches: ['*://*.coles.com.au/*'],
+  matches: ['https://*.coles.com.au/*'],
   runAt: 'document_idle',
   main(ctx) {
     // Marker for the end-to-end tests (tests/e2e): the content script injected and ran.
     document.documentElement.dataset.foodish = 'ready';
-    ctx.onInvalidated(startPageWatcher('coles'));
+    const panel = createProductPanel(ctx, 'coles');
+    ctx.onInvalidated(startPageWatcher('coles', (snapshot) => void panel.update(snapshot)));
+    ctx.onInvalidated(() => panel.dispose());
   },
 });
