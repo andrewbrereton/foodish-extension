@@ -19,8 +19,9 @@
 #   That heuristic is source code in the openfoodfacts-server repository
 #   (lib/ProductOpener/Config_off.pm, `nova_groups_tags`, and the nova
 #   properties in taxonomies/), licensed AGPL-3.0. It is not part of the Open
-#   Food Facts database (ODbL 1.0, contents under DbCL 1.0). AGPL-3.0 text is
-#   not compatible with CC BY-SA 4.0, so nothing here is copied from it: no tag
+#   Food Facts database (ODbL 1.0, contents under DbCL 1.0). Creative Commons
+#   does not list AGPL-3.0 as compatible with CC BY-SA 4.0, so nothing here is
+#   copied from it: no tag
 #   lists, comments, synonyms or translations. Where Foodish includes a marker
 #   that the NOVA papers do not name, `basis: extension` says so; some of these
 #   match choices Open Food Facts also made. Open Food Facts is acknowledged
@@ -39,7 +40,7 @@
 #   nova_group 2, 3 or 4: the group this marker indicates
 #   kind       additive_class | ingredient
 #   basis      nova_listed: named in the cited NOVA publication
-#              extension:   a Foodish judgement, pending review (see `note`)
+#              extension:   a Foodish judgement beyond the NOVA papers (see `note`)
 #   terms      label spellings and synonyms, lower case, as printed on
 #              Australian packs. Matching is whole-term, not substring.
 #   ins        optional. INS code numbers that identify this marker when a
@@ -49,6 +50,8 @@
 #              riboflavin, a vitamin; 170 calcium carbonate, a mineral salt;
 #              450 diphosphates, a raising agent) are left out on purpose.
 #   sources    keys into `sources` below
+#   status     optional. `proposed`: a Foodish judgement awaiting the
+#              maintainer's decision to accept or drop. Absent means accepted.
 #   note       optional plain-English context
 
 version: 1
@@ -494,6 +497,7 @@ nova4_additive_classes:
     nova_group: 4
     kind: additive_class
     basis: extension
+    status: proposed
     terms:
       - humectant
       - humectants
@@ -509,6 +513,7 @@ nova4_additive_classes:
     nova_group: 4
     kind: additive_class
     basis: extension
+    status: proposed
     terms:
       - firming agent
       - firming agents
@@ -570,17 +575,17 @@ nova4_ingredients:
     label: Whey or whey powder
     nova_group: 4
     kind: ingredient
-    basis: extension
+    basis: nova_listed
     terms:
       - whey
       - whey powder
       - whey solids
       - demineralised whey
-    sources: [monteiro2019_fao]
+    sources: [monteiro2018_phn, monteiro2019_fao]
     note: >-
-      NOVA names "whey protein". Whey powder is a by-product fraction of no
-      culinary use, so Foodish treats it the same way. Open Food Facts does
-      too. Pending review.
+      monteiro2018_phn names whey, with casein, lactose and gluten, among
+      substances "directly extracted from foods" used in ultra-processed
+      products. monteiro2019_fao names "whey protein".
 
   - id: casein
     label: Casein or caseinate
@@ -644,6 +649,7 @@ nova4_ingredients:
     nova_group: 4
     kind: ingredient
     basis: extension
+    status: proposed
     terms:
       - textured vegetable protein
       - textured soy protein
@@ -698,6 +704,7 @@ nova4_ingredients:
     nova_group: 4
     kind: ingredient
     basis: extension
+    status: proposed
     terms:
       - glucose syrup
       - glucose syrup solids
@@ -764,6 +771,7 @@ nova4_ingredients:
     nova_group: 4
     kind: ingredient
     basis: extension
+    status: proposed
     terms:
       - modified starch
       - modified corn starch
@@ -845,6 +853,7 @@ nova4_ingredients:
     nova_group: 4
     kind: ingredient
     basis: extension
+    status: proposed
     terms:
       - yeast extract
       - autolysed yeast
@@ -964,6 +973,7 @@ nova2_culinary_ingredients:
     nova_group: 2
     kind: ingredient
     basis: extension
+    status: proposed
     terms:
       - vinegar
       - white vinegar
@@ -1015,6 +1025,7 @@ nova3_hints:
     nova_group: 3
     kind: additive_class
     basis: extension
+    status: proposed
     terms: [acidity regulator, acidity regulators, food acid, acid]
     sources: [fsanz_s7]
     note: >-
@@ -1026,6 +1037,7 @@ nova3_hints:
     nova_group: 3
     kind: additive_class
     basis: extension
+    status: proposed
     terms: [raising agent, raising agents, baking powder, bicarbonate of soda, baking soda]
     sources: [fsanz_s7]
     note: >-
@@ -1078,6 +1090,8 @@ not_markers:
       "Yeast extract" is a different ingredient (see above).
 
   - id: golden_syrup
+    basis: extension
+    status: proposed
     label: Golden syrup
     terms: [golden syrup]
     sources: []
@@ -1086,6 +1100,8 @@ not_markers:
       baking ingredient, treated like sugar (NOVA 2) rather than invert sugar.
 
   - id: gelatine
+    basis: extension
+    status: proposed
     label: Gelatine
     terms: [gelatine, gelatin, beef gelatine]
     sources: []

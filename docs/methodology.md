@@ -32,26 +32,26 @@ NOVA groups foods by the nature, extent and purpose of the processing they go th
 | 1 | Unprocessed or minimally processed foods | Edible parts of plants, animals, fungi or algae, and water. May be cleaned, dried, ground, chilled, frozen, pasteurised, fermented (non-alcoholic) or packed. Nothing is added except, infrequently, additives that preserve the food. | Fresh fruit and vegetables, plain milk, eggs, meat cuts, plain rice, dried legumes, plain nuts, plain yoghurt |
 | 2 | Processed culinary ingredients | Substances taken from group 1 foods or from nature, used to prepare, season and cook. | Salt, sugar, honey, vegetable oils, butter, lard, starch |
 | 3 | Processed foods | Group 1 foods with group 2 ingredients added, made by methods such as canning, bottling, curing or non-alcoholic fermentation. Usually two or three ingredients. | Canned vegetables in brine, fruit in syrup, salted nuts, cured meats, simple cheeses, bread made only from flour, water, salt and yeast |
-| 4 | Ultra-processed foods | Formulations of ingredients, mostly of exclusive industrial use, made by a series of industrial processes. They contain substances of no or rare culinary use and/or classes of additives that make the product palatable or more appealing. | Soft drinks, packaged snacks, confectionery, mass-produced packaged bread, reconstituted meat products, flavoured yoghurts, many "health" bars |
+| 4 | Ultra-processed foods | Formulations of ingredients, mostly of exclusive industrial use, made by a series of industrial processes. They contain substances of no or rare culinary use and/or classes of additives that make the product palatable or more appealing. | Soft drinks, packaged snacks, confectionery, mass-produced packaged bread, reconstituted meat products, flavoured yoghurts, many snack and protein bars |
 
-NOVA is a definition. It describes how a food was made. It is not a health claim, and NOVA group alone does not say whether a particular product is good or bad for a particular person. Research on the health associations of ultra-processed food is summarised under [Why processing is reported](#why-processing-is-reported).
+NOVA is a definition. It describes how a food was made. It is not a health claim, and NOVA group alone does not describe the effect of a particular product on a particular person. Research on the health associations of ultra-processed food is summarised under [Why processing is reported](#why-processing-is-reported).
 
 ### How Foodish assigns a group
 
 Foodish reads the ingredient list as printed on the retailer's product page. It then applies these rules, in order:
 
-1. **No usable ingredient list.** If the list is missing, cannot be parsed, or is only in an image, the product is **unknown**. Foodish never guesses a group.
+1. **No usable ingredient list.** If the list is missing, cannot be parsed, or is only in an image, the product is **unknown**. Foodish never guesses a group. The only exception is the fresh products in rule 2.
 2. **Single-ingredient fresh product.** A product with one ingredient that is a group 1 food (for example, "bananas", "beef mince", "full cream milk") is **NOVA 1**. Fresh produce, meat and seafood sold loose or without an ingredient list are assigned NOVA 1 by category.
 3. **Any NOVA 4 marker present.** If the list contains at least one NOVA 4 marker, the product is **NOVA 4**. This follows the NOVA authors' practical rule: one characteristic ingredient or additive class is enough [1, 2]. Markers are of two kinds:
    - *Additive classes*: flavour, flavour enhancer, colour, emulsifier, emulsifying salt, sweetener, thickener (including vegetable gum and modified starch), gelling agent, glazing agent, bulking agent, antifoaming agent, foaming agent, carbonating agent.
-   - *Food substances of no or rare culinary use*: protein isolates and concentrates, casein, isolated gluten, lactose, hydrolysed proteins, mechanically separated meat, maltodextrin, dextrose, fructose and high-fructose corn syrup, invert sugar, fruit juice concentrate, hydrogenated or interesterified oils, and isolated soluble or insoluble fibre (such as inulin or chicory root fibre).
+   - *Food substances of no or rare culinary use*: protein isolates and concentrates, casein, whey, isolated gluten, lactose, hydrolysed proteins, mechanically separated meat, maltodextrin, dextrose, fructose and high-fructose corn syrup, invert sugar, fruit juice concentrate, hydrogenated or interesterified oils, and isolated soluble or insoluble fibre (such as inulin or chicory root fibre).
 4. **Group 1 foods with group 2 ingredients, or with preserving additives.** If there is no NOVA 4 marker, and the list combines group 1 foods with group 2 ingredients (salt, sugar, oil, butter) or with additives that preserve the food (preservatives, antioxidants), the product is **NOVA 3**.
 5. **Group 2 only.** A product made only of group 2 ingredients (such as olive oil, or iodised salt) is **NOVA 2**.
 6. **Group 1 only.** A product made only of group 1 foods (such as mixed frozen vegetables, or rolled oats) is **NOVA 1**.
 
 The full list of markers, with Australian label spellings and a source for each, is in [`data/nova-markers.yaml`](../data/nova-markers.yaml). Australian labels name additives by class, often followed by a code number or name, such as "Thickener (1442)" or "Emulsifier (soy lecithin)" [7, 8]. Foodish matches the class name, and for some additives the code number.
 
-Some markers in the file are marked `basis: extension`. These are Foodish judgements that go beyond the lists in the NOVA papers, such as humectant, glucose syrup and modified starch. Each one says why it is included, and each is pending review.
+Some markers in the file are marked `basis: extension`. These are Foodish judgements that go beyond the lists in the NOVA papers, such as humectant, glucose syrup and modified starch. Each one says why it is included. While a decision to keep or drop one is pending, it is also marked `status: proposed`.
 
 ### Why processing is reported
 
@@ -108,9 +108,9 @@ For drinks, kJ per 100 mL and pack size in 100 mL units are used.
 
 - An item counts in the denominator only if Foodish knows its NOVA group, its energy per 100 g (or 100 mL) and its pack size.
 - Items with any of these unknown are left out of the percentage. They are listed separately as "unknown", with their count and their share of the cart's price.
-- The figure is energy, not weight or price, because energy is how NOVA research usually measures diet share [4].
+- The figure is energy, not weight or price, because the dietary share of ultra-processed food is commonly reported as a share of energy intake [2].
 
-Example: a cart has 2 × 500 g of a NOVA 4 cereal at 1600 kJ/100 g (16 000 kJ) and 1 × 2 L of plain milk at 270 kJ/100 mL (5400 kJ). NOVA 4 share = 16 000 ÷ 21 400 = 75%.
+Example: a cart has 2 × 500 g of a NOVA 4 cereal at 1600 kJ/100 g (16 000 kJ) and 1 × 2 L of plain milk at 270 kJ/100 mL (5400 kJ). NOVA 4 share = 16 000 ÷ 21 400 ≈ 75%.
 
 ## Data verification (outline)
 
@@ -120,7 +120,7 @@ Product data comes from what contributors' browsers read on retailer pages, if t
 
 - **Labels are not processes.** NOVA is about processing, but Foodish only sees the ingredient list. Processes such as extrusion or pre-frying are not visible on a label [1].
 - **Marker lists are not exhaustive.** A product with no listed marker may still be ultra-processed. A product can also contain a marker for a reason the NOVA authors did not consider.
-- **Some markers are judgement calls.** Items marked `basis: extension` in the marker file go beyond the NOVA papers and are pending review. Examples: firming agent (used in canned vegetables), golden syrup (treated as sugar), reconstituted juice made only from concentrate and water.
+- **Some markers are judgement calls.** Items marked `basis: extension` in the marker file go beyond the NOVA papers and are pending review. Examples: firming agent (used in canned vegetables), golden syrup (treated as sugar). Reconstituted juice made only from concentrate and water is a further edge case.
 - **Class names hide the additive.** "Emulsifier" without a number or name cannot be given an evidence level. Foodish shows it as "not specified" rather than guessing.
 - **Compound ingredients.** Standard 1.2.4 does not always require the ingredients of a compound ingredient to be listed. Markers inside an undeclared compound ingredient cannot be seen.
 - **Retailer pages can be wrong or out of date.** Products are reformulated. Always check the pack.
@@ -142,7 +142,7 @@ Product data comes from what contributors' browsers read on retailer pages, if t
 | Natural flavour | `flavour` | Additive class |
 | Emulsifier | `emulsifier` | Additive class |
 
-**Processing:** NOVA 4. One marker would be enough; this product has five. The word "Natural" on the pack does not change the group, because NOVA is based on ingredients and processing, not on marketing terms. Natural flavours are flavours [2].
+**Processing:** NOVA 4. One marker would be enough; this product has five. The word "Natural" on the pack does not change the group, because NOVA is based on ingredients and processing, not on marketing terms. A flavour counts as a marker whether it is described as natural or artificial [2].
 
 **Additive evidence:** The emulsifier is not named or numbered on the label, so Foodish shows "Emulsifier (not specified)" with no evidence level. No other additive was identified.
 
