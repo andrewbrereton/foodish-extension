@@ -7,7 +7,7 @@ Guidance for AI coding agents (Claude Code and others) working in this repo. Rea
 Foodish is a browser extension (Chrome and Firefox desktop, MV3) for coles.com.au and woolworths.com.au. It reads product pages the user opens, scores products on the device (NOVA processing level, additive evidence level, nutrition), and summarises the cart. It syncs a read-only product dataset daily and, if the user opts in, contributes new or changed product data.
 
 - **This repo is public** (GPL-3.0). Never commit secrets, backend thresholds, private URLs or anything from the private `foodish-web` repo.
-- **Sister repo:** `andrewbrereton/foodish-web` (private) holds the Cloudflare backend (Ingest Worker, queue consumer, cron, D1) and the Astro site for foodish.org.au. It consumes `data/` and `src/contract/` from this repo as a git submodule.
+- **Sister repo:** `andrewbrereton/foodish-web` (private) holds the Cloudflare backend (Ingest Worker, queue consumer, cron, D1) and the Astro site for foodish.fyi. It consumes `data/` and `src/contract/` from this repo as a git submodule.
 - **Spec:** "Foodish — v1 Spec" (a Claude Doc owned by Andrew). Andrew is the owner and sole maintainer. Ask him when the spec and an issue disagree.
 
 ## Non-negotiables

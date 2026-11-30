@@ -13,7 +13,7 @@ The Health Star Rating scores nutrients and ignores processing. Foodish fills th
 | Product page | Processing level (NOVA 1–4), additives highlighted with their evidence level, your watch-list alerts, a nutrition summary |
 | Search and category pages | A coloured badge on each product tile |
 | Cart | "38% of this shop's energy comes from ultra-processed food", plus spend, protein, fibre, sugar and unknown items |
-| [foodish.org.au](https://foodish.org.au) | A plain-English encyclopaedia of every additive, with citations |
+| [foodish.fyi](https://foodish.fyi) | A plain-English encyclopaedia of every additive, with citations |
 
 v1 supports Coles and Woolworths on desktop Chrome and Firefox.
 
@@ -42,7 +42,7 @@ v1 supports Coles and Woolworths on desktop Chrome and Firefox.
 1. You open a product page. The extension reads the product's identity, ingredients, allergens and nutrition from the page.
 2. It looks up the product in its local copy of the dataset and scores it on your device.
 3. If you've opted in and the product is new or has changed, it sends the product data (never anything about you) with an anonymous token that rotates daily.
-4. Changes go live only once independent users agree. Every confirmed change is published at [foodish.org.au/changes](https://foodish.org.au/changes).
+4. Changes go live only once independent users agree. Every confirmed change is published at [foodish.fyi/changes](https://foodish.fyi/changes).
 
 ### What leaves your device
 
