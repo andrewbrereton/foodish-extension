@@ -565,4 +565,95 @@ export const cases: ParseCase[] = [
     input: 'Sugar, (Salt, Pepper)',
     reason: 'not_an_ingredient_list',
   },
+  {
+    label: 'truncated with an ellipsis',
+    input: 'Water, Sugar, Salt, Wheat Fl...',
+    reason: 'truncated',
+  },
+  {
+    label: 'truncated with "Read more"',
+    input: 'Water, Sugar, Salt … Read more',
+    reason: 'truncated',
+  },
+  {
+    label: 'review: white bread',
+    input:
+      'Wheat Flour, Water, Yeast, Salt, Vinegar, Vegetable Oil (Canola), Soy Flour, Emulsifiers (481, 472e, 471), Preservative (282), Vitamins (Thiamin, Folic Acid)',
+    additives: ['481:number', '472e:number', '471:number', '282:number'],
+    markers: ['salt', 'vegetable_oil', 'emulsifier', 'preservative'],
+    proposed: ['vinegar'],
+    children: { Vitamins: ['Thiamin', 'Folic Acid'] },
+  },
+  {
+    label: 'review: milk chocolate',
+    input: 'Milk Solids, Sugar, Cocoa Butter, Cocoa Mass, Emulsifiers (Soy Lecithin, 476), Flavour',
+    additives: ['476:number'],
+    markers: ['sugar', 'emulsifier', 'flavour'],
+    proposed: [],
+    unresolved: ['Emulsifiers (Soy Lecithin)', 'Emulsifiers (476)'],
+  },
+  {
+    label: 'review: canned tomatoes (proposed acid marker only)',
+    input: 'Tomatoes (98%), Acidity Regulator (Citric Acid)',
+    percents: { Tomatoes: 98 },
+    markers: [],
+    proposed: ['acidity_regulator'],
+  },
+  {
+    label: 'review: acids are never accepted markers',
+    input:
+      'Ascorbic Acid, Acetic Acid, Lactic Acid (270), Sorbic Acid, Omega-3 Fatty Acids (DHA), Folic Acid',
+    additives: ['270:both'],
+    markers: [],
+    proposed: ['acidity_regulator'],
+    unresolved: ['Lactic Acid (270)'],
+  },
+  {
+    label: 'review: nested seasoning in square brackets',
+    input:
+      'Potatoes, Vegetable Oils (Sunflower, Canola) (35%), Seasoning [Salt, Maltodextrin, Flavour Enhancers (621, 635), Food Acid (Citric Acid), Natural Colour (Paprika Extract)]',
+    top: ['Potatoes', 'Vegetable Oils', 'Seasoning'],
+    percents: { 'Vegetable Oils': 35 },
+    children: {
+      Seasoning: ['Salt', 'Maltodextrin', 'Flavour Enhancers', 'Food Acid', 'Natural Colour'],
+    },
+    additives: ['621:number', '635:number'],
+    markers: ['vegetable_oil', 'salt', 'maltodextrin', 'flavour_enhancer', 'colour'],
+  },
+  {
+    label: 'review: deli meat with nested number and E-number',
+    input:
+      'Beef (75%), Salt, Preservative (223 (Sulphites)), Antioxidant (E301), Colour (Cochineal (120)). Contains: Sulphites.',
+    additives: ['223:both', '301:number', '120:both'],
+    unresolved: ['Preservative (223)', 'Antioxidant (E301)', 'Colour (Cochineal (120))'],
+    contains: ['Sulphites'],
+  },
+  {
+    label: 'review: margarine with source notes',
+    input:
+      'Flour (Wheat), Margarine [Vegetable Oil, Emulsifiers (471, 322 from soy), Antioxidant (307b from soy), Colour (160a)], Raising Agents (450, 500)',
+    additives: [
+      '471:number',
+      '322:number',
+      '307b:number',
+      '160a:number',
+      '450:number',
+      '500:number',
+    ],
+    proposed: ['raising_agent'],
+  },
+  {
+    label: 'review: oat bar with statements',
+    input:
+      'Wholegrain Oats (62%), Sugar, Golden Syrup, Emulsifier (Soy Lecithin), Antioxidant (Vitamin E). Contains Gluten; Soy. Made on equipment that also processes peanuts and tree nuts.',
+    top: ['Wholegrain Oats', 'Sugar', 'Golden Syrup', 'Emulsifier', 'Antioxidant'],
+    contains: ['Gluten', 'Soy'],
+    mayContain: ['peanuts', 'tree nuts'],
+  },
+  {
+    label: 'review: sub-numbers and E-numbers resolve through src/evidence',
+    input: 'Colour (E171), Lecithin E322(ii), Thickener (INS 466), Acid (e-296)',
+    additives: ['171:number', '322(ii):both', '466:number', '296:number'],
+    entries: ['171', '466', '296'],
+  },
 ];

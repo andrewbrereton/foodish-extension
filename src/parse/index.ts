@@ -6,7 +6,7 @@
 // that as unknown (grey), never as a clean result.
 
 import { type AdditiveEntry, lookup } from '@/src/evidence';
-import { normaliseName } from '@/src/evidence/normalise';
+import { normaliseCode, normaliseName } from '@/src/evidence/normalise';
 import { FUNCTIONAL_CLASSES } from '@/src/evidence/schema';
 import { matchMarker } from './markers';
 import { groups, headText, type RawItem, TokeniseError, tokenise } from './tokenise';
@@ -60,7 +60,11 @@ export interface ParsedIngredients {
   notes: string[];
 }
 
-export type UnparsedReason = 'empty' | 'unbalanced_brackets' | 'not_an_ingredient_list';
+export type UnparsedReason =
+  | 'empty'
+  | 'unbalanced_brackets'
+  | 'truncated'
+  | 'not_an_ingredient_list';
 
 /** Unparseable input. Deliberately carries no tokens: score it as unknown (grey). */
 export interface UnparsedIngredients {
@@ -72,23 +76,26 @@ export type IngredientsParse = ParsedIngredients | UnparsedIngredients;
 
 // ── Additive-shaped text ─────────────────────────────────────────────────────
 
-const ROMAN = '(?:i{1,3}|iv|vi{0,3}|ix|x)';
-const CODE_SRC = `(?:ins\\s*|e\\s*-?\\s*)?(\\d{3,4})\\s?([a-h])?\\s?(?:\\(\\s*(${ROMAN})\\s*\\)|(${ROMAN}))?`;
-/** "102", "E322", "322(i)", "322i", "150d", "160a(ii)", "INS 471". */
-const CODE = new RegExp(`^${CODE_SRC}$`, 'i');
-/** "Lecithin 322", "Caramel 150d": a name followed by its number. */
-const NAME_THEN_CODE = new RegExp(`^(.*?[a-z].*?)\\s+(${CODE_SRC})$`, 'i');
+/** "Lecithin 322", "Caramel 150d", "Lecithin E322(i)": a name followed by its number. */
+const NAME_THEN_CODE =
+  /^(.*?\p{L}.*?)\s+((?:ins\s*|e\s*-?\s*)?\d{3,4}\S*(?:\s?\(\s*[ivx]+\s*\))?)$/iu;
 /** "307b from soy": a source note after the additive. */
 const SOURCE_NOTE = /^(.+?)\s+(?:derived\s+)?from\s+.+$/i;
 const PERCENT = /^(?:min(?:imum)?\.?\s*)?(\d+(?:[.,]\d+)?)\s*%$/i;
 const TRAILING_PERCENT = /\s*(?:min(?:imum)?\.?\s*)?(\d+(?:[.,]\d+)?)\s*%$/i;
+/** A lookup key from normaliseCode ("322i", "160aii") split into number, letter and sub-number. */
+const CODE_KEY = /^(\d{3,4})([a-h])?(i{1,3}|iv|vi{0,3}|ix|x)?$/;
 
-/** Canonical INS for a code-shaped string ("E322(i)" → "322(i)"), or null. */
+/**
+ * Canonical INS for a code-shaped string ("E322(i)" → "322(i)"), or null. Shape
+ * detection is src/evidence's normaliseCode; this only restores the brackets.
+ */
 function parseCode(text: string): string | null {
-  const m = CODE.exec(text.trim().replace(SOURCE_NOTE, '$1'));
+  const key = normaliseCode(text.trim().replace(SOURCE_NOTE, '$1'));
+  const m = key ? CODE_KEY.exec(key) : null;
   if (!m) return null;
-  const [, digits, letter = '', roman = m[4] ?? ''] = m;
-  return `${digits}${letter.toLowerCase()}${roman ? `(${roman.toLowerCase()})` : ''}`;
+  const [, digits, letter = '', roman = ''] = m;
+  return `${digits}${letter}${roman ? `(${roman})` : ''}`;
 }
 
 function resolveCode(ins: string, declaredAs: AdditiveRef['declaredAs']): AdditiveRef {
@@ -145,6 +152,8 @@ const MAY_CONTAIN =
 
 const PLACEHOLDER =
   /^(?:see\b|refer\b|please\b|check\b|n\/?a$|nil$|none$|not\s+(?:available|applicable|provided)|ingredients?\s+(?:not|un)\s*available|information\s+(?:not|un)\s*available|image\b)/i;
+/** "Wheat Fl…", "Salt... Read more": a cut-off list would score its missing tail as clean. */
+const TRUNCATED = /(?:\.{3}|…)\s*$|\b(?:read|see|show|view)\s+more\s*$/i;
 /** A single ingredient name longer than this is prose, not an ingredient. */
 const MAX_HEAD_WORDS = 12;
 
@@ -163,6 +172,8 @@ export function parseIngredients(raw: string | null | undefined): IngredientsPar
   if (PLACEHOLDER.test(text) || /[<>]/.test(text) || !/\p{L}/u.test(text)) {
     return { status: 'unparsed', reason: 'not_an_ingredient_list' };
   }
+
+  if (TRUNCATED.test(text)) return { status: 'unparsed', reason: 'truncated' };
 
   let items: RawItem[];
   try {
@@ -324,7 +335,11 @@ class Builder {
 
     const reportable =
       token.additive?.entry === null || (parent && !token.additive && !token.classLabel);
-    if (reportable) this.report(parent ? `${parent.text} (${token.text})` : token.text);
+    // Keep a number declared beside a name: "Lactic Acid (270)", not "Lactic Acid".
+    const ins =
+      token.additive && token.additive.ins !== parseCode(token.text) ? token.additive.ins : '';
+    const named = ins && !token.text.includes(ins) ? `${token.text} (${ins})` : token.text;
+    if (reportable) this.report(parent ? `${parent.text} (${named})` : named);
 
     const marker = matchMarker(head, token.additive?.ins);
     if (marker?.proposed) this.propose(marker.id, marker.group, token.text);
