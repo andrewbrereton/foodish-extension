@@ -42,13 +42,14 @@ entrypoints/
   onboarding/             install-time consent screen (Firefox requires one; Chrome uses the same)
 src/
   contract/               zod schemas shared with the backend: contribution, confirmation,
-                          manifest, snapshot record, delta. Source of truth for the wire format.
+                          manifest, snapshot record, delta; content_hash. Source of truth for
+                          the wire format (see src/contract/README.md).
   extract/                JSON-LD identity + embedded page data → ExtractedProduct
   parse/                  ingredient text → tokens; additive name/number resolution
   evidence/               additives.yaml schema (zod) and the build-time lookup index
   score/                  NOVA classifier, evidence levels, colour rules, cart metrics
   store/                  IndexedDB snapshot, manifest/delta sync, settings, watch-lists
-  contribute/             content_hash, compare-with-local, contributor token, send
+  contribute/             compare-with-local, contributor token, send
   ui/                     panel, tile badge, cart summary components
 data/                     CC BY-SA 4.0 (see data/LICENSE)
   additives.yaml          the evidence file: one entry per additive (INS number)
@@ -64,7 +65,7 @@ tests/
 ## Key behaviours (from the spec)
 
 - **Identity** comes from the page's `<script type="application/ld+json">` schema.org Product: GTIN, SKU, name, brand, offers/price. **Ingredients, allergens, nutrition, pack and serving size, HSR** come from the site's embedded page data or the rendered panel, via `extract-rules.json`.
-- **content_hash** = SHA-256 of the normalised ingredients, allergens, nutrition and pack size. Normalisation trims whitespace and unifies case and punctuation. It **never reorders** anything, because ingredient order matters. The backend computes the same hash, so changes need golden-test updates in both repos.
+- **content_hash** = SHA-256 of the normalised ingredients, allergens, nutrition and pack size. Normalisation trims whitespace and unifies case and punctuation. It **never reorders** anything, because ingredient order matters. The backend computes the same hash, so changes need golden-test updates in both repos. It lives in `src/contract/`; the exact algorithm is in `src/contract/README.md`.
 - **Compare flow** on a product page: same hash and confirmed → send nothing; same hash and pending → send a `match` confirmation; different hash → send a contribution (which also counts as `differ` against the pending version); not in the snapshot → send a contribution. Only when the user has opted in.
 - **Contributor token** = HMAC(install_id, daily_salt), with the salt taken from `manifest.json`. The install ID itself is never sent.
 - **Additives** may be declared by name, number or both ("Emulsifiers (Soy Lecithin)", "colour (102)", "Acidity Regulator (Malic Acid)"). The parser must resolve names, aliases and numbers to one INS entry.

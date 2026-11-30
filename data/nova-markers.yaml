@@ -1,0 +1,1118 @@
+# nova-markers.yaml: NOVA processing markers for Australian ingredient labels
+#
+# Licence: CC BY-SA 4.0 (see data/LICENSE). Copyright Foodish contributors.
+# If you reuse or adapt this file, credit "Foodish (foodish.fyi)", link to the
+# licence, and share your adaptation under CC BY-SA 4.0.
+#
+# How this list was compiled
+# --------------------------
+# - The group definitions and the marker classes come from the NOVA authors'
+#   own publications (see `sources`: monteiro2019_phn, monteiro2019_fao,
+#   monteiro2018_phn). Which ingredients count as NOVA markers is a fact
+#   published by those authors. The wording, structure and label terms in this
+#   file are Foodish's own.
+# - Label spellings follow the Australia New Zealand Food Standards Code:
+#   Standard 1.2.4 (statement of ingredients) and Schedule 7 (food additive
+#   class names). Australian labels show additives as a class name followed by
+#   a code number or name, e.g. "Thickener (1442)", "Emulsifier (soy lecithin)".
+# - Open Food Facts' NOVA heuristic was consulted to cross-check coverage only.
+#   That heuristic is source code in the openfoodfacts-server repository
+#   (lib/ProductOpener/Config_off.pm, `nova_groups_tags`, and the nova
+#   properties in taxonomies/), licensed AGPL-3.0. It is not part of the Open
+#   Food Facts database (ODbL 1.0, contents under DbCL 1.0). Creative Commons
+#   does not list AGPL-3.0 as compatible with CC BY-SA 4.0, so nothing here is
+#   copied from it: no tag
+#   lists, comments, synonyms or translations. Where Foodish includes a marker
+#   that the NOVA papers do not name, `basis: extension` says so; some of these
+#   match choices Open Food Facts also made. Open Food Facts is acknowledged
+#   with thanks: https://world.openfoodfacts.org
+#
+# What this file is (and is not)
+# ------------------------------
+# Data only. No expressions, conditions or code. The classifier in src/score/
+# decides how terms are matched (case, punctuation, plurals) and how groups
+# combine. This file only lists what to look for and why.
+#
+# Field reference
+# ---------------
+#   id         stable identifier; never reuse or rename a published id
+#   label      display name (Australian English)
+#   nova_group 2, 3 or 4: the group this marker indicates
+#   kind       additive_class | ingredient
+#   basis      nova_listed: named in the cited NOVA publication
+#              extension:   a Foodish judgement beyond the NOVA papers (see `note`)
+#   terms      label spellings and synonyms, lower case, as printed on
+#              Australian packs. Matching is whole-term, not substring.
+#   ins        optional. INS code numbers that identify this marker when a
+#              pack declares the number with an unrelated or missing class
+#              name. Listed only where the additive has no common use outside
+#              the marker function. Numbers with mixed uses (e.g. 101
+#              riboflavin, a vitamin; 170 calcium carbonate, a mineral salt;
+#              450 diphosphates, a raising agent) are left out on purpose.
+#   sources    keys into `sources` below
+#   status     optional. `proposed`: a Foodish judgement awaiting the
+#              maintainer's decision to accept or drop. Absent means accepted.
+#   note       optional plain-English context
+
+version: 1
+status: draft
+updated: "2026-11-30"
+reviewed_by: null
+
+sources:
+  monteiro2019_phn:
+    citation: >-
+      Monteiro CA, Cannon G, Levy RB, Moubarac J-C, Louzada MLC, Rauber F,
+      Khandpur N, Cediel G, Neri D, Martinez-Steele E, Baraldi LG, Jaime PC.
+      Ultra-processed foods: what they are and how to identify them.
+      Public Health Nutrition. 2019;22(5):936-941.
+    doi: 10.1017/S1368980018003762
+  monteiro2019_fao:
+    citation: >-
+      Monteiro CA, Cannon G, Lawrence M, Costa Louzada ML, Pereira Machado P.
+      Ultra-processed foods, diet quality, and health using the NOVA
+      classification system. Rome: FAO; 2019. ISBN 978-92-5-131701-3.
+      Table 1 (pp. 11-12) and "Identifying ultra-processed foods" (pp. 9-10).
+    url: https://openknowledge.fao.org/handle/20.500.14283/CA5644EN
+  monteiro2018_phn:
+    citation: >-
+      Monteiro CA, Cannon G, Moubarac J-C, Levy RB, Louzada MLC, Jaime PC.
+      The UN Decade of Nutrition, the NOVA food classification and the trouble
+      with ultra-processing. Public Health Nutrition. 2018;21(1):5-17.
+    doi: 10.1017/S1368980017000234
+  fsanz_s7:
+    citation: >-
+      Australia New Zealand Food Standards Code, Schedule 7: Food additive
+      class names (for statement of ingredients). F2015L00477.
+    url: https://www.legislation.gov.au/F2015L00477/latest/text
+  fsanz_1_2_4:
+    citation: >-
+      Australia New Zealand Food Standards Code, Standard 1.2.4: Information
+      requirements, statement of ingredients. F2015L00392. Section 1.2.4-7
+      (declaration of food additives and flavourings).
+    url: https://www.legislation.gov.au/F2015L00392/latest/text
+
+# ---------------------------------------------------------------------------
+# NOVA 4: classes of additive used to make the final product palatable or
+# more appealing. Any one of these on the ingredient list indicates NOVA 4.
+# monteiro2019_fao p. 10: "Any example of these classes of additive, as shown
+# on ingredients lists also identifies a product as ultra-processed."
+# ---------------------------------------------------------------------------
+nova4_additive_classes:
+  - id: flavour
+    label: Flavour
+    nova_group: 4
+    kind: additive_class
+    basis: nova_listed
+    terms:
+      - flavour
+      - flavours
+      - flavouring
+      - flavourings
+      - natural flavour
+      - natural flavours
+      - natural flavouring
+      - artificial flavour
+      - artificial flavouring
+      - nature identical flavour
+      - nature identical flavouring
+      - smoke flavour
+      - smoke flavouring
+      - flavor
+      - natural flavor
+      - flavoring
+    sources: [monteiro2019_fao, monteiro2019_phn, fsanz_1_2_4]
+    note: >-
+      Standard 1.2.4 lets a flavouring be declared as "flavouring" or
+      "flavour", or by a more specific name. US spellings appear on some
+      imported packs. A named herb or spice (e.g. "vanilla bean", "cinnamon")
+      is a food, not this class.
+
+  - id: flavour_enhancer
+    label: Flavour enhancer
+    nova_group: 4
+    kind: additive_class
+    basis: nova_listed
+    terms:
+      - flavour enhancer
+      - flavour enhancers
+      - monosodium glutamate
+      - msg
+      - disodium inosinate
+      - disodium guanylate
+      - disodium 5'-ribonucleotides
+      - ribonucleotides
+    ins:
+      - "620"
+      - "621"
+      - "622"
+      - "623"
+      - "624"
+      - "625"
+      - "626"
+      - "627"
+      - "628"
+      - "629"
+      - "630"
+      - "631"
+      - "632"
+      - "633"
+      - "634"
+      - "635"
+      - "636"
+      - "637"
+    sources: [monteiro2019_fao, monteiro2019_phn, fsanz_s7]
+
+  - id: colour
+    label: Colour
+    nova_group: 4
+    kind: additive_class
+    basis: nova_listed
+    terms:
+      - colour
+      - colours
+      - colouring
+      - colourings
+      - natural colour
+      - natural colours
+      - artificial colour
+      - caramel colour
+      - color
+    ins:
+      - "100"
+      - "102"
+      - "104"
+      - "110"
+      - "120"
+      - "122"
+      - "123"
+      - "124"
+      - "127"
+      - "129"
+      - "132"
+      - "133"
+      - "140"
+      - "141"
+      - "142"
+      - "143"
+      - "150a"
+      - "150b"
+      - "150c"
+      - "150d"
+      - "151"
+      - "153"
+      - "155"
+      - "160b"
+      - "160c"
+      - "160d"
+      - "160e"
+      - "161b"
+      - "162"
+      - "163"
+      - "171"
+      - "172"
+    sources: [monteiro2019_fao, monteiro2019_phn, fsanz_s7]
+    note: >-
+      Australian packs write "Colour (160b)" or "Colour (annatto)". A colour
+      counts whether it is natural or synthetic. 101 (riboflavin) and 160a
+      (beta-carotene) are left out of `ins` because they are also added as
+      vitamins; they count when declared under the class name "colour".
+      170 (calcium carbonate) is usually a mineral salt.
+
+  - id: emulsifier
+    label: Emulsifier
+    nova_group: 4
+    kind: additive_class
+    basis: nova_listed
+    terms:
+      - emulsifier
+      - emulsifiers
+      - lecithin
+      - soy lecithin
+      - soya lecithin
+      - sunflower lecithin
+      - mono- and diglycerides of fatty acids
+      - mono and diglycerides
+      - polysorbate 80
+    ins:
+      - "322"
+      - "432"
+      - "433"
+      - "434"
+      - "435"
+      - "436"
+      - "442"
+      - "471"
+      - "472a"
+      - "472b"
+      - "472c"
+      - "472e"
+      - "473"
+      - "475"
+      - "476"
+      - "477"
+      - "481"
+      - "482"
+      - "491"
+      - "492"
+    sources: [monteiro2019_fao, monteiro2019_phn, fsanz_s7]
+    note: >-
+      Lecithin (322) also acts as an antioxidant. The NOVA papers give
+      "soya lecithin as emulsifier" as an example of this class
+      (monteiro2019_fao p. 10).
+
+  - id: emulsifying_salt
+    label: Emulsifying salt
+    nova_group: 4
+    kind: additive_class
+    basis: nova_listed
+    terms:
+      - emulsifying salt
+      - emulsifying salts
+    sources: [monteiro2019_fao, monteiro2019_phn, fsanz_s7]
+    note: >-
+      No `ins` list: the usual emulsifying salts (citrates, phosphates) are
+      also acidity regulators and raising agents. Counted only by class name.
+
+  - id: sweetener
+    label: Sweetener (intense or polyol)
+    nova_group: 4
+    kind: additive_class
+    basis: nova_listed
+    terms:
+      - sweetener
+      - sweeteners
+      - intense sweetener
+      - artificial sweetener
+      - acesulfame potassium
+      - acesulfame k
+      - aspartame
+      - cyclamate
+      - sodium cyclamate
+      - saccharin
+      - sucralose
+      - neotame
+      - advantame
+      - thaumatin
+      - steviol glycosides
+      - stevia extract
+      - stevia leaf extract
+      - monk fruit extract
+      - luo han guo extract
+      - erythritol
+      - xylitol
+      - sorbitol
+      - maltitol
+      - maltitol syrup
+      - isomalt
+      - mannitol
+      - lactitol
+    ins:
+      - "420"
+      - "421"
+      - "950"
+      - "951"
+      - "952"
+      - "953"
+      - "954"
+      - "955"
+      - "956"
+      - "957"
+      - "960"
+      - "960a"
+      - "961"
+      - "962"
+      - "965"
+      - "966"
+      - "967"
+      - "968"
+      - "969"
+    sources: [monteiro2019_fao, monteiro2019_phn, fsanz_s7]
+    note: >-
+      monteiro2019_phn says "sweeteners"; monteiro2019_fao says "artificial
+      sweeteners" and names stevia-derived compounds as an example. "Sweetener"
+      is the Schedule 7 class name. Sugar, honey and maple syrup are NOVA 2
+      ingredients, not this class. Plain dried stevia leaf would be a food;
+      the extracts listed here are additives.
+
+  - id: thickener
+    label: Thickener, vegetable gum or modified starch
+    nova_group: 4
+    kind: additive_class
+    basis: nova_listed
+    terms:
+      - thickener
+      - thickeners
+      - vegetable gum
+      - vegetable gums
+      - stabiliser
+      - stabilisers
+      - stabilizer
+      - xanthan gum
+      - guar gum
+      - locust bean gum
+      - carob bean gum
+      - gum arabic
+      - acacia gum
+      - carrageenan
+      - gellan gum
+      - cellulose gum
+      - carboxymethylcellulose
+      - methylcellulose
+      - hydroxypropyl methylcellulose
+      - agar
+      - sodium alginate
+      - konjac gum
+    ins:
+      - "400"
+      - "401"
+      - "402"
+      - "403"
+      - "404"
+      - "405"
+      - "406"
+      - "407"
+      - "407a"
+      - "410"
+      - "412"
+      - "413"
+      - "414"
+      - "415"
+      - "416"
+      - "417"
+      - "418"
+      - "425"
+      - "460"
+      - "461"
+      - "463"
+      - "464"
+      - "465"
+      - "466"
+      - "468"
+      - "469"
+      - "1400"
+      - "1401"
+      - "1402"
+      - "1403"
+      - "1404"
+      - "1405"
+      - "1410"
+      - "1412"
+      - "1413"
+      - "1414"
+      - "1420"
+      - "1422"
+      - "1440"
+      - "1442"
+      - "1450"
+      - "1451"
+    sources: [monteiro2019_fao, monteiro2019_phn, fsanz_s7]
+    note: >-
+      "Vegetable gum" and "modified starch" are optional Schedule 7 class
+      names, so packs may print "Vegetable gum (412)" or "Thickener (1442)".
+      "Stabiliser" is a separate Schedule 7 class; it is grouped here because
+      the same gums are declared under either name. Plain starch or cornflour
+      is NOVA 2 (see `starch` below). Pectin (440) is left out of `ins`
+      because it occurs in home jam-making; it counts when declared as
+      "thickener" or "gelling agent".
+
+  - id: gelling_agent
+    label: Gelling agent
+    nova_group: 4
+    kind: additive_class
+    basis: nova_listed
+    terms:
+      - gelling agent
+      - gelling agents
+    sources: [monteiro2019_fao, monteiro2019_phn, fsanz_s7]
+    note: >-
+      Gelatine on its own is an ingredient also used in home kitchens and is
+      not listed here.
+
+  - id: glazing_agent
+    label: Glazing agent
+    nova_group: 4
+    kind: additive_class
+    basis: nova_listed
+    terms:
+      - glazing agent
+      - glazing agents
+      - shellac
+      - carnauba wax
+      - beeswax
+    ins: ["901", "902", "903", "904"]
+    sources: [monteiro2019_fao, monteiro2019_phn, fsanz_s7]
+
+  - id: bulking_agent
+    label: Bulking agent
+    nova_group: 4
+    kind: additive_class
+    basis: nova_listed
+    terms:
+      - bulking agent
+      - bulking agents
+      - polydextrose
+    ins: ["1200"]
+    sources: [monteiro2019_fao, monteiro2019_phn, fsanz_s7]
+
+  - id: antifoaming_agent
+    label: Antifoaming agent
+    nova_group: 4
+    kind: additive_class
+    basis: nova_listed
+    terms:
+      - antifoaming agent
+      - anti-foaming agent
+      - antifoam
+      - polydimethylsiloxane
+      - dimethylpolysiloxane
+    ins: ["900a"]
+    sources: [monteiro2019_fao, monteiro2019_phn, fsanz_s7]
+
+  - id: foaming_agent
+    label: Foaming agent
+    nova_group: 4
+    kind: additive_class
+    basis: nova_listed
+    terms:
+      - foaming agent
+      - foaming agents
+    sources: [monteiro2019_fao, monteiro2019_phn, fsanz_s7]
+
+  - id: carbonating_agent
+    label: Carbonating agent
+    nova_group: 4
+    kind: additive_class
+    basis: nova_listed
+    terms:
+      - carbonating agent
+    sources: [monteiro2019_fao, monteiro2019_phn]
+    note: >-
+      Not a Schedule 7 class name, so rare on Australian packs. "Carbonated
+      water" alone is not counted: soda and mineral waters are carbonated
+      without being ultra-processed.
+
+  - id: humectant
+    label: Humectant
+    nova_group: 4
+    kind: additive_class
+    basis: extension
+    status: proposed
+    terms:
+      - humectant
+      - humectants
+    sources: [fsanz_s7]
+    note: >-
+      Not named in the NOVA papers' list of marker classes. Included because
+      humectants keep formulated products soft and moist, a cosmetic function
+      in the sense of monteiro2019_fao p. 9. Open Food Facts also treats this
+      class as a NOVA 4 marker. Pending review.
+
+  - id: firming_agent
+    label: Firming agent
+    nova_group: 4
+    kind: additive_class
+    basis: extension
+    status: proposed
+    terms:
+      - firming agent
+      - firming agents
+    sources: [fsanz_s7]
+    note: >-
+      Not named in the NOVA papers. Open Food Facts treats it as a NOVA 4
+      marker. Calcium chloride (509) is used as a firming agent in canned
+      vegetables, which NOVA places in group 3. Review before enabling: this
+      marker may over-classify canned vegetables and tofu.
+
+# ---------------------------------------------------------------------------
+# NOVA 4: food substances of no or rare culinary use. Any one of these on the
+# ingredient list indicates NOVA 4. monteiro2019_fao p. 10: "The presence in
+# the list of ingredients of one or more of these food substances identifies a
+# product as ultra-processed."
+# ---------------------------------------------------------------------------
+nova4_ingredients:
+  - id: protein_isolate
+    label: Protein isolate
+    nova_group: 4
+    kind: ingredient
+    basis: nova_listed
+    terms:
+      - soy protein isolate
+      - soya protein isolate
+      - isolated soy protein
+      - pea protein isolate
+      - whey protein isolate
+      - milk protein isolate
+      - rice protein isolate
+      - faba bean protein isolate
+      - protein isolate
+    sources: [monteiro2019_fao, monteiro2019_phn]
+    note: >-
+      NOVA names soya protein isolate and "protein isolates" in general
+      (monteiro2019_fao Table 1).
+
+  - id: protein_concentrate
+    label: Protein concentrate
+    nova_group: 4
+    kind: ingredient
+    basis: nova_listed
+    terms:
+      - whey protein concentrate
+      - whey protein
+      - milk protein concentrate
+      - milk protein
+      - milk proteins
+      - soy protein concentrate
+      - pea protein
+      - soy protein
+      - wpc
+    sources: [monteiro2019_fao, monteiro2019_phn]
+    note: >-
+      NOVA names whey protein. Other protein fractions are included as
+      "sources of protein of no or rare culinary use" (monteiro2019_fao p. 9).
+
+  - id: whey
+    label: Whey or whey powder
+    nova_group: 4
+    kind: ingredient
+    basis: nova_listed
+    terms:
+      - whey
+      - whey powder
+      - whey solids
+      - demineralised whey
+    sources: [monteiro2018_phn, monteiro2019_fao]
+    note: >-
+      monteiro2018_phn names whey, with casein, lactose and gluten, among
+      substances "directly extracted from foods" used in ultra-processed
+      products. monteiro2019_fao names "whey protein".
+
+  - id: casein
+    label: Casein or caseinate
+    nova_group: 4
+    kind: ingredient
+    basis: nova_listed
+    terms:
+      - casein
+      - caseinate
+      - sodium caseinate
+      - calcium caseinate
+      - milk protein (casein)
+    sources: [monteiro2019_fao, monteiro2019_phn]
+
+  - id: gluten
+    label: Gluten (isolated)
+    nova_group: 4
+    kind: ingredient
+    basis: nova_listed
+    terms:
+      - gluten
+      - wheat gluten
+      - vital wheat gluten
+      - wheat protein
+    sources: [monteiro2019_fao, monteiro2019_phn]
+    note: >-
+      Means gluten added as an ingredient. Allergen statements such as
+      "contains gluten" are not ingredients and must not match.
+
+  - id: lactose
+    label: Lactose
+    nova_group: 4
+    kind: ingredient
+    basis: nova_listed
+    terms:
+      - lactose
+    sources: [monteiro2019_fao]
+
+  - id: hydrolysed_protein
+    label: Hydrolysed protein
+    nova_group: 4
+    kind: ingredient
+    basis: nova_listed
+    terms:
+      - hydrolysed protein
+      - hydrolysed vegetable protein
+      - hydrolysed plant protein
+      - hydrolysed soy protein
+      - hydrolysed wheat protein
+      - hydrolysed corn protein
+      - hydrolysed collagen
+      - hydrolysed beef collagen
+      - hydrolysed bovine collagen
+      - collagen peptides
+      - hydrolyzed protein
+      - hvp
+    sources: [monteiro2019_fao, monteiro2019_phn]
+
+  - id: textured_vegetable_protein
+    label: Textured vegetable protein
+    nova_group: 4
+    kind: ingredient
+    basis: extension
+    status: proposed
+    terms:
+      - textured vegetable protein
+      - textured soy protein
+      - textured pea protein
+      - tvp
+    sources: [monteiro2019_fao]
+    note: >-
+      Made by extruding protein concentrates. monteiro2019_fao (p. 8) names
+      extrusion as an ultra-processing technique. Pending review.
+
+  - id: mechanically_separated_meat
+    label: Mechanically separated meat
+    nova_group: 4
+    kind: ingredient
+    basis: nova_listed
+    terms:
+      - mechanically separated meat
+      - mechanically separated chicken
+      - mechanically separated poultry
+      - mechanically separated pork
+      - mechanically deboned meat
+      - msm
+    sources: [monteiro2019_fao, monteiro2019_phn]
+
+  - id: maltodextrin
+    label: Maltodextrin
+    nova_group: 4
+    kind: ingredient
+    basis: nova_listed
+    terms:
+      - maltodextrin
+      - maltodextrins
+    sources: [monteiro2019_fao, monteiro2019_phn]
+
+  - id: dextrose
+    label: Dextrose
+    nova_group: 4
+    kind: ingredient
+    basis: nova_listed
+    terms:
+      - dextrose
+      - dextrose monohydrate
+      - glucose
+      - glucose powder
+    sources: [monteiro2019_fao, monteiro2019_phn]
+    note: >-
+      Dextrose is glucose. "Glucose" here means the ingredient, not the
+      nutrition-panel line.
+
+  - id: glucose_syrup
+    label: Glucose syrup
+    nova_group: 4
+    kind: ingredient
+    basis: extension
+    status: proposed
+    terms:
+      - glucose syrup
+      - glucose syrup solids
+      - corn syrup
+      - corn syrup solids
+      - glucose-fructose syrup
+      - wheat glucose syrup
+      - tapioca syrup
+    sources: [monteiro2019_fao]
+    note: >-
+      Not named on its own in the NOVA lists, which give "varieties of
+      sugars" such as dextrose, maltodextrin and high-fructose corn syrup
+      (monteiro2019_fao p. 9). Glucose syrup is a starch hydrolysate of the
+      same kind. Open Food Facts also treats it as a marker. Pending review.
+
+  - id: fructose
+    label: Fructose or high-fructose corn syrup
+    nova_group: 4
+    kind: ingredient
+    basis: nova_listed
+    terms:
+      - fructose
+      - crystalline fructose
+      - high fructose corn syrup
+      - high-fructose corn syrup
+      - hfcs
+      - fructose-glucose syrup
+      - fructose syrup
+    sources: [monteiro2019_fao, monteiro2019_phn]
+
+  - id: invert_sugar
+    label: Invert sugar
+    nova_group: 4
+    kind: ingredient
+    basis: nova_listed
+    terms:
+      - invert sugar
+      - invert sugar syrup
+      - invert syrup
+    sources: [monteiro2019_fao, monteiro2019_phn]
+    note: >-
+      Golden syrup is partly inverted but is a long-standing home baking
+      ingredient in Australia. It is not listed here. See `not_markers`.
+
+  - id: fruit_juice_concentrate
+    label: Fruit juice concentrate
+    nova_group: 4
+    kind: ingredient
+    basis: nova_listed
+    terms:
+      - fruit juice concentrate
+      - concentrated fruit juice
+      - apple juice concentrate
+      - grape juice concentrate
+      - pear juice concentrate
+    sources: [monteiro2019_fao]
+    note: >-
+      Listed by NOVA among sugars of no or rare culinary use. "Reconstituted"
+      juice made only from concentrate and water is a known edge case; see
+      docs/methodology.md, Known limitations.
+
+  - id: modified_starch
+    label: Modified starch
+    nova_group: 4
+    kind: ingredient
+    basis: extension
+    status: proposed
+    terms:
+      - modified starch
+      - modified corn starch
+      - modified maize starch
+      - modified tapioca starch
+      - modified potato starch
+      - modified waxy maize starch
+      - modified wheat starch
+    sources: [fsanz_s7, monteiro2019_fao]
+    note: >-
+      Not named in the NOVA lists as an ingredient, but modified starches are
+      chemically modified fractions (monteiro2019_fao p. 8) used as
+      thickeners. Schedule 7 allows "modified starch" as the class name, so
+      it is listed here as well as under `thickener`.
+
+  - id: hydrogenated_oil
+    label: Hydrogenated oil or fat
+    nova_group: 4
+    kind: ingredient
+    basis: nova_listed
+    terms:
+      - hydrogenated oil
+      - hydrogenated vegetable oil
+      - hydrogenated fat
+      - hydrogenated vegetable fat
+      - partially hydrogenated oil
+      - partially hydrogenated vegetable oil
+      - fully hydrogenated oil
+    sources: [monteiro2019_fao, monteiro2019_phn]
+
+  - id: interesterified_oil
+    label: Interesterified oil or fat
+    nova_group: 4
+    kind: ingredient
+    basis: nova_listed
+    terms:
+      - interesterified oil
+      - interesterified vegetable oil
+      - interesterified fat
+      - interesterified vegetable fat
+    sources: [monteiro2019_fao, monteiro2019_phn]
+
+  - id: isolated_fibre
+    label: Isolated fibre (soluble or insoluble)
+    nova_group: 4
+    kind: ingredient
+    basis: nova_listed
+    terms:
+      - inulin
+      - chicory root fibre
+      - chicory fibre
+      - chicory root extract
+      - oligofructose
+      - fructooligosaccharides
+      - fructo-oligosaccharides
+      - fos
+      - galactooligosaccharides
+      - galacto-oligosaccharides
+      - gos
+      - resistant maltodextrin
+      - resistant dextrin
+      - soluble corn fibre
+      - soluble tapioca fibre
+      - soluble fibre
+      - oat fibre
+      - wheat fibre
+      - bamboo fibre
+      - citrus fibre
+      - pea fibre
+      - chicory root fiber
+    sources: [monteiro2019_fao]
+    note: >-
+      monteiro2019_fao (p. 10) lists "soluble or insoluble fibre" among food
+      substances of no or rare culinary use. Whole-food fibre sources such as
+      psyllium husk, bran or oats are not included.
+
+  - id: yeast_extract
+    label: Yeast extract
+    nova_group: 4
+    kind: ingredient
+    basis: extension
+    status: proposed
+    terms:
+      - yeast extract
+      - autolysed yeast
+      - autolysed yeast extract
+    sources: [monteiro2019_fao]
+    note: >-
+      monteiro2019_fao (p. 9) lists "meat, yeast and other extracts" among
+      ultra-processed products. Yeast extract is used for its savoury taste,
+      like a flavour enhancer. Pending review.
+
+# ---------------------------------------------------------------------------
+# NOVA 2: processed culinary ingredients. A product that is only one of these
+# (or one with salt, vitamins or minerals, or an antioxidant or drying agent
+# added) is NOVA 2. Added to a NOVA 1 food, they suggest NOVA 3 unless a NOVA 4
+# marker is also present. Source: monteiro2019_fao Table 1, p. 11.
+# ---------------------------------------------------------------------------
+nova2_culinary_ingredients:
+  - id: salt
+    label: Salt
+    nova_group: 2
+    kind: ingredient
+    basis: nova_listed
+    terms: [salt, sea salt, iodised salt, rock salt, table salt]
+    sources: [monteiro2019_fao]
+
+  - id: sugar
+    label: Sugar
+    nova_group: 2
+    kind: ingredient
+    basis: nova_listed
+    terms:
+      - sugar
+      - cane sugar
+      - raw sugar
+      - brown sugar
+      - caster sugar
+      - icing sugar
+      - beet sugar
+      - molasses
+    sources: [monteiro2019_fao]
+    note: Icing sugar mixtures with an anticaking agent stay NOVA 2.
+
+  - id: honey
+    label: Honey
+    nova_group: 2
+    kind: ingredient
+    basis: nova_listed
+    terms: [honey]
+    sources: [monteiro2019_fao]
+
+  - id: maple_syrup
+    label: Maple syrup
+    nova_group: 2
+    kind: ingredient
+    basis: nova_listed
+    terms: [maple syrup, pure maple syrup]
+    sources: [monteiro2019_fao]
+
+  - id: vegetable_oil
+    label: Vegetable oil
+    nova_group: 2
+    kind: ingredient
+    basis: nova_listed
+    terms:
+      - vegetable oil
+      - olive oil
+      - extra virgin olive oil
+      - canola oil
+      - sunflower oil
+      - high oleic sunflower oil
+      - rice bran oil
+      - peanut oil
+      - sesame oil
+      - coconut oil
+      - macadamia oil
+      - avocado oil
+      - palm oil
+      - soybean oil
+      - cottonseed oil
+    sources: [monteiro2019_fao]
+    note: >-
+      Hydrogenated and interesterified oils are NOVA 4 (see above); the
+      longer, more specific term wins.
+
+  - id: animal_fat
+    label: Butter, lard or other animal fat
+    nova_group: 2
+    kind: ingredient
+    basis: nova_listed
+    terms: [butter, salted butter, lard, ghee, tallow, dripping]
+    sources: [monteiro2019_fao]
+    note: >-
+      Cream is a NOVA 1 food when sold on its own; as an ingredient it is
+      used as a fat in the same way as butter.
+
+  - id: starch
+    label: Starch
+    nova_group: 2
+    kind: ingredient
+    basis: nova_listed
+    terms:
+      - starch
+      - corn starch
+      - cornflour
+      - maize starch
+      - tapioca starch
+      - potato starch
+      - wheat starch
+      - arrowroot
+    sources: [monteiro2019_fao]
+    note: >-
+      In Australia "cornflour" usually means corn starch. "Modified" starches
+      are NOVA 4.
+
+  - id: vinegar
+    label: Vinegar
+    nova_group: 2
+    kind: ingredient
+    basis: extension
+    status: proposed
+    terms:
+      - vinegar
+      - white vinegar
+      - cider vinegar
+      - apple cider vinegar
+      - malt vinegar
+      - wine vinegar
+      - rice vinegar
+    sources: [monteiro2019_fao]
+    note: >-
+      Not named in Table 1 of monteiro2019_fao. Treated as a culinary
+      ingredient by Foodish and by Open Food Facts. Pending review.
+
+# ---------------------------------------------------------------------------
+# NOVA 3 hints: additives that "prolong product duration, protect original
+# properties, or prevent proliferation of microorganisms" (monteiro2019_fao
+# Table 1). They may appear in NOVA 1-4 foods. On their own they do NOT make a
+# product NOVA 4. Their presence with NOVA 1 and NOVA 2 ingredients suggests
+# NOVA 3.
+# ---------------------------------------------------------------------------
+nova3_hints:
+  - id: preservative
+    label: Preservative
+    nova_group: 3
+    kind: additive_class
+    basis: nova_listed
+    terms: [preservative, preservatives]
+    sources: [monteiro2019_fao, fsanz_s7]
+
+  - id: antioxidant
+    label: Antioxidant
+    nova_group: 3
+    kind: additive_class
+    basis: nova_listed
+    terms: [antioxidant, antioxidants]
+    sources: [monteiro2019_fao, fsanz_s7]
+
+  - id: anticaking_agent
+    label: Anticaking agent
+    nova_group: 3
+    kind: additive_class
+    basis: nova_listed
+    terms: [anticaking agent, anti-caking agent, drying agent]
+    sources: [monteiro2019_fao, fsanz_s7]
+    note: Table 1 lists "table salt with added drying agents" as NOVA 2.
+
+  - id: acidity_regulator
+    label: Acidity regulator or food acid
+    nova_group: 3
+    kind: additive_class
+    basis: extension
+    status: proposed
+    terms: [acidity regulator, acidity regulators, food acid, acid]
+    sources: [fsanz_s7]
+    note: >-
+      Not named in the NOVA papers. Commonly used in canned and bottled
+      foods for preservation. Not a NOVA 4 marker. Pending review.
+
+  - id: raising_agent
+    label: Raising agent
+    nova_group: 3
+    kind: additive_class
+    basis: extension
+    status: proposed
+    terms: [raising agent, raising agents, baking powder, bicarbonate of soda, baking soda]
+    sources: [fsanz_s7]
+    note: >-
+      Used in home baking. Not a NOVA 4 marker. Pending review.
+
+  - id: curing_salt
+    label: Curing agent (nitrite or nitrate)
+    nova_group: 3
+    kind: ingredient
+    basis: nova_listed
+    terms: [sodium nitrite, potassium nitrite, sodium nitrate, potassium nitrate]
+    ins: ["249", "250", "251", "252"]
+    sources: [monteiro2019_fao]
+    note: >-
+      Table 1 lists cured meats as NOVA 3. Many packaged cured meats also
+      carry NOVA 4 markers (flavour, dextrose, hydrolysed protein), which
+      take precedence.
+
+# ---------------------------------------------------------------------------
+# Not markers: terms that look like markers but are not, listed so the
+# classifier and reviewers treat them consistently.
+# ---------------------------------------------------------------------------
+not_markers:
+  - id: added_vitamins_minerals
+    label: Added vitamins and minerals
+    terms:
+      - vitamins
+      - minerals
+      - vitamin
+      - mineral
+      - iron
+      - folic acid
+      - thiamin
+      - niacin
+      - riboflavin
+      - iodine
+      - calcium carbonate
+      - mineral salt
+    sources: [monteiro2019_fao]
+    note: >-
+      Table 1 places fortified flour (NOVA 1) and iodised salt (NOVA 2) below
+      group 4. Fortification alone does not make a food ultra-processed.
+
+  - id: cultures_and_enzymes
+    label: Cultures, yeast and enzymes
+    terms: [cultures, starter culture, live cultures, yeast, enzyme, enzymes, rennet]
+    sources: [monteiro2019_fao, fsanz_s7]
+    note: >-
+      Used in bread, cheese and yoghurt, which NOVA places in groups 1 and 3.
+      "Yeast extract" is a different ingredient (see above).
+
+  - id: golden_syrup
+    basis: extension
+    status: proposed
+    label: Golden syrup
+    terms: [golden syrup]
+    sources: []
+    note: >-
+      A Foodish decision, pending review: a long-standing Australian home
+      baking ingredient, treated like sugar (NOVA 2) rather than invert sugar.
+
+  - id: gelatine
+    basis: extension
+    status: proposed
+    label: Gelatine
+    terms: [gelatine, gelatin, beef gelatine]
+    sources: []
+    note: >-
+      A Foodish decision, pending review: used in home cooking. Hydrolysed
+      collagen and collagen peptides are NOVA 4 (see `hydrolysed_protein`).
+
+  - id: allergen_statements
+    label: Allergen and advisory statements
+    terms: [contains, may contain, made on equipment that also processes]
+    sources: []
+    note: >-
+      Text after these phrases names allergens, not ingredients. A marker
+      term such as "gluten" or "milk protein" in this text must not count.
