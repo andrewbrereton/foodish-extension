@@ -39,16 +39,8 @@ export interface ColourResult {
 export function colourFor(input: ColourInput, settings: ScoreSettings): ColourResult {
   const { nova, additives, watchlistHits } = input;
 
-  // A watch-list additive found in a parsed list is red, whatever else is known.
-  if (watchlistHits.length > 0) {
-    const reasons: ColourReason[] = watchlistHits.map((a) => ({
-      kind: 'watchlist',
-      text: `On your watch-list: ${describe(a)}`,
-      ins: a.ins,
-    }));
-    return { colour: 'red', label: 'Watch-list match', reasons: [...reasons, ...levelReasons()] };
-  }
-
+  // Unknown is grey, always: a watch-list can only be checked against a list we
+  // could read (an image-only product may still carry parsed text).
   if (nova.group === null) {
     const reasons: ColourReason[] = [
       { kind: 'unknown', text: 'Ingredient list unavailable or unreadable' },
@@ -57,6 +49,16 @@ export function colourFor(input: ColourInput, settings: ScoreSettings): ColourRe
       reasons.push({ kind: 'note', text: 'Watch-list could not be checked' });
     }
     return { colour: 'grey', label: 'Unknown', reasons };
+  }
+
+  // A watch-list additive found in a parsed list is red, whatever else is known.
+  if (watchlistHits.length > 0) {
+    const reasons: ColourReason[] = watchlistHits.map((a) => ({
+      kind: 'watchlist',
+      text: `On your watch-list: ${describe(a)}`,
+      ins: a.ins,
+    }));
+    return { colour: 'red', label: 'Watch-list match', reasons: [...reasons, ...levelReasons()] };
   }
 
   const red = additives.filter((a) => a.level !== null && a.level >= settings.redLevel);

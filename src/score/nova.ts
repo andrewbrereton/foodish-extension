@@ -77,12 +77,16 @@ export function classifyNova(parsed: IngredientsParse, product: NovaProduct): No
 
   // Rule 3: any NOVA 4 marker.
   if (found.markers.length > 0) return derived(4, found.markers);
+  // Rule 5: group 2 only. An anticaking agent doesn't change that: NOVA Table 1
+  // lists "table salt with added drying agents" as group 2 (see nova-markers.yaml).
+  const onlyAnticaking = found.processed.every((r) => r.markerId === 'anticaking_agent');
+  if (found.culinary.length > 0 && found.whole.length === 0 && onlyAnticaking) {
+    return derived(2, found.culinary);
+  }
   // Rule 4: group 1 foods with group 2 ingredients, or with additives. Conservative
   // reading: any additive or unclassified ingredient also rules out groups 1 and 2.
   if (found.processed.length > 0) return derived(3, [...found.processed, ...found.culinary]);
-  if (found.culinary.length > 0 && found.whole.length > 0) return derived(3, found.culinary);
-  // Rule 5: group 2 only.
-  if (found.culinary.length > 0) return derived(2, found.culinary);
+  if (found.culinary.length > 0) return derived(3, found.culinary);
   // Rules 2 and 6: group 1 only.
   const only = parsed.ingredients[0];
   if (parsed.ingredients.length === 1 && only && !only.children?.length) {

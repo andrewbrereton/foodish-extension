@@ -45,13 +45,13 @@ Foodish reads the ingredient list as printed on the retailer's product page. It 
 3. **Any NOVA 4 marker present.** If the list contains at least one NOVA 4 marker, the product is **NOVA 4**. This follows the NOVA authors' practical rule: one characteristic ingredient or additive class is enough [1, 2]. Markers are of two kinds:
    - *Additive classes*: flavour, flavour enhancer, colour, emulsifier, emulsifying salt, sweetener, thickener (including vegetable gum and modified starch), gelling agent, glazing agent, bulking agent, antifoaming agent, foaming agent, carbonating agent.
    - *Food substances of no or rare culinary use*: protein isolates and concentrates, casein, whey, isolated gluten, lactose, hydrolysed proteins, mechanically separated meat, maltodextrin, dextrose, fructose and high-fructose corn syrup, invert sugar, fruit juice concentrate, hydrogenated or interesterified oils, and isolated soluble or insoluble fibre (such as inulin or chicory root fibre).
-4. **Group 1 foods with group 2 ingredients, or with preserving additives.** If there is no NOVA 4 marker, and the list combines group 1 foods with group 2 ingredients (salt, sugar, oil, butter) or with additives that preserve the food (preservatives, antioxidants), the product is **NOVA 3**.
-5. **Group 2 only.** A product made only of group 2 ingredients (such as olive oil, or iodised salt) is **NOVA 2**.
-6. **Group 1 only.** A product made only of group 1 foods (such as mixed frozen vegetables, or rolled oats) is **NOVA 1**.
+4. **Group 1 foods with group 2 ingredients, or with additives.** If there is no NOVA 4 marker, and the list combines group 1 foods with group 2 ingredients (salt, sugar, oil, butter) or with additives that preserve the food (preservatives, antioxidants), the product is **NOVA 3**. Foodish reads this rule conservatively: any other additive that is not a NOVA 4 marker (for example, "Food Acid (330)", "Malic Acid", "Mineral Salt") also gives **NOVA 3**, and so does an ingredient that matches a marker still under review (see below). So a fruit bar of dates, apples and malic acid is NOVA 3, not NOVA 1.
+5. **Group 2 only.** A product made only of group 2 ingredients (such as olive oil, iodised salt, or table salt with an anticaking agent) is **NOVA 2**. An anticaking agent does not change this, because the NOVA authors list "table salt with added drying agents" in group 2 [2]. Any other additive gives NOVA 3 (rule 4).
+6. **Group 1 only.** A product made only of group 1 foods (such as mixed frozen vegetables, or rolled oats) is **NOVA 1**. Foodish treats any ingredient that is not a marker, a group 2 ingredient or an additive as a group 1 food.
 
 The full list of markers, with Australian label spellings and a source for each, is in [`data/nova-markers.yaml`](../data/nova-markers.yaml). Australian labels name additives by class, often followed by a code number or name, such as "Thickener (1442)" or "Emulsifier (soy lecithin)" [7, 8]. Foodish matches the class name, and for some additives the code number.
 
-Some markers in the file are marked `basis: extension`. These are Foodish judgements that go beyond the lists in the NOVA papers, such as humectant, glucose syrup and modified starch. Each one says why it is included. While a decision to keep or drop one is pending, it is also marked `status: proposed`.
+Some markers in the file are marked `basis: extension`. These are Foodish judgements that go beyond the lists in the NOVA papers, such as humectant, glucose syrup and modified starch. Each one says why it is included. While a decision to keep or drop one is pending, it is also marked `status: proposed`. A proposed marker never makes a product NOVA 4 or NOVA 2, but an ingredient that matches one is not counted as a group 1 food either, so it gives NOVA 3 at most (rule 4).
 
 ### Why processing is reported
 
@@ -90,9 +90,9 @@ Each product gets one colour on search pages and product tiles. The colour is a 
 | Green | NOVA 1, 2 or 3, and no additive at evidence level 2 or higher |
 | Amber | NOVA 4, or any additive at evidence level 2 |
 | Red | Any additive at evidence level 3, or a match with one of your watch-lists |
-| Grey | Unknown: no ingredient list, an unparseable list, or ingredients shown only in an image |
+| Grey | Unknown: no ingredient list, an unparseable or cut-off list, or ingredients shown only in an image |
 
-The highest matching rule wins: red over amber over green. Grey is never treated as green.
+The highest matching rule wins: red over amber over green. Grey is never treated as green. A grey product stays grey even if you have a watch-list, because the list could not be checked; Foodish says so next to the label. An additive that has no evidence level yet (not in `additives.yaml`, or named only by class, such as "Emulsifier") does not change the colour. It is shown as "not specified".
 
 ## Cart summary
 

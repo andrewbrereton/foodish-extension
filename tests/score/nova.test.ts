@@ -47,6 +47,20 @@ describe('classifyNova', () => {
     ['group 1 + group 2', 'Peanuts, Salt', 3, ['culinary:Salt']],
     ['oil described by its source', 'Vegetable Oil (Canola)', 2, ['culinary:Vegetable Oil']],
     ['group 1 + preservative', 'Apricots, Preservative (220)', 3, ['processed:Preservative']],
+    [
+      'group 1 + an additive with no marker (rule 4, conservative)',
+      'Dates, Apples, Malic Acid',
+      3,
+      ['processed:Malic Acid'],
+    ],
+    ['group 1 + a food acid class name', 'Pears, Food Acid (330)', 3, ['processed:Food Acid']],
+    ['group 2 + anticaking agent (Table 1)', 'Salt, Anticaking Agent (554)', 2, ['culinary:Salt']],
+    [
+      'group 1 + group 2 + anticaking agent',
+      'Peanuts, Salt, Anticaking Agent (554)',
+      3,
+      ['processed:Anticaking Agent', 'culinary:Salt'],
+    ],
     ['a lone marker', 'Maltodextrin', 4, ['marker:Maltodextrin']],
     ['a marker inside a compound', 'Biscuit (Wheat Flour, Flavour)', 4, ['marker:Flavour']],
   ])('%s', (_label, text, group, reasons) => {
@@ -63,6 +77,12 @@ describe('classifyNova', () => {
     const r = classifyNova(parsed, product());
     expect(r.group).toBe(3);
     expect(r.reasons).toEqual([{ kind: 'processed', text: 'Glucose Syrup' }]);
+  });
+
+  it('a proposed group 2 marker alone is not NOVA 2', () => {
+    const parsed = parseIngredients('Vinegar');
+    expect(parsed.status === 'parsed' && parsed.proposedMarkers.map((m) => m.group)).toEqual([2]);
+    expect(classifyNova(parsed, product()).group).toBe(3);
   });
 
   it('never takes a NOVA 4 marker from a class label alone', () => {

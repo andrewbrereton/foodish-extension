@@ -120,6 +120,24 @@ describe('end to end', () => {
     );
   });
 
+  it('image-only stays grey with a note, even if parsed text has a watch-list hit', () => {
+    const settings = withDefaults({ watchlist: ['102'] });
+    const parsed = parseIngredients('Sugar, Colour (102)');
+    const nova = classifyNova(parsed, { ingredientsIsImage: true, categoryPath: [] });
+    const additives = additivesIn(parsed);
+    const hits = watchlistHits(additives, settings.watchlist);
+    expect(hits).toHaveLength(1);
+    const r = colourFor({ nova, additives, watchlistHits: hits }, settings);
+    expect(r).toMatchObject({ colour: 'grey', label: 'Unknown' });
+    expect(r.reasons).toContainEqual({ kind: 'note', text: 'Watch-list could not be checked' });
+  });
+
+  it('truncated list with a watch-list is grey with a note', () => {
+    const r = score('Sugar, Colour (102), Read more', withDefaults({ watchlist: ['102'] }));
+    expect(r.colour).toBe('grey');
+    expect(r.reasons).toContainEqual({ kind: 'note', text: 'Watch-list could not be checked' });
+  });
+
   it('a watch-list hit is red, matching E-numbers and plain numbers', () => {
     const settings = withDefaults({ watchlist: ['E296'] });
     const r = score('Apples, Food Acid (296)', settings);
