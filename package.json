@@ -16,6 +16,7 @@
     "zip": "wxt zip -b chrome && wxt zip -b firefox",
     "test": "vitest run",
     "typecheck": "wxt prepare && tsc --noEmit",
+    "typecheck:contract": "tsc -p tsconfig.contract.json && tsc -p tsconfig.contract.workers.json",
     "lint": "biome check .",
     "format": "biome check --write .",
     "validate:data": "node scripts/validate-data.ts",
@@ -29,6 +30,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
+    "@cloudflare/workers-types": "^5.20261129.1",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.11",
     "fake-indexeddb": "^6.2.8",
