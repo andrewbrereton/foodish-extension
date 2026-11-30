@@ -47,7 +47,18 @@ Foodish reads the ingredient list as printed on the retailer's product page. It 
    - *Food substances of no or rare culinary use*: protein isolates and concentrates, casein, whey, isolated gluten, lactose, hydrolysed proteins, mechanically separated meat, maltodextrin, dextrose, fructose and high-fructose corn syrup, invert sugar, fruit juice concentrate, hydrogenated or interesterified oils, and isolated soluble or insoluble fibre (such as inulin or chicory root fibre).
 4. **Group 1 foods with group 2 ingredients, or with additives.** If there is no NOVA 4 marker, and the list combines group 1 foods with group 2 ingredients (salt, sugar, oil, butter) or with additives that preserve the food (preservatives, antioxidants), the product is **NOVA 3**. Foodish reads this rule conservatively: any other additive that is not a NOVA 4 marker (for example, "Food Acid (330)", "Malic Acid", "Mineral Salt") also gives **NOVA 3**, and so does an ingredient that matches a marker still under review (see below). So a fruit bar of dates, apples and malic acid is NOVA 3, not NOVA 1.
 5. **Group 2 only.** A product made only of group 2 ingredients (such as olive oil, iodised salt, or table salt with an anticaking agent) is **NOVA 2**. An anticaking agent does not change this, because the NOVA authors list "table salt with added drying agents" in group 2 [2]. Any other additive gives NOVA 3 (rule 4).
-6. **Group 1 only.** A product made only of group 1 foods (such as mixed frozen vegetables, or rolled oats) is **NOVA 1**. Foodish treats any ingredient that is not a marker, a group 2 ingredient or an additive as a group 1 food.
+6. **Group 1 only.** A product made only of group 1 foods (such as mixed frozen vegetables, or rolled oats) is **NOVA 1**. Foodish treats any ingredient that is not a marker, a group 2 ingredient, an additive or a fortificant (see below) as a group 1 food.
+
+Before these rules are applied, a sentence at the start of the text that is not an ingredient, such as "Made in Australia from at least 90% Australian ingredients." or "Product of Thailand.", is set aside as a note. Only sentences at the very start are removed, and only when they begin with one of the phrases in [`data/preambles.yaml`](../data/preambles.yaml). If the whole text is such a sentence, the product is unknown.
+
+#### Fortificants
+
+Vitamins and minerals added to fortify a food, such as thiamin and folic acid in flour, iodine in salt, or "Vitamins (Niacin, Riboflavin)" and "Minerals (Iron, Zinc Oxide)" in a breakfast cereal, are **neutral**. They do not count as group 1 foods, as group 2 ingredients or as additives, so they never move a product to another group. Adding a nutrient does not change how a food was made, and in Australia some fortification is required by the Food Standards Code (for example, thiamin and folic acid in bread-making flour, and iodised salt in bread). So "Salt, Potassium Iodide" is NOVA 2, not NOVA 3, and "Wheat Flour (Thiamin, Folic Acid)" is NOVA 1.
+
+- The recognised names are listed in [`data/fortificants.yaml`](../data/fortificants.yaml). Anything not listed is counted as usual.
+- Some names are also additives: riboflavin is a colour (101), calcium carbonate a mineral salt (170), ascorbic acid an antioxidant (300). These are neutral only inside a list headed "Vitamins" or "Minerals". Elsewhere they count as additives (rule 4). Either way, an additive keeps its evidence level on the additive axis.
+- A "Vitamins (…)" or "Minerals (…)" heading is neutral only when every item under it is a recognised fortificant.
+- A list that names nothing but fortificants is **unknown**: there is no food to classify.
 
 The full list of markers, with Australian label spellings and a source for each, is in [`data/nova-markers.yaml`](../data/nova-markers.yaml). Australian labels name additives by class, often followed by a code number or name, such as "Thickener (1442)" or "Emulsifier (soy lecithin)" [7, 8]. Foodish matches the class name, and for some additives the code number.
 
@@ -132,6 +143,7 @@ Product data comes from what contributors' browsers read on retailer pages, whil
 - **Compound ingredients.** Standard 1.2.4 does not always require the ingredients of a compound ingredient to be listed. Markers inside an undeclared compound ingredient cannot be seen.
 - **Retailer pages can be wrong or out of date.** Products are reformulated. Always check the pack.
 - **Image-only ingredient lists are unknown.** Foodish does not read text from images in v1.
+- **Fortificants are set aside.** A recognised vitamin or mineral never changes the group. A fortificant name Foodish doesn't recognise is counted as an ingredient, as in rule 6.
 - **Australian labels only.** Matching uses Australian label terms. Imported products with other spellings may be missed.
 - **Associations are not causes.** Most evidence on ultra-processed food and on emulsifiers comes from observational studies [4, 6a, 6b, 6c].
 

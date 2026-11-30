@@ -1,0 +1,180 @@
+# fortificants.yaml: vitamins and minerals added to fortify a food
+#
+# Licence: CC BY-SA 4.0 (see data/LICENSE). Copyright Foodish contributors.
+#
+# What this file is for
+# ---------------------
+# Flour, breakfast cereals, salt, milk and many other foods have vitamins and
+# minerals added to them (mandatory for some, such as thiamin and folic acid in
+# bread-making flour and iodine in bread salt). Adding a nutrient does not
+# change how a food was made, so the NOVA classifier treats a recognised
+# fortificant as neutral: it is not a group 1 food, not a group 2 ingredient
+# and not an additive. "Salt, Potassium Iodide" stays NOVA 2 and
+# "Wholegrain Wheat, Vitamins (Thiamin, Niacin)" stays NOVA 1. See
+# docs/methodology.md ("Fortificants").
+#
+# Neutral for NOVA only. A fortificant that is also a food additive (riboflavin
+# is colour 101, calcium carbonate is mineral salt 170) still resolves to its
+# additives.yaml entry for the additive evidence axis.
+#
+# The names follow the vitamin and mineral forms in the Australia New Zealand
+# Food Standards Code, Schedule 17 (Vitamins and minerals), and the way
+# Australian labels print them.
+#
+# Data only. No expressions, conditions or code. The parser in src/parse/
+# decides how terms are matched (case and punctuation ignored, whole term only).
+#
+# Field reference
+# ---------------
+#   group_names   label headings that introduce a list of fortificants, as in
+#                 "Vitamins (Thiamin, Niacin)" or "Minerals (Iron, Zinc)".
+#                 Lower case. A heading is neutral only when every item under it
+#                 is a recognised fortificant.
+#   fortificants  one entry per nutrient
+#     id          stable identifier
+#     label       display name
+#     terms       label spellings that are a fortificant wherever they appear.
+#                 Never a name that also resolves to an additive in
+#                 additives.yaml (a test checks this).
+#     group_terms spellings that count only inside a group_names heading,
+#                 because elsewhere they name an additive ("Riboflavin" as a
+#                 colour, "Calcium Carbonate" as a mineral salt) or are too
+#                 short to mean anything on their own ("B12", "D").
+#     note        optional plain-English context
+#
+# Keep this list narrow: an entry here takes an ingredient out of the NOVA count.
+
+version: 1
+updated: "2026-12-01"
+reviewed_by: null
+
+group_names:
+  - vitamin
+  - vitamins
+  - mineral
+  - minerals
+  - vitamins and minerals
+  - minerals and vitamins
+
+fortificants:
+  # Vitamins
+  - id: vitamin_a
+    label: Vitamin A
+    terms:
+      - vitamin a
+      - retinol
+      - retinyl acetate
+      - retinyl palmitate
+      - vitamin a acetate
+      - vitamin a palmitate
+    group_terms: [a]
+  - id: thiamin
+    label: Thiamin (vitamin B1)
+    terms:
+      - thiamin
+      - thiamine
+      - vitamin b1
+      - thiamin mononitrate
+      - thiamine mononitrate
+      - thiamin hydrochloride
+      - thiamine hydrochloride
+    group_terms: [b1]
+  - id: riboflavin
+    label: Riboflavin (vitamin B2)
+    terms: [vitamin b2]
+    group_terms: [riboflavin, b2]
+    note: Riboflavin is also colour 101, so the name alone counts only in a vitamins list.
+  - id: niacin
+    label: Niacin (vitamin B3)
+    terms: [niacin, niacinamide, nicotinamide, nicotinic acid, vitamin b3]
+    group_terms: [b3]
+  - id: pantothenic_acid
+    label: Pantothenic acid (vitamin B5)
+    terms: [pantothenic acid, calcium pantothenate, calcium d pantothenate, vitamin b5]
+    group_terms: [b5]
+  - id: vitamin_b6
+    label: Vitamin B6
+    terms: [vitamin b6, pyridoxine, pyridoxine hydrochloride, pyridoxal]
+    group_terms: [b6]
+  - id: biotin
+    label: Biotin
+    terms: [biotin, vitamin b7]
+    group_terms: [b7]
+  - id: folate
+    label: Folate (vitamin B9)
+    terms: [folic acid, folate, folacin, vitamin b9]
+    group_terms: [b9]
+  - id: vitamin_b12
+    label: Vitamin B12
+    terms: [vitamin b12, cyanocobalamin, cyanocobalamine, hydroxocobalamin]
+    group_terms: [b12]
+  - id: vitamin_c
+    label: Vitamin C
+    terms: [vitamin c]
+    group_terms: [c, ascorbic acid, sodium ascorbate, calcium ascorbate, ascorbyl palmitate]
+    note: Ascorbic acid and the ascorbates are also antioxidants (300 to 304), so they count only in a vitamins list.
+  - id: vitamin_d
+    label: Vitamin D
+    terms: [vitamin d, vitamin d2, vitamin d3, cholecalciferol, ergocalciferol]
+    group_terms: [d, d2, d3]
+  - id: vitamin_e
+    label: Vitamin E
+    terms: [vitamin e, dl alpha tocopheryl acetate, d alpha tocopheryl acetate, tocopheryl acetate]
+    group_terms:
+      - e
+      - tocopherol
+      - tocopherols
+      - alpha tocopherol
+      - dl alpha tocopherol
+      - d alpha tocopherol
+    note: Tocopherols are also antioxidants (306 to 309), so they count only in a vitamins list.
+  - id: vitamin_k
+    label: Vitamin K
+    terms: [vitamin k, vitamin k1, phylloquinone, phytonadione]
+    group_terms: [k, k1]
+
+  # Minerals
+  - id: iodine
+    label: Iodine
+    terms: [iodine, potassium iodide, potassium iodate, sodium iodide, sodium iodate]
+  - id: iron
+    label: Iron
+    terms:
+      - iron
+      - reduced iron
+      - electrolytic iron
+      - ferrous sulphate
+      - ferrous sulfate
+      - ferrous fumarate
+      - ferrous gluconate
+      - ferrous lactate
+      - ferric pyrophosphate
+      - ferric orthophosphate
+      - ferric ammonium citrate
+      - ferric sodium edta
+      - sodium iron edta
+  - id: zinc
+    label: Zinc
+    terms: [zinc, zinc oxide, zinc sulphate, zinc sulfate, zinc gluconate, zinc citrate]
+  - id: calcium
+    label: Calcium
+    terms: []
+    group_terms:
+      - calcium
+      - calcium carbonate
+      - calcium phosphate
+      - tricalcium phosphate
+      - calcium citrate
+      - calcium lactate
+    note: >-
+      Calcium salts are also mineral salts and firming agents (170, 341, 333,
+      327), and "calcium" alone may describe one, so they count only in a
+      minerals list.
+  - id: magnesium
+    label: Magnesium
+    terms: []
+    group_terms: [magnesium, magnesium oxide, magnesium carbonate, magnesium phosphate]
+    note: Magnesium salts are also additives (504, 530, 343), so they count only in a minerals list.
+  - id: selenium
+    label: Selenium
+    terms: [selenium, sodium selenite, sodium selenate]

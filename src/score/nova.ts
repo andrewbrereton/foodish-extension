@@ -5,6 +5,8 @@
 //   data/nova-markers.yaml), never from `classLabel`.
 // - Proposed markers (`proposedMarkers`, #31) never make a product NOVA 4 or 2.
 //   A token that matched one is not counted as a group 1 food either (see below).
+// - Fortificants (`fortificant` on tokens: vitamins and minerals in
+//   data/fortificants.yaml) are neutral: skipped, with whatever they contain.
 // - Unparsed, missing or image-only ingredient lists are unknown (null). The only
 //   exception: no ingredient text at all in a fresh category
 //   (data/fresh-categories.yaml) is NOVA 1 by category.
@@ -33,7 +35,8 @@ export interface NovaReason {
   markerId?: string;
 }
 
-export type NovaUnknownReason = 'image_only' | UnparsedReason;
+/** fortificants_only: the list names nothing but vitamins and minerals. */
+export type NovaUnknownReason = 'image_only' | 'fortificants_only' | UnparsedReason;
 
 export interface NovaResult {
   group: NovaGroup | null;
@@ -87,9 +90,14 @@ export function classifyNova(parsed: IngredientsParse, product: NovaProduct): No
   // reading: any additive or unclassified ingredient also rules out groups 1 and 2.
   if (found.processed.length > 0) return derived(3, [...found.processed, ...found.culinary]);
   if (found.culinary.length > 0) return derived(3, found.culinary);
+  // Only fortificants: nothing to classify, so unknown rather than a guess.
+  if (found.whole.length === 0) {
+    return { group: null, reasons: [], confidence: 'derived', unknown: 'fortificants_only' };
+  }
   // Rules 2 and 6: group 1 only.
-  const only = parsed.ingredients[0];
-  if (parsed.ingredients.length === 1 && only && !only.children?.length) {
+  const counted = parsed.ingredients.filter((t) => !t.fortificant);
+  const only = counted[0];
+  if (counted.length === 1 && only && !hasCountedChildren(only)) {
     return derived(1, [{ kind: 'single_ingredient', text: only.text }]);
   }
   return derived(1, found.whole);
@@ -118,6 +126,7 @@ function visit(
   proposed: Set<string>,
   found: Found,
 ): void {
+  if (t.fortificant) return; // neutral, with anything it contains
   const marker = t.novaMarker;
   if (marker?.group === 4) {
     add(found.markers, { kind: 'marker', text: t.text, markerId: marker.id });
@@ -133,13 +142,18 @@ function visit(
     // An additive, a bare class name, or a marker still under review: not a group 1
     // food. It never adds a NOVA 4 marker; it only rules out groups 1 and 2.
     add(found.processed, { kind: 'processed', text: t.text });
-  } else if (food && !t.children?.length) {
+  } else if (food && !hasCountedChildren(t)) {
     add(found.whole, { kind: 'whole_foods', text: t.text });
   }
 
   const plainCompound = food && !marker && !t.additive && !t.classLabel;
   const processed = !!t.additive || !!t.classLabel || (marker !== undefined && marker.group >= 3);
   visitChildren(t, plainCompound, covered || processed, proposed, found);
+}
+
+/** True if the token has children other than fortificants ("Flour (Thiamin)" has none). */
+function hasCountedChildren(t: IngredientToken): boolean {
+  return t.children?.some((c) => !c.fortificant) ?? false;
 }
 
 function visitChildren(

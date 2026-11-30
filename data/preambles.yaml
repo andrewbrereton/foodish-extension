@@ -1,0 +1,39 @@
+# preambles.yaml: sentences that retailers print before an ingredient list
+#
+# Licence: CC BY-SA 4.0 (see data/LICENSE). Copyright Foodish contributors.
+#
+# What this file is for
+# ---------------------
+# Some product pages start the ingredient text with a country-of-origin or
+# packing statement: "Made in Australia from at least 90% Australian
+# ingredients. Rolled Oats (100%)." Read as an ingredient, that sentence would
+# count as a group 1 food. The parser removes a leading sentence that starts
+# with one of these prefixes and keeps it in the parse's `notes` instead.
+#
+# Only sentences at the very start of the text are removed, one after another,
+# up to the first full stop outside brackets. A sentence that is an allergen
+# statement ("Made in a factory that also handles peanuts.") is never removed
+# as a preamble. If there is no full stop, the whole text is a preamble and the
+# product is unknown, never guessed.
+#
+# Data only. Each prefix is plain text, not a pattern: it is compared with the
+# start of the text with case, punctuation and spacing ignored, and must end at
+# a word boundary ("product of" matches "Product of Thailand." but not
+# "Productofx").
+#
+# Field reference
+# ---------------
+#   prefixes   lower-case words that open a non-ingredient sentence
+
+version: 1
+updated: "2026-12-01"
+reviewed_by: null
+
+prefixes:
+  - made in
+  - proudly made in
+  - product of
+  - packed in
+  - manufactured in
+  - produced in
+  - grown in

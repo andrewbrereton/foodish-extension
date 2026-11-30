@@ -3,24 +3,27 @@
  * page can replace a list page without a page load.
  *
  * Patching history.pushState from the content script doesn't work: the script runs in an
- * isolated world and the page calls its own copy of `history`. Instead this watches three
- * signals: a URL poll (every 500 ms), `popstate`, and DOM mutations of the `<title>` or a
- * `<script type="application/ld+json">`. Any signal (re)starts a short debounce; when it
- * settles, onPageChange fires if the URL, the title or the JSON-LD differs from the last
- * time it fired. The JSON-LD and title checks catch an SPA that updates the URL first and
- * the product data a moment later.
+ * isolated world and the page calls its own copy of `history`. Instead this watches two
+ * signals: a poll (every 500 ms) of the page's signature (the URL, the `<title>` and the
+ * text of every `<script type="application/ld+json">`), and `popstate`. Any signal
+ * (re)starts a short debounce; when it settles, onPageChange fires if the signature
+ * differs from the last time it fired. The title and JSON-LD parts catch an SPA that
+ * updates the URL first and the product data a moment later.
+ *
+ * There is no MutationObserver (#42). One on the whole document with `characterData` ran
+ * on every text change of a busy page. The fixtures from #2 have the JSON-LD in `<head>`,
+ * but they are minimised excerpts, so rather than rely on where the live sites put it,
+ * the poll reads it wherever it is: a few small scripts every 500 ms.
  */
 
 export interface NavigationOptions {
   onPageChange: (href: string) => void;
-  /** URL poll interval. Default 500 ms. */
+  /** Poll interval. Default 500 ms. */
   pollMs?: number;
   /** Quiet period after the last signal before checking. Default 250 ms. */
   debounceMs?: number;
   /** For tests; defaults to the content script's window. */
   win?: Pick<Window, 'location' | 'document' | 'addEventListener' | 'removeEventListener'>;
-  /** For tests; defaults to the global MutationObserver. */
-  MutationObserver?: typeof MutationObserver;
 }
 
 export interface NavigationWatcher {
@@ -29,34 +32,11 @@ export interface NavigationWatcher {
 
 const LD_JSON = 'script[type="application/ld+json"]';
 
-function isWatched(node: Node | null): boolean {
-  const el = node && node.nodeType === 1 ? (node as Element) : (node?.parentElement ?? null);
-  if (!el) return false;
-  if (el.nodeName === 'TITLE') return true;
-  return el.nodeName === 'SCRIPT' && el.getAttribute('type') === 'application/ld+json';
-}
-
-/** An added or removed node may be a wrapper (a React subtree) holding a JSON-LD script. */
-function holdsWatched(node: Node): boolean {
-  if (isWatched(node)) return true;
-  return node.nodeType === 1 && (node as Element).querySelector(LD_JSON) !== null;
-}
-
-function relevant(records: MutationRecord[]): boolean {
-  for (const r of records) {
-    if (isWatched(r.target)) return true;
-    for (const n of r.addedNodes) if (holdsWatched(n)) return true;
-    for (const n of r.removedNodes) if (holdsWatched(n)) return true;
-  }
-  return false;
-}
-
 /** Start watching. The current page is the baseline: onPageChange doesn't fire for it. */
 export function watchNavigation(options: NavigationOptions): NavigationWatcher {
   const win = options.win ?? window;
   const pollMs = options.pollMs ?? 500;
   const debounceMs = options.debounceMs ?? 250;
-  const MO = options.MutationObserver ?? globalThis.MutationObserver;
 
   const signature = (): string => {
     const doc = win.document;
@@ -65,7 +45,7 @@ export function watchNavigation(options: NavigationOptions): NavigationWatcher {
   };
 
   let lastFired = signature();
-  let lastHref = win.location.href;
+  let lastPolled = lastFired;
   let timer: ReturnType<typeof setTimeout> | undefined;
   let disposed = false;
 
@@ -85,25 +65,14 @@ export function watchNavigation(options: NavigationOptions): NavigationWatcher {
   };
 
   const poll = setInterval(() => {
-    const href = win.location.href;
-    if (href !== lastHref) {
-      lastHref = href;
+    const sig = signature();
+    if (sig !== lastPolled) {
+      lastPolled = sig;
       schedule();
     }
   }, pollMs);
 
   win.addEventListener('popstate', schedule);
-
-  const observer = MO
-    ? new MO((records) => {
-        if (relevant(records)) schedule();
-      })
-    : undefined;
-  observer?.observe(win.document.documentElement, {
-    childList: true,
-    subtree: true,
-    characterData: true,
-  });
 
   return {
     dispose() {
@@ -112,7 +81,6 @@ export function watchNavigation(options: NavigationOptions): NavigationWatcher {
       clearInterval(poll);
       if (timer !== undefined) clearTimeout(timer);
       win.removeEventListener('popstate', schedule);
-      observer?.disconnect();
     },
   };
 }

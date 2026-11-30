@@ -8,6 +8,7 @@ import {
   number,
   nutritionOf,
   packSizeOf,
+  parseNutritionTable,
   splitComma,
   splitLines,
   stripHtml,
@@ -114,21 +115,51 @@ describe('nutritionOf', () => {
   });
 
   it('never reads a 100g nutrient value or serving size as a header row', () => {
-    const text = 'Serving size\t100g\nEnergy\t555kJ\t3700kJ\nFat, total\t15g\t100g\nSugars\t0g\t0g';
+    const text =
+      'Serving size\t100g\n\tPer serve\tPer 100g\nEnergy\t555kJ\t3700kJ\nFat, total\t15g\t100g\nSugars\t0g\t0g';
     const n = nutritionOf(text);
     expect(n?.per100.energyKj).toBe(3700);
     expect(n?.per100.fatTotalG).toBe(100);
     expect(n?.perServe?.fatTotalG).toBe(15);
   });
 
-  it('assumes the FSANZ layout (serve, then 100) without a header', () => {
-    const text = 'Energy\t540kJ\t1800kJ\nSodium\t0.03g\t0.1g\nCarbohydrate\t18g\t60g';
+  it('reads the FSANZ layout (serve, then 100) from its header', () => {
+    const text =
+      'Avg qty\tPer serve\tPer 100g\nEnergy\t540kJ\t1800kJ\nSodium\t0.03g\t0.1g\nCarbohydrate\t18g\t60g';
     const n = nutritionOf(text);
     expect(n?.per100.energyKj).toBe(1800);
     expect(n?.per100.sodiumMg).toBe(100);
     expect(n?.perServe?.sodiumMg).toBe(30);
     expect(n?.per100.carbohydrateG).toBe(60);
     expect(n?.per100.proteinG).toBeNull();
+  });
+
+  it('rejects a 3-column table with no header rather than guess the column order (#42)', () => {
+    // Serve-then-100 (FSANZ) and 100-then-serve tables look the same without a header.
+    expect(nutritionOf('Energy\t540kJ\t1800kJ\nSodium\t0.03g\t0.1g')).toBeNull();
+    expect(nutritionOf('Energy\t1800kJ\t540kJ\nSodium\t0.1g\t0.03g')).toBeNull();
+    expect(
+      nutritionOf([
+        ['Energy', '540kJ', '1800kJ'],
+        ['Protein', '2g', '7g'],
+      ]),
+    ).toBeNull();
+    // A header naming only "per serve" still leaves the per-100 column unknown.
+    expect(nutritionOf('\tPer serve\nEnergy\t540kJ\t1800kJ')).toBeNull();
+    // Through the post-processor the rules engine uses for dom tables.
+    expect(
+      parseNutritionTable(
+        stripHtml(
+          '<table><tr><td>Energy</td><td>540kJ</td><td>1800kJ</td></tr><tr><td>Protein</td><td>2g</td><td>7g</td></tr></table>',
+        ),
+      ),
+    ).toBeNull();
+  });
+
+  it('still reads a headerless 2-column table as label, per 100', () => {
+    const n = nutritionOf('Energy\t1800kJ\nProtein\t7g');
+    expect(n?.per100.energyKj).toBe(1800);
+    expect(n?.perServe).toBeNull();
   });
 
   it('reads a per-100 only table and mL basis from a header without a label cell', () => {
@@ -141,6 +172,7 @@ describe('nutritionOf', () => {
 
   it('reads row objects in value order', () => {
     const n = nutritionOf([
+      { name: '', serve: 'Per serve', per100: 'Per 100g' },
       { name: 'Energy', serve: '100 kJ', per100: '400 kJ' },
       { name: 'Protein', serve: '1 g', per100: '4 g' },
     ]);
@@ -150,6 +182,7 @@ describe('nutritionOf', () => {
 
   it('never converts kcal-only energy (unknown stays unknown)', () => {
     const n = nutritionOf([
+      ['', 'Per serve', 'Per 100g'],
       ['Energy', '100 Cal', '400 Cal'],
       ['Protein', '1g', '4g'],
     ]);

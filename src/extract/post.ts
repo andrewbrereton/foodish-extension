@@ -296,10 +296,12 @@ function emptyNutrients(): Nutrients {
 /**
  * Read an Australian nutrition information panel: rows of label + values, as text lines
  * (cells separated by tabs, `|` or 2+ spaces), arrays of cells, or objects (values in
- * order). A header row naming "per 100g/mL" and "per serve" sets the column order;
- * without one, a 3-column table is assumed to be label, per serve, per 100 (the FSANZ
- * layout) and a 2-column table label, per 100. Returns null if no nutrient is found, or
- * if the same nutrient row appears twice with a value.
+ * order). A header row naming "per 100g/mL" (and optionally "per serve") sets the column
+ * order. Without one, a 2-column table is read as label, per 100; a nutrient row with 3
+ * or more cells can't be placed (per serve and per 100 could be either way round), so the
+ * table is rejected rather than guessed at. Returns null if no nutrient is found, if a
+ * row with values has no per-100 column, or if the same nutrient row appears twice with
+ * a value.
  */
 export function nutritionOf(v: Value): Nutrition | null {
   const rows = rowsOf(v);
@@ -337,8 +339,11 @@ export function nutritionOf(v: Value): Nutrition | null {
     }
     if (!entry) continue;
     const [key] = entry;
-    const c100 = per100Col ?? (cells.length >= 3 ? 2 : 1);
-    const cServe = serveCol ?? (cells.length >= 3 ? 1 : null);
+    // Unknown beats a wrong value: with 3+ cells and no header naming per 100, the
+    // per-100 column is a guess, so reject the whole table.
+    if (per100Col === null && cells.length >= 3) return null;
+    const c100 = per100Col ?? 1;
+    const cServe = serveCol;
     const a = amount(key, label, cells[c100]);
     if (a !== null && seen.get(key) === label) return null;
     if (a !== null && !seen.has(key)) seen.set(key, label);

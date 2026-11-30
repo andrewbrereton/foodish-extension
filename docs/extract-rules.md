@@ -125,7 +125,7 @@ Each entry names a script (exactly one of `scriptId` or `scriptType`, as in a `s
 
 - Equal: the script is read.
 - Different: the script is **stale** and is not read. Those fields fall through to their later alternatives (usually `dom`, the rendered panel), or are reported as not found, never filled from the old product. `failures` starts with `{ field: "page", reason: "stale" }`.
-- No ld+json sku, no matching `scriptIdentity` entry, or no id at the path: the script is **unverified** and is not read either (`{ field: "page", reason: "unverified" }`). This is deliberate: a remote rules file that leaves out `scriptIdentity` can't switch the guard off, it only stops script reads.
+- No ld+json sku, no matching `scriptIdentity` entry, or no id at the path: the script is **unverified** and is not read either (`{ field: "page", reason: "unverified" }`). This is deliberate: a remote rules file that leaves out `scriptIdentity` can't switch the guard off, it only stops script reads. It also means a `script` alternative for the product-page `sku` can never be used: a script is read only once the ld+json sku is known, and then the ld+json alternative has already given the value. The bundled rules have none (a test checks this).
 
 The guard runs in code; the rules only say where the id lives. List and cart pages have no `script` alternatives, so they have no guard.
 
@@ -148,7 +148,7 @@ A closed list implemented in `src/extract/post.ts`. Each is a pure function with
 | `woolworthsNutrition` | Woolworths `pdDetails.NutritionalInformation` → `{ basis, per100, perServe }` (see below) |
 | `splitAllergenStatement` | `"Contains Egg, Milk<br/>May Contain Sesame"` → both allergen lists (see below) |
 
-**`parseNutritionTable`** takes text lines (cells split by tabs, `|` or 2+ spaces), an array of rows (each an array of cells, or an object whose values are the cells in order), and reads the label in the first cell. A header row mentioning "per 100g/mL" and "per serve" sets the columns and the basis; without one, 3 columns are read as label, per serve, per 100 (the FSANZ layout) and 2 columns as label, per 100. Units are converted to kJ, g and mg (sodium). Energy given only in Cal/kcal is left `null`, not converted: unknown stays unknown. The same nutrient row twice with values rejects the table. Use it for rendered tables; for the retailers' JSON use the structured parsers below, which are stricter.
+**`parseNutritionTable`** takes text lines (cells split by tabs, `|` or 2+ spaces), an array of rows (each an array of cells, or an object whose values are the cells in order), and reads the label in the first cell. A header row mentioning "per 100g/mL" (and optionally "per serve") sets the columns and the basis. Without one, 2 columns are read as label, per 100, but a nutrient row with 3 or more cells rejects the table: per serve and per 100 could be either way round, and unknown beats a wrong value. Units are converted to kJ, g and mg (sodium). Energy given only in Cal/kcal is left `null`, not converted: unknown stays unknown. The same nutrient row twice with values rejects the table. Use it for rendered tables; for the retailers' JSON use the structured parsers below, which are stricter.
 
 **`colesNutrition` and `woolworthsNutrition`** read the retailers' structured nutrition. Wrong-but-silent values are worse than unknown, so they return nothing (the field is reported `invalid`) for anything they can't account for:
 
@@ -167,7 +167,7 @@ After post-processing, each field's value must have the right shape, or the alte
 | Field | Shape |
 | --- | --- |
 | `sku` | Non-empty string (a number is converted to a string) |
-| `gtin` | GTIN-8, -12, -13 or -14 with a valid check digit (`isValidGtin` in `src/contract`); a number is converted to a string |
+| `gtin` | GTIN-8, -12, -13 or -14 with a valid check digit (`isValidGtin` in `src/contract`). A string is checked exactly as published. A JSON number has lost any leading zeros, so it is left-padded to 13 digits, then 14, and the first that passes the check digit is kept; if neither does, it is dropped |
 | `name`, `brand`, `ingredients` | Non-empty string |
 | `price`, `quantity` | Number ≥ 0 |
 | `packSize`, `servingSize` | `Quantity` from `src/contract` |
