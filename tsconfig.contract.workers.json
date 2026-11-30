@@ -1,0 +1,9 @@
+{
+  // The same check against the real Workers runtime types. The WebWorker lib alone misses
+  // some differences (e.g. it types globalThis.crypto; workers-types does not).
+  "extends": "./tsconfig.contract.json",
+  "compilerOptions": {
+    "lib": ["ES2023"],
+    "types": ["@cloudflare/workers-types"]
+  }
+}

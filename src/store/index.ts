@@ -14,4 +14,6 @@ export {
   lookupBySkus,
   MAX_BATCH_SKUS,
   StoreUnavailableError,
+  type SyncOutcome,
+  syncNow,
 } from './messages';

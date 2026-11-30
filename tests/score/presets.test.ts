@@ -1,0 +1,76 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
+import { additives } from '../../src/evidence';
+import { mergeCodes, presets, resolvePresets } from '../../src/score/presets';
+import { PresetsFileSchema } from '../../src/score/presets-schema';
+
+const file = parse(readFileSync(new URL('../../data/presets.yaml', import.meta.url), 'utf8'));
+const byId = (id: string) => presets.find((p) => p.id === id)?.codes;
+const range = (from: number, to: number) =>
+  Array.from({ length: to - from + 1 }, (_, i) => String(from + i));
+
+describe('data/presets.yaml', () => {
+  it('matches the schema', () => {
+    const r = PresetsFileSchema.safeParse(file);
+    expect(r.success, JSON.stringify(r.error?.issues)).toBe(true);
+  });
+
+  it('has the five presets from #22', () => {
+    expect(presets.map((p) => p.id)).toEqual([
+      'artificial-colours',
+      'sulphites',
+      'benzoates',
+      'intense-sweeteners',
+      'emulsifiers',
+    ]);
+    expect(byId('sulphites')).toEqual(range(220, 228));
+    expect(byId('benzoates')).toEqual(range(210, 213));
+    for (const code of byId('intense-sweeteners') ?? []) {
+      expect(Number(code)).toBeGreaterThanOrEqual(950);
+      expect(Number(code)).toBeLessThanOrEqual(962);
+    }
+    expect(byId('artificial-colours')).toEqual(
+      expect.arrayContaining(['102', '110', '129', '133']),
+    );
+  });
+
+  it('resolves the emulsifier preset from the evidence data', () => {
+    const emulsifiers = additives.filter((a) => a.class.includes('emulsifier')).map((a) => a.ins);
+    expect(emulsifiers.length).toBeGreaterThan(0);
+    expect(byId('emulsifiers')).toEqual(emulsifiers);
+  });
+
+  it('rejects malformed presets', () => {
+    const bad = (preset: object) => PresetsFileSchema.safeParse({ presets: [preset] }).success;
+    const ok = { id: 'x', name: 'X', description: 'X.' };
+    expect(bad({ ...ok, codes: ['102'] })).toBe(true);
+    expect(bad(ok)).toBe(false); // neither codes nor class
+    expect(bad({ ...ok, codes: ['E102'] })).toBe(false);
+    expect(bad({ ...ok, codes: ['102', '102'] })).toBe(false);
+    expect(bad({ ...ok, class: 'mystery' })).toBe(false);
+    expect(bad({ ...ok, id: 'Not Kebab', codes: ['102'] })).toBe(false);
+    expect(bad({ ...ok, codes: ['102'], default: true })).toBe(false);
+  });
+});
+
+describe('applying a preset', () => {
+  it('adds only codes not already on the list, keeping the list order', () => {
+    expect(mergeCodes(['E211', '102'], ['210', '211', '212'])).toEqual([
+      'E211',
+      '102',
+      '210',
+      '212',
+    ]);
+    expect(mergeCodes([], [])).toEqual([]);
+  });
+
+  it('merges listed codes with class members without duplicates', () => {
+    const [p] = resolvePresets(
+      { presets: [{ id: 'e', name: 'E', description: 'E.', codes: ['322'], class: 'emulsifier' }] },
+      additives,
+    );
+    expect(p?.codes[0]).toBe('322');
+    expect(p?.codes.filter((c) => c === '322')).toHaveLength(1);
+  });
+});

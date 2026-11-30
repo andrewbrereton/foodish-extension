@@ -42,3 +42,40 @@ export function withDefaults(overrides: Partial<ScoreSettings> = {}): ScoreSetti
 export function insKey(code: string): string {
   return normaliseCode(code) ?? code.trim().toLowerCase();
 }
+
+const FIELD_SCHEMAS = {
+  amberLevel: EvidenceLevel,
+  redLevel: EvidenceLevel,
+  nova4IsAmber: z.boolean(),
+} as const;
+
+/**
+ * Turn whatever is in storage into current settings. A value saved under another `version`
+ * (older, newer after a downgrade, or none) is migrated field by field: every field that is
+ * still valid under the current schema is kept, the rest take their defaults, and unknown
+ * fields are dropped. A watch-list keeps its valid codes. Only a non-object (nothing saved,
+ * or garbage) gives plain defaults. Pure: the caller decides whether to write the result back.
+ */
+export function migrateSettings(stored: unknown): ScoreSettings {
+  const current = ScoreSettingsSchema.safeParse(stored);
+  if (current.success) return current.data;
+  const settings = withDefaults();
+  if (!stored || typeof stored !== 'object' || Array.isArray(stored)) return settings;
+  const old = stored as Record<string, unknown>;
+
+  for (const key of Object.keys(FIELD_SCHEMAS) as (keyof typeof FIELD_SCHEMAS)[]) {
+    const field = FIELD_SCHEMAS[key].safeParse(old[key]);
+    if (field.success) Object.assign(settings, { [key]: field.data });
+  }
+  if (Array.isArray(old.watchlist)) {
+    const seen = new Set<string>();
+    for (const item of old.watchlist) {
+      if (typeof item !== 'string' || !item.trim()) continue;
+      const key = insKey(item);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      settings.watchlist.push(item.trim());
+    }
+  }
+  return settings;
+}

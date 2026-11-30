@@ -222,9 +222,9 @@ describe('additive card', () => {
   });
 
   it('says so when an additive has no evidence entry', () => {
-    show({ ingredients: 'Sugar, Colour (102)' });
-    act(() => additiveButton('102').click());
-    expect(text('.card h4')).toContain('INS 102');
+    show({ ingredients: 'Sugar, Colour (153)' });
+    act(() => additiveButton('153').click());
+    expect(text('.card h4')).toContain('INS 153');
     expect($('.card')?.textContent).toContain('no evidence entry');
     expect($('.card a')).toBeNull();
   });

@@ -4,8 +4,8 @@ This directory is the source of truth for everything that crosses the wire betwe
 
 ## Rules for code in this directory
 
-- It must run unchanged in browsers (extension pages, content scripts, service worker) and in Cloudflare Workers. Use only WebCrypto (`crypto.subtle`), `TextEncoder` and the ECMAScript standard library. No Node APIs, no DOM APIs.
-- zod is the only dependency.
+- It must run unchanged in browsers (extension pages, content scripts, service worker) and in Cloudflare Workers. Use only WebCrypto (the global `crypto.subtle`, not `globalThis.crypto`, which Workers types don't declare), `TextEncoder` and the ECMAScript standard library. No Node APIs, no DOM APIs. `pnpm typecheck:contract` checks this directory with no DOM lib, against both the WebWorker lib and `@cloudflare/workers-types`; CI runs it.
+- zod is the only dependency, and nothing here imports from outside `src/contract/` (`tests/contract/imports.test.ts` checks).
 - Import it through `src/contract/index.ts`.
 
 ## What's here

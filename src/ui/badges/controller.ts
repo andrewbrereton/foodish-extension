@@ -29,7 +29,7 @@ import {
 } from '@/src/extract';
 import { DEFAULT_SETTINGS, type ScoreSettings } from '@/src/score';
 import { lookupBySkus, MAX_BATCH_SKUS } from '@/src/store';
-import { loadSettings, SETTINGS_STORAGE_KEY } from '@/src/ui/panel/controller';
+import { loadSettings, SETTINGS_STORAGE_KEY } from '@/src/store/settings';
 import type { RecordLookup } from '@/src/ui/panel/model';
 import { badgeModel, type ScoredRecord, scoreRecord } from './model';
 import { BADGE_TAG, createBadge, placeBadge, updateBadge } from './render';

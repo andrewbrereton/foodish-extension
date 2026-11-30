@@ -85,7 +85,7 @@ tests/
 - **Schema:** `src/evidence/schema.ts` (zod) defines an entry; the header of `data/additives.yaml` restates the rules. `src/evidence/index.ts` exposes `lookup()` over a build-time index (number, E-number, name and alias, normalised for case, spaces, brackets and class prefixes like "colour (102)"). YAML is parsed at build time by `scripts/yaml-plugin.ts`, so no YAML parser ships in the extension.
 - **Citation strength:** every entry needs at least one citation. Level N ≥ 1 needs at least one citation of matching or stronger type: 3 → `trial`; 2 → `cohort`, `review` or `meta-analysis` (or a trial); 1 → `animal` or `in-vitro` (or anything stronger). Level 0 may rest on `regulatory` citations alone. Citations need a DOI (bare, `10.x/...`) or an https URL; never invent a DOI.
 - INS numbers, names and aliases must be unique after normalisation, so each label spelling resolves to exactly one entry. Summaries are 80 words or fewer.
-- Validate with `pnpm validate:data` (`scripts/validate-data.ts`, run by Node's built-in type stripping), which runs in CI. `nova-markers.yaml` is checked by `src/score/nova-markers-schema.ts`. `fresh-categories.yaml` is checked by `src/score/fresh-categories-schema.ts`. Other files in `data/` without a registered schema get generic checks: valid YAML, any `citations` match the citation schema, any `url` is https. Register a schema in the `SCHEMAS` map in that script when one exists.
+- Validate with `pnpm validate:data` (`scripts/validate-data.ts`, run by Node's built-in type stripping), which runs in CI. `nova-markers.yaml` is checked by `src/score/nova-markers-schema.ts`. `fresh-categories.yaml` is checked by `src/score/fresh-categories-schema.ts`. `presets.yaml` (watch-list presets) is checked by `src/score/presets-schema.ts`. Other files in `data/` without a registered schema get generic checks: valid YAML, any `citations` match the citation schema, any `url` is https. Register a schema in the `SCHEMAS` map in that script when one exists.
 
 ## Fixtures and retailer content
 
@@ -101,13 +101,14 @@ pnpm build                      # .output/chrome-mv3 and .output/firefox-mv3
 pnpm zip                        # store-ready zips for both browsers in .output/
 pnpm test                       # Vitest (tests/**/*.test.ts(x), src/**/*.test.ts(x))
 pnpm typecheck                  # wxt prepare && tsc --noEmit
+pnpm typecheck:contract         # src/contract alone, without DOM: WebWorker lib, then @cloudflare/workers-types
 pnpm lint                       # Biome check (lint + format + import order)
 pnpm format                     # Biome check --write
 pnpm validate:data              # schema-check data/*.yaml and extract-rules.json
 pnpm e2e                        # build Chrome, then Playwright end-to-end tests (tests/e2e)
 ```
 
-`pnpm typecheck && pnpm lint && pnpm test` must pass before a PR. CI (`.github/workflows/ci.yml`) runs typecheck, lint, test, validate:data and build for both browsers on every PR and push to `main`, plus a separate `e2e` job.
+`pnpm typecheck && pnpm lint && pnpm test` must pass before a PR. CI (`.github/workflows/ci.yml`) runs typecheck, typecheck:contract, lint, test, validate:data and build for both browsers on every PR and push to `main`, plus a separate `e2e` job.
 
 **End-to-end tests** (`pnpm e2e`, `tests/e2e/`): Playwright launches Chromium (new headless mode, `channel: 'chromium'`) with a fresh profile and the unpacked `.output/chrome-mv3`. Route handlers in `tests/e2e/fixtures.ts` serve synthetic pages from `tests/e2e/pages/` on the real retailer hostnames (so content scripts inject as on the live site), a synthetic manifest and snapshot for `data.foodish.fyi`, and 204s for `api.foodish.fyi`. Everything else is aborted, and `--host-resolver-rules` makes every hostname unresolvable, so the tests never reach the network. Content scripts set `data-foodish="ready"` on `<html>` when they run. First run locally: `pnpm exec playwright install chromium`. Reports land in `playwright-report/` (uploaded as a CI artifact on failure). The live-site canary is separate and runs on a private runner. Update this section and README.md if the scripts change.
 

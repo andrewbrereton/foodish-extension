@@ -63,8 +63,6 @@ Failure counts are optional, and Foodish works the same without them. They are c
 
 If you withdraw consent, counts not yet sent are discarded, not sent.
 
-<!-- TODO(#22): the "Send anonymous error counts" toggle is not in the popup yet; the underlying setting exists (src/telemetry/consent.ts). -->
-
 ### 4. Daily dataset download (always)
 
 Once a day the extension downloads a small manifest file from `data.foodish.fyi` and, if needed, the latest product dataset and page-reading rules. These downloads send no data about you or your browsing. As with any download, the server sees your IP address and the request.
@@ -91,8 +89,6 @@ Each contribution and confirmation carries a **contributor token** instead. The 
 - Tokens from different days cannot be linked to each other, or to you, without the install ID, which Foodish never receives.
 
 You can make a new install ID at any time with **Reset contributor ID** in the extension's settings. Tokens after a reset cannot be linked to tokens before it.
-
-<!-- TODO(#22): the "Reset contributor ID" control is not in the popup yet; the underlying function exists (src/contribute/token.ts). -->
 
 ## IP addresses and Cloudflare
 

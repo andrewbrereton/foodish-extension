@@ -232,7 +232,7 @@ describe('lookup', () => {
     expect(lookup(query)?.ins).toBe(ins);
   });
 
-  it.each(['', 'sugar', '9999', 'colour (102)', 'Emulsifiers'])('%j → undefined', (query) => {
+  it.each(['', 'sugar', '9999', 'colour (153)', 'Emulsifiers'])('%j → undefined', (query) => {
     expect(lookup(query)).toBeUndefined();
   });
 

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
 import { ContributorToken as ContributorTokenSchema } from '@/src/contract';
 import {
@@ -177,5 +177,22 @@ describe('default instance (WXT storage)', () => {
 
     await clearInstallId();
     expect((await fakeBrowser.storage.local.get(key))[key]).toBeUndefined();
+  });
+});
+
+describe('reset from another context', () => {
+  beforeEach(() => {
+    fakeBrowser.reset();
+  });
+
+  it('drops the cached token when the install ID is removed from storage elsewhere', async () => {
+    // A fresh module, so its storage watcher is registered after fakeBrowser.reset().
+    vi.resetModules();
+    const { getContributorToken } = await import('./token');
+    const before = await getContributorToken(DAY1);
+    // The popup removes the ID directly; this context only sees the storage change.
+    await fakeBrowser.storage.local.remove(INSTALL_ID_STORAGE_KEY.replace(/^local:/, ''));
+    await new Promise((r) => setTimeout(r, 0));
+    expect(await getContributorToken(DAY1)).not.toBe(before);
   });
 });

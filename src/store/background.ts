@@ -11,7 +11,9 @@ import {
   type StoreReply,
   StoreRequest,
   type StoreResponses,
+  SYNC_NOW_MESSAGE,
   SYNC_STATUS_MESSAGE,
+  type SyncOutcome,
 } from './messages';
 import { type SyncResult, syncOnce } from './sync';
 
@@ -43,14 +45,14 @@ export interface SyncRunnerDeps {
  */
 export function createSyncRunner(deps: SyncRunnerDeps) {
   const now = () => deps.now?.() ?? new Date();
-  let running: Promise<void> | null = null;
+  let running: Promise<SyncOutcome> | null = null;
 
-  async function attempt(): Promise<void> {
+  async function attempt(): Promise<SyncOutcome> {
     const db = await deps.getDb();
     const day = aestDay(now());
     const prev = await getMeta(db, 'attempts');
     const count = prev?.day === day ? prev.count : 0;
-    if (count >= MAX_ATTEMPTS_PER_DAY) return;
+    if (count >= MAX_ATTEMPTS_PER_DAY) return 'skipped';
     const attempts = {
       day,
       count: count + 1,
@@ -60,19 +62,24 @@ export function createSyncRunner(deps: SyncRunnerDeps) {
     try {
       await deps.sync(db);
       await setMeta(db, 'attempts', { ...attempts, lastError: null });
+      return 'synced';
     } catch (e) {
       const message = e instanceof Error ? e.message : String(e);
       console.warn('[foodish] sync failed', message);
       await setMeta(db, 'attempts', { ...attempts, lastError: message });
       const delay = RETRY_BACKOFF_MINUTES[attempts.count - 1];
       if (delay !== undefined) deps.scheduleRetry(delay);
+      return 'failed';
     }
   }
 
   /** Sync now (subject to the daily budget). Never rejects. */
-  function run(): Promise<void> {
+  function run(): Promise<SyncOutcome> {
     running ??= attempt()
-      .catch((e) => console.warn('[foodish] sync error', e))
+      .catch((e): SyncOutcome => {
+        console.warn('[foodish] sync error', e);
+        return 'failed';
+      })
       .finally(() => {
         running = null;
       });
@@ -83,7 +90,9 @@ export function createSyncRunner(deps: SyncRunnerDeps) {
   async function runIfStale(): Promise<void> {
     const db = await deps.getDb();
     const last = await getMeta(db, 'lastSyncAt');
-    if (last === undefined || now().getTime() - Date.parse(last) > SYNC_PERIOD_MS) await run();
+    if (last === undefined || now().getTime() - Date.parse(last) > SYNC_PERIOD_MS) {
+      await run();
+    }
   }
 
   return { run, runIfStale };
@@ -93,8 +102,13 @@ export function createSyncRunner(deps: SyncRunnerDeps) {
 export async function handleStoreRequest(
   db: Db,
   request: StoreRequest,
+  syncNow: () => Promise<SyncOutcome>,
 ): Promise<StoreResponses[StoreRequest['type']]> {
   switch (request.type) {
+    case SYNC_NOW_MESSAGE: {
+      const outcome = await syncNow();
+      return { outcome, status: await readSyncStatus(db) };
+    }
     case LOOKUP_SKU_MESSAGE:
       return findBySku(db, request.retailer, request.sku);
     case LOOKUP_SKUS_MESSAGE:
@@ -104,6 +118,10 @@ export async function handleStoreRequest(
     case SYNC_STATUS_MESSAGE:
       return readSyncStatus(db);
   }
+}
+
+function isExtensionPage(url: string | undefined): boolean {
+  return url?.startsWith(browser.runtime.getURL('/')) === true;
 }
 
 /** Background: register the sync alarm, triggers and the store message handler. */
@@ -129,8 +147,10 @@ export function setupSnapshotSync() {
     if (sender.id !== browser.runtime.id) return;
     const parsed = StoreRequest.safeParse(message);
     if (!parsed.success) return;
+    // Only extension pages (the popup) may start a sync; content scripts only read.
+    if (parsed.data.type === SYNC_NOW_MESSAGE && !isExtensionPage(sender.url)) return;
     getDb()
-      .then((db) => handleStoreRequest(db, parsed.data))
+      .then((db) => handleStoreRequest(db, parsed.data, runner.run))
       .then(
         (value) => sendResponse({ ok: true, value } satisfies StoreReply<unknown>),
         (e) => sendResponse({ ok: false, error: String(e) } satisfies StoreReply<unknown>),

@@ -1,6 +1,6 @@
 /**
- * Tile badge DOM. Built with createElement and textContent only (non-negotiable 6: no
- * innerHTML), no Preact: a page can hold a hundred badges, and each is a few static nodes.
+ * Tile badge DOM. Built with createElement and textContent only (non-negotiable 6: never
+ * HTML from strings), no Preact: a page can hold a hundred badges, and each is a few static nodes.
  *
  * One small shadow root per badge, rather than one shared overlay positioned over the tiles:
  * a badge inside its tile moves with the tile through layout, scrolling, virtualised lists and

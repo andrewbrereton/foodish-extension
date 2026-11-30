@@ -147,6 +147,6 @@ export function canonicalContent(p: HashInput): string {
 /** SHA-256 of canonicalContent(p) as UTF-8, in lowercase hex. */
 export async function contentHash(p: HashInput): Promise<string> {
   const bytes = new TextEncoder().encode(canonicalContent(p));
-  const digest = await globalThis.crypto.subtle.digest('SHA-256', bytes);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
 }
