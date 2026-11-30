@@ -2,10 +2,10 @@ import { defineConfig } from 'wxt';
 import { yamlPlugin } from './scripts/yaml-plugin';
 
 // Host permissions stay minimal (AGENTS.md non-negotiable 7): the two retailers,
-// plus Foodish's own API and R2 data domains. Nothing else.
+// plus Foodish's own API and R2 data domains. Nothing else. All HTTPS-only.
 const HOST_PERMISSIONS = [
-  '*://*.coles.com.au/*',
-  '*://*.woolworths.com.au/*',
+  'https://*.coles.com.au/*',
+  'https://*.woolworths.com.au/*',
   'https://api.foodish.fyi/*',
   'https://data.foodish.fyi/*',
 ];
@@ -26,10 +26,15 @@ export default defineConfig({
           browser_specific_settings: {
             gecko: {
               id: 'foodish@foodish.fyi',
-              // Placeholder until the consent and store-listing work in #19
-              // declares the real categories.
+              // Built-in data consent needs Firefox 140+; older versions would need a
+              // custom consent flow (docs/store-listing.md).
+              strict_min_version: '140.0',
               data_collection_permissions: {
-                required: ['none'],
+                // Contributions: product facts read from the page (on by default, #18).
+                required: ['websiteContent'],
+                // Failure counts. Mozilla: this category cannot be required, and the
+                // extension must work fully if the user declines it (src/telemetry/consent.ts).
+                optional: ['technicalAndInteraction'],
               },
             },
           },
