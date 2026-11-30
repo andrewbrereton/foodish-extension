@@ -1,0 +1,51 @@
+{
+  "_source": "https://www.coles.com.au/product/pickers-cheesy-garlic-bread-dippers-230g-1839540 (captured 2026-11-30)",
+  "gtin": "8710438132533",
+  "sku": "1839540",
+  "name": "Pickers Cheesy Garlic Bread Dippers | 230g",
+  "brand": "Pickers",
+  "price": 7.8,
+  "packSize": {
+    "value": 230,
+    "unit": "g"
+  },
+  "servingSize": {
+    "value": 100,
+    "unit": "g"
+  },
+  "ingredientsRaw": "Processed Cheese (Mozzarella Cheese (23%) (Milk), Water, Milk Solids, Butter (Milk), Salt, Starter Culture, Non Animal Rennet, Emulsifier (331), Modified Starch (1401), Garlic (2%), Chives, Potato Starch), Wheat Flour, Water, Vegetable Oil, Stabilisers (461, 464, 466), Sugar, Salt, Glucose Syrup (Wheat), Dextrose (Wheat), Yeast, Wheat Protein, Rice Flour, Barley Malt Extract.",
+  "ingredientsIsImage": false,
+  "allergens": {
+    "contains": ["Barley", "Gluten", "Milk", "Wheat"],
+    "mayContain": []
+  },
+  "nutrition": {
+    "basis": "100g",
+    "per100": {
+      "energyKj": 445,
+      "proteinG": 11.8,
+      "fatTotalG": 19.4,
+      "fatSaturatedG": 6.6,
+      "carbohydrateG": 22.1,
+      "sugarsG": 1.6,
+      "sodiumMg": 418
+    },
+    "perServe": {
+      "energyKj": 445,
+      "proteinG": 4,
+      "fatTotalG": 6.6,
+      "fatSaturatedG": 2.2,
+      "carbohydrateG": 7.5,
+      "sugarsG": null,
+      "sodiumMg": 142
+    }
+  },
+  "hsr": null,
+  "_notes": [
+    "Retailer data is inconsistent: per-100g energy is 445 kJ (same as per serve, serving size 100g) while per-100g Cal is 314 and the other per-100 values are ~3x per serve. Recorded as published.",
+    "perServe sugars is 'LESS THAN 1 g': recorded as null (not a number). 'number' would give 1.",
+    "ld+json name uses ' | ' between name and size; pageProps.product.name is the bare name 'Cheesy Garlic Bread Dippers'.",
+    "servingSize '100.000000g' parses with parsePackSize.",
+    "No HSR anywhere in the page data."
+  ]
+}

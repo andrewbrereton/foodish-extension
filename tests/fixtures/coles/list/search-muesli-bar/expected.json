@@ -1,0 +1,23 @@
+{
+  "_source": "https://www.coles.com.au/search/products?q=muesli%20bar (captured 2026-11-30)",
+  "items": [
+    {
+      "sku": "8221386",
+      "gtin": null,
+      "name": "Nice & Natural Nut Bars Chocolate Peanut & Almond | 180g",
+      "price": 5.5
+    },
+    {
+      "sku": "5993316",
+      "gtin": null,
+      "name": "Uncle Tobys Yoghurt Variety Muesli Bars Value Pack School Lunchbox ... 15 Pack",
+      "price": 8
+    }
+  ],
+  "_notes": [
+    "No GTIN in the tile DOM or in __NEXT_DATA__ searchResults.results[].",
+    "sku is the trailing number of the product link href (/product/<slug>-<id>). The existing 'number' post-processor takes the FIRST number, which is the pack size ('180' in ...-180g-8221386), so SKU needs a new 'lastNumber' post-processor or similar.",
+    "The tile title is truncated for long names ('...'); the full name is in __NEXT_DATA__ results[].brand + name, which rules inside an item can't reach.",
+    "Price text '$5.50' in span[data-testid=product-pricing] parses with 'number'."
+  ]
+}
