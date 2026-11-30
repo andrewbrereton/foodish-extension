@@ -4,7 +4,7 @@ Guidance for AI coding agents (Claude Code and others) working in this repo. Rea
 
 ## What this is
 
-Foodish is a browser extension (Chrome and Firefox desktop, MV3) for coles.com.au and woolworths.com.au. It reads product pages the user opens, scores products on the device (NOVA processing level, additive evidence level, nutrition), and summarises the cart. It syncs a read-only product dataset daily and, if the user opts in, contributes new or changed product data.
+Foodish is a browser extension (Chrome and Firefox desktop, MV3) for coles.com.au and woolworths.com.au. It reads product pages the user opens, scores products on the device (NOVA processing level, additive evidence level, nutrition), and summarises the cart. It syncs a read-only product dataset daily and contributes new or changed product data. Contribution is on by default: the install-time consent screen explains it and lets the user turn it off, as can the settings later.
 
 - **This repo is public** (GPL-3.0). Never commit secrets, backend thresholds, private URLs or anything from the private `foodish-web` repo.
 - **Sister repo:** `andrewbrereton/foodish-web` (private) holds the Cloudflare backend (Ingest Worker, queue consumer, cron, D1) and the Astro site for foodish.fyi. It consumes `data/` and `src/contract/` from this repo as a git submodule.
@@ -14,14 +14,15 @@ Foodish is a browser extension (Chrome and Firefox desktop, MV3) for coles.com.a
 
 Breaking any of these is a bug, whatever the issue asks for.
 
-1. **Privacy.** Cart contents, browsing history, watch-lists, settings and the install ID never leave the device. The only network calls are: GET manifest, snapshot, deltas and extract rules from R2; POST contributions and confirmations (only when opted in); POST anonymous extraction-failure counts to `https://api.foodish.fyi/v1/failures` (at most hourly, sent regardless of the contribution setting). Adding any other call needs Andrew's explicit sign-off in the issue.
+1. **Privacy.** Cart contents, browsing history, watch-lists, settings and the install ID never leave the device. The only network calls are: GET manifest, snapshot, deltas and extract rules from R2; POST contributions and confirmations (only while contribution is on: on by default, with a consent screen); POST anonymous extraction-failure counts to `https://api.foodish.fyi/v1/failures` (at most hourly, and only with consent, independent of the contribution setting: on Firefox the optional `technicalAndInteraction` data-collection permission, on Chrome the "Send anonymous error counts" setting, on by default. Gate with `canSendTelemetry()` in `src/telemetry/consent.ts`). Adding any other call needs Andrew's explicit sign-off in the issue.
 2. **Unknown is unknown.** Missing, unparseable or image-only ingredient data scores **grey/unknown**. Never default to green, never guess.
 3. **No remote code (Chrome MV3 policy).** All logic ships in the package. Remote files (`extract-rules.json`, snapshot, deltas) are *data only*: selectors and data paths. Never add `eval`, `new Function`, remote scripts, or a rules format that amounts to an interpreter (conditionals, loops, expressions, transforms chained as a language).
 4. **Read what the user sees.** Content scripts read only the page the user has open. No background fetching of retailer pages, except the future opt-in active-verification feature.
 5. **Facts, not verdicts.** UI copy is neutral and factual, like a reference book. No "bad", "toxic", "avoid", "junk", "chemicals". State what was found and the evidence level, with a link.
 6. **Never put extracted or remote strings into `innerHTML`** (or `dangerouslySetInnerHTML`). Render text nodes only.
 7. **Colour never carries meaning alone.** Every badge has a text label or a distinct shape too.
-8. **Host permissions stay minimal:** `*.coles.com.au`, `*.woolworths.com.au`, and Foodish's own API and R2 domains. Nothing else.
+8. **Host permissions stay minimal and HTTPS-only:** `https://*.coles.com.au/*`, `https://*.woolworths.com.au/*`, and Foodish's own API and R2 domains. Nothing else.
+9. **Firefox data consent matches what is sent.** `wxt.config.ts` declares `data_collection_permissions` with `required: ["websiteContent"]` (contributions) and `optional: ["technicalAndInteraction"]` (failure counts), and `strict_min_version: "140.0"`. `technicalAndInteraction` can never be required, and the extension must work fully if it is declined. Any new kind of data sent needs a matching category here and in `docs/privacy.md`.
 
 ## Stack
 
@@ -51,7 +52,8 @@ src/
   score/                  NOVA classifier, evidence levels, colour rules, cart metrics
   store/                  IndexedDB snapshot, manifest/delta sync, settings, watch-lists
   contribute/             compare-with-local, contributor token, send
-  telemetry/              anonymous extraction-failure counts: reportFailure(), hourly flush
+  telemetry/              anonymous extraction-failure counts: reportFailure(), hourly flush,
+                          canSendTelemetry() consent gate
   ui/                     panel, tile badge, cart summary components
 data/                     CC BY-SA 4.0 (see data/LICENSE)
   additives.yaml          the evidence file: one entry per additive (INS number)
@@ -68,7 +70,7 @@ tests/
 
 - **Identity** comes from the page's `<script type="application/ld+json">` schema.org Product: GTIN, SKU, name, brand, offers/price. **Ingredients, allergens, nutrition, pack and serving size, HSR** come from the site's embedded page data or the rendered panel, via `extract-rules.json`.
 - **content_hash** = SHA-256 of the normalised ingredients, allergens, nutrition and pack size. Normalisation trims whitespace and unifies case and punctuation. It **never reorders** anything, because ingredient order matters. The backend computes the same hash, so changes need golden-test updates in both repos. It lives in `src/contract/`; the exact algorithm is in `src/contract/README.md`.
-- **Compare flow** on a product page: same hash and confirmed → send nothing; same hash and pending → send a `match` confirmation; different hash → send a contribution (which also counts as `differ` against the pending version); not in the snapshot → send a contribution. Only when the user has opted in.
+- **Compare flow** on a product page: same hash and confirmed → send nothing; same hash and pending → send a `match` confirmation; different hash → send a contribution (which also counts as `differ` against the pending version); not in the snapshot → send a contribution. Only while contribution is on (the default; the user can turn it off on the consent screen or in settings).
 - **Contributor token** = HMAC-SHA256(key = daily_salt from `manifest.json`, message = install_id). The install ID itself is never sent.
 - **Additives** may be declared by name, number or both ("Emulsifiers (Soy Lecithin)", "colour (102)", "Acidity Regulator (Malic Acid)"). The parser must resolve names, aliases and numbers to one INS entry.
 - **NOVA 4** if any UPF marker is present. A single-ingredient fresh product is NOVA 1 by category.

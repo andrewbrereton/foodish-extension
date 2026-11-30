@@ -9,7 +9,7 @@ Foodish reads the Coles and Woolworths product pages you open and describes the 
 
 - Foodish never sends your cart, your browsing history, your watch-lists, your settings or your install ID.
 - If product contribution is on (it is on by default, and the welcome screen lets you turn it off), Foodish sends **product facts** from pages you open: ingredients, allergens, nutrition and similar. It sends them only when the product is new to Foodish or differs from Foodish's copy. Each contribution carries a token that changes every day.
-- Foodish always sends **counts of fields it failed to read**, such as "ingredients could not be read on 3 Woolworths product pages". These counts contain no product, page or user details.
+- With your consent, Foodish sends **counts of fields it failed to read**, such as "ingredients could not be read on 3 Woolworths product pages". These counts contain no product, page or user details. On Firefox you choose this when you install; on Chrome it is on by default, shown on the welcome screen, and can be turned off.
 - Once a day the extension **downloads** the product dataset. Like any download, this reveals your IP address to the server.
 - Foodish has no accounts, no ads, no analytics or tracking scripts, and does not sell or share data.
 
@@ -48,7 +48,7 @@ When a product version in the dataset is waiting for confirmation and you open t
 
 A confirmation contains exactly: `contractVersion`, `token`, `versionId` (which pending version it refers to), `contentHash` and `verdict` (`match` or `differ`).
 
-### 3. Extraction-failure counts (always)
+### 3. Extraction-failure counts (with your consent)
 
 Retailers change their websites without notice. To find out when Foodish can no longer read a page, the extension counts the fields it failed to read and sends the totals at most once an hour.
 
@@ -56,7 +56,14 @@ Each report contains exactly: `contractVersion`, `retailer` (`coles` or `woolwor
 
 A report carries no token, no product, no page address and no time. Counts from many pages are added together before they are sent. If a send fails, the counts are discarded, not stored for later.
 
-<!-- TODO(#19): if failure counts become optional (as Firefox requires for technical data), say here how to turn them off. -->
+Failure counts are optional, and Foodish works the same without them. They are counted and sent only while you consent:
+
+- **Firefox:** they are "technical and interaction data". Firefox's install prompt shows this as a choice you can switch off, and you can change it later in the Add-ons Manager (`about:addons`, Foodish, the "Permissions and data" section).
+- **Chrome:** the **Send anonymous error counts** setting. It is on by default, the welcome screen tells you about it, and you can turn it off in the extension's settings.
+
+If you withdraw consent, counts not yet sent are discarded, not sent.
+
+<!-- TODO(#22): the "Send anonymous error counts" toggle is not in the popup yet; the underlying setting exists (src/telemetry/consent.ts). -->
 
 ### 4. Daily dataset download (always)
 
@@ -113,7 +120,7 @@ Cloudflare processes request data under its own privacy policy (<https://www.clo
 | Where | What |
 | --- | --- |
 | IndexedDB (`foodish` database) | The product dataset, the page-reading rules, the time of the last sync, the current daily salt and sync retry counts |
-| Extension storage (local) | The install ID, your settings and your watch-lists |
+| Extension storage (local) | The install ID, your settings (including whether to send error counts, on Chrome) and your watch-lists |
 | Extension storage (session) | Failure counts waiting to be sent. Cleared when the browser closes. |
 
 This storage belongs to the extension. Websites, including Coles and Woolworths, cannot read it.
@@ -123,6 +130,7 @@ This storage belongs to the extension. Websites, including Coles and Woolworths,
 - **Uninstalling** Foodish deletes everything above from your browser.
 - **Reset contributor ID** replaces the install ID, so your future tokens cannot be linked to your past ones.
 - Turning **contribution** off stops contributions and confirmations immediately.
+- Declining or withdrawing consent for **error counts** stops them and discards any not yet sent.
 
 Foodish cannot find or delete your past contributions on request, because nothing links them to you. Contributor tokens are deleted after 30 days in any case.
 
@@ -154,7 +162,7 @@ If Foodish changes what it sends, this policy will be updated before the change 
 
 ## Source code
 
-The extension is open source (GPL-3.0), so you can check these claims: <https://github.com/andrewbrereton/foodish-extension>. The data formats are in `src/contract/`, the failure counts in `src/telemetry/`, and the contributor token in `src/contribute/token.ts`.
+The extension is open source (GPL-3.0), so you can check these claims: <https://github.com/andrewbrereton/foodish-extension>. The data formats are in `src/contract/`, the failure counts and their consent check in `src/telemetry/`, and the contributor token in `src/contribute/token.ts`.
 
 ## Contact
 

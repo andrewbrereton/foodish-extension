@@ -13,8 +13,8 @@ This directory is the source of truth for everything that crosses the wire betwe
 | Export | Direction | Parsing |
 | --- | --- | --- |
 | `ExtractedProduct` | what `src/extract/` produces from a product page | strict |
-| `Contribution` | client → server, opt-in, new or changed product | strict |
-| `Confirmation` | client → server, opt-in, `match` or `differ` against a pending version | strict |
+| `Contribution` | client → server, when contribution is on, new or changed product | strict |
+| `Confirmation` | client → server, when contribution is on, `match` or `differ` against a pending version | strict |
 | `FailureReport` | client → server, anonymous extraction-failure count | strict |
 | `Manifest` | R2 → client, daily | lenient |
 | `Snapshot`, `SnapshotRecord` | R2 → client | lenient |

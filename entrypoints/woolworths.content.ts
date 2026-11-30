@@ -1,7 +1,7 @@
 import { startPageWatcher } from '@/src/extract/content';
 
 export default defineContentScript({
-  matches: ['*://*.woolworths.com.au/*'],
+  matches: ['https://*.woolworths.com.au/*'],
   runAt: 'document_idle',
   main(ctx) {
     // Marker for the end-to-end tests (tests/e2e): the content script injected and ran.

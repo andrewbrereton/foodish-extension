@@ -1,5 +1,5 @@
 /**
- * Contributor token: a daily-rotating pseudonym for opted-in contributions.
+ * Contributor token: a daily-rotating pseudonym for contributions and confirmations.
  *
  *   token = base64url(HMAC-SHA-256(key = dailySalt, message = installId))
  *
