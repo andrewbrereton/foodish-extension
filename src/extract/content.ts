@@ -1,6 +1,6 @@
 /**
- * Shared content-script wiring for page detection and identity extraction. No UI yet: in
- * development builds it logs what it found with console.debug.
+ * Shared content-script wiring for page detection and identity extraction. In development
+ * builds it logs what it found with console.debug; `onPage` hands each snapshot to the UI.
  */
 import type { Retailer } from '@/src/contract';
 import { findProduct, type ProductIdentity } from './jsonld';
@@ -26,13 +26,17 @@ export function inspectPage(href: string, doc: Document, retailer: Retailer): Pa
 }
 
 /**
- * Inspect the page now and after every client-side navigation. Returns a dispose function;
- * pass it to the content script context's onInvalidated.
+ * Inspect the page now and after every client-side navigation, passing each snapshot to
+ * `onPage`. Returns a dispose function; pass it to the content script context's onInvalidated.
  */
-export function startPageWatcher(retailer: Retailer): () => void {
+export function startPageWatcher(
+  retailer: Retailer,
+  onPage?: (snapshot: PageSnapshot) => void,
+): () => void {
   const run = () => {
     const snapshot = inspectPage(location.href, document, retailer);
     if (DEBUG) console.debug('[foodish] page', snapshot);
+    onPage?.(snapshot);
   };
   run();
   const watcher = watchNavigation({ onPageChange: run });

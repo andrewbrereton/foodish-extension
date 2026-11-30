@@ -21,6 +21,7 @@ import {
   ExtractRules,
   type FieldName,
   type PageType,
+  type PanelAnchor,
   type PathSegment,
   parsePath,
 } from './rules-schema';
@@ -321,6 +322,33 @@ export function applyRules(
   if (!page) return { fields: {}, failures: [{ field: 'page', reason: 'no-rules' }] };
   if (pageType !== 'product') return { fields: {}, failures: [] };
   return applyFields(doc, page.fields);
+}
+
+/** Where the product panel goes, from the first `panelAnchor` rule that matches. */
+export interface PanelPlacement {
+  element: Element;
+  position: PanelAnchor['position'];
+}
+
+/**
+ * The first panelAnchor selector that matches on this product page, or null (the caller
+ * then falls back to a fixed tab). An invalid selector is skipped.
+ */
+export function findPanelAnchor(
+  doc: ParentNode,
+  retailer: Retailer,
+  rules: ExtractRules = active.rules,
+): PanelPlacement | null {
+  for (const anchor of rules.retailers[retailer]?.product?.panelAnchor ?? []) {
+    let element: Element | null = null;
+    try {
+      element = doc.querySelector(anchor.selector);
+    } catch {
+      continue;
+    }
+    if (element) return { element, position: anchor.position };
+  }
+  return null;
 }
 
 export interface ItemResult extends ApplyResult {

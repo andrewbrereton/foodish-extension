@@ -72,8 +72,61 @@ test('sync downloads the stubbed snapshot', async ({
   expect(stub.requests).toContain(`https://data.foodish.fyi/snapshot-${SNAPSHOT_VERSION}.json`);
 });
 
+test('product panel renders on a Coles product page', async ({ page }) => {
+  await page.goto(PAGES.colesProduct);
+  // Playwright locators pierce the panel's open shadow root.
+  const panel = page.locator('foodish-panel section.panel');
+  await expect(panel).toBeVisible();
+  // The bundled rules anchor the panel right after the product heading.
+  expect(
+    await page.evaluate(() => document.querySelector('h1')?.nextElementSibling?.localName),
+  ).toBe('foodish-panel');
+
+  const toggle = panel.locator('button.toggle');
+  await expect(toggle).toContainText('Ultra-processed (NOVA 4)');
+  await expect(panel.locator('.chip')).toHaveText('NOVA 4');
+  await expect(panel.locator('.status')).toHaveText(
+    /^(Not yet in Foodish|Unconfirmed|Confirmed .+|Foodish data unavailable)$/,
+  );
+  await expect(panel.locator('.ingredients')).toContainText('Oats 45%');
+  await expect(panel.locator('.footer')).toHaveText('Always check the pack. Products change.');
+
+  // Keyboard: Enter collapses and expands, Esc closes an additive card.
+  await toggle.focus();
+  await page.keyboard.press('Enter');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(panel.locator('.body')).toBeHidden();
+  await page.keyboard.press('Space');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+
+  const additive = panel.locator('button.additive').first();
+  await additive.focus();
+  await page.keyboard.press('Enter');
+  await expect(panel.locator('.card')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(panel.locator('.card')).toHaveCount(0);
+  await expect(additive).toBeFocused();
+});
+
+test('product panel is replaced, not duplicated, on SPA navigation', async ({ page }) => {
+  await page.goto(PAGES.colesProduct);
+  const panels = page.locator('foodish-panel');
+  await expect(panels).toHaveCount(1);
+  const product = new URL(PAGES.colesProduct).pathname;
+  for (let i = 0; i < 2; i++) {
+    await page.evaluate(() => history.pushState({}, '', '/browse/pantry'));
+    await expect(panels).toHaveCount(0);
+    await page.evaluate((p) => history.pushState({}, '', p), product);
+    await expect(panels).toHaveCount(1);
+  }
+  await page.goBack();
+  await expect(panels).toHaveCount(0);
+  await page.goForward();
+  await expect(panels).toHaveCount(1);
+  await expect(page.locator('foodish-panel section.panel')).toBeVisible();
+});
+
 // Placeholders for UI that doesn't exist yet. Fill these in as the features land.
-test.fixme('product panel renders on a Coles product page', async () => {});
 test.fixme('product panel renders on a Woolworths product page', async () => {});
 test.fixme('tile badges render on a Coles list page', async () => {});
 test.fixme('tile badges render on a Woolworths list page', async () => {});
