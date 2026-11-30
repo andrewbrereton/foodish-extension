@@ -158,6 +158,1396 @@ additives:
     reviewed_at: null
     updated_at: "2026-11-30"
 
+  - ins: "322"
+    names:
+      - Lecithin
+      - Lecithins
+    aliases:
+      - E322
+      - Soy lecithin
+      - Soya lecithin
+      - Soybean lecithin
+      - Sunflower lecithin
+      - Canola lecithin
+      - Rapeseed lecithin
+      - Egg lecithin
+    class:
+      - emulsifier
+      - antioxidant
+    source: >-
+      Phospholipids extracted mainly from soybean, sunflower or rapeseed oil, or from
+      egg yolk.
+    function: >-
+      Helps oil and water stay mixed, for example in chocolate, margarine and baked
+      goods.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2017 re-evaluation found no need for a numerical acceptable daily
+          intake (ADI) and no safety concern at the reported uses.
+        url: https://doi.org/10.2903/j.efsa.2017.4742
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS) when used in accordance with good
+          manufacturing practice (21 CFR 184.1400).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1400
+    evidence_level: 0
+    summary: >-
+      Lecithins are fat-like substances (phospholipids) taken from soybean, sunflower or
+      rapeseed oil, or from egg yolk, and used to keep oil and water mixed. No human
+      studies showing adverse effects at the levels used in food were found in the
+      reviewed literature. In a laboratory model of human gut bacteria, soy lecithin had
+      no discernible effect and sunflower lecithin had small effects. EFSA's 2017
+      re-evaluation found no safety concern at reported uses.
+    citations:
+      - title: Re-evaluation of lecithins (E 322) as a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(4):4742
+        doi: 10.2903/j.efsa.2017.4742
+        type: regulatory
+      - title: >-
+          Direct impact of commonly used dietary emulsifiers on human gut microbiota
+        authors: Naimi S, Viennois E, Gewirtz AT, Chassaing B
+        year: 2021
+        journal: Microbiome 9:66
+        doi: 10.1186/s40168-020-00996-6
+        type: in-vitro
+      - title: "21 CFR 184.1400: Lecithin"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1400
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "400"
+    names:
+      - Alginic acid
+    aliases:
+      - E400
+    class:
+      - thickener
+      - stabiliser
+      - gelling agent
+    source: Extracted from brown seaweeds.
+    function: Thickens and stabilises foods and helps them form gels.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2017 re-evaluation of alginic acid and alginates found no need for a
+          numerical acceptable daily intake (ADI) and no safety concern at the reported
+          uses.
+        url: https://doi.org/10.2903/j.efsa.2017.5049
+      fda:
+        status: permitted
+        note: >-
+          Affirmed as GRAS for use as an emulsifier, stabiliser, thickener and in some
+          other roles, within limits set for each food category (21 CFR 184.1011).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1011
+    evidence_level: 0
+    summary: >-
+      Alginic acid is a carbohydrate extracted from brown seaweeds and used to thicken
+      and stabilise foods. It is largely not digested and passes into the large bowel.
+      No human studies showing adverse effects at the levels used in food were found in
+      the reviewed literature. EFSA's 2017 re-evaluation found no safety concern at
+      reported uses and advised that intake by infants and young children stay below
+      doses used medicinally.
+    citations:
+      - title: >-
+          Re-evaluation of alginic acid and its sodium, potassium, ammonium and calcium
+          salts (E 400-E 404) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(11):5049
+        doi: 10.2903/j.efsa.2017.5049
+        type: regulatory
+      - title: "21 CFR 184.1011: Alginic acid"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1011
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "401"
+    names:
+      - Sodium alginate
+    aliases:
+      - E401
+      - Alginate, sodium
+    class:
+      - thickener
+      - stabiliser
+      - gelling agent
+    source: The sodium salt of alginic acid, which is extracted from brown seaweeds.
+    function: >-
+      Thickens, stabilises and forms gels, for example in dairy desserts, sauces and
+      fillings.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2017 re-evaluation of alginic acid and alginates found no need for a
+          numerical acceptable daily intake (ADI) and no safety concern at the reported
+          uses.
+        url: https://doi.org/10.2903/j.efsa.2017.5049
+      fda:
+        status: permitted
+        note: >-
+          Affirmed as GRAS for use as a stabiliser, thickener and in some other roles,
+          within limits set for each food category (21 CFR 184.1724).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1724
+    evidence_level: 0
+    summary: >-
+      Sodium alginate is the sodium salt of alginic acid, a carbohydrate extracted from
+      brown seaweeds. It thickens foods and forms gels. No human studies showing adverse
+      effects at the levels used in food were found in the reviewed literature. EFSA's
+      2017 re-evaluation of alginates found no safety concern at reported uses and
+      advised that intake by infants and young children stay below doses used
+      medicinally.
+    citations:
+      - title: >-
+          Re-evaluation of alginic acid and its sodium, potassium, ammonium and calcium
+          salts (E 400-E 404) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(11):5049
+        doi: 10.2903/j.efsa.2017.5049
+        type: regulatory
+      - title: "21 CFR 184.1724: Sodium alginate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1724
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "406"
+    names:
+      - Agar
+    aliases:
+      - E406
+      - Agar agar
+      - Agar-agar
+    class:
+      - thickener
+      - stabiliser
+      - gelling agent
+    source: Extracted from certain red seaweeds.
+    function: >-
+      Forms firm gels and thickens, for example in jellies, confectionery and desserts.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2016 re-evaluation found no need for a numerical acceptable daily
+          intake (ADI) and no safety concern at the reported uses.
+        url: https://doi.org/10.2903/j.efsa.2016.4645
+      fda:
+        status: permitted
+        note: >-
+          Affirmed as GRAS for use as a stabiliser, thickener and in some other roles,
+          within limits set for each food category (21 CFR 184.1115).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1115
+    evidence_level: 1
+    summary: >-
+      Agar is a gelling carbohydrate extracted from red seaweeds. No controlled human
+      trials or cohort studies showing adverse effects were found. In a laboratory model
+      of human gut bacteria from a single donor, agar caused a lasting fall in bacterial
+      numbers. EFSA's 2016 re-evaluation noted that 4.5 g a day was tolerated in people
+      for 12 weeks without noticeable side effects, and found no safety concern at
+      reported uses.
+    citations:
+      - title: >-
+          Direct impact of commonly used dietary emulsifiers on human gut microbiota
+        authors: Naimi S, Viennois E, Gewirtz AT, Chassaing B
+        year: 2021
+        journal: Microbiome 9:66
+        doi: 10.1186/s40168-020-00996-6
+        type: in-vitro
+      - title: Re-evaluation of agar (E 406) as a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2016
+        journal: EFSA Journal 14(12):4645
+        doi: 10.2903/j.efsa.2016.4645
+        type: regulatory
+      - title: "21 CFR 184.1115: Agar-agar"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1115
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "407"
+    names:
+      - Carrageenan
+    aliases:
+      - E407
+      - Carrageenans
+      - Carrageenan gum
+      - Irish moss extract
+      - Kappa carrageenan
+      - Iota carrageenan
+      - Lambda carrageenan
+    class:
+      - thickener
+      - stabiliser
+      - gelling agent
+      - vegetable gum
+    source: Extracted from certain red seaweeds.
+    function: >-
+      Thickens, stabilises and forms gels, for example in dairy desserts, flavoured
+      milks, processed meats and plant-based drinks.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2018 re-evaluation made the group ADI for carrageenan and processed
+          eucheuma seaweed (75 mg/kg body weight a day) temporary, citing uncertainties,
+          and asked for better data within 5 years.
+        url: https://doi.org/10.2903/j.efsa.2018.5238
+      fda:
+        status: permitted
+        note: >-
+          Approved as a food additive for use as an emulsifier, stabiliser or thickener
+          under good manufacturing practice (21 CFR 172.620).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-G/section-172.620
+    evidence_level: 3
+    summary: >-
+      Carrageenan is a carbohydrate extracted from red seaweeds. In a small randomised
+      trial in people with ulcerative colitis in remission, 3 of 12 who completed it
+      relapsed, all in the group given carrageenan capsules. In a 2-week crossover trial
+      in 20 healthy men, carrageenan increased gut permeability and lowered insulin
+      sensitivity in those who were overweight. In a French cohort, higher intake was
+      associated with higher breast cancer and type 2 diabetes risk.
+    citations:
+      - title: >-
+          A randomized trial of the effects of the no-carrageenan diet on ulcerative
+          colitis disease activity
+        authors: Bhattacharyya S, Shumard T, Xie H, et al.
+        year: 2017
+        journal: Nutrition and Healthy Aging 4(2):181-192
+        doi: 10.3233/NHA-170023
+        type: trial
+      - title: >-
+          Carrageenan and insulin resistance in humans: a randomised double-blind
+          cross-over trial
+        authors: Wagner R, Buettner J, Heni M, et al.
+        year: 2024
+        journal: BMC Medicine 22:558
+        doi: 10.1186/s12916-024-03771-8
+        type: trial
+      - title: >-
+          Food additive emulsifiers and cancer risk: Results from the French prospective
+          NutriNet-Santé cohort
+        authors: Sellem L, Srour B, Javaux G, et al.
+        year: 2024
+        journal: PLOS Medicine 21(2):e1004338
+        doi: 10.1371/journal.pmed.1004338
+        type: cohort
+      - title: >-
+          Food additive emulsifiers and the risk of type 2 diabetes: analysis of data
+          from the NutriNet-Santé prospective cohort study
+        authors: Salame C, Javaux G, Sellem L, et al.
+        year: 2024
+        journal: Lancet Diabetes & Endocrinology 12(5):339-349
+        doi: 10.1016/S2213-8587(24)00086-X
+        type: cohort
+      - title: >-
+          Direct impact of commonly used dietary emulsifiers on human gut microbiota
+        authors: Naimi S, Viennois E, Gewirtz AT, Chassaing B
+        year: 2021
+        journal: Microbiome 9:66
+        doi: 10.1186/s40168-020-00996-6
+        type: in-vitro
+      - title: >-
+          A Critical Review of "A randomized trial of the effects of the no-carrageenan
+          diet on ulcerative colitis disease activity" (Nutr Healthy Aging
+          2017;4(2):181-192)
+        authors: McKim JM, Willoughby JA, Blakemore WR, Weiner ML
+        year: 2019
+        journal: Nutrition and Healthy Aging 5(2):149-158
+        doi: 10.3233/NHA-180051
+        type: review
+      - title: >-
+          Re-evaluation of carrageenan (E 407) and processed Eucheuma seaweed (E 407a)
+          as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2018
+        journal: EFSA Journal 16(4):5238
+        doi: 10.2903/j.efsa.2018.5238
+        type: regulatory
+      - title: "21 CFR 172.620: Carrageenan"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-G/section-172.620
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "407a"
+    names:
+      - Processed eucheuma seaweed
+      - PES
+    aliases:
+      - E407a
+      - Processed Euchema seaweed
+      - Semi-refined carrageenan
+    class:
+      - thickener
+      - stabiliser
+      - gelling agent
+      - vegetable gum
+    source: >-
+      Eucheuma red seaweed, treated with alkali and dried, so it keeps more of the
+      seaweed's cellulose than refined carrageenan.
+    function: Thickens, stabilises and forms gels, in the same foods as carrageenan.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Covered by EFSA's 2018 re-evaluation of carrageenan, which made the shared
+          group ADI (75 mg/kg body weight a day) temporary pending better data.
+        url: https://doi.org/10.2903/j.efsa.2018.5238
+      fda:
+        status: unknown
+        note: >-
+          21 CFR 172.620 covers carrageenan as a refined hydrocolloid from aqueous
+          extraction; no separate listing for processed eucheuma seaweed was found.
+    evidence_level: 2
+    summary: >-
+      Processed eucheuma seaweed is a less refined form of carrageenan made from
+      Eucheuma red seaweed. In a French cohort, higher intake of carrageenans, counting
+      this additive and carrageenan (407) together, was associated with higher breast
+      cancer and type 2 diabetes risk. The controlled human trials of carrageenan did
+      not test this form. EFSA judged that the safety evaluation of carrageenan covers
+      it and made their shared ADI temporary in 2018.
+    citations:
+      - title: >-
+          Food additive emulsifiers and cancer risk: Results from the French prospective
+          NutriNet-Santé cohort
+        authors: Sellem L, Srour B, Javaux G, et al.
+        year: 2024
+        journal: PLOS Medicine 21(2):e1004338
+        doi: 10.1371/journal.pmed.1004338
+        type: cohort
+      - title: >-
+          Food additive emulsifiers and the risk of type 2 diabetes: analysis of data
+          from the NutriNet-Santé prospective cohort study
+        authors: Salame C, Javaux G, Sellem L, et al.
+        year: 2024
+        journal: Lancet Diabetes & Endocrinology 12(5):339-349
+        doi: 10.1016/S2213-8587(24)00086-X
+        type: cohort
+      - title: >-
+          Re-evaluation of carrageenan (E 407) and processed Eucheuma seaweed (E 407a)
+          as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2018
+        journal: EFSA Journal 16(4):5238
+        doi: 10.2903/j.efsa.2018.5238
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "410"
+    names:
+      - Locust bean gum
+      - Carob bean gum
+    aliases:
+      - E410
+      - Locust bean (carob bean) gum
+      - Carob gum
+      - LBG
+    class:
+      - thickener
+      - stabiliser
+      - vegetable gum
+    source: Ground seeds of the carob tree.
+    function: >-
+      Thickens and stabilises, for example in ice cream, dairy desserts and sauces.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2017 re-evaluation found no need for a numerical acceptable daily
+          intake (ADI) and no safety concern at the reported uses. Data were not
+          adequate to assess its use in special medical foods for infants.
+        url: https://doi.org/10.2903/j.efsa.2017.4646
+      fda:
+        status: permitted
+        note: >-
+          Affirmed as GRAS for use as a stabiliser and thickener and in some other
+          roles, within limits set for each food category (21 CFR 184.1343).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1343
+    evidence_level: 1
+    summary: >-
+      Locust bean gum is a carbohydrate from the seeds of the carob tree, used to
+      thicken foods such as ice cream. No controlled human trials or consistent cohort
+      associations showing adverse effects were found. In a laboratory model of human
+      gut bacteria from a single donor, it changed the mix of bacteria and briefly
+      raised a marker of inflammatory potential. EFSA's 2017 re-evaluation found no
+      safety concern for the general population at reported uses.
+    citations:
+      - title: >-
+          Direct impact of commonly used dietary emulsifiers on human gut microbiota
+        authors: Naimi S, Viennois E, Gewirtz AT, Chassaing B
+        year: 2021
+        journal: Microbiome 9:66
+        doi: 10.1186/s40168-020-00996-6
+        type: in-vitro
+      - title: Re-evaluation of locust bean gum (E 410) as a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(1):4646
+        doi: 10.2903/j.efsa.2017.4646
+        type: regulatory
+      - title: "21 CFR 184.1343: Locust (carob) bean gum"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1343
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "412"
+    names:
+      - Guar gum
+    aliases:
+      - E412
+      - Guar
+      - Guar flour
+    class:
+      - thickener
+      - stabiliser
+      - vegetable gum
+    source: Ground seeds of the guar plant, a legume.
+    function: >-
+      Thickens and stabilises, for example in sauces, dressings, ice cream and
+      gluten-free baking.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2017 re-evaluation found no need for a numerical acceptable daily
+          intake (ADI) and no safety concern at the reported uses. Data were not
+          adequate to assess its use in special medical foods for infants.
+        url: https://doi.org/10.2903/j.efsa.2017.4669
+      fda:
+        status: permitted
+        note: >-
+          Affirmed as GRAS for use as an emulsifier, stabiliser, thickener and in some
+          other roles, within limits set for each food category (21 CFR 184.1339).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1339
+    evidence_level: 2
+    summary: >-
+      Guar gum is a carbohydrate from the seeds of the guar plant, used to thicken
+      foods. In a French cohort of about 104,000 adults, higher intake was associated
+      with a higher risk of type 2 diabetes. In a laboratory model of human gut bacteria
+      from a single donor, it changed the mix of bacteria. EFSA's 2017 re-evaluation
+      found it well tolerated by adults and no safety concern for the general population
+      at reported uses.
+    citations:
+      - title: >-
+          Food additive emulsifiers and the risk of type 2 diabetes: analysis of data
+          from the NutriNet-Santé prospective cohort study
+        authors: Salame C, Javaux G, Sellem L, et al.
+        year: 2024
+        journal: Lancet Diabetes & Endocrinology 12(5):339-349
+        doi: 10.1016/S2213-8587(24)00086-X
+        type: cohort
+      - title: >-
+          Direct impact of commonly used dietary emulsifiers on human gut microbiota
+        authors: Naimi S, Viennois E, Gewirtz AT, Chassaing B
+        year: 2021
+        journal: Microbiome 9:66
+        doi: 10.1186/s40168-020-00996-6
+        type: in-vitro
+      - title: Re-evaluation of guar gum (E 412) as a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(2):4669
+        doi: 10.2903/j.efsa.2017.4669
+        type: regulatory
+      - title: "21 CFR 184.1339: Guar gum"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1339
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "414"
+    names:
+      - Gum arabic
+      - Acacia gum
+    aliases:
+      - E414
+      - Gum arabic (Acacia)
+      - Acacia
+      - Gum acacia
+    class:
+      - thickener
+      - stabiliser
+      - emulsifier
+      - vegetable gum
+    source: Dried sap from acacia trees.
+    function: >-
+      Thickens, stabilises and keeps flavours and oils evenly mixed, for example in soft
+      drinks and confectionery.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2017 re-evaluation found no need for a numerical acceptable daily
+          intake (ADI) and no safety concern at the reported uses.
+        url: https://doi.org/10.2903/j.efsa.2017.4741
+      fda:
+        status: permitted
+        note: >-
+          Affirmed as GRAS for use as an emulsifier, stabiliser, thickener and in some
+          other roles, within limits set for each food category (21 CFR 184.1330).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1330
+    evidence_level: 2
+    summary: >-
+      Gum arabic is the dried sap of acacia trees, used to thicken foods and keep
+      flavours mixed in drinks. In a French cohort of about 104,000 adults, higher
+      intake was associated with a slightly higher risk of type 2 diabetes. In a
+      laboratory model of human gut bacteria from a single donor, it had modest effects.
+      EFSA's 2017 re-evaluation noted that large doses caused flatulence in some adults
+      and found no safety concern at reported uses.
+    citations:
+      - title: >-
+          Food additive emulsifiers and the risk of type 2 diabetes: analysis of data
+          from the NutriNet-Santé prospective cohort study
+        authors: Salame C, Javaux G, Sellem L, et al.
+        year: 2024
+        journal: Lancet Diabetes & Endocrinology 12(5):339-349
+        doi: 10.1016/S2213-8587(24)00086-X
+        type: cohort
+      - title: >-
+          Direct impact of commonly used dietary emulsifiers on human gut microbiota
+        authors: Naimi S, Viennois E, Gewirtz AT, Chassaing B
+        year: 2021
+        journal: Microbiome 9:66
+        doi: 10.1186/s40168-020-00996-6
+        type: in-vitro
+      - title: Re-evaluation of acacia gum (E 414) as a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(4):4741
+        doi: 10.2903/j.efsa.2017.4741
+        type: regulatory
+      - title: "21 CFR 184.1330: Acacia (gum arabic)"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1330
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "415"
+    names:
+      - Xanthan gum
+    aliases:
+      - E415
+      - Xanthan
+    class:
+      - thickener
+      - stabiliser
+      - vegetable gum
+    source: Made by fermenting sugars with the bacterium Xanthomonas campestris.
+    function: >-
+      Thickens and stabilises, for example in sauces, dressings and gluten-free baking.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2017 re-evaluation found no need for a numerical acceptable daily
+          intake (ADI) and no safety concern at the reported uses.
+        url: https://doi.org/10.2903/j.efsa.2017.4909
+      fda:
+        status: permitted
+        note: >-
+          Approved as a food additive for use as a stabiliser, emulsifier, thickener and
+          in some other roles under good manufacturing practice (21 CFR 172.695).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-G/section-172.695
+    evidence_level: 2
+    summary: >-
+      Xanthan gum is a carbohydrate made by bacterial fermentation of sugars and used to
+      thicken sauces, dressings and gluten-free foods. In a French cohort of about
+      104,000 adults, higher intake was associated with a higher risk of type 2
+      diabetes. In a laboratory model of human gut bacteria from a single donor, it
+      changed the mix of bacteria. EFSA's 2017 re-evaluation found no safety concern for
+      the general population at reported uses.
+    citations:
+      - title: >-
+          Food additive emulsifiers and the risk of type 2 diabetes: analysis of data
+          from the NutriNet-Santé prospective cohort study
+        authors: Salame C, Javaux G, Sellem L, et al.
+        year: 2024
+        journal: Lancet Diabetes & Endocrinology 12(5):339-349
+        doi: 10.1016/S2213-8587(24)00086-X
+        type: cohort
+      - title: >-
+          Direct impact of commonly used dietary emulsifiers on human gut microbiota
+        authors: Naimi S, Viennois E, Gewirtz AT, Chassaing B
+        year: 2021
+        journal: Microbiome 9:66
+        doi: 10.1186/s40168-020-00996-6
+        type: in-vitro
+      - title: Re-evaluation of xanthan gum (E 415) as a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(7):4909
+        doi: 10.2903/j.efsa.2017.4909
+        type: regulatory
+      - title: "21 CFR 172.695: Xanthan gum"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-G/section-172.695
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "418"
+    names:
+      - Gellan gum
+    aliases:
+      - E418
+      - Gellan
+    class:
+      - thickener
+      - stabiliser
+      - gelling agent
+      - vegetable gum
+    source: >-
+      Made by fermenting sugars with the bacterium Sphingomonas elodea (formerly
+      Pseudomonas elodea).
+    function: >-
+      Forms gels and keeps particles suspended, for example in plant-based milks,
+      jellies and fillings.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2018 re-evaluation found no need for a numerical acceptable daily
+          intake (ADI) and no safety concern at the reported uses.
+        url: https://doi.org/10.2903/j.efsa.2018.5296
+      fda:
+        status: permitted
+        note: >-
+          Approved as a food additive for use as a stabiliser and thickener under good
+          manufacturing practice (21 CFR 172.665).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-G/section-172.665
+    evidence_level: 0
+    summary: >-
+      Gellan gum is a carbohydrate made by bacterial fermentation and used to form gels
+      and keep particles suspended, for example in plant-based milks. No human studies
+      showing adverse effects at the levels used in food were found in the reviewed
+      literature. EFSA's 2018 re-evaluation noted that up to 200 mg per kg of body
+      weight a day for 3 weeks had no adverse effects in people, and found no safety
+      concern at reported uses.
+    citations:
+      - title: Re-evaluation of gellan gum (E 418) as food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2018
+        journal: EFSA Journal 16(6):5296
+        doi: 10.2903/j.efsa.2018.5296
+        type: regulatory
+      - title: "21 CFR 172.665: Gellan gum"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-G/section-172.665
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "422"
+    names:
+      - Glycerol
+      - Glycerin
+    aliases:
+      - E422
+      - Glycerine
+      - Glycerin (glycerol)
+    class:
+      - humectant
+    source: >-
+      Made from vegetable or animal fats and oils, or by fermentation or chemical
+      synthesis.
+    function: >-
+      Keeps foods moist and soft, and adds sweetness and body, for example in
+      confectionery, baked goods and slushie drinks.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2017 re-evaluation found no need for a numerical acceptable daily
+          intake (ADI) and no safety concern at the reported uses. It noted that young
+          children could reach a dose used medically by drinking less than one can of a
+          flavoured drink containing glycerol.
+        url: https://doi.org/10.2903/j.efsa.2017.4720
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS) when used in accordance with good
+          manufacturing practice (21 CFR 182.1320).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-B/section-182.1320
+    evidence_level: 0
+    summary: >-
+      Glycerol is a sweet, syrupy liquid made from fats and oils or by fermentation,
+      used to keep foods moist. No studies showing adverse effects at usual intakes were
+      found in the reviewed literature. EFSA's 2017 re-evaluation found no safety
+      concern at reported uses, but noted that young children could reach a dose used
+      medically, which can cause side effects, from less than one can of a flavoured
+      drink containing glycerol.
+    citations:
+      - title: Re-evaluation of glycerol (E 422) as a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(3):4720
+        doi: 10.2903/j.efsa.2017.4720
+        type: regulatory
+      - title: "21 CFR 182.1320: Glycerin"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-B/section-182.1320
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "433"
+    names:
+      - Polysorbate 80
+      - Polyoxyethylene (20) sorbitan monooleate
+    aliases:
+      - E433
+      - P80
+      - Polyoxyethylene sorbitan monooleate
+      - Tween 80
+    class:
+      - emulsifier
+    source: >-
+      Made by reacting sorbitol with oleic acid, a fatty acid, and then with ethylene
+      oxide.
+    function: >-
+      Keeps oil and water mixed, for example in ice cream, sauces and some
+      confectionery.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2015 re-evaluation set a group ADI of 25 mg/kg body weight a day for
+          polysorbates and noted that high-consuming toddlers came close to it.
+        url: https://doi.org/10.2903/j.efsa.2015.4152
+      fda:
+        status: permitted
+        note: >-
+          Approved as a food additive for listed uses, each with a maximum level (21 CFR
+          172.840).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.840
+    evidence_level: 1
+    summary: >-
+      Polysorbate 80 is a synthetic emulsifier made from sorbitol, oleic acid and
+      ethylene oxide. In mice, it altered gut bacteria and promoted low-grade gut
+      inflammation, weight gain and, in a cancer model, colon tumours. It also altered
+      human gut bacteria in a laboratory model. A French cohort found no association
+      with cancer, but intakes were low. No controlled human trials showing adverse
+      effects were found.
+    citations:
+      - title: >-
+          Dietary emulsifiers impact the mouse gut microbiota promoting colitis and
+          metabolic syndrome
+        authors: Chassaing B, Koren O, Goodrich JK, et al.
+        year: 2015
+        journal: Nature 519:92-96
+        doi: 10.1038/nature14232
+        type: animal
+      - title: >-
+          Dietary Emulsifier-Induced Low-Grade Inflammation Promotes Colon
+          Carcinogenesis
+        authors: Viennois E, Merlin D, Gewirtz AT, Chassaing B
+        year: 2017
+        journal: Cancer Research 77(1):27-40
+        doi: 10.1158/0008-5472.CAN-16-1359
+        type: animal
+      - title: >-
+          Direct impact of commonly used dietary emulsifiers on human gut microbiota
+        authors: Naimi S, Viennois E, Gewirtz AT, Chassaing B
+        year: 2021
+        journal: Microbiome 9:66
+        doi: 10.1186/s40168-020-00996-6
+        type: in-vitro
+      - title: >-
+          Food additive emulsifiers and cancer risk: Results from the French prospective
+          NutriNet-Santé cohort
+        authors: Sellem L, Srour B, Javaux G, et al.
+        year: 2024
+        journal: PLOS Medicine 21(2):e1004338
+        doi: 10.1371/journal.pmed.1004338
+        type: cohort
+      - title: >-
+          Scientific Opinion on the re-evaluation of polyoxyethylene sorbitan
+          monolaurate (E 432), polyoxyethylene sorbitan monooleate (E 433),
+          polyoxyethylene sorbitan monopalmitate (E 434), polyoxyethylene sorbitan
+          monostearate (E 435) and polyoxyethylene sorbitan tristearate (E 436) as food
+          additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2015
+        journal: EFSA Journal 13(7):4152
+        doi: 10.2903/j.efsa.2015.4152
+        type: regulatory
+      - title: "21 CFR 172.840: Polysorbate 80"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.840
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "435"
+    names:
+      - Polysorbate 60
+      - Polyoxyethylene (20) sorbitan monostearate
+    aliases:
+      - E435
+      - P60
+      - Polyoxyethylene sorbitan monostearate
+      - Tween 60
+    class:
+      - emulsifier
+    source: >-
+      Made by reacting sorbitol with stearic acid, a fatty acid, and then with ethylene
+      oxide.
+    function: >-
+      Keeps oil and water mixed, for example in cakes, icing, whipped toppings and
+      confectionery coatings.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2015 re-evaluation set a group ADI of 25 mg/kg body weight a day for
+          polysorbates and noted that high-consuming toddlers came close to it.
+        url: https://doi.org/10.2903/j.efsa.2015.4152
+      fda:
+        status: permitted
+        note: >-
+          Approved as a food additive for listed uses, each with a maximum level (21 CFR
+          172.836).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.836
+    evidence_level: 0
+    summary: >-
+      Polysorbate 60 is a synthetic emulsifier made from sorbitol, stearic acid and
+      ethylene oxide, used in cakes, icing and toppings. Research on gut effects of
+      polysorbates has mostly tested polysorbate 80 (433); no studies of polysorbate 60
+      itself showing adverse effects were found in the reviewed literature. EFSA's 2015
+      re-evaluation set a group ADI for polysorbates and found no concern for
+      genotoxicity or cancer.
+    citations:
+      - title: >-
+          Scientific Opinion on the re-evaluation of polyoxyethylene sorbitan
+          monolaurate (E 432), polyoxyethylene sorbitan monooleate (E 433),
+          polyoxyethylene sorbitan monopalmitate (E 434), polyoxyethylene sorbitan
+          monostearate (E 435) and polyoxyethylene sorbitan tristearate (E 436) as food
+          additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2015
+        journal: EFSA Journal 13(7):4152
+        doi: 10.2903/j.efsa.2015.4152
+        type: regulatory
+      - title: "21 CFR 172.836: Polysorbate 60"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.836
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "440"
+    names:
+      - Pectin
+      - Pectins
+    aliases:
+      - E440
+      - Amidated pectin
+      - E440i
+      - E440ii
+      - Fruit pectin
+    class:
+      - thickener
+      - gelling agent
+      - stabiliser
+    source: >-
+      Extracted from citrus peel or apple pomace. Amidated pectin is chemically modified
+      with ammonia.
+    function: >-
+      Forms gels and thickens, for example in jams, jellies, fruit fillings and yoghurt.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2017 re-evaluation of pectin and amidated pectin found no need for a
+          numerical acceptable daily intake (ADI) and no safety concern at the reported
+          uses.
+        url: https://doi.org/10.2903/j.efsa.2017.4866
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS) when used in accordance with good
+          manufacturing practice (21 CFR 184.1588).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1588
+    evidence_level: 2
+    summary: >-
+      Pectin is a carbohydrate extracted from citrus peel or apple pulp, used to set
+      jams and jellies. In a French cohort, higher intake was associated with a higher
+      risk of breast cancer before menopause in one subgroup analysis; it was not
+      associated with overall cancer. EFSA's 2017 re-evaluation noted 36 g a day for 6
+      weeks was without adverse effects in people, and found no safety concern.
+    citations:
+      - title: >-
+          Food additive emulsifiers and cancer risk: Results from the French prospective
+          NutriNet-Santé cohort
+        authors: Sellem L, Srour B, Javaux G, et al.
+        year: 2024
+        journal: PLOS Medicine 21(2):e1004338
+        doi: 10.1371/journal.pmed.1004338
+        type: cohort
+      - title: >-
+          Re-evaluation of pectin (E 440i) and amidated pectin (E 440ii) as food
+          additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(7):4866
+        doi: 10.2903/j.efsa.2017.4866
+        type: regulatory
+      - title: "21 CFR 184.1588: Pectins"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1588
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "450"
+    names:
+      - Diphosphates
+      - Pyrophosphates
+    aliases:
+      - E450
+      - Sodium acid pyrophosphate
+      - Disodium diphosphate
+      - Disodium pyrophosphate
+      - Tetrasodium diphosphate
+      - Tetrasodium pyrophosphate
+      - Tetrapotassium diphosphate
+      - Tetrapotassium pyrophosphate
+      - Calcium dihydrogen diphosphate
+      - Dicalcium diphosphate
+      - SAPP
+    class:
+      - mineral salt
+      - raising agent
+      - emulsifying salt
+      - sequestrant
+      - acidity regulator
+    source: >-
+      Phosphate salts made from mined phosphate rock via purified phosphoric acid.
+    function: >-
+      Releases gas with baking soda in raising agents, keeps processed cheese and meats
+      moist, and stabilises texture.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Listed in Schedule 16 (S16—2) as pyrophosphates, an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2019 re-evaluation set a group ADI for phosphates of 40 mg/kg body
+          weight a day, as phosphorus, and noted that estimated intake from all sources
+          exceeded it for many children.
+        url: https://doi.org/10.2903/j.efsa.2019.5674
+      fda:
+        status: permitted
+        note: >-
+          Sodium acid pyrophosphate is Generally recognised as safe (GRAS) when used in
+          accordance with good manufacturing practice (21 CFR 182.1087); tetrasodium
+          pyrophosphate is listed as a GRAS sequestrant (21 CFR 182.6789).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-B/section-182.1087
+    evidence_level: 2
+    summary: >-
+      Diphosphates are phosphate salts used as raising agents and to keep processed
+      meats and cheeses moist. In a French cohort, higher intake was associated with a
+      higher risk of breast cancer before menopause in one subgroup analysis; no
+      association with overall cancer was reported. EFSA's 2019 re-evaluation set a
+      group limit for phosphates from all sources and found that many children's total
+      phosphorus intake exceeded it.
+    citations:
+      - title: >-
+          Food additive emulsifiers and cancer risk: Results from the French prospective
+          NutriNet-Santé cohort
+        authors: Sellem L, Srour B, Javaux G, et al.
+        year: 2024
+        journal: PLOS Medicine 21(2):e1004338
+        doi: 10.1371/journal.pmed.1004338
+        type: cohort
+      - title: >-
+          Re-evaluation of phosphoric acid-phosphates - di-, tri- and polyphosphates (E
+          338-341, E 343, E 450-452) as food additives and the safety of proposed
+          extension of use
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2019
+        journal: EFSA Journal 17(6):5674
+        doi: 10.2903/j.efsa.2019.5674
+        type: regulatory
+      - title: "21 CFR 182.1087: Sodium acid pyrophosphate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-B/section-182.1087
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "452"
+    names:
+      - Polyphosphates
+    aliases:
+      - E452
+      - Sodium polyphosphate
+      - Sodium hexametaphosphate
+      - Potassium polyphosphate
+      - Sodium calcium polyphosphate
+      - Calcium polyphosphate
+      - Ammonium polyphosphate
+    class:
+      - mineral salt
+      - emulsifying salt
+      - sequestrant
+      - stabiliser
+      - humectant
+    source: Chains of phosphate units, made from purified phosphoric acid.
+    function: >-
+      Holds water in processed meats and seafood, binds metal ions, and stabilises
+      processed cheese.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2019 re-evaluation set a group ADI for phosphates of 40 mg/kg body
+          weight a day, as phosphorus, and noted that estimated intake from all sources
+          exceeded it for many children.
+        url: https://doi.org/10.2903/j.efsa.2019.5674
+      fda:
+        status: permitted
+        note: >-
+          Sodium hexametaphosphate is listed as a GRAS sequestrant used in accordance
+          with good manufacturing practice (21 CFR 182.6760).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-G/section-182.6760
+    evidence_level: 0
+    summary: >-
+      Polyphosphates are chains of phosphate units used to hold water in processed meats
+      and seafood and to stabilise processed cheese. No studies of polyphosphates
+      specifically showing adverse effects were found in the reviewed literature. EFSA's
+      2019 re-evaluation set a group limit for phosphates from all sources, including
+      natural phosphorus in food, and found that many children's total intake exceeded
+      it.
+    citations:
+      - title: >-
+          Re-evaluation of phosphoric acid-phosphates - di-, tri- and polyphosphates (E
+          338-341, E 343, E 450-452) as food additives and the safety of proposed
+          extension of use
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2019
+        journal: EFSA Journal 17(6):5674
+        doi: 10.2903/j.efsa.2019.5674
+        type: regulatory
+      - title: "21 CFR 182.6760: Sodium hexametaphosphate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-G/section-182.6760
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "460"
+    names:
+      - Cellulose
+      - Microcrystalline cellulose
+      - Powdered cellulose
+    aliases:
+      - E460
+      - E460i
+      - E460ii
+      - MCC
+      - Cellulose powder
+      - Cellulose, microcrystalline and powdered
+    class:
+      - anticaking agent
+      - bulking agent
+      - stabiliser
+      - thickener
+    source: Purified from wood pulp or other plant fibre.
+    function: >-
+      Prevents caking in grated cheese and powders, adds bulk and fibre, and stabilises
+      texture.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Listed in Schedule 16 (S16—2) as cellulose, microcrystalline and powdered, an
+          additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2018 re-evaluation of celluloses found no need for a numerical
+          acceptable daily intake (ADI) and no safety concern at the reported uses.
+        url: https://doi.org/10.2903/j.efsa.2018.5047
+      fda:
+        status: unknown
+        note: >-
+          No specific 21 CFR listing for microcrystalline or powdered cellulose as a
+          direct food additive was found while drafting this entry.
+    evidence_level: 2
+    summary: >-
+      Cellulose is plant fibre, usually purified from wood pulp, used to stop grated
+      cheese and powders clumping and to add bulk. In a French cohort of about 95,000
+      adults, higher intake was associated with a slightly higher risk of cardiovascular
+      disease and coronary heart disease. No controlled human trials showing adverse
+      effects were found. EFSA's 2018 re-evaluation of celluloses found no safety
+      concern at reported uses.
+    citations:
+      - title: >-
+          Food additive emulsifiers and risk of cardiovascular disease in the
+          NutriNet-Santé cohort: prospective cohort study
+        authors: Sellem L, Srour B, Javaux G, et al.
+        year: 2023
+        journal: BMJ 382:e076058
+        doi: 10.1136/bmj-2023-076058
+        type: cohort
+      - title: >-
+          Re-evaluation of celluloses E 460(i), E 460(ii), E 461, E 462, E 463, E 464, E
+          465, E 466, E 468 and E 469 as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2018
+        journal: EFSA Journal 16(1):5047
+        doi: 10.2903/j.efsa.2018.5047
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "461"
+    names:
+      - Methylcellulose
+      - Methyl cellulose
+    aliases:
+      - E461
+    class:
+      - thickener
+      - stabiliser
+      - emulsifier
+    source: Cellulose from plant fibre, chemically modified.
+    function: >-
+      Thickens, binds and forms gels when heated, for example in plant-based meat
+      products and baked goods.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2018 re-evaluation of celluloses found no need for a numerical
+          acceptable daily intake (ADI) and no safety concern at the reported uses.
+        url: https://doi.org/10.2903/j.efsa.2018.5047
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS) when used in accordance with good
+          manufacturing practice (21 CFR 182.1480).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-B/section-182.1480
+    evidence_level: 0
+    summary: >-
+      Methylcellulose is plant cellulose that has been chemically modified so it
+      dissolves in cold water and gels when heated. It is used as a binder in
+      plant-based meat products and baked goods. No studies of methylcellulose showing
+      adverse effects at the levels used in food were found in the reviewed literature.
+      EFSA's 2018 re-evaluation of celluloses found no safety concern at reported uses.
+    citations:
+      - title: >-
+          Re-evaluation of celluloses E 460(i), E 460(ii), E 461, E 462, E 463, E 464, E
+          465, E 466, E 468 and E 469 as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2018
+        journal: EFSA Journal 16(1):5047
+        doi: 10.2903/j.efsa.2018.5047
+        type: regulatory
+      - title: "21 CFR 182.1480: Methylcellulose"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-B/section-182.1480
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "464"
+    names:
+      - Hydroxypropyl methylcellulose
+      - Hypromellose
+    aliases:
+      - E464
+      - HPMC
+      - Hydroxypropylmethylcellulose
+      - Hydroxypropyl methyl cellulose
+    class:
+      - thickener
+      - stabiliser
+      - emulsifier
+    source: Cellulose from plant fibre, chemically modified.
+    function: >-
+      Thickens, binds and stabilises, for example in gluten-free bread, plant-based
+      foods and capsule shells.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2018 re-evaluation of celluloses found no need for a numerical
+          acceptable daily intake (ADI) and no safety concern at the reported uses.
+        url: https://doi.org/10.2903/j.efsa.2018.5047
+      fda:
+        status: permitted
+        note: >-
+          Approved as a food additive for use as an emulsifier, stabiliser, thickener
+          and in some other roles under good manufacturing practice (21 CFR 172.874).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.874
+    evidence_level: 1
+    summary: >-
+      Hydroxypropyl methylcellulose is plant cellulose that has been chemically
+      modified, used to thicken and bind gluten-free bread and plant-based foods. No
+      controlled human trials or cohort studies showing adverse effects were found. In a
+      laboratory model of human gut bacteria from a single donor, it caused a lasting
+      fall in bacterial numbers and diversity. EFSA's 2018 re-evaluation of celluloses
+      found no safety concern at reported uses.
+    citations:
+      - title: >-
+          Direct impact of commonly used dietary emulsifiers on human gut microbiota
+        authors: Naimi S, Viennois E, Gewirtz AT, Chassaing B
+        year: 2021
+        journal: Microbiome 9:66
+        doi: 10.1186/s40168-020-00996-6
+        type: in-vitro
+      - title: >-
+          Re-evaluation of celluloses E 460(i), E 460(ii), E 461, E 462, E 463, E 464, E
+          465, E 466, E 468 and E 469 as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2018
+        journal: EFSA Journal 16(1):5047
+        doi: 10.2903/j.efsa.2018.5047
+        type: regulatory
+      - title: "21 CFR 172.874: Hydroxypropyl methylcellulose"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.874
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
   - ins: "466"
     names:
       - Sodium carboxymethylcellulose
@@ -235,6 +1625,795 @@ additives:
         year: 2018
         journal: EFSA Journal 16(1):5047
         doi: 10.2903/j.efsa.2018.5047
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "471"
+    names:
+      - Mono- and diglycerides of fatty acids
+      - Mono- and diglycerides
+    aliases:
+      - E471
+      - Mono and diglycerides
+      - Mono and di-glycerides of fatty acids
+      - Monoglycerides
+      - Glyceryl monostearate
+      - Glyceryl stearate
+      - Glycerol monostearate
+      - Distilled monoglycerides
+    class:
+      - emulsifier
+      - stabiliser
+    source: >-
+      Made by reacting glycerol with fats or fatty acids from vegetable oils or animal
+      fats.
+    function: >-
+      Keeps oil and water mixed and keeps bread soft, for example in bread, cakes,
+      margarine and ice cream.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2017 re-evaluation found no need for a numerical acceptable daily
+          intake (ADI) and no safety concern at the reported uses.
+        url: https://doi.org/10.2903/j.efsa.2017.5045
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS) when used in accordance with good
+          manufacturing practice (21 CFR 184.1505).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1505
+    evidence_level: 2
+    summary: >-
+      Mono- and diglycerides are partial fats made by reacting glycerol with fatty acids
+      from vegetable oils or animal fats. They are among the most widely used
+      emulsifiers. In a French cohort, higher intake was associated with higher risks of
+      cardiovascular disease and of overall, breast and prostate cancer. In a laboratory
+      model of human gut bacteria, some forms changed bacterial numbers. EFSA's 2017
+      re-evaluation found no safety concern at reported uses.
+    citations:
+      - title: >-
+          Food additive emulsifiers and risk of cardiovascular disease in the
+          NutriNet-Santé cohort: prospective cohort study
+        authors: Sellem L, Srour B, Javaux G, et al.
+        year: 2023
+        journal: BMJ 382:e076058
+        doi: 10.1136/bmj-2023-076058
+        type: cohort
+      - title: >-
+          Food additive emulsifiers and cancer risk: Results from the French prospective
+          NutriNet-Santé cohort
+        authors: Sellem L, Srour B, Javaux G, et al.
+        year: 2024
+        journal: PLOS Medicine 21(2):e1004338
+        doi: 10.1371/journal.pmed.1004338
+        type: cohort
+      - title: >-
+          Direct impact of commonly used dietary emulsifiers on human gut microbiota
+        authors: Naimi S, Viennois E, Gewirtz AT, Chassaing B
+        year: 2021
+        journal: Microbiome 9:66
+        doi: 10.1186/s40168-020-00996-6
+        type: in-vitro
+      - title: >-
+          Re-evaluation of mono- and di-glycerides of fatty acids (E 471) as food
+          additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(11):5045
+        doi: 10.2903/j.efsa.2017.5045
+        type: regulatory
+      - title: "21 CFR 184.1505: Mono- and diglycerides"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1505
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "472e"
+    names:
+      - Diacetyltartaric and fatty acid esters of glycerol
+      - DATEM
+    aliases:
+      - E472e
+      - Diacetyl tartaric acid esters of mono- and diglycerides
+      - >-
+        Mono- and diacetyltartaric acid esters of mono- and diglycerides of fatty acids
+      - Diacetyltartaric acid esters of mono- and diglycerides of fatty acids
+    class:
+      - emulsifier
+    source: >-
+      Made by reacting mono- and diglycerides of fatty acids with diacetyltartaric acid.
+    function: >-
+      Strengthens dough and improves the volume and texture of bread and baked goods.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2020 re-evaluation set an ADI for E 472e based on its tartaric acid
+          content (group ADI 240 mg/kg body weight a day, as tartaric acid) and found no
+          safety concern at reported uses.
+        url: https://doi.org/10.2903/j.efsa.2020.6032
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS) when used in accordance with good
+          manufacturing practice (21 CFR 184.1101).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1101
+    evidence_level: 2
+    summary: >-
+      DATEM is an emulsifier made from mono- and diglycerides and tartaric acid, used
+      mainly to strengthen bread dough. In a French cohort of about 104,000 adults,
+      higher intake was associated with a slightly higher risk of type 2 diabetes. In a
+      laboratory model of human gut bacteria from a single donor, it caused a lasting
+      fall in bacterial numbers. EFSA's 2020 re-evaluation found no safety concern at
+      reported uses.
+    citations:
+      - title: >-
+          Food additive emulsifiers and the risk of type 2 diabetes: analysis of data
+          from the NutriNet-Santé prospective cohort study
+        authors: Salame C, Javaux G, Sellem L, et al.
+        year: 2024
+        journal: Lancet Diabetes & Endocrinology 12(5):339-349
+        doi: 10.1016/S2213-8587(24)00086-X
+        type: cohort
+      - title: >-
+          Direct impact of commonly used dietary emulsifiers on human gut microbiota
+        authors: Naimi S, Viennois E, Gewirtz AT, Chassaing B
+        year: 2021
+        journal: Microbiome 9:66
+        doi: 10.1186/s40168-020-00996-6
+        type: in-vitro
+      - title: >-
+          Re-evaluation of acetic acid, lactic acid, citric acid, tartaric acid, mono-
+          and diacetyltartaric acid, mixed acetic and tartaric acid esters of mono- and
+          diglycerides of fatty acids (E 472a-f) as food additives
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2020
+        journal: EFSA Journal 18(3):6032
+        doi: 10.2903/j.efsa.2020.6032
+        type: regulatory
+      - title: >-
+          21 CFR 184.1101: Diacetyl tartaric acid esters of mono- and diglycerides
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1101
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "476"
+    names:
+      - Polyglycerol polyricinoleate
+      - PGPR
+    aliases:
+      - E476
+      - Polyglycerol esters of interesterified ricinoleic acids
+      - Polyglycerol esters of polycondensed fatty acids of castor oil
+    class:
+      - emulsifier
+    source: Made from glycerol and ricinoleic acid, a fatty acid from castor oil.
+    function: >-
+      Makes melted chocolate flow more easily, and stabilises spreads and dressings.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set maximum levels in Schedule 15, for
+          example 5,000 mg/kg in chocolate and cocoa products and in margarine.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2017 re-evaluation raised the ADI from 7.5 to 25 mg/kg body weight a
+          day and found that estimated intakes did not exceed it.
+        url: https://doi.org/10.2903/j.efsa.2017.4743
+      fda:
+        status: permitted
+        note: >-
+          FDA had no questions about a GRAS notice for its use in chocolate at up to
+          0.3% (GRN 9, 1999).
+        url: https://www.hfpappexternal.fda.gov/scripts/fdcc/index.cfm?set=GRASNotices&id=9
+    evidence_level: 0
+    summary: >-
+      Polyglycerol polyricinoleate is an emulsifier made from glycerol and a fatty acid
+      from castor oil, used mainly to make melted chocolate flow. No studies showing
+      adverse effects at the levels used in food were found in the reviewed literature.
+      EFSA's 2017 re-evaluation found no concern for genotoxicity or cancer, noted that
+      human studies showed no significant adverse effects, and raised the ADI.
+    citations:
+      - title: >-
+          Re-evaluation of polyglycerol polyricinoleate (E 476) as a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(3):4743
+        doi: 10.2903/j.efsa.2017.4743
+        type: regulatory
+      - title: "GRAS Notice No. 9: Polyglycerol polyricinoleic acid"
+        authors: US Food and Drug Administration
+        year: 1999
+        url: https://www.hfpappexternal.fda.gov/scripts/fdcc/index.cfm?set=GRASNotices&id=9
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "481"
+    names:
+      - Sodium stearoyl lactylate
+      - Sodium lactylates
+    aliases:
+      - E481
+      - SSL
+      - Sodium stearoyl-2-lactylate
+      - Sodium stearoyl lactate
+    class:
+      - emulsifier
+      - stabiliser
+      - flour treatment agent
+    source: Made from stearic acid, a fatty acid, and lactic acid, as the sodium salt.
+    function: >-
+      Strengthens dough and keeps bread soft, and stabilises creams and toppings.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Listed in Schedule 16 (S16—2) as sodium lactylates, an additive permitted at
+          GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2013 re-evaluation set a group ADI of 22 mg/kg body weight a day for E
+          481 and E 482, and noted that estimated intake by children and teenagers
+          exceeded it.
+        url: https://doi.org/10.2903/j.efsa.2013.3144
+      fda:
+        status: permitted
+        note: >-
+          Approved as a food additive for listed uses, each with a maximum level (21 CFR
+          172.846).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.846
+    evidence_level: 0
+    summary: >-
+      Sodium stearoyl lactylate is an emulsifier made from stearic acid and lactic acid,
+      used mainly in bread. No human or animal studies showing adverse effects at the
+      levels used in food were found in the reviewed literature. EFSA's 2013
+      re-evaluation set an ADI and estimated that intake was below it for adults but
+      above it for some children and teenagers, mainly from bread, baked goods and
+      flavoured dairy products.
+    citations:
+      - title: >-
+          Scientific Opinion on the re-evaluation of sodium stearoyl-2-lactylate (E 481)
+          and calcium stearoyl-2-lactylate (E 482) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2013
+        journal: EFSA Journal 11(5):3144
+        doi: 10.2903/j.efsa.2013.3144
+        type: regulatory
+      - title: "21 CFR 172.846: Sodium stearoyl lactylate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.846
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "491"
+    names:
+      - Sorbitan monostearate
+    aliases:
+      - E491
+      - Span 60
+    class:
+      - emulsifier
+    source: Made by reacting sorbitol with stearic acid, a fatty acid.
+    function: >-
+      Keeps oil and water mixed, for example in cake mixes, icing, whipped toppings and
+      dried yeast.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2017 re-evaluation set a group ADI of 10 mg/kg body weight a day, as
+          sorbitan, for sorbitan esters (E 491-495) and found estimated intakes did not
+          exceed it.
+        url: https://doi.org/10.2903/j.efsa.2017.4788
+      fda:
+        status: permitted
+        note: >-
+          Approved as a food additive for listed uses, each with a maximum level (21 CFR
+          172.842).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.842
+    evidence_level: 1
+    summary: >-
+      Sorbitan monostearate is an emulsifier made from sorbitol and stearic acid, used
+      in cake mixes, icing and dried yeast. No controlled human trials or cohort studies
+      showing adverse effects were found. In a laboratory model of human gut bacteria
+      from a single donor, it lowered bacterial diversity and raised a marker of
+      inflammatory potential. EFSA's 2017 re-evaluation set an ADI and found estimated
+      intakes below it.
+    citations:
+      - title: >-
+          Direct impact of commonly used dietary emulsifiers on human gut microbiota
+        authors: Naimi S, Viennois E, Gewirtz AT, Chassaing B
+        year: 2021
+        journal: Microbiome 9:66
+        doi: 10.1186/s40168-020-00996-6
+        type: in-vitro
+      - title: >-
+          Re-evaluation of sorbitan monostearate (E 491), sorbitan tristearate (E 492),
+          sorbitan monolaurate (E 493), sorbitan monooleate (E 494) and sorbitan
+          monopalmitate (E 495) when used as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(5):4788
+        doi: 10.2903/j.efsa.2017.4788
+        type: regulatory
+      - title: "21 CFR 172.842: Sorbitan monostearate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.842
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "1404"
+    names:
+      - Oxidised starch
+    aliases:
+      - E1404
+      - Oxidized starch
+    class:
+      - thickener
+      - stabiliser
+    source: >-
+      Starch, usually from maize, wheat, tapioca or potato, treated with an oxidising
+      agent such as sodium hypochlorite.
+    function: >-
+      Thickens and forms soft gels, and helps batters and coatings stick, for example in
+      confectionery and crumbed foods.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2017 re-evaluation of modified starches found no need for a numerical
+          acceptable daily intake (ADI) and no safety concern at the reported uses.
+        url: https://doi.org/10.2903/j.efsa.2017.4911
+      fda:
+        status: permitted
+        note: >-
+          Permitted as food starch-modified, within the treatments and limits listed (21
+          CFR 172.892).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.892
+    evidence_level: 0
+    summary: >-
+      Oxidised starch is a modified starch: starch from maize, wheat, tapioca or potato
+      treated with an oxidising agent such as sodium hypochlorite. Modified starches are
+      largely digested like ordinary starch. No studies showing adverse effects at the
+      levels used in food were found in the reviewed literature. EFSA's 2017
+      re-evaluation of modified starches found no safety concern for the general
+      population at reported uses.
+    citations:
+      - title: >-
+          Re-evaluation of oxidised starch (E 1404), monostarch phosphate (E 1410),
+          distarch phosphate (E 1412), phosphated distarch phosphate (E 1413),
+          acetylated distarch phosphate (E 1414), acetylated starch (E 1420), acetylated
+          distarch adipate (E 1422), hydroxypropyl starch (E 1440), hydroxypropyl
+          distarch phosphate (E 1442), starch sodium octenyl succinate (E 1450),
+          acetylated oxidised starch (E 1451) and starch aluminium octenyl succinate (E
+          1452) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(10):4911
+        doi: 10.2903/j.efsa.2017.4911
+        type: regulatory
+      - title: "21 CFR 172.892: Food starch-modified"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.892
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "1412"
+    names:
+      - Distarch phosphate
+    aliases:
+      - E1412
+    class:
+      - thickener
+      - stabiliser
+    source: >-
+      Starch, usually from maize, wheat, tapioca or potato, cross-linked with a
+      phosphate compound so it holds its thickness when heated.
+    function: >-
+      Thickens and stays stable through heating, freezing and acidity, for example in
+      sauces, soups and pie fillings.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2017 re-evaluation of modified starches found no need for a numerical
+          acceptable daily intake (ADI) and no safety concern at the reported uses.
+        url: https://doi.org/10.2903/j.efsa.2017.4911
+      fda:
+        status: permitted
+        note: >-
+          Permitted as food starch-modified, within the treatments and limits listed (21
+          CFR 172.892).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.892
+    evidence_level: 0
+    summary: >-
+      Distarch phosphate is a modified starch: starch from maize, wheat, tapioca or
+      potato cross-linked with a phosphate compound so it holds its thickness when
+      heated. Modified starches are largely digested like ordinary starch. No studies
+      showing adverse effects at the levels used in food were found in the reviewed
+      literature. EFSA's 2017 re-evaluation of modified starches found no safety concern
+      for the general population at reported uses.
+    citations:
+      - title: >-
+          Re-evaluation of oxidised starch (E 1404), monostarch phosphate (E 1410),
+          distarch phosphate (E 1412), phosphated distarch phosphate (E 1413),
+          acetylated distarch phosphate (E 1414), acetylated starch (E 1420), acetylated
+          distarch adipate (E 1422), hydroxypropyl starch (E 1440), hydroxypropyl
+          distarch phosphate (E 1442), starch sodium octenyl succinate (E 1450),
+          acetylated oxidised starch (E 1451) and starch aluminium octenyl succinate (E
+          1452) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(10):4911
+        doi: 10.2903/j.efsa.2017.4911
+        type: regulatory
+      - title: "21 CFR 172.892: Food starch-modified"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.892
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "1414"
+    names:
+      - Acetylated distarch phosphate
+    aliases:
+      - E1414
+    class:
+      - thickener
+      - stabiliser
+    source: >-
+      Starch, usually from maize, wheat, tapioca or potato, cross-linked with a
+      phosphate compound and treated with acetic anhydride.
+    function: >-
+      Thickens and keeps texture stable through cooking, freezing and thawing, for
+      example in sauces, yoghurt and frozen meals.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2017 re-evaluation of modified starches found no need for a numerical
+          acceptable daily intake (ADI) and no safety concern at the reported uses.
+        url: https://doi.org/10.2903/j.efsa.2017.4911
+      fda:
+        status: permitted
+        note: >-
+          Permitted as food starch-modified, within the treatments and limits listed (21
+          CFR 172.892).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.892
+    evidence_level: 0
+    summary: >-
+      Acetylated distarch phosphate is a modified starch: starch from maize, wheat,
+      tapioca or potato cross-linked with a phosphate compound and treated with acetic
+      anhydride. Modified starches are largely digested like ordinary starch. No studies
+      showing adverse effects at the levels used in food were found in the reviewed
+      literature. EFSA's 2017 re-evaluation of modified starches found no safety concern
+      for the general population at reported uses.
+    citations:
+      - title: >-
+          Re-evaluation of oxidised starch (E 1404), monostarch phosphate (E 1410),
+          distarch phosphate (E 1412), phosphated distarch phosphate (E 1413),
+          acetylated distarch phosphate (E 1414), acetylated starch (E 1420), acetylated
+          distarch adipate (E 1422), hydroxypropyl starch (E 1440), hydroxypropyl
+          distarch phosphate (E 1442), starch sodium octenyl succinate (E 1450),
+          acetylated oxidised starch (E 1451) and starch aluminium octenyl succinate (E
+          1452) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(10):4911
+        doi: 10.2903/j.efsa.2017.4911
+        type: regulatory
+      - title: "21 CFR 172.892: Food starch-modified"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.892
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "1420"
+    names:
+      - Starch acetate
+      - Acetylated starch
+    aliases:
+      - E1420
+    class:
+      - thickener
+      - stabiliser
+    source: >-
+      Starch, usually from maize, wheat, tapioca or potato, treated with acetic
+      anhydride or vinyl acetate.
+    function: >-
+      Thickens and keeps texture stable during storage and freezing, for example in
+      sauces and fillings.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2017 re-evaluation of modified starches found no need for a numerical
+          acceptable daily intake (ADI) and no safety concern at the reported uses.
+        url: https://doi.org/10.2903/j.efsa.2017.4911
+      fda:
+        status: permitted
+        note: >-
+          Permitted as food starch-modified, within the treatments and limits listed (21
+          CFR 172.892).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.892
+    evidence_level: 0
+    summary: >-
+      Starch acetate is a modified starch: starch from maize, wheat, tapioca or potato
+      treated with acetic anhydride or vinyl acetate. Modified starches are largely
+      digested like ordinary starch. No studies showing adverse effects at the levels
+      used in food were found in the reviewed literature. EFSA's 2017 re-evaluation of
+      modified starches found no safety concern for the general population at reported
+      uses.
+    citations:
+      - title: >-
+          Re-evaluation of oxidised starch (E 1404), monostarch phosphate (E 1410),
+          distarch phosphate (E 1412), phosphated distarch phosphate (E 1413),
+          acetylated distarch phosphate (E 1414), acetylated starch (E 1420), acetylated
+          distarch adipate (E 1422), hydroxypropyl starch (E 1440), hydroxypropyl
+          distarch phosphate (E 1442), starch sodium octenyl succinate (E 1450),
+          acetylated oxidised starch (E 1451) and starch aluminium octenyl succinate (E
+          1452) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(10):4911
+        doi: 10.2903/j.efsa.2017.4911
+        type: regulatory
+      - title: "21 CFR 172.892: Food starch-modified"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.892
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "1422"
+    names:
+      - Acetylated distarch adipate
+    aliases:
+      - E1422
+    class:
+      - thickener
+      - stabiliser
+    source: >-
+      Starch, usually from maize, wheat, tapioca or potato, cross-linked with adipic
+      acid and treated with acetic anhydride.
+    function: >-
+      Thickens and keeps texture stable through heating and freezing, for example in
+      yoghurt, sauces and canned foods.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2017 re-evaluation of modified starches found no need for a numerical
+          acceptable daily intake (ADI) and no safety concern at the reported uses.
+        url: https://doi.org/10.2903/j.efsa.2017.4911
+      fda:
+        status: permitted
+        note: >-
+          Permitted as food starch-modified, within the treatments and limits listed (21
+          CFR 172.892).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.892
+    evidence_level: 0
+    summary: >-
+      Acetylated distarch adipate is a modified starch: starch from maize, wheat,
+      tapioca or potato cross-linked with adipic acid and treated with acetic anhydride.
+      Modified starches are largely digested like ordinary starch. No studies showing
+      adverse effects at the levels used in food were found in the reviewed literature.
+      EFSA's 2017 re-evaluation of modified starches found no safety concern for the
+      general population at reported uses.
+    citations:
+      - title: >-
+          Re-evaluation of oxidised starch (E 1404), monostarch phosphate (E 1410),
+          distarch phosphate (E 1412), phosphated distarch phosphate (E 1413),
+          acetylated distarch phosphate (E 1414), acetylated starch (E 1420), acetylated
+          distarch adipate (E 1422), hydroxypropyl starch (E 1440), hydroxypropyl
+          distarch phosphate (E 1442), starch sodium octenyl succinate (E 1450),
+          acetylated oxidised starch (E 1451) and starch aluminium octenyl succinate (E
+          1452) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(10):4911
+        doi: 10.2903/j.efsa.2017.4911
+        type: regulatory
+      - title: "21 CFR 172.892: Food starch-modified"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.892
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "1442"
+    names:
+      - Hydroxypropyl distarch phosphate
+    aliases:
+      - E1442
+    class:
+      - thickener
+      - stabiliser
+    source: >-
+      Starch, usually from maize, wheat, tapioca or potato, cross-linked with a
+      phosphate compound and treated with propylene oxide.
+    function: >-
+      Thickens and keeps texture stable through freezing and thawing, for example in
+      sauces, dairy desserts and frozen meals.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2017 re-evaluation of modified starches found no need for a numerical
+          acceptable daily intake (ADI) and no safety concern at the reported uses.
+        url: https://doi.org/10.2903/j.efsa.2017.4911
+      fda:
+        status: permitted
+        note: >-
+          Permitted as food starch-modified, within the treatments and limits listed (21
+          CFR 172.892).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.892
+    evidence_level: 0
+    summary: >-
+      Hydroxypropyl distarch phosphate is a modified starch: starch from maize, wheat,
+      tapioca or potato cross-linked with a phosphate compound and treated with
+      propylene oxide. Modified starches are largely digested like ordinary starch. No
+      studies showing adverse effects at the levels used in food were found in the
+      reviewed literature. EFSA's 2017 re-evaluation of modified starches found no
+      safety concern for the general population at reported uses.
+    citations:
+      - title: >-
+          Re-evaluation of oxidised starch (E 1404), monostarch phosphate (E 1410),
+          distarch phosphate (E 1412), phosphated distarch phosphate (E 1413),
+          acetylated distarch phosphate (E 1414), acetylated starch (E 1420), acetylated
+          distarch adipate (E 1422), hydroxypropyl starch (E 1440), hydroxypropyl
+          distarch phosphate (E 1442), starch sodium octenyl succinate (E 1450),
+          acetylated oxidised starch (E 1451) and starch aluminium octenyl succinate (E
+          1452) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(10):4911
+        doi: 10.2903/j.efsa.2017.4911
+        type: regulatory
+      - title: "21 CFR 172.892: Food starch-modified"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.892
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "1450"
+    names:
+      - Starch sodium octenyl succinate
+      - Sodium starch octenyl succinate
+    aliases:
+      - E1450
+      - Starch sodium octenylsuccinate
+      - Sodium octenyl succinate starch
+      - OSA starch
+      - OSA-modified starch
+    class:
+      - emulsifier
+      - thickener
+      - stabiliser
+    source: >-
+      Starch, usually from maize, wheat, tapioca or potato, treated with octenyl
+      succinic anhydride so it can bind both oil and water.
+    function: >-
+      Keeps oil and water mixed and encapsulates flavours, for example in drinks,
+      dressings and infant formula.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2017 re-evaluation of modified starches found no need for a numerical
+          acceptable daily intake (ADI) and no safety concern at the reported uses.
+        url: https://doi.org/10.2903/j.efsa.2017.4911
+      fda:
+        status: permitted
+        note: >-
+          Permitted as food starch-modified, within the treatments and limits listed (21
+          CFR 172.892).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.892
+    evidence_level: 0
+    summary: >-
+      Starch sodium octenyl succinate is a modified starch: starch from maize, wheat,
+      tapioca or potato treated with octenyl succinic anhydride so it can bind both oil
+      and water. Modified starches are largely digested like ordinary starch. No studies
+      showing adverse effects at the levels used in food were found in the reviewed
+      literature. EFSA's 2017 re-evaluation of modified starches found no safety concern
+      for the general population at reported uses.
+    citations:
+      - title: >-
+          Re-evaluation of oxidised starch (E 1404), monostarch phosphate (E 1410),
+          distarch phosphate (E 1412), phosphated distarch phosphate (E 1413),
+          acetylated distarch phosphate (E 1414), acetylated starch (E 1420), acetylated
+          distarch adipate (E 1422), hydroxypropyl starch (E 1440), hydroxypropyl
+          distarch phosphate (E 1442), starch sodium octenyl succinate (E 1450),
+          acetylated oxidised starch (E 1451) and starch aluminium octenyl succinate (E
+          1452) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(10):4911
+        doi: 10.2903/j.efsa.2017.4911
+        type: regulatory
+      - title: "21 CFR 172.892: Food starch-modified"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.892
         type: regulatory
     reviewed_by: null
     reviewed_at: null
