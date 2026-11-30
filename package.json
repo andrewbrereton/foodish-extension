@@ -7,7 +7,7 @@
   "type": "module",
   "packageManager": "pnpm@10.11.1",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18"
   },
   "scripts": {
     "dev": "wxt",
@@ -18,17 +18,19 @@
     "typecheck": "wxt prepare && tsc --noEmit",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "validate:data": "node scripts/validate-data.mjs",
+    "validate:data": "node scripts/validate-data.ts",
     "postinstall": "wxt prepare"
   },
   "dependencies": {
-    "preact": "^11.2.0"
+    "preact": "^11.2.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
     "@types/node": "^26.6.11",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2",
-    "wxt": "^0.21.5"
+    "wxt": "^0.21.5",
+    "yaml": "^2.9.1"
   }
 }
