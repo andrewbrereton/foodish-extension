@@ -157,6 +157,7 @@ describe('nutritionOf', () => {
   });
 
   it('returns null when nothing is recognised', () => {
+    expect(nutritionOf('\tPer serve\tPer 100g\nProtein\t10g\t25g\nProtein\t1g\t2.5g')).toBeNull();
     expect(nutritionOf('Hello\nWorld')).toBeNull();
     expect(nutritionOf(42)).toBeNull();
     expect(nutritionOf([])).toBeNull();

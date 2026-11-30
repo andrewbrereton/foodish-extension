@@ -298,7 +298,8 @@ function emptyNutrients(): Nutrients {
  * (cells separated by tabs, `|` or 2+ spaces), arrays of cells, or objects (values in
  * order). A header row naming "per 100g/mL" and "per serve" sets the column order;
  * without one, a 3-column table is assumed to be label, per serve, per 100 (the FSANZ
- * layout) and a 2-column table label, per 100. Returns null if no nutrient is found.
+ * layout) and a 2-column table label, per 100. Returns null if no nutrient is found, or
+ * if the same nutrient row appears twice with a value.
  */
 export function nutritionOf(v: Value): Nutrition | null {
   const rows = rowsOf(v);
@@ -310,6 +311,9 @@ export function nutritionOf(v: Value): Nutrition | null {
   const perServe = emptyNutrients();
   let found = 0;
   let foundServe = 0;
+  // The label each nutrient was first read from. The same row twice ("Protein" with two
+  // different values) can't be resolved, so the table is rejected rather than guessed at.
+  const seen = new Map<NutrientKey, string>();
 
   for (const cells of rows) {
     const label = (cells[0] ?? '').toLowerCase();
@@ -336,6 +340,8 @@ export function nutritionOf(v: Value): Nutrition | null {
     const c100 = per100Col ?? (cells.length >= 3 ? 2 : 1);
     const cServe = serveCol ?? (cells.length >= 3 ? 1 : null);
     const a = amount(key, label, cells[c100]);
+    if (a !== null && seen.get(key) === label) return null;
+    if (a !== null && !seen.has(key)) seen.set(key, label);
     if (a !== null && per100[key] == null) {
       per100[key] = a;
       found++;

@@ -80,6 +80,13 @@ describe('stale __NEXT_DATA__ after SPA navigation', () => {
     ] as const) {
       expect(fields[f], f).toBeUndefined();
     }
+    // Every field that does come back is B's own value, as on a full load of B.
+    const ownB = applyRules(
+      parseHTML(html(b)).document as unknown as Document,
+      retailer,
+      'product',
+    ).fields;
+    for (const [f, v] of Object.entries(fields)) expect(v, f).toEqual(ownB[f as keyof typeof ownB]);
     const text = JSON.stringify(fields);
     expect(text).not.toContain(String(own.ingredients).slice(0, 20));
     // Reported, so the caller can show "reload for details" instead of a verdict.
