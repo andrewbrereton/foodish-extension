@@ -1,35 +1,43 @@
 {
   "formatVersion": 1,
-  "rulesVersion": "0.1.0-placeholder",
+  "rulesVersion": "2026-12-01.1",
   "retailers": {
     "coles": {
       "product": {
+        "scriptIdentity": [
+          {
+            "scriptId": "__NEXT_DATA__",
+            "path": "props.pageProps.product.id",
+            "note": "Product id in __NEXT_DATA__; must equal the ld+json sku or the script is stale (SPA navigation) and not read."
+          }
+        ],
         "fields": {
           "sku": [
             {
               "source": "jsonld",
               "path": "sku",
               "post": ["trim"],
-              "verified": false
+              "verified": true,
+              "note": "A number in Coles' ld+json; converted to a string."
             },
             {
               "source": "script",
               "scriptId": "__NEXT_DATA__",
               "path": "props.pageProps.product.id",
-              "note": "Placeholder: Coles is assumed to be a Next.js site.",
-              "verified": false
+              "verified": true
             }
           ],
           "gtin": [
             {
               "source": "jsonld",
-              "path": "gtin13",
+              "path": "gtin",
               "post": ["trim"],
-              "verified": false
+              "verified": true,
+              "note": "EAN-13; null for loose produce."
             },
             {
               "source": "jsonld",
-              "path": "gtin",
+              "path": "gtin13",
               "post": ["trim"],
               "verified": false
             },
@@ -45,7 +53,7 @@
               "source": "jsonld",
               "path": "name",
               "post": ["trim"],
-              "verified": false
+              "verified": true
             },
             {
               "source": "dom",
@@ -59,7 +67,7 @@
               "source": "jsonld",
               "path": "brand.name",
               "post": ["trim"],
-              "verified": false
+              "verified": true
             },
             {
               "source": "jsonld",
@@ -71,13 +79,14 @@
           "price": [
             {
               "source": "jsonld",
-              "path": "offers.price",
+              "path": "offers[0].price",
               "post": ["number"],
-              "verified": false
+              "verified": true,
+              "note": "offers is an array; no price when out of stock."
             },
             {
               "source": "jsonld",
-              "path": "offers[0].price",
+              "path": "offers.price",
               "post": ["number"],
               "verified": false
             }
@@ -88,7 +97,7 @@
               "scriptId": "__NEXT_DATA__",
               "path": "props.pageProps.product.size",
               "post": ["parsePackSize"],
-              "verified": false
+              "verified": true
             }
           ],
           "servingSize": [
@@ -97,16 +106,16 @@
               "scriptId": "__NEXT_DATA__",
               "path": "props.pageProps.product.nutrition.servingSize",
               "post": ["parsePackSize"],
-              "verified": false
+              "verified": true
             }
           ],
           "ingredients": [
             {
               "source": "script",
               "scriptId": "__NEXT_DATA__",
-              "path": "props.pageProps.product.ingredients",
+              "path": "props.pageProps.product.additionalInfo[title=Ingredients].description",
               "post": ["stripHtml", "trim"],
-              "verified": false
+              "verified": true
             },
             {
               "source": "dom",
@@ -119,42 +128,33 @@
             {
               "source": "script",
               "scriptId": "__NEXT_DATA__",
-              "path": "props.pageProps.product.allergens",
-              "post": ["stripHtml", "splitComma"],
-              "verified": false
+              "path": "props.pageProps.product.additionalInfo[title=Allergen].description",
+              "post": ["splitAllergenStatement"],
+              "verified": true
             }
           ],
           "allergensMayContain": [
             {
               "source": "script",
               "scriptId": "__NEXT_DATA__",
-              "path": "props.pageProps.product.mayContain",
-              "post": ["stripHtml", "splitComma"],
-              "verified": false
+              "path": "props.pageProps.product.additionalInfo[title=Allergen].description",
+              "post": ["splitAllergenStatement"],
+              "verified": true
             }
           ],
           "nutrition": [
             {
               "source": "script",
               "scriptId": "__NEXT_DATA__",
-              "path": "props.pageProps.product.nutrition.rows",
-              "post": ["parseNutritionTable"],
-              "verified": false
+              "path": "props.pageProps.product.nutrition",
+              "post": ["colesNutrition"],
+              "verified": true
             },
             {
               "source": "dom",
               "selector": "[data-testid=\"nutrition-table\"] table",
               "read": "html",
               "post": ["stripHtml", "parseNutritionTable"],
-              "verified": false
-            }
-          ],
-          "hsr": [
-            {
-              "source": "script",
-              "scriptId": "__NEXT_DATA__",
-              "path": "props.pageProps.product.healthStarRating",
-              "post": ["number"],
               "verified": false
             }
           ],
@@ -173,27 +173,30 @@
         "items": [
           {
             "source": "dom",
-            "selector": "[data-testid=\"product-tile\"]",
-            "verified": false
+            "selector": "section[data-testid=\"product-tile\"]",
+            "verified": true
           }
         ],
         "fields": {
           "sku": [
             {
               "source": "dom",
-              "selector": "[data-product-id]",
+              "selector": "a.product__link[href]",
               "read": {
-                "attr": "data-product-id"
+                "attr": "href"
               },
-              "verified": false
+              "post": ["lastNumber"],
+              "verified": true,
+              "note": "/product/<slug>-<id>: the id is the last number."
             }
           ],
           "name": [
             {
               "source": "dom",
-              "selector": "h2",
+              "selector": ".product__title",
               "post": ["trim"],
-              "verified": false
+              "verified": true,
+              "note": "Truncated with '...' for long names."
             }
           ],
           "price": [
@@ -201,7 +204,7 @@
               "source": "dom",
               "selector": "[data-testid=\"product-pricing\"]",
               "post": ["number"],
-              "verified": false
+              "verified": true
             }
           ]
         }
@@ -247,25 +250,39 @@
     },
     "woolworths": {
       "product": {
+        "scriptIdentity": [
+          {
+            "scriptId": "__NEXT_DATA__",
+            "path": "props.pageProps.pdDetails.Product.Stockcode",
+            "note": "Stockcode in __NEXT_DATA__; must equal the ld+json sku or the script is stale (SPA navigation) and not read."
+          }
+        ],
         "fields": {
           "sku": [
             {
               "source": "jsonld",
               "path": "sku",
               "post": ["trim"],
-              "verified": false
+              "verified": true
+            },
+            {
+              "source": "script",
+              "scriptId": "__NEXT_DATA__",
+              "path": "props.pageProps.pdDetails.Product.Stockcode",
+              "verified": true
             }
           ],
           "gtin": [
             {
               "source": "jsonld",
-              "path": "gtin13",
+              "path": "gtin",
               "post": ["trim"],
-              "verified": false
+              "verified": true,
+              "note": "Often a GTIN-14 with indicator digit 1; kept as published (see toGtin14)."
             },
             {
               "source": "jsonld",
-              "path": "gtin",
+              "path": "gtin13",
               "post": ["trim"],
               "verified": false
             },
@@ -281,7 +298,7 @@
               "source": "jsonld",
               "path": "name",
               "post": ["trim"],
-              "verified": false
+              "verified": true
             },
             {
               "source": "dom",
@@ -295,7 +312,8 @@
               "source": "jsonld",
               "path": "brand.name",
               "post": ["trim"],
-              "verified": false
+              "verified": true,
+              "note": "Absent for loose produce."
             },
             {
               "source": "jsonld",
@@ -309,7 +327,8 @@
               "source": "jsonld",
               "path": "offers.price",
               "post": ["number"],
-              "verified": false
+              "verified": true,
+              "note": "offers is a single object."
             },
             {
               "source": "jsonld",
@@ -321,29 +340,29 @@
           "packSize": [
             {
               "source": "script",
-              "scriptType": "application/json",
-              "path": "product.PackageSize",
+              "scriptId": "__NEXT_DATA__",
+              "path": "props.pageProps.pdDetails.Product.PackageSize",
               "post": ["parsePackSize"],
-              "note": "Placeholder: embedded product JSON is assumed, not yet observed.",
-              "verified": false
+              "verified": true
             }
           ],
           "servingSize": [
             {
               "source": "script",
-              "scriptType": "application/json",
-              "path": "product.ServingSize",
+              "scriptId": "__NEXT_DATA__",
+              "path": "props.pageProps.pdDetails.NutritionalInformation[0].ServingSize",
               "post": ["parsePackSize"],
-              "verified": false
+              "verified": true
             }
           ],
           "ingredients": [
             {
               "source": "script",
-              "scriptType": "application/json",
-              "path": "product.Ingredients",
-              "post": ["stripHtml", "trim"],
-              "verified": false
+              "scriptId": "__NEXT_DATA__",
+              "path": "props.pageProps.pdDetails.AdditionalAttributes.ingredients",
+              "post": ["trim"],
+              "verified": true,
+              "note": "Plain text, not HTML (stripHtml could eat '<1%')."
             },
             {
               "source": "dom",
@@ -355,28 +374,29 @@
           "allergensContains": [
             {
               "source": "script",
-              "scriptType": "application/json",
-              "path": "product.AllergenStatement",
-              "post": ["stripHtml", "splitComma"],
-              "verified": false
+              "scriptId": "__NEXT_DATA__",
+              "path": "props.pageProps.pdDetails.AdditionalAttributes.allergencontains",
+              "post": ["splitComma"],
+              "verified": true
             }
           ],
           "allergensMayContain": [
             {
               "source": "script",
-              "scriptType": "application/json",
-              "path": "product.AllergyStatementMayContain",
-              "post": ["stripHtml", "splitComma"],
-              "verified": false
+              "scriptId": "__NEXT_DATA__",
+              "path": "props.pageProps.pdDetails.AdditionalAttributes.allergenmaybepresent",
+              "post": ["splitComma"],
+              "verified": true,
+              "note": "allergystatement is a free-from claim, not allergens."
             }
           ],
           "nutrition": [
             {
               "source": "script",
-              "scriptType": "application/json",
-              "path": "product.NutritionalInformation[*]",
-              "post": ["parseNutritionTable"],
-              "verified": false
+              "scriptId": "__NEXT_DATA__",
+              "path": "props.pageProps.pdDetails.NutritionalInformation",
+              "post": ["woolworthsNutrition"],
+              "verified": true
             },
             {
               "source": "dom",
@@ -389,10 +409,10 @@
           "hsr": [
             {
               "source": "script",
-              "scriptType": "application/json",
-              "path": "product.HealthStarRating",
+              "scriptId": "__NEXT_DATA__",
+              "path": "props.pageProps.pdDetails.AdditionalAttributes.healthstarrating",
               "post": ["number"],
-              "verified": false
+              "verified": true
             }
           ],
           "categoryPath": [
@@ -410,36 +430,38 @@
         "items": [
           {
             "source": "dom",
-            "selector": "wc-product-tile",
-            "verified": false
+            "selector": "[class*=\"product-tile_component_product-tile__\"]",
+            "verified": true,
+            "note": "CSS-module class; match the stable prefix."
           }
         ],
         "fields": {
           "sku": [
             {
               "source": "dom",
-              "selector": "a[href*=\"/productdetails/\"]",
+              "selector": "a[href*=\"/shop/productdetails/\"]",
               "read": {
                 "attr": "href"
               },
               "post": ["number"],
-              "verified": false
+              "verified": true,
+              "note": "/shop/productdetails/<stockcode>/<slug>: the first number."
             }
           ],
           "name": [
             {
               "source": "dom",
-              "selector": ".product-title-link",
+              "selector": "[class*=\"product-tile-name_display-name\"]",
               "post": ["trim"],
-              "verified": false
+              "verified": true
             }
           ],
           "price": [
             {
               "source": "dom",
-              "selector": ".primary",
+              "selector": "[class*=\"lead-price-value\"]",
               "post": ["number"],
-              "verified": false
+              "verified": true
             }
           ]
         }

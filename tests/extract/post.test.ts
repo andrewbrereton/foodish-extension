@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
+  allergenStatementOf,
+  colesNutritionOf,
+  isApproximate,
+  lastNumber,
   lowercase,
   number,
   nutritionOf,
@@ -8,6 +12,7 @@ import {
   splitLines,
   stripHtml,
   trim,
+  woolworthsNutritionOf,
 } from '../../src/extract/post';
 
 describe('scalar post-processors', () => {
@@ -63,7 +68,13 @@ describe('packSizeOf', () => {
     ['12 pack', { value: 12, unit: 'each' }],
     ['each', { value: 1, unit: 'each' }],
     ['1 Each', { value: 1, unit: 'each' }],
-    ['approx. 500g', null],
+    ['15 Pack', { value: 15, unit: 'each' }],
+    ['100.000000g', { value: 100, unit: 'g' }],
+    ['40.0 G', { value: 40, unit: 'g' }],
+    ['1.25L bottle', { value: 1.25, unit: 'L' }],
+    ['500g + 100g', null],
+    ['150-200g', null],
+    ['500g (approx', null],
     ['500 furlongs', null],
     ['0g', null],
     ['', null],
@@ -149,5 +160,207 @@ describe('nutritionOf', () => {
     expect(nutritionOf('Hello\nWorld')).toBeNull();
     expect(nutritionOf(42)).toBeNull();
     expect(nutritionOf([])).toBeNull();
+  });
+});
+
+describe('approximate pack sizes', () => {
+  it.each([
+    ['approx. 170g', { value: 170, unit: 'g' }],
+    ['Approx. 50g (2 pieces)', { value: 50, unit: 'g' }],
+    ['approximately 1kg', { value: 1, unit: 'kg' }],
+    ['170g approx', { value: 170, unit: 'g' }],
+  ])('%j → %j, marked approximate', (input, expected) => {
+    const q = packSizeOf(input);
+    expect({ value: q?.value, unit: q?.unit }).toEqual(expected);
+    expect(isApproximate(q)).toBe(true);
+  });
+
+  it('does not mark exact sizes', () => {
+    expect(isApproximate(packSizeOf('170g'))).toBe(false);
+  });
+});
+
+describe('lastNumber', () => {
+  it.each([
+    ['/product/nice-and-natural-nut-bars-180g-8221386', 8221386],
+    ['/product/x-15-pack-5993316', 5993316],
+    ['no digits', null],
+    [42, 42],
+  ])('%j → %j', (input, expected) => {
+    expect(lastNumber(input)).toEqual(expected);
+  });
+});
+
+describe('splitAllergenStatement', () => {
+  const split = (s: string) => {
+    const r = allergenStatementOf(s);
+    return r && { contains: r.contains, mayContain: r.mayContain };
+  };
+  it.each([
+    [
+      'Contains Egg, Gluten, Milk, Soy, Wheat<br/>May Contain Pine Nut, Sesame',
+      { contains: ['Egg', 'Gluten', 'Milk', 'Soy', 'Wheat'], mayContain: ['Pine Nut', 'Sesame'] },
+    ],
+    [
+      'Contains Barley, Gluten, Milk, Wheat',
+      { contains: ['Barley', 'Gluten', 'Milk', 'Wheat'], mayContain: [] },
+    ],
+    ['May Contain: Peanut, Tree Nuts.', { contains: [], mayContain: ['Peanut', 'Tree Nuts'] }],
+    [
+      'CONTAINS: Milk. May contain traces of Sesame',
+      { contains: ['Milk'], mayContain: ['Sesame'] },
+    ],
+    ['Contains Milk &amp; Soy', { contains: ['Milk & Soy'], mayContain: [] }],
+  ])('%j', (input, expected) => {
+    expect(split(input)).toEqual(expected);
+  });
+
+  it.each([
+    'Milk, Soy', // no "Contains": can't tell which list
+    'Contains Milk. May be present: Sesame', // unknown precautionary wording
+    'Contains Milk. May contain Soy. May contain Sesame', // two markers
+    'Gluten Free',
+    '',
+  ])('rejects %j', (input) => {
+    expect(allergenStatementOf(input)).toBeNull();
+  });
+});
+
+describe('colesNutrition', () => {
+  const block = (title: string, rows: [string, string][]) => ({
+    title,
+    nutrients: rows.map(([nutrient, value]) => ({ nutrient, value })),
+  });
+  const serve = block('Per Serving', [
+    ['Energy (kJ)', '530 kJ'],
+    ['Energy (Cal)', '127 Cal'],
+    ['Protein', '2.95 g'],
+    ['Fat - Total', '5.95 g'],
+    ['Fat - Saturated', '1.25 g'],
+    ['Fat - Transfat', '0.01 g'],
+    ['Carbohydrate', '15.1 g'],
+    ['Sugars - Total', 'LESS THAN 1 g'],
+    ['Sodium', '307 mg'],
+  ]);
+  const per100 = block('Per 100g/ml', [
+    ['Energy (kJ)', '1,060 kJ'],
+    ['Protein', '5.9 g'],
+    ['Fat - Total', '11.9 g'],
+    ['Fat - Saturated', '2500 mg'],
+    ['Carbohydrate', '30.2 g'],
+    ['Sugars - Total', '1.6 g'],
+    ['Dietary Fibre', '0.7 g'],
+    ['Sodium', '0.614 g'],
+  ]);
+  const of = (breakdown: unknown[], servingSize: unknown = '50g') =>
+    colesNutritionOf({ servingSize, breakdown });
+
+  it('reads both blocks by title, in either order, converting units', () => {
+    for (const breakdown of [
+      [serve, per100],
+      [per100, serve],
+    ]) {
+      expect(of(breakdown)).toEqual({
+        basis: '100g',
+        per100: {
+          energyKj: 1060,
+          proteinG: 5.9,
+          fatTotalG: 11.9,
+          fatSaturatedG: 2.5,
+          carbohydrateG: 30.2,
+          sugarsG: 1.6,
+          dietaryFibreG: 0.7,
+          sodiumMg: 614,
+        },
+        perServe: {
+          energyKj: 530,
+          proteinG: 2.95,
+          fatTotalG: 5.95,
+          fatSaturatedG: 1.25,
+          carbohydrateG: 15.1,
+          sugarsG: null,
+          sodiumMg: 307,
+        },
+      });
+    }
+  });
+
+  it('takes the basis from the serving size when the title says 100g/ml', () => {
+    expect(of([per100], '250mL')?.basis).toBe('100mL');
+    expect(of([block('Per 100mL', [['Energy (kJ)', '100 kJ']])], null)?.basis).toBe('100mL');
+    expect(of([per100])?.perServe).toBeNull();
+  });
+
+  it.each([
+    ['an unknown block title', [serve, block('Per Pack', [['Protein', '1 g']])]],
+    ['two per-100 blocks', [per100, per100]],
+    ['no per-100 block', [serve]],
+    ['an unmappable unit', [block('Per 100g', [['Protein', '5 µg']])]],
+    ['energy in the wrong unit', [block('Per 100g', [['Energy (kJ)', '5 g']])]],
+    ['a value with no unit', [block('Per 100g', [['Protein', '5']])]],
+    ['a range', [block('Per 100g', [['Protein', '5-6 g']])]],
+    [
+      'a nutrient stated twice',
+      [
+        block('Per 100g', [
+          ['Fat - Total', '5 g'],
+          ['Total fat', '6 g'],
+        ]),
+      ],
+    ],
+  ])('rejects %s', (_, breakdown) => {
+    expect(of(breakdown as unknown[])).toBeNull();
+  });
+
+  it('rejects 100g/ml when the serving size cannot tell g from mL', () => {
+    expect(of([per100], null)).toBeNull();
+    expect(of([per100], '2 pieces')).toBeNull();
+  });
+});
+
+describe('woolworthsNutrition', () => {
+  const row = (Name: string, serve: string, per100: string, ServingSize = '40.0 G') => ({
+    Name,
+    Values: { 'Quantity Per Serving': serve, 'Quantity Per 100g / 100mL': per100 },
+    ServingSize,
+    ServingsPerPack: '1.0',
+  });
+  const rows = [
+    row('Energy', '696.0kJ', '1740.0kJ'),
+    row('Protein', '10.1g', '25.2g'),
+    row('Fat, Total', '7.2g', '17.9g'),
+    row('– Saturated', '3.8g', '9.5g'),
+    row('Carbohydrate', '12.3g', '30.8g'),
+    row('– Sugars', '10.5g', '26.3g'),
+    row('Sodium', '48.0mg', '121.0mg'),
+  ];
+
+  it('reads columns by key, never the ServingSize (the old silent bug)', () => {
+    const n = woolworthsNutritionOf(rows);
+    expect(n?.basis).toBe('100g');
+    expect(n?.per100).toEqual({
+      energyKj: 1740,
+      proteinG: 25.2,
+      fatTotalG: 17.9,
+      fatSaturatedG: 9.5,
+      carbohydrateG: 30.8,
+      sugarsG: 26.3,
+      sodiumMg: 121,
+    });
+    expect(n?.perServe?.sodiumMg).toBe(48);
+  });
+
+  it('uses mL when the serving size is in mL', () => {
+    expect(woolworthsNutritionOf([row('Energy', '1kJ', '2kJ', '250.0 ML')])?.basis).toBe('100mL');
+  });
+
+  it.each([
+    ['an unknown column', [{ Name: 'Energy', Values: { 'Quantity Per Pack': '1kJ' } }]],
+    ['differing serving sizes', [row('Energy', '1kJ', '2kJ'), row('Protein', '1g', '2g', '30 G')]],
+    ['an unmappable unit', [row('Protein', '1g', '2 oz')]],
+    ['no serving size to tell g from mL', [row('Energy', '1kJ', '2kJ', '')]],
+    ['rows without Values', [{ Name: 'Energy', ServingSize: '40 G' }]],
+  ])('rejects %s', (_, input) => {
+    expect(woolworthsNutritionOf(input)).toBeNull();
   });
 });

@@ -11,6 +11,11 @@ describe('parsePath', () => {
     ['["@graph"][1]["a.b"]', ['@graph', 1, 'a.b']],
     ['@type', ['@type']],
     ['a[0][1]', ['a', 0, 1]],
+    [
+      'additionalInfo[title=Ingredients].description',
+      ['additionalInfo', { key: 'title', value: 'Ingredients' }, 'description'],
+    ],
+    ['a[name=Fat - Total]', ['a', { key: 'name', value: 'Fat - Total' }]],
   ])('%s', (path, expected) => {
     expect(parsePath(path)).toEqual(expected);
   });
@@ -28,6 +33,14 @@ describe('parsePath', () => {
     'a()',
     'a[*',
     "a['b']",
+    'a[title="x"]',
+    'a[title=]',
+    'a[=x]',
+    'a[title!=x]',
+    'a[title~=x]',
+    'a[title=x]y]',
+    'a[title=$x]',
+    'a[a.b=x]',
   ])('rejects %j', (path) => {
     expect(parsePath(path)).toBeNull();
   });
@@ -75,6 +88,33 @@ describe('ExtractRules', () => {
     ['empty selector', { source: 'dom', selector: '' }],
   ])('rejects %s', (_, alt) => {
     expect(ExtractRules.safeParse(base(alt)).success).toBe(false);
+  });
+
+  it('accepts scriptIdentity on product pages only, with exactly one script selector', () => {
+    const withIdentity = (identity: unknown) => ({
+      formatVersion: 1,
+      rulesVersion: 't',
+      retailers: {
+        coles: {
+          product: {
+            scriptIdentity: identity,
+            fields: { name: [{ source: 'jsonld', path: 'name' }] },
+          },
+        },
+      },
+    });
+    expect(
+      ExtractRules.safeParse(withIdentity([{ scriptId: '__NEXT_DATA__', path: 'a.id' }])).success,
+    ).toBe(true);
+    for (const bad of [
+      [],
+      [{ path: 'a.id' }],
+      [{ scriptId: 'x', scriptType: 'a/b', path: 'a' }],
+      [{ scriptId: 'x', path: 'a[?(@.x)]' }],
+      [{ scriptId: 'x', path: 'a', extra: 1 }],
+    ]) {
+      expect(ExtractRules.safeParse(withIdentity(bad)).success).toBe(false);
+    }
   });
 
   it('rejects non-DOM alternatives inside list and cart items', () => {

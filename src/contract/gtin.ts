@@ -14,3 +14,19 @@ export function isValidGtin(gtin: string): boolean {
   const check = (10 - (sum % 10)) % 10;
   return check === Number(gtin[gtin.length - 1]);
 }
+
+/**
+ * The GTIN-14 form of a valid GTIN-8, -12, -13 or -14, for matching: left-padded with
+ * zeros to 14 digits, as GS1 specifies, so "9300633627164" (EAN-13) and "09300633627164"
+ * compare equal. Returns null for an invalid GTIN. Keep the original as published for
+ * display and contributions; use this only to compare or index.
+ *
+ * Padding never changes the indicator digit (the first of 14). Woolworths often publishes
+ * a GTIN-14 with indicator digit 1 (e.g. "19361485000878") where the pack and Coles carry
+ * the EAN-13. In GS1 terms a non-zero indicator is a different trade item (usually an
+ * outer case), with its own check digit, so the two are deliberately not made equal here:
+ * matching across that difference has to go through the retailer listing (retailer + SKU).
+ */
+export function toGtin14(gtin: string): string | null {
+  return isValidGtin(gtin) ? gtin.padStart(14, '0') : null;
+}
