@@ -210,9 +210,27 @@ const ScriptIdentity = z
   });
 export type ScriptIdentity = z.infer<typeof ScriptIdentity>;
 
-/** Product pages: page-level fields, plus the identity of each embedded script. */
+/**
+ * Where the product panel goes: a CSS selector near the retailer's product details, and
+ * where to put the panel relative to the match. Display only; nothing is read from it.
+ */
+const PanelAnchor = z.strictObject({
+  selector: z.string().min(1).max(300),
+  /** after/before: a sibling of the match. first/last: inside the match. */
+  position: z.enum(['after', 'before', 'first', 'last']).default('after'),
+  verified: common.verified,
+  note: common.note,
+});
+export type PanelAnchor = z.infer<typeof PanelAnchor>;
+
+/**
+ * Product pages: page-level fields, plus optional panel anchors (tried in order; if none
+ * matches, the panel shows as a tab fixed to the right edge of the window) and the identity
+ * of each embedded script (the stale script guard).
+ */
 const ProductPageRules = z.strictObject({
   fields: FieldRules,
+  panelAnchor: z.array(PanelAnchor).min(1).max(8).optional(),
   scriptIdentity: z.array(ScriptIdentity).min(1).max(4).optional(),
 });
 

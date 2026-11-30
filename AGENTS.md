@@ -99,7 +99,7 @@ pnpm dev                        # Chrome, with hot reload
 pnpm dev:firefox                # Firefox, with hot reload
 pnpm build                      # .output/chrome-mv3 and .output/firefox-mv3
 pnpm zip                        # store-ready zips for both browsers in .output/
-pnpm test                       # Vitest (tests/**/*.test.ts, src/**/*.test.ts)
+pnpm test                       # Vitest (tests/**/*.test.ts(x), src/**/*.test.ts(x))
 pnpm typecheck                  # wxt prepare && tsc --noEmit
 pnpm lint                       # Biome check (lint + format + import order)
 pnpm format                     # Biome check --write

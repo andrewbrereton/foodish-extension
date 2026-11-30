@@ -167,7 +167,21 @@
               "verified": false
             }
           ]
-        }
+        },
+        "panelAnchor": [
+          {
+            "selector": "[data-testid=\"product-details\"]",
+            "position": "after",
+            "verified": false,
+            "note": "Placeholder: not yet checked against a live Coles page."
+          },
+          {
+            "selector": "h1",
+            "position": "after",
+            "verified": false,
+            "note": "Fallback: just below the product name."
+          }
+        ]
       },
       "list": {
         "items": [
@@ -424,7 +438,21 @@
               "verified": false
             }
           ]
-        }
+        },
+        "panelAnchor": [
+          {
+            "selector": ".product-detail-view",
+            "position": "after",
+            "verified": false,
+            "note": "Placeholder: not yet checked against a live Woolworths page."
+          },
+          {
+            "selector": "h1",
+            "position": "after",
+            "verified": false,
+            "note": "Fallback: just below the product name."
+          }
+        ]
       },
       "list": {
         "items": [

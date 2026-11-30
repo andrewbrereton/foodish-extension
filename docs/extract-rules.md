@@ -16,8 +16,9 @@ The rules are **data only** (Chrome MV3 remote-code policy; AGENTS.md non-negoti
   "retailers": {
     "coles": {
       "product": {
-        "scriptIdentity": [ /* where each embedded script names its product (stale guard) */ ],
-        "fields": { "<field>": [ /* alternatives */ ] }
+        "fields": { "<field>": [ /* alternatives */ ] },
+        "panelAnchor": [ /* optional */ ],
+        "scriptIdentity": [ /* where each embedded script names its product (stale guard) */ ]
       },
       "list":    { "items": [ /* dom alternatives */ ], "fields": { "<field>": [ /* dom alternatives */ ] } },
       "cart":    { "items": [ /* dom alternatives */ ], "fields": { "<field>": [ /* dom alternatives */ ] } }
@@ -36,6 +37,12 @@ Every object is strict: an unknown key, retailer, page type, field, source or po
 **Stale script guard (product pages):** see [below](#stale-script-guard).
 
 **List and cart pages:** `items` finds each product tile or cart line (the first selector that matches anything wins). The `fields` are then read *inside* each item, so they must be `dom` alternatives.
+
+**Panel anchor (product pages, optional):** where the Foodish panel goes. Each entry is `{ "selector": "…", "position": "after" }`, with `position` one of `after` (default) or `before` (a sibling of the match), or `first` or `last` (inside the match), plus the usual `verified` and `note`. Up to 8 entries, tried in order; the first selector that matches wins. Nothing is read from the anchor. If none matches (or the key is absent), the panel shows as a collapsible tab fixed to the right edge of the window.
+
+```json
+"panelAnchor": [{ "selector": "[data-testid=\"product-details\"]", "position": "after" }]
+```
 
 ## Alternatives
 

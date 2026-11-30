@@ -8,6 +8,7 @@ import {
   applyItemRules,
   applyRules,
   findJsonLdProduct,
+  findPanelAnchor,
   loadRules,
   resolvePath,
 } from '../../src/extract/rules';
@@ -333,5 +334,49 @@ describe('applyItemRules', () => {
     expect(applyItemRules(fixture('list.html'), 'coles', 'cart', listRules).failures).toEqual([
       { field: 'page', reason: 'no-rules' },
     ]);
+  });
+});
+
+describe('findPanelAnchor', () => {
+  const withAnchors = (panelAnchor: unknown) =>
+    rules({
+      formatVersion: 1,
+      rulesVersion: 't',
+      retailers: { coles: { product: { fields: {}, panelAnchor } } },
+    } as ExtractRulesInput);
+  const { document } = parseHTML('<main><section id="details"><h1>X</h1></section></main>');
+  const doc = document as unknown as Document;
+
+  it('returns the first matching selector, skipping invalid and missing ones', () => {
+    const r = withAnchors([
+      { selector: '[[bad' },
+      { selector: '#missing' },
+      { selector: '#details', position: 'last' },
+      { selector: 'h1' },
+    ]);
+    const found = findPanelAnchor(doc, 'coles', r);
+    expect(found?.element.id).toBe('details');
+    expect(found?.position).toBe('last');
+  });
+
+  it('defaults the position to after', () => {
+    expect(findPanelAnchor(doc, 'coles', withAnchors([{ selector: 'h1' }]))?.position).toBe(
+      'after',
+    );
+  });
+
+  it('returns null when nothing matches or there are no anchors', () => {
+    expect(findPanelAnchor(doc, 'coles', withAnchors([{ selector: '#nope' }]))).toBeNull();
+    expect(findPanelAnchor(doc, 'woolworths', withAnchors([{ selector: 'h1' }]))).toBeNull();
+  });
+
+  it('rejects an unknown position', () => {
+    expect(() => withAnchors([{ selector: 'h1', position: 'replace' }])).toThrow();
+  });
+
+  it('is in the bundled rules for both retailers', () => {
+    const b = ExtractRules.parse(bundled);
+    expect(b.retailers.coles?.product?.panelAnchor?.length).toBeGreaterThan(0);
+    expect(b.retailers.woolworths?.product?.panelAnchor?.length).toBeGreaterThan(0);
   });
 });

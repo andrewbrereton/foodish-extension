@@ -1,5 +1,7 @@
 <!doctype html>
-<!-- Synthetic fixture (not a retailer page): JSON-LD Product plus an embedded JSON blob. -->
+<!-- Synthetic fixture (not a retailer page): JSON-LD Product plus an embedded JSON blob. The product
+     carries both the generic placeholder shape (tests/fixtures/synthetic/generic-rules.json) and the
+     real Coles shape (additionalInfo, nutrition.breakdown) read by the bundled rules. -->
 <html lang="en-AU">
 <head>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[]}</script>
@@ -13,7 +15,14 @@
  "ingredients":"<p>Oats (45%), Sugar, Vegetable Oil, Emulsifier (Soy Lecithin), Flavour</p>",
  "allergens":"Oats, Soy","mayContain":"Milk, Peanut &amp; Tree Nuts",
  "healthStarRating":"3.5",
- "nutrition":{"servingSize":"30g","rows":[
+ "additionalInfo":[{"title":"Dimensions","description":"1 x 2 x 3 mm"},
+   {"title":"Ingredients","description":"Oats (45%), Sugar, Vegetable Oil, Emulsifier (Soy Lecithin), Flavour"},
+   {"title":"Allergen","description":"Contains Oats, Soy<br/>May Contain Milk"}],
+ "nutrition":{"servingSize":"30g",
+  "breakdown":[{"title":"Per 100g/ml","nutrients":[{"nutrient":"Energy (kJ)","value":"1800 kJ"},
+   {"nutrient":"Fat - Total","value":"15 g"},{"nutrient":"Sugars - Total","value":"20 g"},
+   {"nutrient":"Sodium","value":"100 mg"}]}],
+  "rows":[
    ["","Per Serve","Per 100g"],
    ["Energy","540kJ","1800kJ"],
    ["Protein","2.1g","7.0g"],
