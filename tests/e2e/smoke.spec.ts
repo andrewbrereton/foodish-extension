@@ -108,6 +108,24 @@ test('product panel renders on a Coles product page', async ({ page }) => {
   await expect(additive).toBeFocused();
 });
 
+test('product panel is replaced, not duplicated, on SPA navigation', async ({ page }) => {
+  await page.goto(PAGES.colesProduct);
+  const panels = page.locator('foodish-panel');
+  await expect(panels).toHaveCount(1);
+  const product = new URL(PAGES.colesProduct).pathname;
+  for (let i = 0; i < 2; i++) {
+    await page.evaluate(() => history.pushState({}, '', '/browse/pantry'));
+    await expect(panels).toHaveCount(0);
+    await page.evaluate((p) => history.pushState({}, '', p), product);
+    await expect(panels).toHaveCount(1);
+  }
+  await page.goBack();
+  await expect(panels).toHaveCount(0);
+  await page.goForward();
+  await expect(panels).toHaveCount(1);
+  await expect(page.locator('foodish-panel section.panel')).toBeVisible();
+});
+
 // Placeholders for UI that doesn't exist yet. Fill these in as the features land.
 test.fixme('product panel renders on a Woolworths product page', async () => {});
 test.fixme('tile badges render on a Coles list page', async () => {});

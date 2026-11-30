@@ -118,6 +118,7 @@ export function Panel({ model, floating = false }: PanelProps) {
         <h3>Ingredients</h3>
         <Ingredients
           view={model.ingredients}
+          novaKnown={model.nova.group !== null}
           openPath={card?.trigger}
           onAdditive={(additive, text, trigger) =>
             setCard(card?.trigger === trigger ? null : { additive, text, trigger })
@@ -169,16 +170,20 @@ interface TokenProps {
   onAdditive: (additive: AdditiveRef, text: string, trigger: string) => void;
 }
 
-function Ingredients({ view, ...rest }: { view: IngredientsView } & TokenProps) {
+function Ingredients({
+  view,
+  novaKnown,
+  ...rest
+}: { view: IngredientsView; novaKnown: boolean } & TokenProps) {
+  // A fresh-category product can have a processing level without a list (NOVA 1 by category).
+  const unknownLevel = novaKnown ? '' : ' Processing level unknown.';
   if (view.kind === 'missing') {
-    return <p class="unknown">Ingredients not found on this page. Processing level unknown.</p>;
+    return <p class="unknown">Ingredients not found on this page.{unknownLevel}</p>;
   }
   if (view.kind === 'unparsed') {
     return (
       <>
-        <p class="unknown">
-          Foodish could not read this ingredient list. Processing level unknown.
-        </p>
+        <p class="unknown">Foodish could not read this ingredient list.{unknownLevel}</p>
         <p class="ingredients raw">{view.raw}</p>
       </>
     );

@@ -108,6 +108,24 @@ describe('createProductPanel', () => {
     expect(removed).toBe(2);
   });
 
+  it('keeps exactly one panel when navigating back and forth', async () => {
+    const panel = createProductPanel(ctx, 'coles', deps());
+    const LIST: PageSnapshot = { page: { retailer: 'coles', pageType: 'list' } };
+    for (const snap of [PRODUCT, LIST, PRODUCT, PRODUCT, LIST, PRODUCT]) {
+      await act(() => panel.update(snap));
+    }
+    // Overlapping updates (a fast back-and-forth before the first one mounts).
+    await act(() =>
+      Promise.all([panel.update(PRODUCT), panel.update(LIST), panel.update(PRODUCT)]).then(
+        () => {},
+      ),
+    );
+    expect(placements.length - removed).toBe(1);
+    expect(container.querySelectorAll('.panel')).toHaveLength(1);
+    panel.dispose();
+    expect(placements.length - removed).toBe(0);
+  });
+
   it('drops a stale render when the page changes during the lookup', async () => {
     let resolve: (r: SnapshotRecord | null) => void = () => {};
     const d = deps({ lookup: () => new Promise((r) => (resolve = r)) });

@@ -105,10 +105,22 @@ describe('unknown state', () => {
     expect(text('.chip')).toBe('Unknown');
     expect($('.chip svg')).not.toBeNull(); // a shape, not colour alone
     expect(text('.status')).toBe('Not yet in Foodish');
-    expect(container.textContent).toContain('Ingredients not found on this page');
+    expect(container.textContent).toContain(
+      'Ingredients not found on this page. Processing level unknown.',
+    );
     expect(container.textContent).toContain('Nutrition information not found on this page');
     expect(text('.footer')).toBe('Always check the pack. Products change.');
     expect($('table')).toBeNull();
+  });
+
+  it('does not call a fresh-category product (NOVA 1, no list) unknown', () => {
+    const model = buildPanelModel({ categoryPath: ['Fruit & Veg', 'Fruit'] }, null, withDefaults());
+    act(() => {
+      render(<Panel model={model} />, container);
+    });
+    expect(model.nova.group).toBe(1);
+    expect(container.textContent).toContain('Ingredients not found on this page.');
+    expect(container.textContent).not.toContain('Processing level unknown');
   });
 
   it('shows an unreadable list as text, still unknown, never green', () => {
