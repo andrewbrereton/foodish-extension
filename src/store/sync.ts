@@ -140,7 +140,8 @@ async function fetchManifest(fetchFn: typeof fetch): Promise<Manifest> {
 
 /**
  * Download a file, check its SHA-256 against the manifest, then decode it as text
- * (gunzipping it first if the URL ends in .gz). The checksum covers the bytes as served.
+ * (gunzipping it first if it starts with the gzip magic bytes, whatever the URL says, so a
+ * file the browser already decompressed still decodes). The checksum covers the bytes as served.
  */
 async function downloadVerified(fetchFn: typeof fetch, url: string, sha256: string) {
   const res = await get(fetchFn, url, {});
@@ -153,7 +154,8 @@ async function downloadVerified(fetchFn: typeof fetch, url: string, sha256: stri
     );
   }
   try {
-    if (new URL(url).pathname.endsWith('.gz')) {
+    const head = new Uint8Array(bytes, 0, Math.min(2, bytes.byteLength));
+    if (head[0] === 0x1f && head[1] === 0x8b) {
       const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
       return await new Response(stream).text();
     }
@@ -203,6 +205,13 @@ function parseDelta(json: unknown, entry: ManifestDelta): ParsedDelta {
   }
   const { records, skipped } = parseRecords(env.data.upserts);
   const removes: ListingKey[] = [];
+  // An upsert that fails validation means the server changed that listing. Drop the old local
+  // copy (if the key is readable) so it reads as unknown, not as stale data.
+  const parsedKeys = new Set(records.map((r) => r.key));
+  for (const item of env.data.upserts) {
+    const k = ListingKey.safeParse((item as { key?: unknown } | null)?.key);
+    if (k.success && !parsedKeys.has(k.data)) removes.push(k.data);
+  }
   let badRemoves = 0;
   for (const key of env.data.removes) {
     const k = ListingKey.safeParse(key);

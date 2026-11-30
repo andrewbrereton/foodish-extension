@@ -151,7 +151,13 @@ describe('subsequent syncs', () => {
           file: deltaFile(
             2,
             3,
-            [record(6), record(7, { status: 'retired' as never }), record(5, { versionId: 'v5b' })],
+            [
+              record(6),
+              record(7, { status: 'retired' as never }),
+              record(5, { versionId: 'v5b' }),
+              // Invalid update to a listing held locally: the stale copy must go.
+              record(4, { status: 'retired' as never }),
+            ],
             ['woolworths:100003', 'NOT A KEY'],
           ),
         },
@@ -162,18 +168,13 @@ describe('subsequent syncs', () => {
 
     const result = await run(server.fetch);
 
-    expect(result).toEqual({ kind: 'delta', snapshotVersion: 3, skipped: 2, rulesUpdated: false });
+    expect(result).toEqual({ kind: 'delta', snapshotVersion: 3, skipped: 3, rulesUpdated: false });
     expect(server.calls.map((c) => c.url)).toEqual([
       MANIFEST_URL,
       `${BASE}/delta-1-2.json.gz`,
       `${BASE}/delta-2-3.json`,
     ]);
-    expect(await keys()).toEqual([
-      'coles:100004',
-      'coles:100006',
-      'woolworths:100001',
-      'woolworths:100005',
-    ]);
+    expect(await keys()).toEqual(['coles:100006', 'woolworths:100001', 'woolworths:100005']);
     expect((await findBySku(db, 'woolworths', '100001'))?.versionId).toBe('v1b');
     expect((await findBySku(db, 'woolworths', '100005'))?.versionId).toBe('v5b');
     expect(await getMeta(db, 'snapshotVersion')).toBe(3);
@@ -189,6 +190,24 @@ describe('subsequent syncs', () => {
     expect(result.kind).toBe('full');
     // Replaced, not merged: records 1..4 are gone.
     expect(await keys()).toEqual(['coles:100010', 'woolworths:100011']);
+  });
+
+  it('gunzips by magic bytes, not by URL suffix', async () => {
+    // Plain JSON at a .gz URL (as if the browser already decompressed it), and gzip at .json.
+    const plain = await buildServer({
+      snapshot: { version: 2, file: snapshotFile(2, [record(10)]), url: `${BASE}/s.json.gz` },
+    });
+    expect((await run(plain.fetch)).kind).toBe('full');
+    const gz = await buildServer({
+      snapshot: {
+        version: 3,
+        file: snapshotFile(3, [record(11)]),
+        gzip: true,
+        url: `${BASE}/s.json`,
+      },
+    });
+    expect((await run(gz.fetch)).kind).toBe('full');
+    expect(await keys()).toEqual(['woolworths:100011']);
   });
 
   it('downloads the full snapshot when the local copy is more than 30 days old', async () => {
