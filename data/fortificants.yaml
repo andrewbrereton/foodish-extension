@@ -146,13 +146,15 @@ fortificants:
       - ferrous sulphate
       - ferrous sulfate
       - ferrous fumarate
-      - ferrous gluconate
-      - ferrous lactate
       - ferric pyrophosphate
       - ferric orthophosphate
-      - ferric ammonium citrate
       - ferric sodium edta
       - sodium iron edta
+    group_terms: [ferrous gluconate, ferrous lactate, ferric ammonium citrate]
+    note: >-
+      Ferrous gluconate and lactate are also colour retention agents (579, 585,
+      used in black olives) and ferric ammonium citrate an anticaking agent
+      (381), so they count only in a minerals list.
   - id: zinc
     label: Zinc
     terms: [zinc, zinc oxide, zinc sulphate, zinc sulfate, zinc gluconate, zinc citrate]

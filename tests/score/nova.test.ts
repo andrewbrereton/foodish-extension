@@ -164,6 +164,12 @@ describe('classifyNova: fortificants and preambles (#39)', () => {
       ['processed:Riboflavin'],
     ],
     [
+      'ferrous gluconate outside a minerals list is counted, not set aside (579 in olives)',
+      'Olives, Ferrous Gluconate',
+      1,
+      ['whole_foods:Olives', 'whole_foods:Ferrous Gluconate'],
+    ],
+    [
       'a vitamins heading with an unknown item is counted as before',
       'Oats, Vitamins (Thiamin, Coenzyme Q10)',
       1,

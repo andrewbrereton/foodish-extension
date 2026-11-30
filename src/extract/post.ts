@@ -340,8 +340,9 @@ export function nutritionOf(v: Value): Nutrition | null {
     if (!entry) continue;
     const [key] = entry;
     // Unknown beats a wrong value: with 3+ cells and no header naming per 100, the
-    // per-100 column is a guess, so reject the whole table.
-    if (per100Col === null && cells.length >= 3) return null;
+    // per-100 column is a guess, so reject the whole table. So does a header naming
+    // only "per serve": the second column is then per serve, not per 100.
+    if (per100Col === null && (cells.length >= 3 || serveCol !== null)) return null;
     const c100 = per100Col ?? 1;
     const cServe = serveCol;
     const a = amount(key, label, cells[c100]);

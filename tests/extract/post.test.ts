@@ -146,6 +146,13 @@ describe('nutritionOf', () => {
     ).toBeNull();
     // A header naming only "per serve" still leaves the per-100 column unknown.
     expect(nutritionOf('\tPer serve\nEnergy\t540kJ\t1800kJ')).toBeNull();
+    expect(nutritionOf('Per serve\nEnergy\t540kJ\nProtein\t2g')).toBeNull();
+    expect(
+      nutritionOf([
+        ['', 'Per serve'],
+        ['Energy', '540kJ'],
+      ]),
+    ).toBeNull();
     // Through the post-processor the rules engine uses for dom tables.
     expect(
       parseNutritionTable(
