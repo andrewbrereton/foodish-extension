@@ -56,7 +56,7 @@ Logged out with an empty cart, `/shop/cart` **redirects to `/`**. The cart is a 
 
 ## Coles
 
-Pages loaded in the browser without any bot challenge. Server-side fetches of coles.com.au are blocked by Incapsula and weren't attempted. Coles builds `__NEXT_DATA__` with a store id (`COL:7674`, Melbourne 3000 for a logged-out visitor), so prices are per store.
+Pages loaded in the browser without any bot challenge. Server-side fetches of coles.com.au are blocked by Incapsula and weren't attempted. Coles builds `__NEXT_DATA__` for a store (a default one for logged-out visitors), so prices are per store.
 
 ### Product page (`/product/<slug>-<id>`)
 
