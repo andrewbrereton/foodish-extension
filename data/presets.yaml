@@ -1,0 +1,74 @@
+# presets.yaml: watch-list presets shown in the popup
+#
+# Licence: CC BY-SA 4.0 (see data/LICENSE). Copyright Foodish contributors.
+# Schema: src/score/presets-schema.ts
+# Validate: pnpm validate:data (runs in CI)
+#
+# A preset is a shortcut: choosing it in the popup adds its INS numbers to the
+# user's watch-list, which the user can then edit. No preset is ever applied by
+# default, and removing a preset's codes is done one by one like any other.
+#
+# Data only. No expressions, conditions or code.
+#
+# Field reference
+# ---------------
+#   id           stable kebab-case identifier
+#   name         label shown in the popup (Australian English, neutral)
+#   description  one plain sentence on what the preset covers
+#   codes        INS numbers, written as in additives.yaml ("110", "472e").
+#                They need not have an evidence entry yet: the watch-list
+#                matches by number.
+#   class        optional functional class (as in additives.yaml). Every entry
+#                in additives.yaml with this class is added as well, so the
+#                preset grows with the evidence data.
+#   A preset needs codes, a class, or both.
+
+presets:
+  - id: artificial-colours
+    name: Artificial colours
+    description: Synthetic food colours, including the azo dyes, permitted in Australia and New Zealand.
+    # Azo: 102 tartrazine, 110 sunset yellow FCF, 122 azorubine, 123 amaranth,
+    # 124 ponceau 4R, 129 allura red AC, 151 brilliant black BN, 155 brown HT.
+    # Other synthetic: 104 quinoline yellow, 127 erythrosine, 132 indigotine,
+    # 133 brilliant blue FCF, 142 green S, 143 fast green FCF.
+    codes:
+      [
+        "102",
+        "104",
+        "110",
+        "122",
+        "123",
+        "124",
+        "127",
+        "129",
+        "132",
+        "133",
+        "142",
+        "143",
+        "151",
+        "155",
+      ]
+
+  - id: sulphites
+    name: Sulphites
+    description: Sulphur dioxide and the sulphite preservatives (INS 220 to 228).
+    codes: ["220", "221", "222", "223", "224", "225", "226", "227", "228"]
+
+  - id: benzoates
+    name: Benzoates
+    description: Benzoic acid and the benzoate preservatives (INS 210 to 213).
+    codes: ["210", "211", "212", "213"]
+
+  - id: intense-sweeteners
+    name: Intense sweeteners
+    description: Intense sweeteners numbered INS 950 to 962.
+    # 950 acesulphame potassium, 951 aspartame, 952 cyclamates, 954 saccharin,
+    # 955 sucralose, 956 alitame, 957 thaumatin, 960 steviol glycosides,
+    # 961 neotame, 962 aspartame-acesulphame salt. (953, 958 and 959 are not
+    # INS intense sweeteners.)
+    codes: ["950", "951", "952", "954", "955", "956", "957", "960", "961", "962"]
+
+  - id: emulsifiers
+    name: Emulsifiers
+    description: Every additive in the Foodish evidence data with emulsifier as one of its functions.
+    class: emulsifier

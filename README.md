@@ -67,6 +67,7 @@ pnpm build            # production builds in .output/chrome-mv3 and .output/fire
 pnpm zip              # store-ready zips for both browsers
 pnpm test             # unit tests (Vitest)
 pnpm typecheck        # TypeScript, strict
+pnpm typecheck:contract  # src/contract alone, as the Workers backend sees it
 pnpm lint             # Biome lint and format check
 pnpm format           # apply Biome fixes
 pnpm validate:data    # schema-check data/

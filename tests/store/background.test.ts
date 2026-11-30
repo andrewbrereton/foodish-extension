@@ -19,7 +19,10 @@ import {
   lookupBySku,
   StoreRequest,
   StoreUnavailableError,
+  SYNC_NOW_MESSAGE,
   SYNC_STATUS_MESSAGE,
+  type SyncOutcome,
+  syncNow,
 } from '../../src/store/messages';
 import type { SyncResult } from '../../src/store/sync';
 import { gtin13, record } from './fixtures';
@@ -30,6 +33,10 @@ beforeEach(async () => {
   fakeBrowser.reset();
   db = await openFoodishDb(`foodish-bg-test-${dbCounter++}`);
 });
+
+const noSync = async (): Promise<SyncOutcome> => {
+  throw new Error('unexpected sync');
+};
 
 const OK: SyncResult = { kind: 'up-to-date', snapshotVersion: 1, skipped: 0, rulesUpdated: false };
 
@@ -133,19 +140,51 @@ describe('store requests', () => {
 
   it('answers lookups and status from the database', async () => {
     expect(
-      await handleStoreRequest(db, { type: LOOKUP_SKU_MESSAGE, retailer: 'coles', sku: '100002' }),
+      await handleStoreRequest(
+        db,
+        { type: LOOKUP_SKU_MESSAGE, retailer: 'coles', sku: '100002' },
+        noSync,
+      ),
     ).toMatchObject({ key: 'coles:100002' });
     expect(
-      await handleStoreRequest(db, { type: LOOKUP_SKU_MESSAGE, retailer: 'coles', sku: '1' }),
+      await handleStoreRequest(
+        db,
+        { type: LOOKUP_SKU_MESSAGE, retailer: 'coles', sku: '1' },
+        noSync,
+      ),
     ).toBeNull();
-    expect(await handleStoreRequest(db, { type: LOOKUP_GTIN_MESSAGE, gtin: gtin13(1) })).toEqual([
-      record(1),
-    ]);
-    expect(await handleStoreRequest(db, { type: SYNC_STATUS_MESSAGE })).toMatchObject({
+    expect(
+      await handleStoreRequest(db, { type: LOOKUP_GTIN_MESSAGE, gtin: gtin13(1) }, noSync),
+    ).toEqual([record(1)]);
+    expect(await handleStoreRequest(db, { type: SYNC_STATUS_MESSAGE }, noSync)).toMatchObject({
       records: 2,
       snapshotVersion: null,
       lastSyncAt: null,
     });
+  });
+
+  it('syncs now and answers with the outcome and the new status', async () => {
+    const reply = await handleStoreRequest(db, { type: SYNC_NOW_MESSAGE }, async () => {
+      await setMeta(db, 'lastSyncAt', '2026-12-01T00:00:00.000Z');
+      return 'synced';
+    });
+    expect(reply).toMatchObject({
+      outcome: 'synced',
+      status: { records: 2, lastSyncAt: '2026-12-01T00:00:00.000Z' },
+    });
+  });
+});
+
+describe('sync runner outcome', () => {
+  it('reports synced, failed, and skipped once the daily budget is used', async () => {
+    const now = () => new Date('2026-11-30T00:00:00Z');
+    const ok = runner(async () => OK, now);
+    expect(await ok.run()).toBe('synced');
+    const bad = runner(() => Promise.reject(new Error('offline')), now);
+    const outcomes: SyncOutcome[] = [];
+    for (let i = 0; i < MAX_ATTEMPTS_PER_DAY; i++) outcomes.push(await bad.run());
+    // One attempt was already used today by `ok` (same database).
+    expect(outcomes).toEqual(['failed', 'failed', 'failed', 'skipped']);
   });
 });
 
@@ -161,14 +200,17 @@ describe('content-script client', () => {
     const send = mockSendMessage()
       .mockResolvedValueOnce({ ok: true, value: record(1) })
       .mockResolvedValueOnce({ ok: true, value: [] })
-      .mockResolvedValueOnce({ ok: true, value: { records: 0 } });
+      .mockResolvedValueOnce({ ok: true, value: { records: 0 } })
+      .mockResolvedValueOnce({ ok: true, value: { outcome: 'skipped', status: { records: 0 } } });
     expect(await lookupBySku('woolworths', '100001')).toEqual(record(1));
     expect(await lookupByGtin(gtin13(5))).toEqual([]);
     expect(await getSyncStatus()).toEqual({ records: 0 });
+    expect(await syncNow()).toEqual({ outcome: 'skipped', status: { records: 0 } });
     expect(send.mock.calls.map((c) => c[0])).toEqual([
       { type: LOOKUP_SKU_MESSAGE, retailer: 'woolworths', sku: '100001' },
       { type: LOOKUP_GTIN_MESSAGE, gtin: gtin13(5) },
       { type: SYNC_STATUS_MESSAGE },
+      { type: SYNC_NOW_MESSAGE },
     ]);
   });
 
@@ -197,5 +239,24 @@ describe('setupSnapshotSync', () => {
     setupSnapshotSync();
     await new Promise((r) => setTimeout(r, 10));
     expect(create).not.toHaveBeenCalled();
+  });
+
+  it('accepts "Sync now" only from extension pages, not content scripts', async () => {
+    const listen = vi.spyOn(fakeBrowser.runtime.onMessage, 'addListener');
+    setupSnapshotSync();
+    const listener = listen.mock.calls.at(-1)?.[0] as unknown as (
+      message: unknown,
+      sender: { id?: string; url?: string },
+      sendResponse: (reply: unknown) => void,
+    ) => unknown;
+    const id = fakeBrowser.runtime.id;
+    const fromPage = { id, url: 'https://www.coles.com.au/product/x-1' };
+    const fromPopup = { id, url: fakeBrowser.runtime.getURL('/popup.html') };
+    expect(listener({ type: SYNC_NOW_MESSAGE }, fromPage, () => {})).toBeUndefined();
+    expect(listener({ type: SYNC_STATUS_MESSAGE }, fromPage, () => {})).toBe(true);
+    const reply = new Promise((resolve) => {
+      expect(listener({ type: SYNC_NOW_MESSAGE }, fromPopup, resolve)).toBe(true);
+    });
+    await expect(reply).resolves.toMatchObject({ ok: true });
   });
 });

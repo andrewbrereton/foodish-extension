@@ -70,6 +70,8 @@ export interface ContributorToken {
   getToken(manifest: SaltSource): Promise<string>;
   /** Deletes the install ID and the cached token; the next getToken() makes a new ID. */
   clearInstallId(): Promise<void>;
+  /** Drops the cached token, e.g. when another context (the popup) removed the install ID. */
+  forgetCachedToken(): void;
 }
 
 export function createContributorToken(store: InstallIdStore): ContributorToken {
@@ -111,6 +113,10 @@ export function createContributorToken(store: InstallIdStore): ContributorToken 
       generation++;
       cache = null;
     },
+    forgetCachedToken() {
+      generation++;
+      cache = null;
+    },
   };
 }
 
@@ -124,6 +130,12 @@ const wxtInstallIdStore: InstallIdStore = {
 };
 
 const defaultToken = createContributorToken(wxtInstallIdStore);
+
+// "Reset contributor ID" runs in the popup, but the background holds its own cached token.
+// When the ID is removed from any context, every context drops its cache.
+installIdItem.watch((value) => {
+  if (!value) defaultToken.forgetCachedToken();
+});
 
 /** The contributor token for this install and the manifest's current salt. */
 export const getContributorToken = (manifest: SaltSource): Promise<string> =>

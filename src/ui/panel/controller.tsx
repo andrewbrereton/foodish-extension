@@ -5,7 +5,6 @@
  */
 import type { ComponentChild } from 'preact';
 import type { ContentScriptContext } from 'wxt/utils/content-script-context';
-import { storage } from 'wxt/utils/storage';
 import type { ExtractedProduct, FAILURE_FIELDS, Retailer } from '@/src/contract';
 import { offerProduct, toExtractedProduct } from '@/src/contribute';
 import {
@@ -16,18 +15,16 @@ import {
   type PageSnapshot,
   type PanelPlacement,
 } from '@/src/extract';
-import { DEFAULT_SETTINGS, type ScoreSettings, ScoreSettingsSchema } from '@/src/score';
+import type { ScoreSettings } from '@/src/score';
 import { lookupByGtin, lookupBySku } from '@/src/store';
+import { loadSettings } from '@/src/store/settings';
 import { type FailureEvent, reportFailure } from '@/src/telemetry';
 import { mountShadowUi } from '@/src/ui/mount';
 import { buildPanelModel, type RecordLookup } from './model';
 import { Panel } from './Panel';
 
-/**
- * Where the scoring settings (thresholds and watch-list) live in storage.local. The popup
- * (#22) writes them; until then nothing does and the defaults apply.
- */
-export const SETTINGS_STORAGE_KEY = 'local:foodish:score:settings';
+// Settings live in src/store/settings.ts; re-exported for existing callers.
+export { loadSettings, SETTINGS_STORAGE_KEY } from '@/src/store/settings';
 
 /** Extract-rule fields whose failure is reported, and the telemetry field they count as. */
 const REPORTED: Partial<Record<FieldFailure['field'], (typeof FAILURE_FIELDS)[number]>> = {
@@ -75,17 +72,6 @@ export async function lookupRecord(
   } catch {
     return 'unavailable';
   }
-}
-
-export async function loadSettings(): Promise<ScoreSettings> {
-  try {
-    const stored = await storage.getItem(SETTINGS_STORAGE_KEY);
-    const parsed = ScoreSettingsSchema.safeParse(stored);
-    if (parsed.success) return parsed.data;
-  } catch {
-    // Storage unavailable: fall through to the defaults.
-  }
-  return { ...DEFAULT_SETTINGS, watchlist: [] };
 }
 
 export function createProductPanel(
