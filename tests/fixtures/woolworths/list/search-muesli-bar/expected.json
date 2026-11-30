@@ -1,0 +1,27 @@
+{
+  "_source": "https://www.woolworths.com.au/shop/search/products?searchTerm=muesli%20bar (captured 2026-11-30)",
+  "items": [
+    {
+      "sku": "664101",
+      "gtin": null,
+      "name": "Uncle Tobys Choc Faves Muesli Bars 15 pack",
+      "price": 8.0
+    },
+    {
+      "sku": "634101",
+      "gtin": null,
+      "name": "Woolworths Muesli Bars Yoghurt & Strawberry 8 pack",
+      "price": 3.0
+    },
+    {
+      "sku": "667701",
+      "gtin": null,
+      "name": "Carman's Muesli Bars Dark Choc Cherry & Coconut 6 pack",
+      "price": 6.0
+    }
+  ],
+  "_notes": [
+    "The tile DOM has no GTIN. The search API (POST /apis/ui/Search/products) returns Products[].Products[].Barcode, e.g. 664101 -> 19300605117447, plus AdditionalAttributes (ingredients, allergens, HSR), but rules can't read XHR responses.",
+    "sku: the first number in the product link href (/shop/productdetails/<stockcode>/<slug>), so the existing 'number' post-processor works here."
+  ]
+}

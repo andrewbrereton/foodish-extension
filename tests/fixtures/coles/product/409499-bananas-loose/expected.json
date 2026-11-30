@@ -1,0 +1,25 @@
+{
+  "_source": "https://www.coles.com.au/product/coles-bananas-approx.-170g-409499 (captured 2026-11-30)",
+  "gtin": null,
+  "sku": "409499",
+  "name": "Coles Bananas | approx. 170g",
+  "brand": "Coles",
+  "price": 0.66,
+  "packSize": {
+    "value": 170,
+    "unit": "g"
+  },
+  "servingSize": null,
+  "ingredientsRaw": null,
+  "ingredientsIsImage": false,
+  "allergens": {
+    "contains": [],
+    "mayContain": []
+  },
+  "nutrition": null,
+  "hsr": null,
+  "_notes": [
+    "Loose produce: gtin is null (ld+json and pageProps.product). Snapshot keying must fall back to retailer+SKU.",
+    "size is 'approx. 170g' (weighted, pricing.unit.isWeighted true): parsePackSize returns null because of the 'approx.' prefix."
+  ]
+}

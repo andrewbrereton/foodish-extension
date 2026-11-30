@@ -1,0 +1,50 @@
+{
+  "_source": "https://www.woolworths.com.au/shop/productdetails/6094113 (captured 2026-11-30)",
+  "gtin": "19361485000878",
+  "sku": "6094113",
+  "name": "Snack HQ Natural Fruit Indulgence Bar Raspberry Lemon & Almond 40g",
+  "brand": "Snack HQ",
+  "price": 2.4,
+  "packSize": {
+    "value": 40,
+    "unit": "g"
+  },
+  "servingSize": {
+    "value": 40,
+    "unit": "g"
+  },
+  "ingredientsRaw": "Dark Chocolate 33% (Cocoa Solids 60%, Sugar, Emulsifiers (Soy Lecithin), Natural Flavour, Milk Solids), Dates 19%, Hydrolysed Collagen, Chicory Root Fibre, Soy Protein Crisps 9% (Soy Protein Isolate, Tapioca Starch, Salt), Almonds 5%, Raspberries 1.5%, Natural Flavour, Lemon Powder 0.2%, Acidity Regulator (Malic Acid).",
+  "ingredientsIsImage": false,
+  "allergens": {
+    "contains": ["Milk", "Soy", "Almond"],
+    "mayContain": ["Tree Nuts", "Peanuts", "Sesame"]
+  },
+  "nutrition": {
+    "basis": "100g",
+    "per100": {
+      "energyKj": 1740,
+      "proteinG": 25.2,
+      "fatTotalG": 17.9,
+      "fatSaturatedG": 9.5,
+      "carbohydrateG": 30.8,
+      "sugarsG": 26.3,
+      "dietaryFibreG": 15.2,
+      "sodiumMg": 121
+    },
+    "perServe": {
+      "energyKj": 696,
+      "proteinG": 10.1,
+      "fatTotalG": 7.2,
+      "fatSaturatedG": 3.8,
+      "carbohydrateG": 12.3,
+      "sugarsG": 10.5,
+      "dietaryFibreG": 6.1,
+      "sodiumMg": 48
+    }
+  },
+  "hsr": null,
+  "_notes": [
+    "GTIN is a 14-digit Barcode (GtinFormat 14, indicator digit 1) in both ld+json gtin and pdDetails.Product.Barcode; it may not equal the EAN-13 printed on the pack or used by Coles.",
+    "allergystatement ('Egg Free,Gluten Free,Wheat Free') is a free-from claim, not an allergen list."
+  ]
+}
