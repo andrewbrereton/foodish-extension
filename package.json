@@ -30,6 +30,7 @@
     "@biomejs/biome": "^2.6.9",
     "@types/node": "^26.6.11",
     "fake-indexeddb": "^6.2.8",
+    "linkedom": "0.18.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2",
     "wxt": "^0.21.5",

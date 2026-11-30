@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- Synthetic fixture (not a retailer page): JSON-LD in @graph, data only in the rendered DOM. -->
+<html lang="en-AU">
+<head>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+ {"@type":"WebPage","name":"Page"},
+ {"@type":["Product"],"name":"Example Apple Juice","sku":"7654321","brand":"Example Co",
+  "offers":[{"@type":"Offer","price":3.2}]}]}</script>
+<script type="application/ld+json">{ not valid json </script>
+</head>
+<body>
+<h1>Example Apple Juice</h1>
+<div class="pack" data-size="2 L"></div>
+<div class="ingredients">Reconstituted Apple Juice (99%), Food Acid (Ascorbic Acid)</div>
+<div class="allergens"></div>
+<div class="hsr" data-rating="2.5"></div>
+<table class="nip">
+ <tr><th>Nutrient</th><th>Avg. quantity per serving</th><th>Avg. quantity per 100mL</th></tr>
+ <tr><td>Energy</td><td>460 kJ (110 Cal)</td><td>184 kJ (44 Cal)</td></tr>
+ <tr><td>Protein</td><td>0.3 g</td><td>0.1 g</td></tr>
+ <tr><td>Fat, total</td><td>0 g</td><td>0 g</td></tr>
+ <tr><td>- Saturated</td><td>0 g</td><td>0 g</td></tr>
+ <tr><td>Carbohydrate</td><td>26.3 g</td><td>10.5 g</td></tr>
+ <tr><td>- Sugars</td><td>25.0 g</td><td>10.0 g</td></tr>
+ <tr><td>Sodium</td><td>13 mg</td><td>5 mg</td></tr>
+</table>
+<ul class="crumbs"><li class="crumb">Drinks</li><li class="crumb">Juice</li></ul>
+</body>
+</html>
