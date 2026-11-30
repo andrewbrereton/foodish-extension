@@ -19,6 +19,7 @@ export {
 export {
   DEFAULT_SETTINGS,
   insKey,
+  migrateSettings,
   type ScoreSettings,
   ScoreSettingsSchema,
   SETTINGS_VERSION,

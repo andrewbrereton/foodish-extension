@@ -1,0 +1,211 @@
+/* Popup. Colours and controls follow entrypoints/onboarding/style.css; text meets WCAG AA
+   (4.5:1) on its background in both schemes. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --fg: #1b1b1b;
+  --muted: #4a4a4a;
+  --border: #8a8a8a;
+  --link: #0b57d0;
+  --error: #b3261e;
+  --focus: #0b57d0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1b1b;
+    --fg: #f2f2f2;
+    --muted: #c8c8c8;
+    --border: #8a8a8a;
+    --link: #8ab4f8;
+    --error: #f2b8b5;
+    --focus: #8ab4f8;
+  }
+}
+
+body {
+  margin: 0;
+  min-width: 22rem;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    14px / 1.45 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+main {
+  max-width: 26rem;
+  padding: 0.75rem 1rem 1rem;
+}
+
+main.tab {
+  margin: 0 auto;
+  max-width: 36rem;
+  padding-top: 2rem;
+}
+
+h1 {
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin: 1.25rem 0 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+h3 {
+  font-size: 1rem;
+  margin: 1rem 0 0.4rem;
+}
+
+p {
+  margin: 0.4rem 0;
+}
+
+a {
+  color: var(--link);
+}
+
+label {
+  font-weight: 600;
+}
+
+input[type="search"],
+select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0.25rem 0 0.5rem;
+  padding: 0.4rem 0.5rem;
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+}
+
+.field {
+  margin: 0.5rem 0;
+}
+
+.hint {
+  color: var(--muted);
+}
+
+.rows {
+  list-style: none;
+  margin: 0 0 0.5rem;
+  padding: 0;
+}
+
+.rows li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.presets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.presets li {
+  margin: 0 0 0.6rem;
+}
+
+.presets .hint {
+  margin: 0.2rem 0 0;
+}
+
+.choice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.6rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.choice input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0.15rem 0 0;
+}
+
+.choice .hint {
+  grid-column: 2;
+  margin: 0.2rem 0 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.file {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.confirm {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--fg);
+  border-radius: 0.375rem;
+}
+
+.error {
+  color: var(--error);
+  font-weight: 600;
+}
+
+.status:empty,
+.error:empty {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.35rem 0.9rem;
+  border: 2px solid var(--fg);
+  border-radius: 0.375rem;
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.links {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0.75rem 0 0;
+  border-top: 1px solid var(--border);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.confirm legend {
+  padding: 0 0.25rem;
+  font-weight: 600;
+}

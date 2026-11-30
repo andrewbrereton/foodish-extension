@@ -9,6 +9,13 @@ import type { SyncStatus } from './lookup';
 export const LOOKUP_SKU_MESSAGE = 'foodish/store/lookup-sku';
 export const LOOKUP_GTIN_MESSAGE = 'foodish/store/lookup-gtin';
 export const SYNC_STATUS_MESSAGE = 'foodish/store/sync-status';
+export const SYNC_NOW_MESSAGE = 'foodish/store/sync-now';
+
+/**
+ * What a "Sync now" attempt did: synced; failed (the status has the error); or skipped,
+ * because today's attempt budget (MAX_ATTEMPTS_PER_DAY) is used up.
+ */
+export type SyncOutcome = 'synced' | 'failed' | 'skipped';
 
 export const StoreRequest = z.discriminatedUnion('type', [
   z.strictObject({
@@ -18,6 +25,7 @@ export const StoreRequest = z.discriminatedUnion('type', [
   }),
   z.strictObject({ type: z.literal(LOOKUP_GTIN_MESSAGE), gtin: z.string().regex(/^\d{8,14}$/) }),
   z.strictObject({ type: z.literal(SYNC_STATUS_MESSAGE) }),
+  z.strictObject({ type: z.literal(SYNC_NOW_MESSAGE) }),
 ]);
 export type StoreRequest = z.infer<typeof StoreRequest>;
 
@@ -26,6 +34,7 @@ export interface StoreResponses {
   [LOOKUP_SKU_MESSAGE]: SnapshotRecord | null;
   [LOOKUP_GTIN_MESSAGE]: SnapshotRecord[];
   [SYNC_STATUS_MESSAGE]: SyncStatus;
+  [SYNC_NOW_MESSAGE]: { outcome: SyncOutcome; status: SyncStatus };
 }
 
 /** Wire envelope, so a background error reaches the caller as an error, not as "not found". */
@@ -65,4 +74,9 @@ export function lookupByGtin(gtin: string): Promise<SnapshotRecord[]> {
 
 export function getSyncStatus(): Promise<SyncStatus> {
   return send({ type: SYNC_STATUS_MESSAGE });
+}
+
+/** Extension pages: sync now (within the daily budget) and return the outcome and new status. */
+export function syncNow(): Promise<StoreResponses[typeof SYNC_NOW_MESSAGE]> {
+  return send({ type: SYNC_NOW_MESSAGE });
 }
