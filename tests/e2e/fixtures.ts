@@ -1,0 +1,137 @@
+/**
+ * Playwright fixtures: a fresh Chromium profile with the unpacked extension loaded, and route
+ * handlers that answer every request locally.
+ *
+ * - Retailer hosts (*.coles.com.au, *.woolworths.com.au) are served synthetic pages from
+ *   tests/e2e/pages. The URL in the address bar is the real host, so the extension's content
+ *   scripts match and inject exactly as they would on the live site.
+ * - data.foodish.fyi serves a synthetic manifest, snapshot and extract rules built with the
+ *   same helpers as the store unit tests. api.foodish.fyi answers 204.
+ * - Anything else is aborted. As a second line of defence, --host-resolver-rules makes every
+ *   hostname unresolvable, so a request that slips past the routes fails instead of reaching
+ *   the network.
+ */
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import {
+  type BrowserContext,
+  test as base,
+  chromium,
+  type Route,
+  type Worker,
+} from '@playwright/test';
+import { buildServer, record, snapshotFile } from '../store/fixtures';
+
+export const EXTENSION_PATH = path.resolve(import.meta.dirname, '../../.output/chrome-mv3');
+const PAGES_DIR = path.resolve(import.meta.dirname, 'pages');
+
+/** Synthetic product pages, by retailer host and path prefix. */
+export const PAGES = {
+  colesProduct: 'https://www.coles.com.au/product/example-muesli-bar-6-pack-1234567',
+  woolworthsProduct:
+    'https://www.woolworths.com.au/shop/productdetails/7654321/example-wholemeal-crackers-250g',
+} as const;
+
+const PAGE_ROUTES: { host: string; prefix: string; file: string }[] = [
+  { host: 'www.coles.com.au', prefix: '/product/', file: 'coles-product.html' },
+  {
+    host: 'www.woolworths.com.au',
+    prefix: '/shop/productdetails/',
+    file: 'woolworths-product.html',
+  },
+];
+
+/** Version of the synthetic snapshot served by the data.foodish.fyi stub. */
+export const SNAPSHOT_VERSION = 7;
+export const SNAPSHOT_RECORDS = [record(2), record(3)];
+
+export interface FoodishStub {
+  /** Every URL requested from data.foodish.fyi or api.foodish.fyi, in order. */
+  requests: string[];
+  /** Requests that matched no route and were aborted. */
+  blocked: string[];
+}
+
+async function serveRetailerPage(route: Route) {
+  const url = new URL(route.request().url());
+  const page = PAGE_ROUTES.find(
+    (p) => p.host === url.hostname && url.pathname.startsWith(p.prefix),
+  );
+  if (!page) return route.fulfill({ status: 404, contentType: 'text/plain', body: 'not found' });
+  return route.fulfill({
+    status: 200,
+    contentType: 'text/html; charset=utf-8',
+    body: readFileSync(path.join(PAGES_DIR, page.file)),
+  });
+}
+
+async function installRoutes(context: BrowserContext): Promise<FoodishStub> {
+  const stub: FoodishStub = { requests: [], blocked: [] };
+  const server = await buildServer({
+    snapshot: { version: SNAPSHOT_VERSION, file: snapshotFile(SNAPSHOT_VERSION, SNAPSHOT_RECORDS) },
+  });
+
+  // Routes registered later take precedence, so the catch-all goes first.
+  await context.route(
+    (url) => url.protocol === 'http:' || url.protocol === 'https:',
+    (route) => {
+      stub.blocked.push(route.request().url());
+      return route.abort('blockedbyclient');
+    },
+  );
+  await context.route(/^https:\/\/([a-z0-9-]+\.)*(coles|woolworths)\.com\.au\//, serveRetailerPage);
+  await context.route('https://data.foodish.fyi/**', (route) => {
+    const url = route.request().url();
+    stub.requests.push(url);
+    const body = server.files.get(url);
+    if (!body) return route.fulfill({ status: 404, body: 'not found' });
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/octet-stream',
+      body: Buffer.from(body),
+    });
+  });
+  await context.route('https://api.foodish.fyi/**', (route) => {
+    stub.requests.push(route.request().url());
+    return route.fulfill({ status: 204 });
+  });
+  return stub;
+}
+
+export const test = base.extend<{
+  context: BrowserContext;
+  stub: FoodishStub;
+  serviceWorker: Worker;
+  extensionId: string;
+}>({
+  // biome-ignore lint/correctness/noEmptyPattern: Playwright fixtures must destructure.
+  context: async ({}, use) => {
+    const context = await chromium.launchPersistentContext('', {
+      // The full Chromium build in new headless mode; the headless shell can't load extensions.
+      channel: 'chromium',
+      args: [
+        `--disable-extensions-except=${EXTENSION_PATH}`,
+        `--load-extension=${EXTENSION_PATH}`,
+        '--host-resolver-rules=MAP * ~NOTFOUND',
+      ],
+    });
+    await use(context);
+    await context.close();
+  },
+  // auto: every test gets the routes, whether or not it reads the stub.
+  stub: [
+    async ({ context }, use) => {
+      await use(await installRoutes(context));
+    },
+    { auto: true },
+  ],
+  serviceWorker: async ({ context }, use) => {
+    const worker = context.serviceWorkers()[0] ?? (await context.waitForEvent('serviceworker'));
+    await use(worker);
+  },
+  extensionId: async ({ serviceWorker }, use) => {
+    await use(new URL(serviceWorker.url()).host);
+  },
+});
+
+export const expect = test.expect;
