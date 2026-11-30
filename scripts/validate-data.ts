@@ -1,8 +1,9 @@
 // pnpm validate:data: schema-check everything in data/.
 //
 // - data/additives.yaml        AdditivesFileSchema (src/evidence/schema.ts), incl. cross-entry rules
-// - data/*.yaml (others, e.g.  generic checks until a schema is registered below:
-//   nova-markers.yaml)         valid YAML, top-level mapping, any `citations` match
+// - data/nova-markers.yaml     NovaMarkersFileSchema (src/score/nova-markers-schema.ts)
+// - data/*.yaml (others)       generic checks until a schema is registered below:
+//                              valid YAML, top-level mapping, any `citations` match
 //                              CitationSchema, any `url` is https
 // - data/extract-rules.json    valid JSON object (if present)
 //
@@ -15,12 +16,14 @@ import { fileURLToPath } from 'node:url';
 import { isMap, isScalar, isSeq, LineCounter, parseDocument } from 'yaml';
 import type { z } from 'zod';
 import { AdditivesFileSchema, CitationSchema } from '../src/evidence/schema.ts';
+import { NovaMarkersFileSchema } from '../src/score/nova-markers-schema.ts';
 
 type Path = PropertyKey[];
 
-/** Files with a dedicated schema. Add nova-markers.yaml here once it has one. */
+/** Files with a dedicated schema. */
 const SCHEMAS: Record<string, z.ZodType> = {
   'additives.yaml': AdditivesFileSchema,
+  'nova-markers.yaml': NovaMarkersFileSchema,
 };
 
 const root = fileURLToPath(new URL('..', import.meta.url));
