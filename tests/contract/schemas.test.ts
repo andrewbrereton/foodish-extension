@@ -10,6 +10,7 @@ import {
   listingKey,
   MAX_CONTRIBUTION_BYTES,
   Manifest,
+  parseContributionBody,
   Snapshot,
   SnapshotRecord,
   serializeContribution,
@@ -266,5 +267,22 @@ describe('serializeContribution', () => {
     })();
     expect(err).toBeInstanceOf(ContributionTooLargeError);
     expect((err as ContributionTooLargeError).bytes).toBe(MAX_CONTRIBUTION_BYTES + 1);
+  });
+});
+
+describe('parseContributionBody', () => {
+  it('parses what serializeContribution produces', () => {
+    const c = contribution();
+    expect(parseContributionBody(serializeContribution(c))).toEqual(c);
+  });
+  it('rejects an oversized body before parsing it', () => {
+    expect(() => parseContributionBody(' '.repeat(MAX_CONTRIBUTION_BYTES + 1))).toThrow(
+      ContributionTooLargeError,
+    );
+  });
+  it('rejects unknown keys', () => {
+    expect(() =>
+      parseContributionBody(JSON.stringify({ ...contribution(), installId: 'x' })),
+    ).toThrow();
   });
 });

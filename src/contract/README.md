@@ -22,6 +22,7 @@ This directory is the source of truth for everything that crosses the wire betwe
 | `contentHash`, `canonicalContent`, `normaliseText` | both sides | |
 | `isValidGtin`, `listingKey` | both sides | |
 | `serializeContribution`, `MAX_CONTRIBUTION_BYTES` | client (server enforces the same limit) | |
+| `parseContributionBody` | server: size check, then strict parse | |
 | `CONTRACT_VERSION`, `HASH_VERSION` | both sides | |
 
 **Strict** schemas (`z.strictObject`) reject unknown keys. They describe what the server accepts, so a client can't smuggle extra data, and the server rejects anything it doesn't understand.
@@ -46,7 +47,7 @@ Field names are camelCase on the wire, the same as in TypeScript, so payloads ne
 
 ### Size limit
 
-A serialised `Contribution` must be at most `MAX_CONTRIBUTION_BYTES` (16384) bytes of UTF-8 JSON. `serializeContribution()` validates the contribution against the schema, serialises it with `JSON.stringify`, and throws `ContributionTooLargeError` if it is too big. Always send what it returns. The server applies the same limit to the request body.
+A serialised `Contribution` must be at most `MAX_CONTRIBUTION_BYTES` (16384) bytes of UTF-8 JSON. `serializeContribution()` validates the contribution against the schema, serialises it with `JSON.stringify`, and throws `ContributionTooLargeError` if it is too big. Always send what it returns. The server applies the same limit to the raw request body with `parseContributionBody()`, which checks the byte length before parsing.
 
 ## Compatibility rules
 

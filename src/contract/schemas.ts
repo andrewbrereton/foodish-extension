@@ -289,3 +289,14 @@ export function serializeContribution(contribution: Contribution): string {
   if (bytes > MAX_CONTRIBUTION_BYTES) throw new ContributionTooLargeError(bytes);
   return json;
 }
+
+/**
+ * Server side: parse a raw request body as a Contribution. Throws ContributionTooLargeError
+ * if the body exceeds MAX_CONTRIBUTION_BYTES in UTF-8 (checked before JSON parsing), a
+ * SyntaxError if it is not JSON, or a ZodError if it does not match the schema.
+ */
+export function parseContributionBody(body: string): Contribution {
+  const bytes = utf8ByteLength(body);
+  if (bytes > MAX_CONTRIBUTION_BYTES) throw new ContributionTooLargeError(bytes);
+  return Contribution.parse(JSON.parse(body));
+}
