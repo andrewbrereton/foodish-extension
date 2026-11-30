@@ -36,14 +36,21 @@ function score(text: string | null, settings = DEFAULT_SETTINGS) {
 
 describe('colourFor (defaults)', () => {
   it.each<[string, NovaGroup | null, FoundAdditive[], string, string]>([
-    ['NOVA 1, no additives', 1, [], 'green', 'NOVA 1'],
-    ['NOVA 3 with a level-1 additive', 3, [add('171', 1)], 'green', 'NOVA 3'],
-    ['NOVA 3 with an unrated additive', 3, [add('999', null)], 'green', 'NOVA 3'],
-    ['NOVA 4', 4, [], 'amber', 'NOVA 4'],
-    ['NOVA 3 with a level-2 additive', 3, [add('471', 2)], 'amber', 'Evidence level 2 additive'],
-    ['a level-3 additive', 3, [add('466', 3)], 'red', 'Evidence level 3 additive'],
-    ['NOVA 4 with a level-3 additive', 4, [add('466', 3)], 'red', 'Evidence level 3 additive'],
-    ['unknown', null, [], 'grey', 'Unknown'],
+    ['NOVA 1, no additives', 1, [], 'green', 'No flagged additives'],
+    ['NOVA 3 with a level-1 additive', 3, [add('171', 1)], 'green', 'No flagged additives'],
+    ['NOVA 3 with an unassessed additive', 3, [add('999', null)], 'green', 'No flagged additives'],
+    ['NOVA 4', 4, [], 'amber', 'No flagged additives'],
+    ['NOVA 3 with a level-2 additive', 3, [add('471', 2)], 'amber', '1 additive at level 2'],
+    ['NOVA 4, two level-2', 4, [add('412', 2), add('415', 2)], 'amber', '2 additives at level 2'],
+    ['a level-3 additive', 3, [add('466', 3)], 'red', '1 additive at level 3'],
+    [
+      'NOVA 4, level 3 and level 2',
+      4,
+      [add('471', 2), add('466', 3), add('407', 3)],
+      'red',
+      '2 additives at level 3',
+    ],
+    ['unknown', null, [], 'grey', 'Ingredients unknown'],
   ])('%s → %s', (_label, group, additives, expected, label) => {
     const r = colour(group, additives);
     expect(r.colour).toBe(expected);
@@ -53,7 +60,7 @@ describe('colourFor (defaults)', () => {
 
   it('a watch-list hit is red, even on NOVA 1', () => {
     const r = colour(1, [add('102', 0, 'Tartrazine')], [add('102', 0, 'Tartrazine')]);
-    expect(r).toMatchObject({ colour: 'red', label: 'Watch-list match' });
+    expect(r).toMatchObject({ colour: 'red', label: 'On your watch-list' });
     expect(r.reasons[0]).toEqual({
       kind: 'watchlist',
       text: 'On your watch-list: Tartrazine (102)',
@@ -73,7 +80,7 @@ describe('colourFor (threshold overrides)', () => {
   it('nova4IsAmber: false lets NOVA 4 with no flagged additive be green', () => {
     expect(colour(4, [], [], withDefaults({ nova4IsAmber: false }))).toMatchObject({
       colour: 'green',
-      label: 'NOVA 4',
+      label: 'No flagged additives',
     });
   });
 
@@ -95,7 +102,7 @@ describe('end to end', () => {
     const r = score(
       'Fruit (40%) (Dates, Raspberry Pieces), Soy Protein Isolate, Almonds (10%), Hydrolysed Collagen, Chicory Root Fibre, Natural Flavour, Emulsifiers (Soy Lecithin), Acidity Regulator (Malic Acid)',
     );
-    expect(r).toMatchObject({ colour: 'amber', label: 'NOVA 4' });
+    expect(r).toMatchObject({ colour: 'amber', label: 'No flagged additives' });
   });
 
   it('a level-3 additive from additives.yaml is red', () => {
@@ -128,7 +135,7 @@ describe('end to end', () => {
     const hits = watchlistHits(additives, settings.watchlist);
     expect(hits).toHaveLength(1);
     const r = colourFor({ nova, additives, watchlistHits: hits }, settings);
-    expect(r).toMatchObject({ colour: 'grey', label: 'Unknown' });
+    expect(r).toMatchObject({ colour: 'grey', label: 'Ingredients unknown' });
     expect(r.reasons).toContainEqual({ kind: 'note', text: 'Watch-list could not be checked' });
   });
 

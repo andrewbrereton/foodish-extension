@@ -17,6 +17,7 @@ import {
   PROCESSED_ATTR,
   updateBadge,
 } from '../../src/ui/badges';
+import { buildPanelModel } from '../../src/ui/panel/model';
 import { record } from '../store/fixtures';
 
 const FIXTURES = join(__dirname, '../fixtures');
@@ -88,11 +89,15 @@ afterEach(() => {
 describe('badge model', () => {
   const settings = withDefaults();
   it.each([
-    ['green', 'Rolled Oats (100%).', 'NOVA 1'],
-    ['amber', 'Wheat Flour, Sugar, Emulsifier (Soy Lecithin), Flavour.', 'NOVA 4'],
+    ['green', 'Rolled Oats (100%).', 'NOVA 1 · No flagged additives'],
+    [
+      'amber',
+      'Wheat Flour, Sugar, Emulsifier (Soy Lecithin), Flavour.',
+      'NOVA 4 · No flagged additives',
+    ],
     ['amber', 'Water, Sugar, Thickeners (412, 415), Salt.', 'NOVA 4 · 2 additives at level 2'],
     ['red', 'Milk, Sugar, Thickener (407), Flavour.', 'NOVA 4 · 1 additive at level 3'],
-    ['grey', null, 'Processing level unknown'],
+    ['grey', null, 'Ingredients unknown'],
   ] as const)('%s: %s', (state, raw, line) => {
     const m = badgeModel(rec('coles:1', raw), settings);
     expect(m.state).toBe(state);
@@ -127,7 +132,19 @@ describe('badge model', () => {
       withDefaults({ watchlist: ['500'] }),
     );
     expect(m.state).toBe('red');
-    expect(m.line).toMatch(/on your watch-list$/);
+    expect(m.line).toMatch(/^NOVA \d · On your watch-list$/);
+  });
+
+  it('uses the same label as the product panel colour chip', () => {
+    for (const raw of [
+      'Water, Sugar, Thickeners (412, 415), Salt.',
+      'Milk, Sugar, Thickener (407), Flavour.',
+      'Rolled Oats (100%).',
+    ]) {
+      const r = rec('coles:1', raw);
+      const panel = buildPanelModel({ ingredients: raw }, r, settings);
+      expect(badgeModel(r, settings).line).toBe(`NOVA ${panel.nova.group} · ${panel.colour.label}`);
+    }
   });
 });
 

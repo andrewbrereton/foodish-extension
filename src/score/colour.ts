@@ -31,7 +31,11 @@ export interface ColourReason {
 
 export interface ColourResult {
   colour: Colour;
-  /** Short neutral text shown with the colour (colour never carries meaning alone). */
+  /**
+   * Short neutral text shown with the colour (colour never carries meaning alone): the reason
+   * for the colour, e.g. "2 additives at level 2", "On your watch-list", "Ingredients unknown",
+   * "No flagged additives". It never repeats the NOVA group, which is shown next to it.
+   */
   label: string;
   reasons: ColourReason[];
 }
@@ -48,7 +52,7 @@ export function colourFor(input: ColourInput, settings: ScoreSettings): ColourRe
     if (settings.watchlist.length > 0) {
       reasons.push({ kind: 'note', text: 'Watch-list could not be checked' });
     }
-    return { colour: 'grey', label: 'Unknown', reasons };
+    return { colour: 'grey', label: 'Ingredients unknown', reasons };
   }
 
   // A watch-list additive found in a parsed list is red, whatever else is known.
@@ -58,14 +62,18 @@ export function colourFor(input: ColourInput, settings: ScoreSettings): ColourRe
       text: `On your watch-list: ${additiveLabel(a)}`,
       ins: a.ins,
     }));
-    return { colour: 'red', label: 'Watch-list match', reasons: [...reasons, ...levelReasons()] };
+    const label =
+      watchlistHits.length === 1
+        ? 'On your watch-list'
+        : `${watchlistHits.length} additives on your watch-list`;
+    return { colour: 'red', label, reasons: [...reasons, ...levelReasons()] };
   }
 
   const red = additives.filter((a) => a.level !== null && a.level >= settings.redLevel);
   if (red.length > 0) {
     return {
       colour: 'red',
-      label: `Evidence level ${maxLevel(red)} additive`,
+      label: levelCounts(red),
       reasons: levelReasons(),
     };
   }
@@ -78,14 +86,14 @@ export function colourFor(input: ColourInput, settings: ScoreSettings): ColourRe
     reasons.push(...levelReasons());
     return {
       colour: 'amber',
-      label: novaAmber ? 'NOVA 4' : `Evidence level ${maxLevel(amber)} additive`,
+      label: amber.length > 0 ? levelCounts(amber) : NO_FLAGGED,
       reasons,
     };
   }
 
   return {
     colour: 'green',
-    label: `NOVA ${nova.group}`,
+    label: NO_FLAGGED,
     reasons: [{ kind: 'nova', text: `NOVA ${nova.group}` }],
   };
 
@@ -108,8 +116,19 @@ function additiveLabel(a: FoundAdditive): string {
   return a.name === a.ins ? a.ins : `${a.name} (${a.ins})`;
 }
 
-function maxLevel(list: readonly FoundAdditive[]): number {
-  return Math.max(...list.map((a) => a.level ?? 0));
+const NO_FLAGGED = 'No flagged additives';
+
+/** "2 additives at level 2", or "1 additive at level 3, 2 at level 2": highest level first. */
+function levelCounts(list: readonly FoundAdditive[]): string {
+  const counts = new Map<number, number>();
+  for (const a of list) if (a.level !== null) counts.set(a.level, (counts.get(a.level) ?? 0) + 1);
+  return [...counts.entries()]
+    .sort(([a], [b]) => b - a)
+    .map(([level, n], i) => {
+      const what = i === 0 ? ` ${n === 1 ? 'additive' : 'additives'}` : '';
+      return `${n}${what} at level ${level}`;
+    })
+    .join(', ');
 }
 
 // ── Helpers: build the colour input from a parse ────────────────────────────

@@ -81,6 +81,14 @@ export function additiveUrl(ins: string): string {
   return `https://foodish.fyi/additives/${encodeURIComponent(ins)}`;
 }
 
+export const NOT_YET_ASSESSED = 'Not yet assessed';
+
+/** "1 additive not yet assessed" (panel summary); empty when there are none. */
+export function unassessedText(count: number): string {
+  if (count === 0) return '';
+  return `${count} ${count === 1 ? 'additive' : 'additives'} not yet assessed`;
+}
+
 /** "Contains tartrazine (102) — on your watch-list" */
 export function watchlistAlert(a: { ins: string; name: string }): string {
   const what = a.name === a.ins ? `additive ${a.ins}` : `${a.name} (${a.ins})`;
