@@ -5,7 +5,7 @@
 // - data/*.yaml (others)       generic checks until a schema is registered below:
 //                              valid YAML, top-level mapping, any `citations` match
 //                              CitationSchema, any `url` is https
-// - data/extract-rules.json    valid JSON object (if present)
+// - data/extract-rules.json    ExtractRules (src/extract/rules-schema.ts)
 //
 // Runs on Node's built-in TypeScript type stripping (Node >= 22.18 / 24), so keep
 // imports relative with explicit .ts extensions. Exits 1 on any error.
@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { isMap, isScalar, isSeq, LineCounter, parseDocument } from 'yaml';
 import type { z } from 'zod';
 import { AdditivesFileSchema, CitationSchema } from '../src/evidence/schema.ts';
+import { ExtractRules } from '../src/extract/rules-schema.ts';
 import { NovaMarkersFileSchema } from '../src/score/nova-markers-schema.ts';
 
 type Path = PropertyKey[];
@@ -130,16 +131,22 @@ function checkYaml(name: string): void {
 
 function checkExtractRules(): void {
   const path = join(dataDir, 'extract-rules.json');
-  if (!existsSync(path)) return;
   const file = relative(root, path);
   checked++;
+  if (!existsSync(path)) {
+    report(file, '(file)', 'missing');
+    return;
+  }
+  let data: unknown;
   try {
-    const data: unknown = JSON.parse(readFileSync(path, 'utf8'));
-    if (!data || typeof data !== 'object' || Array.isArray(data)) {
-      report(file, '(root)', 'expected a JSON object');
-    }
+    data = JSON.parse(readFileSync(path, 'utf8'));
   } catch (e) {
     report(file, 'JSON', (e as Error).message);
+    return;
+  }
+  const result = ExtractRules.safeParse(data);
+  if (!result.success) {
+    for (const e of result.error.issues) report(file, formatPath(e.path, data), e.message);
   }
 }
 
