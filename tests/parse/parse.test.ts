@@ -104,11 +104,11 @@ describe('parseIngredients: token shape', () => {
   });
 
   it('recognises a number without an evidence entry as an additive', () => {
-    const result = parseIngredients('Sugar, Colour (102)');
+    const result = parseIngredients('Sugar, Colour (153)');
     if (result.status !== 'parsed') throw new Error('expected parsed');
     expect(result.ingredients[1]?.children?.[0]).toEqual({
-      text: '102',
-      additive: { ins: '102', entry: null, declaredAs: 'number' },
+      text: '153',
+      additive: { ins: '153', entry: null, declaredAs: 'number' },
       novaMarker: { id: 'colour', group: 4 },
     });
   });

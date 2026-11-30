@@ -30,6 +30,1804 @@
 #   until Andrew (or the named reviewer) signs off.
 
 additives:
+  - ins: "100"
+    names:
+      - Curcumin
+      - Curcumins
+    aliases:
+      - E100
+      - Turmeric oleoresin
+    class:
+      - colour
+    source: >-
+      The yellow pigment of turmeric root, extracted with solvents and purified.
+    function: >-
+      Colours foods yellow, for example dairy products, sauces, confectionery and
+      drinks.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—3) as a colouring permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2010 re-evaluation kept an acceptable daily intake (ADI) of 3 mg/kg
+          body weight a day. It noted that children's intake at maximum use levels
+          could exceed the ADI in some European countries.
+        url: https://doi.org/10.2903/j.efsa.2010.1679
+      fda:
+        status: permitted
+        note: >-
+          Turmeric and turmeric oleoresin are listed as colour additives for foods
+          generally, at good manufacturing practice (21 CFR 73.600 and 73.615).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.600
+    evidence_level: 0
+    summary: >-
+      Curcumin is the yellow pigment of turmeric. No controlled human trials or
+      cohort studies showing adverse effects from its use as a food colour were
+      found. EFSA's 2010 re-evaluation concluded it is not carcinogenic, kept an
+      ADI of 3 mg/kg body weight a day, and noted that young children could exceed
+      it at maximum permitted use levels in some European countries.
+    citations:
+      - title: Scientific Opinion on the re-evaluation of curcumin (E 100) as a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2010
+        journal: EFSA Journal 8(9):1679
+        doi: 10.2903/j.efsa.2010.1679
+        type: regulatory
+      - title: "21 CFR 73.600: Turmeric"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.600
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "101"
+    names:
+      - Riboflavin
+      - Riboflavins
+    aliases:
+      - E101
+      - Riboflavin 5'-phosphate
+      - Riboflavin-5'-phosphate sodium
+      - Riboflavin 5'-phosphate sodium
+    class:
+      - colour
+    source: >-
+      Vitamin B2, made by fermentation or chemical synthesis.
+    function: >-
+      Colours foods yellow. The same substance is also added to foods as a vitamin.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—3) as a colouring permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2013 re-evaluation did not set an acceptable daily intake, citing
+          gaps in long-term studies, but concluded riboflavins are unlikely to be of
+          safety concern at the authorised uses.
+        url: https://doi.org/10.2903/j.efsa.2013.3357
+      fda:
+        status: permitted
+        note: >-
+          Listed as a colour additive for foods generally, at good manufacturing
+          practice (21 CFR 73.450).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.450
+    evidence_level: 0
+    summary: >-
+      Riboflavin is vitamin B2, used here as a yellow colour. No studies showing
+      adverse effects at the levels used in food were found. EFSA's 2013
+      re-evaluation noted limited clinical data without significant adverse effects
+      and concluded riboflavins are unlikely to be of safety concern at authorised
+      uses, although it did not set a numerical ADI.
+    citations:
+      - title: >-
+          Scientific Opinion on the re-evaluation of riboflavin (E 101(i)) and
+          riboflavin-5'-phosphate sodium (E 101(ii)) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2013
+        journal: EFSA Journal 11(10):3357
+        doi: 10.2903/j.efsa.2013.3357
+        type: regulatory
+      - title: "21 CFR 73.450: Riboflavin"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.450
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "102"
+    names:
+      - Tartrazine
+    aliases:
+      - E102
+      - FD&C Yellow No. 5
+      - FD&C Yellow 5
+      - Yellow 5
+    class:
+      - colour
+    source: A synthetic azo dye.
+    function: Colours foods yellow, for example soft drinks, confectionery and desserts.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Listed in Schedule 16 (S16—4) as a colouring permitted to a maximum level.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EU foods containing it must carry the label statement "may have an adverse
+          effect on activity and attention in children" (Regulation (EC) No
+          1333/2008, Annex V). EFSA's 2009 re-evaluation kept the ADI of 7.5 mg/kg
+          body weight a day and found it can cause intolerance reactions in a small
+          fraction of people.
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: >-
+          Listed as FD&C Yellow No. 5 for foods generally. Foods containing it must
+          name it in the ingredient list (21 CFR 74.705).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-74/subpart-A/section-74.705
+    evidence_level: 3
+    summary: >-
+      In a Melbourne double-blind trial, children referred for suspected
+      hyperactivity were given tartrazine alone or placebo; 24 of 54 reacted with
+      irritability, restlessness and poor sleep, with a dose response. In a UK
+      trial of 297 children from the general population, colour mixtures including
+      tartrazine, plus sodium benzoate, slightly raised hyperactivity scores; the
+      mixture design means its own effect is not known. EFSA judged this evidence
+      limited, but agrees tartrazine causes intolerance in a few people.
+    citations:
+      - title: >-
+          Synthetic food coloring and behavior: a dose response effect in a
+          double-blind, placebo-controlled, repeated-measures study
+        authors: Rowe KS, Rowe KJ
+        year: 1994
+        journal: Journal of Pediatrics 125(5 Pt 1):691-698
+        doi: 10.1016/S0022-3476(06)80164-2
+        type: trial
+      - title: >-
+          Food additives and hyperactive behaviour in 3-year-old and 8/9-year-old
+          children in the community: a randomised, double-blinded,
+          placebo-controlled trial
+        authors: McCann D, Barrett A, Cooper A, et al.
+        year: 2007
+        journal: Lancet 370(9598):1560-1567
+        doi: 10.1016/S0140-6736(07)61306-3
+        type: trial
+      - title: >-
+          Meta-analysis of attention-deficit/hyperactivity disorder or
+          attention-deficit/hyperactivity disorder symptoms, restriction diet, and
+          synthetic food color additives
+        authors: Nigg JT, Lewis K, Edinger T, Falk M
+        year: 2012
+        journal: Journal of the American Academy of Child & Adolescent Psychiatry 51(1):86-97
+        doi: 10.1016/j.jaac.2011.10.015
+        type: meta-analysis
+      - title: >-
+          Assessment of the results of the study by McCann et al. (2007) on the
+          effect of some colours and sodium benzoate on children's behaviour
+        authors: EFSA Panel on Food Additives, Flavourings, Processing Aids and Food Contact Materials (AFC)
+        year: 2008
+        journal: EFSA Journal 6(3):660
+        doi: 10.2903/j.efsa.2008.660
+        type: regulatory
+      - title: Scientific Opinion on the re-evaluation of Tartrazine (E 102)
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2009
+        journal: EFSA Journal 7(11):1331
+        doi: 10.2903/j.efsa.2009.1331
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "104"
+    names:
+      - Quinoline yellow
+    aliases:
+      - E104
+      - Quinoline yellow WS
+    class:
+      - colour
+    source: A synthetic quinophthalone dye.
+    function: Colours foods greenish-yellow, for example soft drinks and confectionery.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Listed in Schedule 16 (S16—4) as a colouring permitted to a maximum level.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EU foods containing it must carry the label statement "may have an adverse
+          effect on activity and attention in children" (Regulation (EC) No
+          1333/2008, Annex V). EFSA's 2009 re-evaluation lowered the ADI from 10 to
+          0.5 mg/kg body weight a day, based on a rat study.
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: not_permitted
+        note: Not listed as a colour additive for food in the US (21 CFR part 74, subpart A).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-74/subpart-A
+    evidence_level: 3
+    summary: >-
+      In a UK randomised double-blind trial of 297 children from the general
+      population, a drink with a mixture of four colours including quinoline yellow,
+      plus sodium benzoate, slightly raised hyperactivity scores in 8- to
+      9-year-olds who drank most of it. It had no significant effect in
+      3-year-olds. Mixtures were tested, so quinoline yellow's own effect is not
+      known. EFSA judged the evidence limited; it lowered the ADI in 2009 for other
+      reasons.
+    citations:
+      - title: >-
+          Food additives and hyperactive behaviour in 3-year-old and 8/9-year-old
+          children in the community: a randomised, double-blinded,
+          placebo-controlled trial
+        authors: McCann D, Barrett A, Cooper A, et al.
+        year: 2007
+        journal: Lancet 370(9598):1560-1567
+        doi: 10.1016/S0140-6736(07)61306-3
+        type: trial
+      - title: >-
+          Assessment of the results of the study by McCann et al. (2007) on the
+          effect of some colours and sodium benzoate on children's behaviour
+        authors: EFSA Panel on Food Additives, Flavourings, Processing Aids and Food Contact Materials (AFC)
+        year: 2008
+        journal: EFSA Journal 6(3):660
+        doi: 10.2903/j.efsa.2008.660
+        type: regulatory
+      - title: >-
+          Scientific Opinion on the re-evaluation of Quinoline Yellow (E 104) as a
+          food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2009
+        journal: EFSA Journal 7(11):1329
+        doi: 10.2903/j.efsa.2009.1329
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "110"
+    names:
+      - Sunset yellow FCF
+      - Sunset yellow
+    aliases:
+      - E110
+      - FD&C Yellow No. 6
+      - FD&C Yellow 6
+      - Yellow 6
+      - Orange yellow S
+    class:
+      - colour
+    source: A synthetic azo dye.
+    function: >-
+      Colours foods orange-yellow, for example soft drinks, confectionery and
+      desserts.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Listed in Schedule 16 (S16—4) as a colouring permitted to a maximum level.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EU foods containing it must carry the label statement "may have an adverse
+          effect on activity and attention in children" (Regulation (EC) No
+          1333/2008, Annex V). EFSA made the ADI temporary at 1 mg/kg body weight a
+          day in 2009, then set it at 4 mg/kg in 2014 after new rat data.
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: Listed as FD&C Yellow No. 6 for foods generally (21 CFR 74.706).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-74/subpart-A/section-74.706
+    evidence_level: 3
+    summary: >-
+      In a UK randomised double-blind trial of 297 children from the general
+      population, sunset yellow was in both colour mixtures tested, each given with
+      sodium benzoate. Compared with placebo, the mixtures slightly raised
+      hyperactivity scores in 3-year-olds (one mixture) and 8- to 9-year-olds who
+      drank most of the drinks (both). Mixtures were tested, so sunset yellow's own
+      effect is not known. EFSA judged the evidence limited and did not change the
+      ADI because of it.
+    citations:
+      - title: >-
+          Food additives and hyperactive behaviour in 3-year-old and 8/9-year-old
+          children in the community: a randomised, double-blinded,
+          placebo-controlled trial
+        authors: McCann D, Barrett A, Cooper A, et al.
+        year: 2007
+        journal: Lancet 370(9598):1560-1567
+        doi: 10.1016/S0140-6736(07)61306-3
+        type: trial
+      - title: >-
+          Assessment of the results of the study by McCann et al. (2007) on the
+          effect of some colours and sodium benzoate on children's behaviour
+        authors: EFSA Panel on Food Additives, Flavourings, Processing Aids and Food Contact Materials (AFC)
+        year: 2008
+        journal: EFSA Journal 6(3):660
+        doi: 10.2903/j.efsa.2008.660
+        type: regulatory
+      - title: >-
+          Scientific Opinion on the re-evaluation of Sunset Yellow FCF (E 110) as a
+          food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2009
+        journal: EFSA Journal 7(11):1330
+        doi: 10.2903/j.efsa.2009.1330
+        type: regulatory
+      - title: >-
+          Reconsideration of the temporary ADI and refined exposure assessment for
+          Sunset Yellow FCF (E 110)
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2014
+        journal: EFSA Journal 12(7):3765
+        doi: 10.2903/j.efsa.2014.3765
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "120"
+    names:
+      - Cochineal
+      - Carmine
+      - Carmines
+    aliases:
+      - E120
+      - Cochineal and carmines
+      - Cochineal extract
+      - Carminic acid
+      - Natural red 4
+    class:
+      - colour
+    source: >-
+      Carminic acid extracted from the dried bodies of female cochineal insects;
+      carmine is its aluminium complex.
+    function: >-
+      Colours foods red to pink, for example yoghurts, confectionery, drinks and
+      processed meats.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—3) as a colouring permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2015 re-evaluation kept the ADI (2.5 mg carminic acid/kg body
+          weight a day) and advised purification to remove the proteins that can
+          cause allergic reactions.
+        url: https://doi.org/10.2903/j.efsa.2015.4288
+      fda:
+        status: permitted
+        note: >-
+          Listed for foods generally. Foods containing it must declare "cochineal
+          extract" or "carmine" by name (21 CFR 73.100).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.100
+    evidence_level: 0
+    summary: >-
+      Cochineal and carmine are red colours made from insects. Animal studies did
+      not show toxic effects, and no human trials or cohort studies showing
+      adverse effects in the general population were found. Insect proteins left in
+      the colour can cause allergic reactions in some people; EFSA advised removing
+      them during manufacture, and the US requires carmine to be named on labels.
+    citations:
+      - title: >-
+          Scientific Opinion on the re-evaluation of cochineal, carminic acid,
+          carmines (E 120) as a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2015
+        journal: EFSA Journal 13(11):4288
+        doi: 10.2903/j.efsa.2015.4288
+        type: regulatory
+      - title: "21 CFR 73.100: Cochineal extract; carmine"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.100
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "122"
+    names:
+      - Azorubine
+      - Carmoisine
+    aliases:
+      - E122
+      - Azorubine / Carmoisine
+    class:
+      - colour
+    source: A synthetic azo dye.
+    function: Colours foods red, for example confectionery, desserts and drinks.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Listed in Schedule 16 (S16—4) as a colouring permitted to a maximum level.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EU foods containing it must carry the label statement "may have an adverse
+          effect on activity and attention in children" (Regulation (EC) No
+          1333/2008, Annex V). EFSA's 2009 re-evaluation kept the ADI of 4 mg/kg
+          body weight a day.
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: not_permitted
+        note: Not listed as a colour additive for food in the US (21 CFR part 74, subpart A).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-74/subpart-A
+    evidence_level: 3
+    summary: >-
+      In a UK randomised double-blind trial of 297 children from the general
+      population, azorubine was in both colour mixtures tested, each given with
+      sodium benzoate. Compared with placebo, the mixtures slightly raised
+      hyperactivity scores in 3-year-olds (one mixture) and 8- to 9-year-olds who
+      drank most of the drinks (both). Mixtures were tested, so azorubine's own
+      effect is not known. EFSA judged the evidence limited and kept the ADI.
+    citations:
+      - title: >-
+          Food additives and hyperactive behaviour in 3-year-old and 8/9-year-old
+          children in the community: a randomised, double-blinded,
+          placebo-controlled trial
+        authors: McCann D, Barrett A, Cooper A, et al.
+        year: 2007
+        journal: Lancet 370(9598):1560-1567
+        doi: 10.1016/S0140-6736(07)61306-3
+        type: trial
+      - title: >-
+          Assessment of the results of the study by McCann et al. (2007) on the
+          effect of some colours and sodium benzoate on children's behaviour
+        authors: EFSA Panel on Food Additives, Flavourings, Processing Aids and Food Contact Materials (AFC)
+        year: 2008
+        journal: EFSA Journal 6(3):660
+        doi: 10.2903/j.efsa.2008.660
+        type: regulatory
+      - title: >-
+          Scientific Opinion on the re-evaluation of Azorubine/Carmoisine (E 122) as
+          a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2009
+        journal: EFSA Journal 7(11):1332
+        doi: 10.2903/j.efsa.2009.1332
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "123"
+    names:
+      - Amaranth (colour)
+    aliases:
+      - E123
+      - FD&C Red No. 2
+      - Acid red 27
+    class:
+      - colour
+    source: >-
+      A synthetic azo dye. It is unrelated to the grain amaranth, which is an
+      ingredient, not an additive.
+    function: Colours foods red, for example fish roe, jams and confectionery.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Not in the Schedule 16 colouring lists. Schedule 15 permits it only in
+          some foods, to a maximum level: ice cream, jams and fruit spreads,
+          confectionery and fish roe.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: restricted
+        note: >-
+          Authorised in the EU only in a few foods, such as aperitif wines and fish
+          roe. EFSA's 2010 re-evaluation lowered the ADI to 0.15 mg/kg body weight a
+          day, based on rat studies.
+        url: https://doi.org/10.2903/j.efsa.2010.1649
+      fda:
+        status: not_permitted
+        note: >-
+          FDA ended its provisional listing as FD&C Red No. 2 for food, drugs and
+          cosmetics in 1976 (21 CFR 81.10).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-81/section-81.10
+    evidence_level: 0
+    summary: >-
+      Amaranth is a synthetic red dye, not the grain of the same name. No human
+      trials or cohort studies showing adverse effects were found. EFSA's 2010
+      re-evaluation set a lower ADI based on rat studies and found adult intake
+      could exceed it, mainly from aperitif drinks. The US ended its approval in
+      1976. It is permitted in Australia only in a few foods.
+    citations:
+      - title: Scientific Opinion on the re-evaluation of Amaranth (E 123) as a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2010
+        journal: EFSA Journal 8(7):1649
+        doi: 10.2903/j.efsa.2010.1649
+        type: regulatory
+      - title: "21 CFR 81.10: Termination of provisional listings of color additives"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-81/section-81.10
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "124"
+    names:
+      - Ponceau 4R
+    aliases:
+      - E124
+      - Cochineal red A
+      - Brilliant scarlet 4R
+    class:
+      - colour
+    source: A synthetic azo dye.
+    function: Colours foods red, for example confectionery, desserts and drinks.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Listed in Schedule 16 (S16—4) as a colouring permitted to a maximum level.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EU foods containing it must carry the label statement "may have an adverse
+          effect on activity and attention in children" (Regulation (EC) No
+          1333/2008, Annex V). EFSA's 2009 re-evaluation lowered the ADI from 4 to
+          0.7 mg/kg body weight a day, based on kidney effects in a mouse study.
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: not_permitted
+        note: Not listed as a colour additive for food in the US (21 CFR part 74, subpart A).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-74/subpart-A
+    evidence_level: 3
+    summary: >-
+      In a UK randomised double-blind trial of 297 children from the general
+      population, a drink with a mixture of four colours including ponceau 4R, plus
+      sodium benzoate, slightly raised hyperactivity scores in 3-year-olds and in
+      8- to 9-year-olds who drank most of it. Mixtures were tested, so ponceau 4R's
+      own effect is not known. EFSA judged the evidence limited; it lowered the ADI
+      in 2009 for other reasons.
+    citations:
+      - title: >-
+          Food additives and hyperactive behaviour in 3-year-old and 8/9-year-old
+          children in the community: a randomised, double-blinded,
+          placebo-controlled trial
+        authors: McCann D, Barrett A, Cooper A, et al.
+        year: 2007
+        journal: Lancet 370(9598):1560-1567
+        doi: 10.1016/S0140-6736(07)61306-3
+        type: trial
+      - title: >-
+          Assessment of the results of the study by McCann et al. (2007) on the
+          effect of some colours and sodium benzoate on children's behaviour
+        authors: EFSA Panel on Food Additives, Flavourings, Processing Aids and Food Contact Materials (AFC)
+        year: 2008
+        journal: EFSA Journal 6(3):660
+        doi: 10.2903/j.efsa.2008.660
+        type: regulatory
+      - title: Scientific Opinion on the re-evaluation of Ponceau 4R (E 124) as a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2009
+        journal: EFSA Journal 7(11):1328
+        doi: 10.2903/j.efsa.2009.1328
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "127"
+    names:
+      - Erythrosine
+    aliases:
+      - E127
+      - Erythrosin
+      - Erythrosine B
+      - FD&C Red No. 3
+      - FD&C Red 3
+      - Red 3
+    class:
+      - colour
+    source: A synthetic iodine-containing xanthene dye.
+    function: Colours foods cherry-pink, for example glacé and cocktail cherries.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Not in the Schedule 16 colouring lists. Schedule 15 permits it only in
+          preserved cocktail, maraschino and glacé cherries and in icings and
+          frostings, to a maximum level.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: restricted
+        note: >-
+          Authorised in the EU only in cocktail and candied cherries. EFSA's 2011
+          re-evaluation kept the ADI of 0.1 mg/kg body weight a day.
+        url: https://doi.org/10.2903/j.efsa.2011.1854
+      fda:
+        status: permitted
+        note: >-
+          Listed as FD&C Red No. 3 (21 CFR 74.303), but in January 2025 FDA revoked
+          its use in food under the Delaney Clause because of thyroid tumours in
+          male rats. The revocation takes effect on 15 January 2027.
+        date: "2025-01-16"
+        url: https://www.federalregister.gov/documents/2025/01/16/2025-00830/color-additive-petition-from-center-for-science-in-the-public-interest-et-al-request-to-revoke-color
+    evidence_level: 1
+    summary: >-
+      In a lifetime rat study, male rats fed very high doses developed more
+      thyroid tumours. In 30 healthy men, 200 mg a day for 14 days raised thyroid
+      stimulating hormone slightly; 20 and 60 mg did not. Regulators attribute the
+      tumours to thyroid hormone disruption in rats rather than DNA damage. EFSA
+      kept its ADI; the US is ending its use in food from 2027 under a law that
+      bans additives causing cancer in animals.
+    citations:
+      - title: >-
+          Lifetime toxicity/carcinogenicity study of FD & C Red No. 3 (erythrosine)
+          in rats
+        authors: Borzelleca JF, Capen CC, Hallagan JB
+        year: 1987
+        journal: Food and Chemical Toxicology 25(10):723-733
+        doi: 10.1016/0278-6915(87)90226-2
+        type: animal
+      - title: >-
+          Effects of oral erythrosine (2',4',5',7'-tetraiodofluorescein) on thyroid
+          function in normal men
+        authors: Gardner DF, Utiger RD, Schwartz SL, et al.
+        year: 1987
+        journal: Toxicology and Applied Pharmacology 91(3):299-304
+        doi: 10.1016/0041-008x(87)90052-4
+        type: trial
+      - title: Scientific Opinion on the re-evaluation of Erythrosine (E 127) as a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2011
+        journal: EFSA Journal 9(1):1854
+        doi: 10.2903/j.efsa.2011.1854
+        type: regulatory
+      - title: >-
+          Color Additive Petition From Center for Science in the Public Interest, et
+          al.; Request To Revoke Color Additive Listing for Use of FD&C Red No. 3 in
+          Food and Ingested Drugs
+        authors: US Food and Drug Administration
+        year: 2025
+        url: https://www.federalregister.gov/documents/2025/01/16/2025-00830/color-additive-petition-from-center-for-science-in-the-public-interest-et-al-request-to-revoke-color
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "129"
+    names:
+      - Allura red AC
+      - Allura red
+    aliases:
+      - E129
+      - FD&C Red No. 40
+      - FD&C Red 40
+      - Red 40
+    class:
+      - colour
+    source: A synthetic azo dye.
+    function: Colours foods red, for example soft drinks, confectionery and desserts.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Listed in Schedule 16 (S16—4) as a colouring permitted to a maximum level.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EU foods containing it must carry the label statement "may have an adverse
+          effect on activity and attention in children" (Regulation (EC) No
+          1333/2008, Annex V). EFSA's 2009 re-evaluation kept the ADI of 7 mg/kg
+          body weight a day.
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: Listed as FD&C Red No. 40 for foods generally (21 CFR 74.340).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-74/subpart-A/section-74.340
+    evidence_level: 3
+    summary: >-
+      In a UK randomised double-blind trial of 297 children from the general
+      population, a drink with a mixture of four colours including allura red, plus
+      sodium benzoate, slightly raised hyperactivity scores in 8- to 9-year-olds
+      who drank most of it, but not in 3-year-olds. Mixtures were tested, so allura
+      red's own effect is not known. EFSA judged the evidence limited. In mice, long
+      exposure made experimental colitis worse.
+    citations:
+      - title: >-
+          Food additives and hyperactive behaviour in 3-year-old and 8/9-year-old
+          children in the community: a randomised, double-blinded,
+          placebo-controlled trial
+        authors: McCann D, Barrett A, Cooper A, et al.
+        year: 2007
+        journal: Lancet 370(9598):1560-1567
+        doi: 10.1016/S0140-6736(07)61306-3
+        type: trial
+      - title: >-
+          Chronic exposure to synthetic food colorant Allura Red AC promotes
+          susceptibility to experimental colitis via intestinal serotonin in mice
+        authors: Kwon YH, Banskota S, Wang H, et al.
+        year: 2022
+        journal: Nature Communications 13:7617
+        doi: 10.1038/s41467-022-35309-y
+        type: animal
+      - title: >-
+          Assessment of the results of the study by McCann et al. (2007) on the
+          effect of some colours and sodium benzoate on children's behaviour
+        authors: EFSA Panel on Food Additives, Flavourings, Processing Aids and Food Contact Materials (AFC)
+        year: 2008
+        journal: EFSA Journal 6(3):660
+        doi: 10.2903/j.efsa.2008.660
+        type: regulatory
+      - title: Scientific Opinion on the re-evaluation of Allura Red AC (E 129) as a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2009
+        journal: EFSA Journal 7(11):1327
+        doi: 10.2903/j.efsa.2009.1327
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "132"
+    names:
+      - Indigotine
+      - Indigo carmine
+    aliases:
+      - E132
+      - Indigotin
+      - FD&C Blue No. 2
+      - FD&C Blue 2
+    class:
+      - colour
+    source: A synthetic indigoid dye.
+    function: Colours foods blue, for example confectionery, icings and drinks.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Listed in Schedule 16 (S16—4) as a colouring permitted to a maximum level.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2014 re-evaluation kept the ADI of 5 mg/kg body weight a day for
+          material of the tested purity. It noted one rat study reporting testis
+          effects at low doses that had shortcomings and was not confirmed.
+        url: https://doi.org/10.2903/j.efsa.2014.3768
+      fda:
+        status: permitted
+        note: Listed as FD&C Blue No. 2 for foods generally (21 CFR 74.102).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-74/subpart-A/section-74.102
+    evidence_level: 0
+    summary: >-
+      Indigotine is a synthetic blue dye. No human trials or cohort studies showing
+      adverse effects were found. EFSA's 2014 re-evaluation found no genotoxicity
+      concern and no adverse effects in most animal studies. One rat study reported
+      effects on the testis at low doses; EFSA considered it unreliable but said
+      such effects would be a concern if confirmed.
+    citations:
+      - title: >-
+          Scientific Opinion on the re-evaluation of Indigo Carmine (E 132) as a food
+          additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2014
+        journal: EFSA Journal 12(7):3768
+        doi: 10.2903/j.efsa.2014.3768
+        type: regulatory
+      - title: "21 CFR 74.102: FD&C Blue No. 2"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-74/subpart-A/section-74.102
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "133"
+    names:
+      - Brilliant blue FCF
+      - Brilliant blue
+    aliases:
+      - E133
+      - FD&C Blue No. 1
+      - FD&C Blue 1
+      - Blue 1
+    class:
+      - colour
+    source: A synthetic triarylmethane dye.
+    function: >-
+      Colours foods blue, or green when mixed with yellow, for example
+      confectionery, icings and drinks.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Listed in Schedule 16 (S16—4) as a colouring permitted to a maximum level.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2010 re-evaluation lowered the ADI from 10 to 6 mg/kg body weight a
+          day, based on a chronic rat study.
+        url: https://doi.org/10.2903/j.efsa.2010.1853
+      fda:
+        status: permitted
+        note: Listed as FD&C Blue No. 1 for foods generally (21 CFR 74.101).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-74/subpart-A/section-74.101
+    evidence_level: 0
+    summary: >-
+      Brilliant blue FCF is a synthetic blue dye. No human trials or cohort studies
+      showing adverse effects were found. EFSA's 2010 re-evaluation set a slightly
+      lower ADI based on a chronic rat study and found that refined intake
+      estimates were below it.
+    citations:
+      - title: >-
+          Scientific Opinion on the re-evaluation of Brilliant Blue FCF (E 133) as a
+          food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2010
+        journal: EFSA Journal 8(11):1853
+        doi: 10.2903/j.efsa.2010.1853
+        type: regulatory
+      - title: "21 CFR 74.101: FD&C Blue No. 1"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-74/subpart-A/section-74.101
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "140"
+    names:
+      - Chlorophylls
+      - Chlorophyll
+    aliases:
+      - E140
+      - Chlorophyllin
+      - Chlorophyllins
+    class:
+      - colour
+    source: The green pigment of plants, extracted from grass, lucerne or nettle.
+    function: Colours foods green.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—3) as a colouring permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2015 re-evaluation found the data too limited to set an ADI, but
+          concluded chlorophylls are not of safety concern at reported uses, because
+          intake from the additive is lower than from ordinary food.
+        url: https://doi.org/10.2903/j.efsa.2015.4089
+      fda:
+        status: not_permitted
+        note: >-
+          Not listed as a colour additive for food in the US. Only sodium copper
+          chlorophyllin (see 141) is listed, for limited uses.
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A
+    evidence_level: 0
+    summary: >-
+      Chlorophylls are the natural green pigments of plants, eaten in large amounts
+      in green vegetables. No studies showing adverse effects were found. EFSA
+      found the toxicology data too limited to set an ADI, but concluded there is
+      no safety concern at reported uses because the additive adds less than
+      ordinary food provides.
+    citations:
+      - title: >-
+          Scientific Opinion on the re-evaluation of chlorophylls (E 140(i)) as food
+          additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2015
+        journal: EFSA Journal 13(5):4089
+        doi: 10.2903/j.efsa.2015.4089
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "141"
+    names:
+      - Chlorophylls, copper complexes
+      - Copper chlorophyll
+    aliases:
+      - E141
+      - Copper chlorophylls
+      - Copper chlorophyllin
+      - Copper chlorophyllins
+      - Sodium copper chlorophyllin
+      - Copper complexes of chlorophylls
+      - Copper complexes of chlorophyllins
+    class:
+      - colour
+    source: >-
+      Chlorophyll extracted from plants, with its magnesium replaced by copper to
+      make the colour more stable.
+    function: Colours foods green, for example confectionery, ice cream and drinks.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—3) as a colouring permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Still authorised in the EU, but EFSA's 2015 re-evaluation found the data
+          inadequate to assess safety and recommended withdrawing the ADI.
+        url: https://doi.org/10.2903/j.efsa.2015.4151
+      fda:
+        status: restricted
+        note: >-
+          Sodium copper chlorophyllin is listed only for citrus-based dry drink
+          mixes, up to 0.2% of the dry mix (21 CFR 73.125).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.125
+    evidence_level: 0
+    summary: >-
+      Copper chlorophylls are green colours made by adding copper to plant
+      chlorophyll. No studies showing adverse effects in people were found, but
+      safety data are sparse. EFSA's 2015 re-evaluation found the data on
+      absorption, genotoxicity, long-term toxicity and cancer inadequate, so it
+      could not assess their safety and recommended withdrawing the ADI. They
+      remain permitted in Australia and the EU.
+    citations:
+      - title: >-
+          Scientific Opinion on re-evaluation of copper complexes of chlorophylls
+          (E 141(i)) and chlorophyllins (E 141(ii)) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2015
+        journal: EFSA Journal 13(6):4151
+        doi: 10.2903/j.efsa.2015.4151
+        type: regulatory
+      - title: "21 CFR 73.125: Sodium copper chlorophyllin"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.125
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "142"
+    names:
+      - Green S
+    aliases:
+      - E142
+      - Acid brilliant green BS
+      - Lissamine green
+    class:
+      - colour
+    source: A synthetic triarylmethane dye.
+    function: Colours foods green, for example confectionery, desserts and peas.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Listed in Schedule 16 (S16—4) as a colouring permitted to a maximum level.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2010 re-evaluation kept the ADI of 5 mg/kg body weight a day,
+          noting that genotoxicity data were lacking but cancer and reproductive
+          studies were negative.
+        url: https://doi.org/10.2903/j.efsa.2010.1851
+      fda:
+        status: not_permitted
+        note: Not listed as a colour additive for food in the US (21 CFR part 74, subpart A).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-74/subpart-A
+    evidence_level: 0
+    summary: >-
+      Green S is a synthetic green dye. No human trials or cohort studies showing
+      adverse effects were found. EFSA's 2010 re-evaluation kept its ADI: long-term
+      cancer and reproductive studies in animals were negative, although adequate
+      genotoxicity data were missing. It is not permitted in US food.
+    citations:
+      - title: Scientific Opinion on the re-evaluation of Green S (E 142) as a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2010
+        journal: EFSA Journal 8(11):1851
+        doi: 10.2903/j.efsa.2010.1851
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "143"
+    names:
+      - Fast green FCF
+    aliases:
+      - FD&C Green No. 3
+      - FD&C Green 3
+      - Green 3
+    class:
+      - colour
+    source: A synthetic triarylmethane dye.
+    function: Colours foods green or blue-green.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Listed in Schedule 16 (S16—4) as a colouring permitted to a maximum level.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: not_permitted
+        note: >-
+          Not on the EU list of authorised food additives (Regulation (EC) No
+          1333/2008, Annex II).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: Listed as FD&C Green No. 3 for foods generally (21 CFR 74.203).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-74/subpart-A/section-74.203
+    evidence_level: 0
+    summary: >-
+      Fast green FCF is a synthetic green dye, rarely used. No human trials or
+      cohort studies showing adverse effects were found in the reviewed
+      literature. It is permitted in Australia and the US but not in the EU, which
+      has no EFSA evaluation of it as a food additive.
+    citations:
+      - title: "21 CFR 74.203: FD&C Green No. 3"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-74/subpart-A/section-74.203
+        type: regulatory
+      - title: >-
+          Regulation (EC) No 1333/2008 of the European Parliament and of the Council
+          on food additives
+        authors: European Parliament and Council of the European Union
+        year: 2008
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "150a"
+    names:
+      - Caramel I
+      - Plain caramel
+    aliases:
+      - E150a
+      - Caramel I - plain
+      - Caramel colour I
+      - Caramel color I
+      - Plain caramel colour
+    class:
+      - colour
+    source: >-
+      Sugars heated with or without acids or alkalis, but without ammonia or
+      sulphite compounds.
+    function: Colours foods brown, for example sauces, gravies and spirits.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—3) as a colouring permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2011 re-evaluation set a group ADI of 300 mg/kg body weight a day
+          for all four caramel classes and noted that some people's intake could
+          exceed it.
+        url: https://doi.org/10.2903/j.efsa.2011.2004
+      fda:
+        status: permitted
+        note: >-
+          Caramel is listed as a colour additive for foods generally, without a
+          split by class (21 CFR 73.85).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.85
+    evidence_level: 0
+    summary: >-
+      Plain caramel (class I) is made by heating sugars without ammonia or
+      sulphites, so it does not contain the imidazoles found in classes III and IV.
+      No studies showing adverse effects were found. EFSA's 2011 re-evaluation set a
+      group ADI for all caramel colours and noted that some people's intake of
+      class I could exceed it.
+    citations:
+      - title: >-
+          Scientific Opinion on the re-evaluation of caramel colours (E 150 a,b,c,d)
+          as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2011
+        journal: EFSA Journal 9(3):2004
+        doi: 10.2903/j.efsa.2011.2004
+        type: regulatory
+      - title: "21 CFR 73.85: Caramel"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.85
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "150b"
+    names:
+      - Caramel II
+      - Caustic sulphite caramel
+    aliases:
+      - E150b
+      - Caramel II - caustic sulphite process
+      - Caramel colour II
+      - Caramel color II
+      - Caustic sulfite caramel
+    class:
+      - colour
+    source: Sugars heated with sulphite compounds, without ammonia.
+    function: Colours foods brown, for example spirits and some sauces.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—3) as a colouring permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2011 re-evaluation set a group ADI of 300 mg/kg body weight a day
+          for all four caramel classes; estimated intake of class II was below it.
+        url: https://doi.org/10.2903/j.efsa.2011.2004
+      fda:
+        status: permitted
+        note: >-
+          Caramel is listed as a colour additive for foods generally, without a
+          split by class (21 CFR 73.85).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.85
+    evidence_level: 0
+    summary: >-
+      Caustic sulphite caramel (class II) is made by heating sugars with sulphites
+      but no ammonia. No studies showing adverse effects were found. EFSA's 2011
+      re-evaluation set a group ADI for all caramel colours, and estimated intake of
+      class II was below it.
+    citations:
+      - title: >-
+          Scientific Opinion on the re-evaluation of caramel colours (E 150 a,b,c,d)
+          as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2011
+        journal: EFSA Journal 9(3):2004
+        doi: 10.2903/j.efsa.2011.2004
+        type: regulatory
+      - title: "21 CFR 73.85: Caramel"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.85
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "150c"
+    names:
+      - Caramel III
+      - Ammonia caramel
+    aliases:
+      - E150c
+      - Caramel III - ammonia process
+      - Caramel colour III
+      - Caramel color III
+    class:
+      - colour
+    source: Sugars heated with ammonia compounds, without sulphites.
+    function: Colours foods brown, for example beer, soy sauce, gravies and baked goods.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—3) as a colouring permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2011 re-evaluation set a separate ADI of 100 mg/kg body weight a
+          day for class III, within the caramel group ADI, because of immune effects
+          of its by-product THI in rats.
+        url: https://doi.org/10.2903/j.efsa.2011.2004
+      fda:
+        status: permitted
+        note: >-
+          Caramel is listed as a colour additive for foods generally, without a
+          split by class (21 CFR 73.85).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.85
+    evidence_level: 1
+    summary: >-
+      Ammonia caramel (class III) contains by-products formed with ammonia. One,
+      4-methylimidazole (4-MEI), caused lung tumours in mice fed high doses, and
+      IARC classifies 4-MEI, not caramel itself, as possibly carcinogenic (2B).
+      Another, THI, affected immune cells in rats, so EFSA set a lower ADI for this
+      class. No human studies showing adverse effects were found. EFSA judged
+      exposure to 4-MEI and THI from caramel not of concern.
+    citations:
+      - title: >-
+          Toxicity and carcinogenicity studies of 4-methylimidazole in F344/N rats
+          and B6C3F1 mice
+        authors: Chan PC, Hills GD, Kissling GE, Nyska A
+        year: 2008
+        journal: Archives of Toxicology 82(1):45-53
+        doi: 10.1007/s00204-007-0222-5
+        type: animal
+      - title: >-
+          Some Chemicals Present in Industrial and Consumer Products, Food and
+          Drinking-water (IARC Monographs volume 101; includes 4-methylimidazole)
+        authors: IARC Working Group on the Evaluation of Carcinogenic Risks to Humans
+        year: 2012
+        url: https://publications.iarc.who.int/125
+        type: regulatory
+      - title: >-
+          Scientific Opinion on the re-evaluation of caramel colours (E 150 a,b,c,d)
+          as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2011
+        journal: EFSA Journal 9(3):2004
+        doi: 10.2903/j.efsa.2011.2004
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "150d"
+    names:
+      - Caramel IV
+      - Sulphite ammonia caramel
+    aliases:
+      - E150d
+      - Caramel IV - ammonia sulphite process
+      - Caramel IV - sulphite ammonia process
+      - Ammonia sulphite caramel
+      - Sulfite ammonia caramel
+      - Caramel colour IV
+      - Caramel color IV
+    class:
+      - colour
+    source: Sugars heated with both ammonia and sulphite compounds.
+    function: Colours foods dark brown, for example cola drinks, sauces and gravies.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—3) as a colouring permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2011 re-evaluation set a group ADI of 300 mg/kg body weight a day
+          for all four caramel classes and noted that some people's intake of class
+          IV could exceed it.
+        url: https://doi.org/10.2903/j.efsa.2011.2004
+      fda:
+        status: permitted
+        note: >-
+          Caramel is listed as a colour additive for foods generally, without a
+          split by class (21 CFR 73.85).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.85
+    evidence_level: 1
+    summary: >-
+      Sulphite ammonia caramel (class IV) is the usual colour in cola drinks. It
+      contains 4-methylimidazole (4-MEI), a by-product that caused lung tumours in
+      mice fed high doses. IARC classifies 4-MEI, not caramel itself, as possibly
+      carcinogenic (2B). No human studies showing adverse effects were found. EFSA
+      judged 4-MEI exposure from caramel not of concern, but noted some people's
+      intake of class IV could exceed the ADI.
+    citations:
+      - title: >-
+          Toxicity and carcinogenicity studies of 4-methylimidazole in F344/N rats
+          and B6C3F1 mice
+        authors: Chan PC, Hills GD, Kissling GE, Nyska A
+        year: 2008
+        journal: Archives of Toxicology 82(1):45-53
+        doi: 10.1007/s00204-007-0222-5
+        type: animal
+      - title: >-
+          Some Chemicals Present in Industrial and Consumer Products, Food and
+          Drinking-water (IARC Monographs volume 101; includes 4-methylimidazole)
+        authors: IARC Working Group on the Evaluation of Carcinogenic Risks to Humans
+        year: 2012
+        url: https://publications.iarc.who.int/125
+        type: regulatory
+      - title: >-
+          Scientific Opinion on the re-evaluation of caramel colours (E 150 a,b,c,d)
+          as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2011
+        journal: EFSA Journal 9(3):2004
+        doi: 10.2903/j.efsa.2011.2004
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "151"
+    names:
+      - Brilliant black BN
+      - Brilliant black PN
+    aliases:
+      - E151
+      - Black PN
+      - Brilliant black
+    class:
+      - colour
+    source: A synthetic azo dye.
+    function: Colours foods black or purple, for example confectionery and fish roe.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Listed in Schedule 16 (S16—4) as a colouring permitted to a maximum level.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2010 re-evaluation kept the ADI of 5 mg/kg body weight a day and
+          noted that high-consuming children under 10 could exceed it.
+        url: https://doi.org/10.2903/j.efsa.2010.1540
+      fda:
+        status: not_permitted
+        note: Not listed as a colour additive for food in the US (21 CFR part 74, subpart A).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-74/subpart-A
+    evidence_level: 0
+    summary: >-
+      Brilliant black BN is a synthetic black dye. No human trials or cohort
+      studies showing adverse effects were found. Positive results in two
+      laboratory DNA-damage tests were not considered relevant by EFSA because
+      long-term cancer studies in animals were negative. EFSA kept its ADI in 2010,
+      noting that high-consuming young children could exceed it. It is not
+      permitted in US food.
+    citations:
+      - title: >-
+          Scientific Opinion on the re-evaluation of Brilliant Black BN (E 151) as a
+          food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2010
+        journal: EFSA Journal 8(4):1540
+        doi: 10.2903/j.efsa.2010.1540
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "155"
+    names:
+      - Brown HT
+    aliases:
+      - E155
+      - Chocolate brown HT
+    class:
+      - colour
+    source: A synthetic azo dye.
+    function: Colours foods brown, for example chocolate-flavoured products and cakes.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Listed in Schedule 16 (S16—4) as a colouring permitted to a maximum level.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2010 re-evaluation set an ADI of 1.5 mg/kg body weight a day, from a
+          long-term mouse study, and noted that high consumers could exceed it.
+        url: https://doi.org/10.2903/j.efsa.2010.1536
+      fda:
+        status: not_permitted
+        note: Not listed as a colour additive for food in the US (21 CFR part 74, subpart A).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-74/subpart-A
+    evidence_level: 0
+    summary: >-
+      Brown HT is a synthetic brown dye. No human trials or cohort studies showing
+      adverse effects were found. EFSA's 2010 re-evaluation set its ADI from a
+      long-term mouse study and noted that high-consuming adults and children could
+      exceed it. It is not permitted in US food.
+    citations:
+      - title: Scientific Opinion on the re-evaluation of Brown HT (E 155) as a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2010
+        journal: EFSA Journal 8(4):1536
+        doi: 10.2903/j.efsa.2010.1536
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "160a"
+    names:
+      - Carotenes
+      - Beta-carotene
+    aliases:
+      - E160a
+      - Carotene
+      - β-carotene
+      - Beta carotene
+      - Mixed carotenes
+      - Natural carotenes
+    class:
+      - colour
+    source: >-
+      Orange pigments extracted from carrots, palm oil or algae, made by
+      fermentation, or synthesised.
+    function: >-
+      Colours foods yellow to orange, for example margarine, cheese, drinks and
+      desserts. Beta-carotene is also added as a source of vitamin A.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—3) as a colouring permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2012 re-evaluation set no ADI. It found no safety concern provided
+          intake from additives and supplements stays within what ordinary foods
+          provide (5–10 mg a day), keeping total supplemental intake below 15 mg a
+          day.
+        url: https://doi.org/10.2903/j.efsa.2012.2593
+      fda:
+        status: permitted
+        note: >-
+          Beta-carotene is listed as a colour additive for foods generally (21 CFR
+          73.95).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.95
+    evidence_level: 0
+    summary: >-
+      Two large randomised trials in smokers found more lung cancer with
+      beta-carotene supplements: 18% more with 20 mg a day in Finnish male
+      smokers, and 28% more with 30 mg a day plus vitamin A in smokers and asbestos
+      workers. Those doses are far above food-colour use. EFSA found no safety
+      concern if intake from additives and supplements stays within what ordinary
+      foods provide. No adverse effects at colour-use levels were found.
+    citations:
+      - title: >-
+          The effect of vitamin E and beta carotene on the incidence of lung cancer
+          and other cancers in male smokers
+        authors: Alpha-Tocopherol, Beta Carotene Cancer Prevention Study Group
+        year: 1994
+        journal: New England Journal of Medicine 330(15):1029-1035
+        doi: 10.1056/NEJM199404143301501
+        type: trial
+      - title: >-
+          Effects of a combination of beta carotene and vitamin A on lung cancer and
+          cardiovascular disease
+        authors: Omenn GS, Goodman GE, Thornquist MD, et al.
+        year: 1996
+        journal: New England Journal of Medicine 334(18):1150-1155
+        doi: 10.1056/NEJM199605023341802
+        type: trial
+      - title: >-
+          Scientific Opinion on the re-evaluation of mixed carotenes (E 160a (i)) and
+          beta-carotene (E 160a (ii)) as a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2012
+        journal: EFSA Journal 10(3):2593
+        doi: 10.2903/j.efsa.2012.2593
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "160b"
+    names:
+      - Annatto extracts
+      - Annatto
+    aliases:
+      - E160b
+      - Annatto extract
+      - Bixin
+      - Norbixin
+    class:
+      - colour
+    source: Extracted from the seed coat of the tropical annatto (achiote) tree.
+    function: >-
+      Colours foods yellow to orange, for example cheese, butter and dairy
+      desserts.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Not in the Schedule 16 colouring lists. Schedule 15 permits it, to a
+          maximum level, in many listed foods, such as cheese, butter, ice cream,
+          flavoured milk and some cereal products.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2016 opinion set ADIs of 6 mg bixin and 0.3 mg norbixin per kg body
+          weight a day, but could not assess the forms then authorised because of
+          missing data.
+        url: https://doi.org/10.2903/j.efsa.2016.4544
+      fda:
+        status: permitted
+        note: Annatto extract is listed for foods generally (21 CFR 73.30).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.30
+    evidence_level: 0
+    summary: >-
+      Annatto is an orange colour from the seeds of a tropical tree. No human
+      trials or cohort studies showing adverse effects were found. EFSA's 2016
+      opinion found no concern for genotoxicity, cancer or reproductive effects in
+      the extracts it assessed and set ADIs for bixin and norbixin. It could not
+      assess some older extract types for lack of data.
+    citations:
+      - title: The safety of annatto extracts (E 160b) as a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2016
+        journal: EFSA Journal 14(8):4544
+        doi: 10.2903/j.efsa.2016.4544
+        type: regulatory
+      - title: "21 CFR 73.30: Annatto extract"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.30
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "160c"
+    names:
+      - Paprika oleoresins
+      - Paprika extract
+    aliases:
+      - E160c
+      - Paprika oleoresin
+      - Paprika extracts
+      - Capsanthin
+      - Capsorubin
+    class:
+      - colour
+    source: Red pigments extracted from paprika (sweet red pepper).
+    function: Colours foods orange to red, for example sauces, snacks and processed meats.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—3) as a colouring permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2015 re-evaluation set an ADI of 24 mg/kg body weight a day (1.7 mg
+          carotenoids/kg) and found refined exposure below it.
+        url: https://doi.org/10.2903/j.efsa.2015.4320
+      fda:
+        status: permitted
+        note: >-
+          Paprika and paprika oleoresin are listed for foods generally (21 CFR 73.340
+          and 73.345).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.345
+    evidence_level: 0
+    summary: >-
+      Paprika extract is a red colour from sweet red peppers. No studies showing
+      adverse effects were found. EFSA's 2015 re-evaluation found no genotoxicity
+      concern and no cancer in a long-term rat study, set an ADI, and found that
+      estimated intakes were below it.
+    citations:
+      - title: >-
+          Scientific Opinion on the re-evaluation of paprika extract (E 160c) as a
+          food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2015
+        journal: EFSA Journal 13(12):4320
+        doi: 10.2903/j.efsa.2015.4320
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "160e"
+    names:
+      - beta-Apo-8'-carotenal
+      - Carotenal, beta-apo-8'-
+    aliases:
+      - E160e
+      - β-apo-8'-carotenal
+      - Beta-apo-8-carotenal
+      - Apocarotenal
+    class:
+      - colour
+    source: A synthetic carotenoid, also found in small amounts in citrus fruit and spinach.
+    function: Colours foods orange to red, for example drinks, sauces and desserts.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—3) as a colouring permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2012 re-evaluation lowered the ADI to 0.05 mg/kg body weight a day,
+          based on kidney changes in rats, and found that average adult intake
+          reached it and children's intake exceeded it.
+        url: https://doi.org/10.2903/j.efsa.2012.2499
+      fda:
+        status: permitted
+        note: >-
+          Listed for foods generally, up to 15 mg per pound of solid or semisolid
+          food or per pint of liquid food (21 CFR 73.90).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.90
+    evidence_level: 0
+    summary: >-
+      Beta-apo-8'-carotenal is an orange carotenoid colour. No human trials or
+      cohort studies showing adverse effects were found. EFSA's 2012 re-evaluation
+      found no genotoxicity concern but set a much lower ADI based on kidney changes
+      in a 13-week rat study, and estimated that children's intake exceeded it.
+    citations:
+      - title: >-
+          Scientific Opinion on the re-evaluation of β-apo-8'-carotenal (E 160e) as a
+          food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2012
+        journal: EFSA Journal 10(3):2499
+        doi: 10.2903/j.efsa.2012.2499
+        type: regulatory
+      - title: "21 CFR 73.90: β-Apo-8'-carotenal"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.90
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "161b"
+    names:
+      - Lutein
+    aliases:
+      - E161b
+      - Marigold extract
+      - Tagetes extract
+    class:
+      - colour
+    source: A yellow carotenoid extracted from marigold (Tagetes erecta) flowers.
+    function: Colours foods yellow, for example drinks, dairy products and confectionery.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—3) as a colouring permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2010 re-evaluation set an ADI of 1 mg/kg body weight a day, with a
+          large uncertainty factor because long-term studies were missing, and found
+          intake at the upper end could exceed it.
+        url: https://doi.org/10.2903/j.efsa.2010.1678
+      fda:
+        status: not_permitted
+        note: >-
+          Not listed as a colour additive for human food. Tagetes (marigold) meal
+          and extract are listed only for chicken feed (21 CFR 73.295).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.295
+    evidence_level: 0
+    summary: >-
+      Lutein is a yellow carotenoid that also occurs in green vegetables and egg
+      yolk. No studies showing adverse effects were found. EFSA's 2010
+      re-evaluation found it is not genotoxic and set an ADI, using a large safety
+      margin because long-term studies were missing; intakes at the upper end of
+      estimates could exceed it.
+    citations:
+      - title: Scientific Opinion on the re-evaluation of lutein (E 161b) as a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2010
+        journal: EFSA Journal 8(7):1678
+        doi: 10.2903/j.efsa.2010.1678
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "162"
+    names:
+      - Beet red
+      - Beetroot red
+    aliases:
+      - E162
+      - Betanin
+      - Betanins
+    class:
+      - colour
+    source: Red pigments (betalains) extracted from beetroot.
+    function: Colours foods red to purple, for example yoghurts, ice cream and confectionery.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—3) as a colouring permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2015 re-evaluation found the data too limited to set an ADI, but
+          concluded beetroot red is not of safety concern at reported uses because
+          betanin intake is in the range of ordinary diets.
+        url: https://doi.org/10.2903/j.efsa.2015.4318
+      fda:
+        status: permitted
+        note: >-
+          Dehydrated beets (beet powder) are listed for foods generally (21 CFR
+          73.40).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.40
+    evidence_level: 0
+    summary: >-
+      Beetroot red is the natural red pigment of beetroot. No studies showing
+      adverse effects were found. EFSA found the toxicology data too limited to set
+      an ADI, but concluded there is no safety concern at reported uses because the
+      amount eaten from the additive is similar to that from ordinary diets.
+    citations:
+      - title: >-
+          Scientific Opinion on the re-evaluation of beetroot red (E 162) as a food
+          additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2015
+        journal: EFSA Journal 13(12):4318
+        doi: 10.2903/j.efsa.2015.4318
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "163"
+    names:
+      - Anthocyanins
+    aliases:
+      - E163
+      - Anthocyanin
+      - Grape skin extract
+      - Enocianina
+    class:
+      - colour
+    source: >-
+      Red, purple and blue pigments extracted from fruit and vegetables such as
+      grape skins, blackcurrants, purple carrots and red cabbage.
+    function: Colours foods red, purple or blue, for example drinks, jellies and confectionery.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—3) as a colouring permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2013 re-evaluation could not set an ADI. It found grape skin and
+          blackcurrant extracts unlikely to be of safety concern, and asked for more
+          data on extracts from other sources.
+        url: https://doi.org/10.2903/j.efsa.2013.3145
+      fda:
+        status: permitted
+        note: >-
+          Anthocyanin colours are listed as fruit juice, vegetable juice and grape
+          colour extracts; grape skin extract only for drinks (21 CFR 73.250, 73.260,
+          73.169, 73.170).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.250
+    evidence_level: 0
+    summary: >-
+      Anthocyanins are the natural pigments of berries, grapes and red cabbage. No
+      studies showing adverse effects were found. EFSA found the data too limited
+      to set an ADI. It concluded grape skin and blackcurrant extracts are unlikely
+      to be of concern, but asked for more data on other extracts because intake
+      from additives can exceed that from ordinary diets.
+    citations:
+      - title: >-
+          Scientific Opinion on the re-evaluation of anthocyanins (E 163) as a food
+          additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2013
+        journal: EFSA Journal 11(4):3145
+        doi: 10.2903/j.efsa.2013.3145
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
   - ins: "171"
     names:
       - Titanium dioxide
@@ -102,6 +1900,66 @@ additives:
     reviewed_by: null
     reviewed_at: null
     updated_at: "2026-11-30"
+
+  - ins: "172"
+    names:
+      - Iron oxides
+      - Iron oxides and hydroxides
+    aliases:
+      - E172
+      - Iron oxide
+      - Red iron oxide
+      - Yellow iron oxide
+      - Black iron oxide
+      - Synthetic iron oxide
+    class:
+      - colour
+    source: Synthetic iron oxide and hydroxide pigments.
+    function: >-
+      Colours foods yellow, red, brown or black, for example confectionery coatings
+      and some tablets.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—3) as a colouring permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in the EU. EFSA's 2015 re-evaluation could not complete a
+          safety assessment because the biological and toxicological data were
+          insufficient.
+        url: https://doi.org/10.2903/j.efsa.2015.4317
+      fda:
+        status: restricted
+        note: >-
+          Synthetic iron oxide is listed only for sausage casings, sweets, mints and
+          chewing gum, and dietary supplements (21 CFR 73.200).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.200
+    evidence_level: 0
+    summary: >-
+      Iron oxides are mineral pigments, poorly absorbed from the gut. No human
+      studies showing adverse effects were found. Some forms tested positive in
+      laboratory DNA-damage tests on mammalian cells, and EFSA's 2015
+      re-evaluation could not complete a safety assessment because the data were
+      insufficient. They remain permitted in Australia and the EU.
+    citations:
+      - title: >-
+          Scientific Opinion on the re-evaluation of iron oxides and hydroxides
+          (E 172) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2015
+        journal: EFSA Journal 13(12):4317
+        doi: 10.2903/j.efsa.2015.4317
+        type: regulatory
+      - title: "21 CFR 73.200: Synthetic iron oxide"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.200
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
 
   - ins: "296"
     names:

@@ -94,17 +94,17 @@ export const cases: ParseCase[] = [
     input: 'Sugar, Gelatine, Food Acid (330), Flavour, colour (102).',
     top: ['Sugar', 'Gelatine', 'Food Acid', 'Flavour', 'colour'],
     additives: ['330:number', '102:number'],
-    entries: [],
+    entries: ['102'],
     classes: ['food acid', 'colour'],
     markers: ['sugar', 'flavour', 'colour'],
     proposed: ['acidity_regulator'],
-    unresolved: ['Food Acid (330)', 'colour (102)'],
+    unresolved: ['Food Acid (330)'],
   },
   {
     label: 'trailing full stop straight after a number (#10 review)',
     input: 'Water, Sugar, Colour (102).',
     additives: ['102:number'],
-    unresolved: ['Colour (102)'],
+    unresolved: [],
   },
   {
     label: 'class with several numbers',
@@ -311,7 +311,8 @@ export const cases: ParseCase[] = [
     classes: ['colour'],
     markers: ['sugar', 'colour', 'flavour'],
     proposed: ['glucose_syrup'],
-    unresolved: ['Natural Colours (Paprika Extract)', 'Natural Colours (Beetroot Red)'],
+    additives: ['160c:name', '162:name'],
+    unresolved: [],
   },
   {
     label: 'modified starch as a thickener number',
@@ -371,8 +372,8 @@ export const cases: ParseCase[] = [
       'Milk, Skim Milk Powder, Sugar, Strawberry (8%), Thickener (1442), Gelatine, Natural Flavour, Colour (Carmine), Cultures.',
     markers: ['sugar', 'thickener', 'flavour', 'colour'],
     proposed: [],
-    additives: ['1442:number'],
-    unresolved: ['Colour (Carmine)'],
+    additives: ['1442:number', '120:name'],
+    unresolved: [],
   },
   {
     label: 'diet soft drink',
@@ -453,12 +454,7 @@ export const cases: ParseCase[] = [
     input:
       'Salt, Maltodextrin, Flavour Enhancers (621, 627, 631), Hydrolysed Vegetable Protein, Vegetable Fat, Sugar, Spices, Yeast Extract, Colour (Caramel III).',
     markers: ['salt', 'maltodextrin', 'flavour_enhancer', 'hydrolysed_protein', 'sugar', 'colour'],
-    unresolved: [
-      'Flavour Enhancers (621)',
-      'Flavour Enhancers (627)',
-      'Flavour Enhancers (631)',
-      'Colour (Caramel III)',
-    ],
+    unresolved: ['Flavour Enhancers (621)', 'Flavour Enhancers (627)', 'Flavour Enhancers (631)'],
   },
   {
     label: 'ice cream with several stabilisers',
@@ -622,7 +618,7 @@ export const cases: ParseCase[] = [
     children: {
       Seasoning: ['Salt', 'Maltodextrin', 'Flavour Enhancers', 'Food Acid', 'Natural Colour'],
     },
-    additives: ['621:number', '635:number'],
+    additives: ['621:number', '635:number', '160c:name'],
     markers: ['vegetable_oil', 'salt', 'maltodextrin', 'flavour_enhancer', 'colour'],
   },
   {
@@ -630,7 +626,7 @@ export const cases: ParseCase[] = [
     input:
       'Beef (75%), Salt, Preservative (223 (Sulphites)), Antioxidant (E301), Colour (Cochineal (120)). Contains: Sulphites.',
     additives: ['223:both', '301:number', '120:both'],
-    unresolved: ['Preservative (223)', 'Antioxidant (E301)', 'Colour (Cochineal (120))'],
+    unresolved: ['Preservative (223)', 'Antioxidant (E301)'],
     contains: ['Sulphites'],
   },
   {
