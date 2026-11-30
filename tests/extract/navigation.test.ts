@@ -15,9 +15,9 @@ class FakeObserver {
   disconnect() {
     this.connected = false;
   }
-  fire(target: Node) {
+  fire(target: Node, addedNodes: Node[] = []) {
     if (this.connected) {
-      this.callback([{ target, addedNodes: [], removedNodes: [] } as unknown as MutationRecord]);
+      this.callback([{ target, addedNodes, removedNodes: [] } as unknown as MutationRecord]);
     }
   }
 }
@@ -104,6 +104,20 @@ describe('watchNavigation', () => {
     const script = document.querySelector('script') as Element;
     script.textContent = '{"sku":"123"}';
     observer.fire(script.firstChild as Node);
+    vi.advanceTimersByTime(250);
+    expect(onPageChange).toHaveBeenCalledTimes(2);
+  });
+
+  it('fires when a JSON-LD script arrives inside an added wrapper element', () => {
+    const { win, document, onPageChange, observer } = setup();
+    win.location.href = 'https://www.coles.com.au/product/x-123';
+    vi.advanceTimersByTime(750);
+    expect(onPageChange).toHaveBeenCalledTimes(1);
+    const body = document.body as Element;
+    const wrapper = document.createElement('section');
+    wrapper.innerHTML = '<script type="application/ld+json">{"sku":"123"}</script>';
+    body.appendChild(wrapper);
+    observer.fire(body, [wrapper]);
     vi.advanceTimersByTime(250);
     expect(onPageChange).toHaveBeenCalledTimes(2);
   });

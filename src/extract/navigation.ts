@@ -36,11 +36,17 @@ function isWatched(node: Node | null): boolean {
   return el.nodeName === 'SCRIPT' && el.getAttribute('type') === 'application/ld+json';
 }
 
+/** An added or removed node may be a wrapper (a React subtree) holding a JSON-LD script. */
+function holdsWatched(node: Node): boolean {
+  if (isWatched(node)) return true;
+  return node.nodeType === 1 && (node as Element).querySelector(LD_JSON) !== null;
+}
+
 function relevant(records: MutationRecord[]): boolean {
   for (const r of records) {
     if (isWatched(r.target)) return true;
-    for (const n of r.addedNodes) if (isWatched(n)) return true;
-    for (const n of r.removedNodes) if (isWatched(n)) return true;
+    for (const n of r.addedNodes) if (holdsWatched(n)) return true;
+    for (const n of r.removedNodes) if (holdsWatched(n)) return true;
   }
   return false;
 }
