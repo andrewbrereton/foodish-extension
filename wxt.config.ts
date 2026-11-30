@@ -15,6 +15,9 @@ export default defineConfig({
     name: 'Foodish',
     description:
       "What's actually in it: processing level and additive evidence for Coles and Woolworths online.",
+    // alarms: the hourly extraction-failure flush (#14). storage: storage.session holds the
+    // failure counts between flushes so a service-worker restart doesn't lose them.
+    permissions: ['alarms', 'storage'],
     host_permissions: HOST_PERMISSIONS,
     ...(browser === 'firefox'
       ? {
