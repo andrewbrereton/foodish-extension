@@ -139,8 +139,25 @@ nova4_additive_classes:
       - disodium guanylate
       - disodium 5'-ribonucleotides
       - ribonucleotides
-    ins: ["620", "621", "622", "623", "624", "625", "626", "627", "628", "629",
-          "630", "631", "632", "633", "634", "635", "636", "637"]
+    ins:
+      - "620"
+      - "621"
+      - "622"
+      - "623"
+      - "624"
+      - "625"
+      - "626"
+      - "627"
+      - "628"
+      - "629"
+      - "630"
+      - "631"
+      - "632"
+      - "633"
+      - "634"
+      - "635"
+      - "636"
+      - "637"
     sources: [monteiro2019_fao, monteiro2019_phn, fsanz_s7]
 
   - id: colour
@@ -158,10 +175,39 @@ nova4_additive_classes:
       - artificial colour
       - caramel colour
       - color
-    ins: ["100", "102", "104", "110", "120", "122", "123", "124", "127", "129",
-          "132", "133", "140", "141", "142", "143", "150a", "150b", "150c",
-          "150d", "151", "153", "155", "160b", "160c", "160d", "160e", "161b",
-          "162", "163", "171", "172"]
+    ins:
+      - "100"
+      - "102"
+      - "104"
+      - "110"
+      - "120"
+      - "122"
+      - "123"
+      - "124"
+      - "127"
+      - "129"
+      - "132"
+      - "133"
+      - "140"
+      - "141"
+      - "142"
+      - "143"
+      - "150a"
+      - "150b"
+      - "150c"
+      - "150d"
+      - "151"
+      - "153"
+      - "155"
+      - "160b"
+      - "160c"
+      - "160d"
+      - "160e"
+      - "161b"
+      - "162"
+      - "163"
+      - "171"
+      - "172"
     sources: [monteiro2019_fao, monteiro2019_phn, fsanz_s7]
     note: >-
       Australian packs write "Colour (160b)" or "Colour (annatto)". A colour
@@ -185,9 +231,27 @@ nova4_additive_classes:
       - mono- and diglycerides of fatty acids
       - mono and diglycerides
       - polysorbate 80
-    ins: ["322", "432", "433", "434", "435", "436", "442", "471", "472a",
-          "472b", "472c", "472e", "473", "475", "476", "477", "481", "482",
-          "491", "492"]
+    ins:
+      - "322"
+      - "432"
+      - "433"
+      - "434"
+      - "435"
+      - "436"
+      - "442"
+      - "471"
+      - "472a"
+      - "472b"
+      - "472c"
+      - "472e"
+      - "473"
+      - "475"
+      - "476"
+      - "477"
+      - "481"
+      - "482"
+      - "491"
+      - "492"
     sources: [monteiro2019_fao, monteiro2019_phn, fsanz_s7]
     note: >-
       Lecithin (322) also acts as an antioxidant. The NOVA papers give
@@ -240,8 +304,26 @@ nova4_additive_classes:
       - isomalt
       - mannitol
       - lactitol
-    ins: ["420", "421", "950", "951", "952", "953", "954", "955", "956", "957",
-          "960", "960a", "961", "962", "965", "966", "967", "968", "969"]
+    ins:
+      - "420"
+      - "421"
+      - "950"
+      - "951"
+      - "952"
+      - "953"
+      - "954"
+      - "955"
+      - "956"
+      - "957"
+      - "960"
+      - "960a"
+      - "961"
+      - "962"
+      - "965"
+      - "966"
+      - "967"
+      - "968"
+      - "969"
     sources: [monteiro2019_fao, monteiro2019_phn, fsanz_s7]
     note: >-
       monteiro2019_phn says "sweeteners"; monteiro2019_fao says "artificial
@@ -278,11 +360,49 @@ nova4_additive_classes:
       - agar
       - sodium alginate
       - konjac gum
-    ins: ["400", "401", "402", "403", "404", "405", "406", "407", "407a", "410",
-          "412", "413", "414", "415", "416", "417", "418", "425", "460", "461",
-          "463", "464", "465", "466", "468", "469", "1400", "1401", "1402",
-          "1403", "1404", "1405", "1410", "1412", "1413", "1414", "1420",
-          "1422", "1440", "1442", "1450", "1451"]
+    ins:
+      - "400"
+      - "401"
+      - "402"
+      - "403"
+      - "404"
+      - "405"
+      - "406"
+      - "407"
+      - "407a"
+      - "410"
+      - "412"
+      - "413"
+      - "414"
+      - "415"
+      - "416"
+      - "417"
+      - "418"
+      - "425"
+      - "460"
+      - "461"
+      - "463"
+      - "464"
+      - "465"
+      - "466"
+      - "468"
+      - "469"
+      - "1400"
+      - "1401"
+      - "1402"
+      - "1403"
+      - "1404"
+      - "1405"
+      - "1410"
+      - "1412"
+      - "1413"
+      - "1414"
+      - "1420"
+      - "1422"
+      - "1440"
+      - "1442"
+      - "1450"
+      - "1451"
     sources: [monteiro2019_fao, monteiro2019_phn, fsanz_s7]
     note: >-
       "Vegetable gum" and "modified starch" are optional Schedule 7 class
@@ -755,7 +875,15 @@ nova2_culinary_ingredients:
     nova_group: 2
     kind: ingredient
     basis: nova_listed
-    terms: [sugar, cane sugar, raw sugar, brown sugar, caster sugar, icing sugar, beet sugar, molasses]
+    terms:
+      - sugar
+      - cane sugar
+      - raw sugar
+      - brown sugar
+      - caster sugar
+      - icing sugar
+      - beet sugar
+      - molasses
     sources: [monteiro2019_fao]
     note: Icing sugar mixtures with an anticaking agent stay NOVA 2.
 
@@ -817,7 +945,15 @@ nova2_culinary_ingredients:
     nova_group: 2
     kind: ingredient
     basis: nova_listed
-    terms: [starch, corn starch, cornflour, maize starch, tapioca starch, potato starch, wheat starch, arrowroot]
+    terms:
+      - starch
+      - corn starch
+      - cornflour
+      - maize starch
+      - tapioca starch
+      - potato starch
+      - wheat starch
+      - arrowroot
     sources: [monteiro2019_fao]
     note: >-
       In Australia "cornflour" usually means corn starch. "Modified" starches
@@ -828,7 +964,14 @@ nova2_culinary_ingredients:
     nova_group: 2
     kind: ingredient
     basis: extension
-    terms: [vinegar, white vinegar, cider vinegar, apple cider vinegar, malt vinegar, wine vinegar, rice vinegar]
+    terms:
+      - vinegar
+      - white vinegar
+      - cider vinegar
+      - apple cider vinegar
+      - malt vinegar
+      - wine vinegar
+      - rice vinegar
     sources: [monteiro2019_fao]
     note: >-
       Not named in Table 1 of monteiro2019_fao. Treated as a culinary
@@ -908,7 +1051,19 @@ nova3_hints:
 not_markers:
   - id: added_vitamins_minerals
     label: Added vitamins and minerals
-    terms: [vitamins, minerals, vitamin, mineral, iron, folic acid, thiamin, niacin, riboflavin, iodine, calcium carbonate, mineral salt]
+    terms:
+      - vitamins
+      - minerals
+      - vitamin
+      - mineral
+      - iron
+      - folic acid
+      - thiamin
+      - niacin
+      - riboflavin
+      - iodine
+      - calcium carbonate
+      - mineral salt
     sources: [monteiro2019_fao]
     note: >-
       Table 1 places fortified flour (NOVA 1) and iodised salt (NOVA 2) below
