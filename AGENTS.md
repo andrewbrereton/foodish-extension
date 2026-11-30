@@ -14,7 +14,7 @@ Foodish is a browser extension (Chrome and Firefox desktop, MV3) for coles.com.a
 
 Breaking any of these is a bug, whatever the issue asks for.
 
-1. **Privacy.** Cart contents, browsing history, watch-lists, settings and the install ID never leave the device. The only network calls are: GET manifest, snapshot, deltas and extract rules from R2; POST contributions and confirmations (only when opted in); POST anonymous extraction-failure counts. Adding any other call needs Andrew's explicit sign-off in the issue.
+1. **Privacy.** Cart contents, browsing history, watch-lists, settings and the install ID never leave the device. The only network calls are: GET manifest, snapshot, deltas and extract rules from R2; POST contributions and confirmations (only when opted in); POST anonymous extraction-failure counts to `https://api.foodish.fyi/v1/failures` (at most hourly, sent regardless of the contribution setting). Adding any other call needs Andrew's explicit sign-off in the issue.
 2. **Unknown is unknown.** Missing, unparseable or image-only ingredient data scores **grey/unknown**. Never default to green, never guess.
 3. **No remote code (Chrome MV3 policy).** All logic ships in the package. Remote files (`extract-rules.json`, snapshot, deltas) are *data only*: selectors and data paths. Never add `eval`, `new Function`, remote scripts, or a rules format that amounts to an interpreter (conditionals, loops, expressions, transforms chained as a language).
 4. **Read what the user sees.** Content scripts read only the page the user has open. No background fetching of retailer pages, except the future opt-in active-verification feature.
@@ -46,9 +46,11 @@ src/
                           the wire format (see src/contract/README.md).
   extract/                JSON-LD identity + embedded page data → ExtractedProduct
   parse/                  ingredient text → tokens; additive name/number resolution
+  evidence/               additives.yaml schema (zod) and the build-time lookup index
   score/                  NOVA classifier, evidence levels, colour rules, cart metrics
   store/                  IndexedDB snapshot, manifest/delta sync, settings, watch-lists
   contribute/             compare-with-local, contributor token, send
+  telemetry/              anonymous extraction-failure counts: reportFailure(), hourly flush
   ui/                     panel, tile badge, cart summary components
 data/                     CC BY-SA 4.0 (see data/LICENSE)
   additives.yaml          the evidence file: one entry per additive (INS number)
@@ -77,7 +79,10 @@ tests/
 - Every claim in `additives.yaml` needs a citation: a peer-reviewed paper (DOI preferred) or a regulator's document (FSANZ, EFSA, FDA, IARC). No blogs, news or secondary summaries as primary sources.
 - Evidence level: 3 = controlled human trials show an adverse effect; 2 = prospective human cohorts show associations; 1 = animal or lab evidence only; 0 = no concerns found in the reviewed literature. Regulatory status is shown as separate badges, never folded into the level.
 - Agents may **draft** entries. Set `reviewed_by: null` until Andrew (or the named reviewer) signs off. Never set `reviewed_by` yourself.
-- Validate with `pnpm validate:data` (zod schema), which runs in CI.
+- **Schema:** `src/evidence/schema.ts` (zod) defines an entry; the header of `data/additives.yaml` restates the rules. `src/evidence/index.ts` exposes `lookup()` over a build-time index (number, E-number, name and alias, normalised for case, spaces, brackets and class prefixes like "colour (102)"). YAML is parsed at build time by `scripts/yaml-plugin.ts`, so no YAML parser ships in the extension.
+- **Citation strength:** every entry needs at least one citation. Level N ≥ 1 needs at least one citation of matching or stronger type: 3 → `trial`; 2 → `cohort`, `review` or `meta-analysis` (or a trial); 1 → `animal` or `in-vitro` (or anything stronger). Level 0 may rest on `regulatory` citations alone. Citations need a DOI (bare, `10.x/...`) or an https URL; never invent a DOI.
+- INS numbers, names and aliases must be unique after normalisation, so each label spelling resolves to exactly one entry. Summaries are 80 words or fewer.
+- Validate with `pnpm validate:data` (`scripts/validate-data.ts`, run by Node's built-in type stripping), which runs in CI. `nova-markers.yaml` is checked by `src/score/nova-markers-schema.ts`. Other files in `data/` without a registered schema get generic checks: valid YAML, any `citations` match the citation schema, any `url` is https. Register a schema in the `SCHEMAS` map in that script when one exists.
 
 ## Fixtures and retailer content
 
@@ -95,7 +100,7 @@ pnpm test                       # Vitest (tests/**/*.test.ts, src/**/*.test.ts)
 pnpm typecheck                  # wxt prepare && tsc --noEmit
 pnpm lint                       # Biome check (lint + format + import order)
 pnpm format                     # Biome check --write
-pnpm validate:data              # schema-check data/*.yaml and extract-rules.json (stub until #4)
+pnpm validate:data              # schema-check data/*.yaml and extract-rules.json
 ```
 
 `pnpm typecheck && pnpm lint && pnpm test` must pass before a PR. CI (`.github/workflows/ci.yml`) runs typecheck, lint, test, validate:data and build for both browsers on every PR and push to `main`. Update this section and README.md if the scripts change.

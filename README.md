@@ -69,7 +69,7 @@ pnpm test             # unit tests (Vitest)
 pnpm typecheck        # TypeScript, strict
 pnpm lint             # Biome lint and format check
 pnpm format           # apply Biome fixes
-pnpm validate:data    # schema-check data/ (stub until #4)
+pnpm validate:data    # schema-check data/
 ```
 
 To try a build, load `.output/chrome-mv3` as an unpacked extension in Chrome, or `.output/firefox-mv3/manifest.json` as a temporary add-on in Firefox.
