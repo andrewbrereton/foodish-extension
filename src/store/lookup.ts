@@ -22,6 +22,20 @@ export async function findBySku(
   return (await db.get('listings', listingKey(retailer, sku))) ?? null;
 }
 
+/** Many listings of one retailer in one read transaction; null where missing, in order. */
+export async function findBySkus(
+  db: Db,
+  retailer: Retailer,
+  skus: readonly string[],
+): Promise<(SnapshotRecord | null)[]> {
+  const tx = db.transaction('listings', 'readonly');
+  const records = await Promise.all(
+    skus.map(async (sku) => (await tx.store.get(listingKey(retailer, sku))) ?? null),
+  );
+  await tx.done;
+  return records;
+}
+
 /** Every listing with this GTIN (one product can be listed by both retailers). */
 export function findByGtin(db: Db, gtin: string): Promise<SnapshotRecord[]> {
   return db.getAllFromIndex('listings', 'gtin', gtin);

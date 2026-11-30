@@ -1,4 +1,5 @@
 import { startPageWatcher } from '@/src/extract/content';
+import { createListBadges } from '@/src/ui/badges';
 import { createProductPanel } from '@/src/ui/panel';
 
 export default defineContentScript({
@@ -8,7 +9,16 @@ export default defineContentScript({
     // Marker for the end-to-end tests (tests/e2e): the content script injected and ran.
     document.documentElement.dataset.foodish = 'ready';
     const panel = createProductPanel(ctx, 'woolworths');
-    ctx.onInvalidated(startPageWatcher('woolworths', (snapshot) => void panel.update(snapshot)));
-    ctx.onInvalidated(() => panel.dispose());
+    const badges = createListBadges('woolworths');
+    ctx.onInvalidated(
+      startPageWatcher('woolworths', (snapshot) => {
+        void panel.update(snapshot);
+        badges.update(snapshot);
+      }),
+    );
+    ctx.onInvalidated(() => {
+      panel.dispose();
+      badges.dispose();
+    });
   },
 });

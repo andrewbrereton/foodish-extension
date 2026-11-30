@@ -25,20 +25,24 @@ import { buildServer, record, snapshotFile } from '../store/fixtures';
 export const EXTENSION_PATH = path.resolve(import.meta.dirname, '../../.output/chrome-mv3');
 const PAGES_DIR = path.resolve(import.meta.dirname, 'pages');
 
-/** Synthetic product pages, by retailer host and path prefix. */
+/** Synthetic pages, by retailer host and path prefix. */
 export const PAGES = {
   colesProduct: 'https://www.coles.com.au/product/example-muesli-bar-6-pack-1234567',
   woolworthsProduct:
     'https://www.woolworths.com.au/shop/productdetails/7654321/example-wholemeal-crackers-250g',
+  colesList: 'https://www.coles.com.au/search/products?q=crackers',
+  woolworthsList: 'https://www.woolworths.com.au/shop/search/products?searchTerm=crackers',
 } as const;
 
 const PAGE_ROUTES: { host: string; prefix: string; file: string }[] = [
   { host: 'www.coles.com.au', prefix: '/product/', file: 'coles-product.html' },
+  { host: 'www.coles.com.au', prefix: '/search/', file: 'coles-list.html' },
   {
     host: 'www.woolworths.com.au',
     prefix: '/shop/productdetails/',
     file: 'woolworths-product.html',
   },
+  { host: 'www.woolworths.com.au', prefix: '/shop/search/', file: 'woolworths-list.html' },
 ];
 
 /** Version of the synthetic snapshot served by the data.foodish.fyi stub. */

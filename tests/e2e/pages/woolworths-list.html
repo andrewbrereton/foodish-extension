@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Synthetic fixture (not a retailer page) for the end-to-end tests: a Woolworths-shaped search
+     page. As on the live site, the server HTML has no tiles: they are rendered client-side a
+     moment after load. Tile markup follows tests/fixtures/woolworths/list. -->
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Search results for crackers | Synthetic Woolworths fixture</title>
+</head>
+<body>
+<h1>Results for "crackers"</h1>
+<div id="app"></div>
+<script>
+  function wowTile(stockcode, name) {
+    var tile = document.createElement('div');
+    tile.className = 'product-tile_component_product-tile__KXWs5';
+    var link = document.createElement('a');
+    link.className = 'product-tile-name_product-tile-link__XQ_NZ';
+    link.href = `/shop/productdetails/${stockcode}/synthetic-product`;
+    var name_ = document.createElement('span');
+    name_.className = 'product-tile-name_display-name-truncated__RR5ew';
+    name_.textContent = name;
+    link.append(name_);
+    tile.append(link);
+    return tile;
+  }
+  setTimeout(() => {
+    var grid = document.createElement('div');
+    grid.setAttribute('data-testid', 'search-results-products');
+    grid.append(wowTile('100003', 'Synthetic Wholemeal Crackers 250g'), wowTile('9999993', 'Synthetic Rice Crackers 100g'));
+    document.getElementById('app').append(grid);
+  }, 300);
+</script>
+</body>
+</html>

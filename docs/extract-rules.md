@@ -20,7 +20,7 @@ The rules are **data only** (Chrome MV3 remote-code policy; AGENTS.md non-negoti
         "panelAnchor": [ /* optional */ ],
         "scriptIdentity": [ /* where each embedded script names its product (stale guard) */ ]
       },
-      "list":    { "items": [ /* dom alternatives */ ], "fields": { "<field>": [ /* dom alternatives */ ] } },
+      "list":    { "items": [ /* dom alternatives */ ], "fields": { "<field>": [ /* dom alternatives */ ] }, "badgeAnchor": [ /* optional */ ] },
       "cart":    { "items": [ /* dom alternatives */ ], "fields": { "<field>": [ /* dom alternatives */ ] } }
     },
     "woolworths": { /* same */ }
@@ -43,6 +43,8 @@ Every object is strict: an unknown key, retailer, page type, field, source or po
 ```json
 "panelAnchor": [{ "selector": "[data-testid=\"product-details\"]", "position": "after" }]
 ```
+
+**Badge anchor (list pages, optional):** where each tile's Foodish badge goes. Same entry shape as `panelAnchor`, but the selector is matched *inside each tile*. Tried in order; if none matches (or the key is absent, as in the bundled rules today), the badge sits at the tile's top-right corner. Added in #20, so older builds reject a remote file that uses it (see [Compatibility](#compatibility)).
 
 ## Alternatives
 
@@ -188,10 +190,11 @@ const { items, failures: listFailures } = applyItemRules(document, 'coles', 'lis
 - `loadRules(remote)` picks the rules for later calls and returns `{ rules, source, version, rejected? }`. The sync layer fetches the R2 copy and verifies its SHA-256 against the manifest first; `loadRules` only takes the parsed object. It falls back to the bundled rules if the object fails validation or its `rulesVersion` differs from the manifest's. It never throws.
 - `applyRules(doc, retailer, pageType)` returns the fields found and a `failures` list of `{ field, reason }`, where reason is `not-found` (no alternative found anything), `invalid` (something was found but rejected) or `no-rules`; on product pages a first entry `{ field: "page", reason: "stale" | "unverified" }` means a script was skipped by the [stale script guard](#stale-script-guard). A missing field is not always a problem (many products have no HSR); the caller decides what to report. `approximate` (present only when non-empty) lists fields whose value the page gives as approximate, such as `packSize` for `"approx. 170g"`; the value itself is a plain `Quantity`, so the contract is unchanged.
 - `applyItemRules(doc, retailer, 'list' | 'cart')` returns one `{ element, fields, failures }` per tile or cart line, so the caller can attach a badge to `element`.
+- For incremental work (tile badges on infinite scroll): `itemSelectors(retailer, pageType)` gives the `items` selectors, `readItemFields(element, retailer, pageType, ['sku'])` reads only the named fields inside one item, and `findBadgeAnchor(tile, retailer)` applies `badgeAnchor`.
 
 ## Compatibility
 
-The format is strict and versioned. A build accepts only its own `formatVersion` and the names it knows, so a remote file that uses a post-processor, path syntax, key or field added in a later release is rejected as a whole by older builds, which keep using their bundled rules. `[key=value]`, `scriptIdentity`, `lastNumber`, `splitAllergenStatement`, `colesNutrition` and `woolworthsNutrition` were added in #51 (still `formatVersion` 1, as additions). Rules published to R2 must therefore use only the vocabulary of the oldest supported extension version. Adding vocabulary is a code change; bump `formatVersion` only for a breaking change.
+The format is strict and versioned. A build accepts only its own `formatVersion` and the names it knows, so a remote file that uses a post-processor, path syntax, key or field added in a later release is rejected as a whole by older builds, which keep using their bundled rules. `[key=value]`, `scriptIdentity`, `lastNumber`, `splitAllergenStatement`, `colesNutrition` and `woolworthsNutrition` were added in #51, and list `badgeAnchor` in #20 (still `formatVersion` 1, as additions). Rules published to R2 must therefore use only the vocabulary of the oldest supported extension version. Adding vocabulary is a code change; bump `formatVersion` only for a breaking change.
 
 ## Status of the bundled rules
 

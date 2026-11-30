@@ -11,6 +11,8 @@ export {
   getSyncStatus,
   lookupByGtin,
   lookupBySku,
+  lookupBySkus,
+  MAX_BATCH_SKUS,
   StoreUnavailableError,
   type SyncOutcome,
   syncNow,

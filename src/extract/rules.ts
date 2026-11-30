@@ -544,3 +544,61 @@ export function applyItemRules(
   }
   return { items: [], failures: [{ field: 'items', reason: 'not-found' }] };
 }
+
+/**
+ * The `items` selectors for a list or cart page, in rule order. Incremental callers (tile
+ * badges) use them to match newly added nodes without re-running applyItemRules on the page.
+ */
+export function itemSelectors(
+  retailer: Retailer,
+  pageType: Exclude<PageType, 'product'>,
+  rules: ExtractRules = active.rules,
+): string[] {
+  return (rules.retailers[retailer]?.[pageType]?.items ?? []).map((a) => a.selector);
+}
+
+/**
+ * Read only the named item fields inside one tile or cart line (the same alternatives and
+ * checks as applyItemRules). A field with no rules is reported as `no-rules`.
+ */
+export function readItemFields(
+  element: Element,
+  retailer: Retailer,
+  pageType: Exclude<PageType, 'product'>,
+  names: readonly FieldName[],
+  rules: ExtractRules = active.rules,
+): ApplyResult {
+  const all = rules.retailers[retailer]?.[pageType]?.fields ?? {};
+  const picked: Partial<Record<FieldName, Alternative[]>> = {};
+  const missing: FieldFailure[] = [];
+  for (const name of names) {
+    const alts = all[name];
+    if (alts) picked[name] = alts;
+    else missing.push({ field: name, reason: 'no-rules' });
+  }
+  const result = applyFields(element, picked);
+  result.failures.push(...missing);
+  return result;
+}
+
+/**
+ * Where a list tile's badge goes: the first `badgeAnchor` selector that matches inside the
+ * tile, or null (the caller then uses the tile's top-right corner). An invalid selector is
+ * skipped.
+ */
+export function findBadgeAnchor(
+  tile: Element,
+  retailer: Retailer,
+  rules: ExtractRules = active.rules,
+): PanelPlacement | null {
+  for (const anchor of rules.retailers[retailer]?.list?.badgeAnchor ?? []) {
+    let element: Element | null = null;
+    try {
+      element = tile.querySelector(anchor.selector);
+    } catch {
+      continue;
+    }
+    if (element) return { element, position: anchor.position };
+  }
+  return null;
+}

@@ -243,9 +243,18 @@ const ItemPageRules = z.strictObject({
   fields: z.partialRecord(z.enum(FIELD_NAMES), z.array(DomAlternative).min(1).max(8)),
 });
 
+/**
+ * List pages also take optional badge anchors: a selector matched *inside each tile*, and
+ * where the tile badge goes relative to it (same shape as panelAnchor). Tried in order; if
+ * none matches (or the key is absent), the badge sits at the tile's top-right corner.
+ */
+const ListPageRules = ItemPageRules.extend({
+  badgeAnchor: z.array(PanelAnchor).min(1).max(8).optional(),
+});
+
 const RetailerRules = z.strictObject({
   product: ProductPageRules.optional(),
-  list: ItemPageRules.optional(),
+  list: ListPageRules.optional(),
   cart: ItemPageRules.optional(),
 });
 
