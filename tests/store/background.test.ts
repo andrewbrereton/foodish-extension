@@ -240,4 +240,23 @@ describe('setupSnapshotSync', () => {
     await new Promise((r) => setTimeout(r, 10));
     expect(create).not.toHaveBeenCalled();
   });
+
+  it('accepts "Sync now" only from extension pages, not content scripts', async () => {
+    const listen = vi.spyOn(fakeBrowser.runtime.onMessage, 'addListener');
+    setupSnapshotSync();
+    const listener = listen.mock.calls.at(-1)?.[0] as unknown as (
+      message: unknown,
+      sender: { id?: string; url?: string },
+      sendResponse: (reply: unknown) => void,
+    ) => unknown;
+    const id = fakeBrowser.runtime.id;
+    const fromPage = { id, url: 'https://www.coles.com.au/product/x-1' };
+    const fromPopup = { id, url: fakeBrowser.runtime.getURL('/popup.html') };
+    expect(listener({ type: SYNC_NOW_MESSAGE }, fromPage, () => {})).toBeUndefined();
+    expect(listener({ type: SYNC_STATUS_MESSAGE }, fromPage, () => {})).toBe(true);
+    const reply = new Promise((resolve) => {
+      expect(listener({ type: SYNC_NOW_MESSAGE }, fromPopup, resolve)).toBe(true);
+    });
+    await expect(reply).resolves.toMatchObject({ ok: true });
+  });
 });
