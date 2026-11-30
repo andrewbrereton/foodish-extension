@@ -1,0 +1,356 @@
+/**
+ * Extract-rules loader and evaluator. See docs/extract-rules.md.
+ *
+ * Rules come from the bundled data/extract-rules.json, optionally replaced by the R2 copy
+ * named in the manifest. The sync layer fetches that copy and verifies its checksum; this
+ * module only validates it and falls back to the bundled rules if anything is wrong.
+ */
+import bundledJson from '@/data/extract-rules.json';
+import {
+  isValidGtin,
+  type Nutrition,
+  Nutrition as NutritionSchema,
+  type Quantity,
+  Quantity as QuantitySchema,
+  type Retailer,
+} from '@/src/contract';
+import { POST } from './post';
+import {
+  type Alternative,
+  type DomAlternative,
+  ExtractRules,
+  type FieldName,
+  type PageType,
+  type PathSegment,
+  parsePath,
+} from './rules-schema';
+
+// ── Loading ──────────────────────────────────────────────────────────────────
+
+export interface LoadedRules {
+  rules: ExtractRules;
+  source: 'bundled' | 'remote' | 'none';
+  /** rulesVersion of the rules in use ('none' if even the bundled rules are invalid). */
+  version: string;
+  /** Why the remote rules were not used, if they were offered and rejected. */
+  rejected?: string;
+}
+
+/** The R2 copy as handed over by the sync layer: parsed JSON, checksum already verified. */
+export interface RemoteRules {
+  data: unknown;
+  /** manifest.rules.version; must equal the file's rulesVersion. */
+  version: string;
+}
+
+const EMPTY: ExtractRules = { formatVersion: 1, rulesVersion: 'none', retailers: {} };
+
+function loadBundled(): LoadedRules {
+  const parsed = ExtractRules.safeParse(bundledJson);
+  // CI validates the bundled file, so this only fails on a broken build. Extract nothing
+  // (every field shows as unknown) rather than throw in a content script.
+  if (!parsed.success) return { rules: EMPTY, source: 'none', version: 'none' };
+  return { rules: parsed.data, source: 'bundled', version: parsed.data.rulesVersion };
+}
+
+const bundled = loadBundled();
+let active: LoadedRules = bundled;
+
+/**
+ * Choose the rules to use: the remote copy if it is valid, otherwise the bundled default.
+ * Pass null (or nothing) to go back to the bundled rules. Never throws.
+ */
+export function loadRules(remote?: RemoteRules | null): LoadedRules {
+  active = bundled;
+  if (!remote) return active;
+  const parsed = ExtractRules.safeParse(remote.data);
+  if (!parsed.success) {
+    const first = parsed.error.issues[0];
+    active = {
+      ...bundled,
+      rejected: `invalid: ${first ? `${first.path.join('.')}: ${first.message}` : 'unknown'}`,
+    };
+  } else if (parsed.data.rulesVersion !== remote.version) {
+    active = {
+      ...bundled,
+      rejected: `version mismatch: manifest ${remote.version}, file ${parsed.data.rulesVersion}`,
+    };
+  } else {
+    active = { rules: parsed.data, source: 'remote', version: parsed.data.rulesVersion };
+  }
+  return active;
+}
+
+export function activeRules(): LoadedRules {
+  return active;
+}
+
+// ── Paths ────────────────────────────────────────────────────────────────────
+
+const MISSING = Symbol('missing');
+
+function step(node: unknown, seg: string | number): unknown {
+  if (typeof seg === 'number')
+    return Array.isArray(node) && seg < node.length ? node[seg] : MISSING;
+  if (node && typeof node === 'object' && !Array.isArray(node) && Object.hasOwn(node, seg)) {
+    return (node as Record<string, unknown>)[seg];
+  }
+  return MISSING;
+}
+
+function walk(node: unknown, segments: PathSegment[]): unknown {
+  let cur = node;
+  for (const seg of segments) {
+    cur = step(cur, seg);
+    if (cur === MISSING) return MISSING;
+  }
+  return cur;
+}
+
+/** Resolve a data path. With `[*]`, returns the array of values that resolved. */
+export function resolvePath(root: unknown, path: string): unknown {
+  const segments = parsePath(path);
+  if (!segments) return undefined;
+  const star = segments.indexOf('*');
+  if (star < 0) {
+    const v = walk(root, segments);
+    return v === MISSING ? undefined : v;
+  }
+  const list = walk(root, segments.slice(0, star));
+  if (!Array.isArray(list)) return undefined;
+  const rest = segments.slice(star + 1);
+  return list.map((item) => walk(item, rest)).filter((v) => v !== MISSING);
+}
+
+// ── Sources ──────────────────────────────────────────────────────────────────
+
+function parseJson(text: string | null): unknown {
+  if (!text) return undefined;
+  try {
+    return JSON.parse(text);
+  } catch {
+    return undefined;
+  }
+}
+
+function isProduct(node: unknown): boolean {
+  if (!node || typeof node !== 'object') return false;
+  const type = (node as Record<string, unknown>)['@type'];
+  return type === 'Product' || (Array.isArray(type) && type.includes('Product'));
+}
+
+/** The first schema.org Product in the page's ld+json blocks (top level, arrays or @graph). */
+export function findJsonLdProduct(root: ParentNode): Record<string, unknown> | undefined {
+  for (const script of root.querySelectorAll('script[type="application/ld+json"]')) {
+    const data = parseJson(script.textContent);
+    const candidates: unknown[] = Array.isArray(data) ? data : [data];
+    for (const c of [...candidates]) {
+      const graph = c && typeof c === 'object' ? (c as Record<string, unknown>)['@graph'] : null;
+      if (Array.isArray(graph)) candidates.push(...graph);
+    }
+    const product = candidates.find(isProduct);
+    if (product) return product as Record<string, unknown>;
+  }
+  return undefined;
+}
+
+/** Per-call cache so each script blob is parsed once per applyRules(). */
+type Cache = { jsonld?: Record<string, unknown> | null; scripts: Map<Element, unknown> };
+
+function readDom(root: ParentNode, alt: DomAlternative): unknown {
+  let elements: Element[];
+  try {
+    elements = alt.all
+      ? [...root.querySelectorAll(alt.selector)]
+      : [root.querySelector(alt.selector)].filter((e): e is Element => e !== null);
+  } catch {
+    return undefined; // invalid selector
+  }
+  const values = elements.map((el) => {
+    if (alt.read === 'text') return el.textContent ?? '';
+    if (alt.read === 'html') return el.innerHTML;
+    return el.getAttribute(alt.read.attr) ?? undefined;
+  });
+  const present = values.filter((v) => v !== undefined);
+  return alt.all ? present : present[0];
+}
+
+function readAlternative(root: ParentNode, alt: Alternative, cache: Cache): unknown {
+  switch (alt.source) {
+    case 'jsonld': {
+      if (cache.jsonld === undefined) cache.jsonld = findJsonLdProduct(root) ?? null;
+      return cache.jsonld ? resolvePath(cache.jsonld, alt.path) : undefined;
+    }
+    case 'script': {
+      const selector =
+        alt.scriptId !== undefined
+          ? `script[id="${alt.scriptId}"]`
+          : `script[type="${alt.scriptType}"]`;
+      for (const el of root.querySelectorAll(selector)) {
+        if (!cache.scripts.has(el)) cache.scripts.set(el, parseJson(el.textContent));
+        const v = resolvePath(cache.scripts.get(el), alt.path);
+        if (!isEmpty(v)) return v;
+      }
+      return undefined;
+    }
+    case 'dom':
+      return readDom(root, alt);
+  }
+}
+
+// ── Field kinds ──────────────────────────────────────────────────────────────
+
+export interface FieldValues {
+  sku?: string;
+  gtin?: string;
+  name?: string;
+  brand?: string;
+  price?: number;
+  quantity?: number;
+  packSize?: Quantity;
+  servingSize?: Quantity;
+  ingredients?: string;
+  allergensContains?: string[];
+  allergensMayContain?: string[];
+  nutrition?: Nutrition;
+  hsr?: number;
+  categoryPath?: string[];
+}
+
+const isString = (v: unknown): v is string => typeof v === 'string' && v.trim().length > 0;
+const isNumber = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+const isStringList = (v: unknown): v is string[] =>
+  Array.isArray(v) && v.length > 0 && v.every(isString);
+
+/** Shape check per field, so a rule that resolves to the wrong kind of value fails. */
+const CHECK: Record<FieldName, (v: unknown) => unknown> = {
+  sku: (v) => (isNumber(v) ? String(v) : isString(v) ? v : undefined),
+  // A GTIN with a bad check digit is dropped, so the next alternative gets a chance.
+  gtin: (v) => {
+    const s = isNumber(v) && Number.isInteger(v) ? String(v) : isString(v) ? v : undefined;
+    return s !== undefined && isValidGtin(s) ? s : undefined;
+  },
+  name: (v) => (isString(v) ? v : undefined),
+  brand: (v) => (isString(v) ? v : undefined),
+  price: (v) => (isNumber(v) && v >= 0 ? v : undefined),
+  quantity: (v) => (isNumber(v) && v >= 0 ? v : undefined),
+  packSize: (v) => (QuantitySchema.safeParse(v).success ? v : undefined),
+  servingSize: (v) => (QuantitySchema.safeParse(v).success ? v : undefined),
+  ingredients: (v) => (isString(v) ? v : undefined),
+  allergensContains: (v) => (isStringList(v) ? v : isString(v) ? [v] : undefined),
+  allergensMayContain: (v) => (isStringList(v) ? v : isString(v) ? [v] : undefined),
+  nutrition: (v) => (NutritionSchema.safeParse(v).success ? v : undefined),
+  hsr: (v) => (isNumber(v) && v >= 0.5 && v <= 5 && Number.isInteger(v * 2) ? v : undefined),
+  categoryPath: (v) => (isStringList(v) ? v : undefined),
+};
+
+function isEmpty(v: unknown): boolean {
+  return (
+    v === undefined ||
+    v === null ||
+    (typeof v === 'string' && v.trim() === '') ||
+    (Array.isArray(v) && v.length === 0)
+  );
+}
+
+// ── Applying ─────────────────────────────────────────────────────────────────
+
+export type FailureReason =
+  /** No rules for this retailer, page type or field. */
+  | 'no-rules'
+  /** No alternative found anything on the page. */
+  | 'not-found'
+  /** Something was found, but post-processing or the shape check rejected it. */
+  | 'invalid';
+
+export interface FieldFailure {
+  /** 'page': no rules for this retailer and page type. 'items': no tile or cart line found. */
+  field: FieldName | 'items' | 'page';
+  reason: FailureReason;
+}
+
+export interface ApplyResult {
+  fields: FieldValues;
+  failures: FieldFailure[];
+}
+
+function applyField(root: ParentNode, field: FieldName, alts: Alternative[], cache: Cache) {
+  let reason: FailureReason = 'not-found';
+  for (const alt of alts) {
+    let v = readAlternative(root, alt, cache);
+    if (isEmpty(v)) continue;
+    for (const name of alt.post) {
+      v = POST[name](v);
+      if (isEmpty(v)) break;
+    }
+    const checked = isEmpty(v) ? undefined : CHECK[field](v);
+    if (checked !== undefined) return { value: checked };
+    reason = 'invalid';
+  }
+  return { reason };
+}
+
+function applyFields(
+  root: ParentNode,
+  fieldRules: Partial<Record<FieldName, Alternative[]>>,
+): ApplyResult {
+  const cache: Cache = { scripts: new Map() };
+  const fields: Record<string, unknown> = {};
+  const failures: FieldFailure[] = [];
+  for (const [field, alts] of Object.entries(fieldRules) as [FieldName, Alternative[]][]) {
+    const r = applyField(root, field, alts, cache);
+    if ('value' in r) fields[field] = r.value;
+    else failures.push({ field, reason: r.reason });
+  }
+  return { fields: fields as FieldValues, failures };
+}
+
+/**
+ * Extract the page-level fields for a retailer and page type. On a product page that is
+ * every field; on list and cart pages there are none (use applyItemRules). Fields with no
+ * value are reported in `failures`; whether a missing field matters is up to the caller
+ * (a product may truly have no HSR or brand).
+ */
+export function applyRules(
+  doc: ParentNode,
+  retailer: Retailer,
+  pageType: PageType,
+  rules: ExtractRules = active.rules,
+): ApplyResult {
+  const page = rules.retailers[retailer]?.[pageType];
+  if (!page) return { fields: {}, failures: [{ field: 'page', reason: 'no-rules' }] };
+  if (pageType !== 'product') return { fields: {}, failures: [] };
+  return applyFields(doc, page.fields);
+}
+
+export interface ItemResult extends ApplyResult {
+  element: Element;
+}
+
+/**
+ * List and cart pages: find each product tile or cart line with the `items` selectors (the
+ * first alternative that matches anything wins) and extract the item fields inside it.
+ */
+export function applyItemRules(
+  doc: ParentNode,
+  retailer: Retailer,
+  pageType: Exclude<PageType, 'product'>,
+  rules: ExtractRules = active.rules,
+): { items: ItemResult[]; failures: FieldFailure[] } {
+  const page = rules.retailers[retailer]?.[pageType];
+  if (!page) return { items: [], failures: [{ field: 'page', reason: 'no-rules' }] };
+  for (const alt of page.items) {
+    let elements: Element[];
+    try {
+      elements = [...doc.querySelectorAll(alt.selector)];
+    } catch {
+      continue;
+    }
+    if (elements.length === 0) continue;
+    return {
+      items: elements.map((element) => ({ element, ...applyFields(element, page.fields) })),
+      failures: [],
+    };
+  }
+  return { items: [], failures: [{ field: 'items', reason: 'not-found' }] };
+}

@@ -1,12 +1,11 @@
-import { retailerFromHost } from '@/src/retailer';
+import { startPageWatcher } from '@/src/extract/content';
 
 export default defineContentScript({
   matches: ['*://*.coles.com.au/*'],
   runAt: 'document_idle',
-  main() {
-    console.info('[foodish] content script loaded', {
-      retailer: retailerFromHost(location.hostname),
-      path: location.pathname,
-    });
+  main(ctx) {
+    // Marker for the end-to-end tests (tests/e2e): the content script injected and ran.
+    document.documentElement.dataset.foodish = 'ready';
+    ctx.onInvalidated(startPageWatcher('coles'));
   },
 });

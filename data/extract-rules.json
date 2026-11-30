@@ -1,0 +1,487 @@
+{
+  "formatVersion": 1,
+  "rulesVersion": "0.1.0-placeholder",
+  "retailers": {
+    "coles": {
+      "product": {
+        "fields": {
+          "sku": [
+            {
+              "source": "jsonld",
+              "path": "sku",
+              "post": ["trim"],
+              "verified": false
+            },
+            {
+              "source": "script",
+              "scriptId": "__NEXT_DATA__",
+              "path": "props.pageProps.product.id",
+              "note": "Placeholder: Coles is assumed to be a Next.js site.",
+              "verified": false
+            }
+          ],
+          "gtin": [
+            {
+              "source": "jsonld",
+              "path": "gtin13",
+              "post": ["trim"],
+              "verified": false
+            },
+            {
+              "source": "jsonld",
+              "path": "gtin",
+              "post": ["trim"],
+              "verified": false
+            },
+            {
+              "source": "jsonld",
+              "path": "gtin14",
+              "post": ["trim"],
+              "verified": false
+            }
+          ],
+          "name": [
+            {
+              "source": "jsonld",
+              "path": "name",
+              "post": ["trim"],
+              "verified": false
+            },
+            {
+              "source": "dom",
+              "selector": "h1",
+              "post": ["trim"],
+              "verified": false
+            }
+          ],
+          "brand": [
+            {
+              "source": "jsonld",
+              "path": "brand.name",
+              "post": ["trim"],
+              "verified": false
+            },
+            {
+              "source": "jsonld",
+              "path": "brand",
+              "post": ["trim"],
+              "verified": false
+            }
+          ],
+          "price": [
+            {
+              "source": "jsonld",
+              "path": "offers.price",
+              "post": ["number"],
+              "verified": false
+            },
+            {
+              "source": "jsonld",
+              "path": "offers[0].price",
+              "post": ["number"],
+              "verified": false
+            }
+          ],
+          "packSize": [
+            {
+              "source": "script",
+              "scriptId": "__NEXT_DATA__",
+              "path": "props.pageProps.product.size",
+              "post": ["parsePackSize"],
+              "verified": false
+            }
+          ],
+          "servingSize": [
+            {
+              "source": "script",
+              "scriptId": "__NEXT_DATA__",
+              "path": "props.pageProps.product.nutrition.servingSize",
+              "post": ["parsePackSize"],
+              "verified": false
+            }
+          ],
+          "ingredients": [
+            {
+              "source": "script",
+              "scriptId": "__NEXT_DATA__",
+              "path": "props.pageProps.product.ingredients",
+              "post": ["stripHtml", "trim"],
+              "verified": false
+            },
+            {
+              "source": "dom",
+              "selector": "[data-testid=\"product-ingredients\"]",
+              "post": ["trim"],
+              "verified": false
+            }
+          ],
+          "allergensContains": [
+            {
+              "source": "script",
+              "scriptId": "__NEXT_DATA__",
+              "path": "props.pageProps.product.allergens",
+              "post": ["stripHtml", "splitComma"],
+              "verified": false
+            }
+          ],
+          "allergensMayContain": [
+            {
+              "source": "script",
+              "scriptId": "__NEXT_DATA__",
+              "path": "props.pageProps.product.mayContain",
+              "post": ["stripHtml", "splitComma"],
+              "verified": false
+            }
+          ],
+          "nutrition": [
+            {
+              "source": "script",
+              "scriptId": "__NEXT_DATA__",
+              "path": "props.pageProps.product.nutrition.rows",
+              "post": ["parseNutritionTable"],
+              "verified": false
+            },
+            {
+              "source": "dom",
+              "selector": "[data-testid=\"nutrition-table\"] table",
+              "read": "html",
+              "post": ["stripHtml", "parseNutritionTable"],
+              "verified": false
+            }
+          ],
+          "hsr": [
+            {
+              "source": "script",
+              "scriptId": "__NEXT_DATA__",
+              "path": "props.pageProps.product.healthStarRating",
+              "post": ["number"],
+              "verified": false
+            }
+          ],
+          "categoryPath": [
+            {
+              "source": "dom",
+              "selector": "nav[aria-label=\"breadcrumb\"] li",
+              "all": true,
+              "post": ["trim"],
+              "verified": false
+            }
+          ]
+        }
+      },
+      "list": {
+        "items": [
+          {
+            "source": "dom",
+            "selector": "[data-testid=\"product-tile\"]",
+            "verified": false
+          }
+        ],
+        "fields": {
+          "sku": [
+            {
+              "source": "dom",
+              "selector": "[data-product-id]",
+              "read": {
+                "attr": "data-product-id"
+              },
+              "verified": false
+            }
+          ],
+          "name": [
+            {
+              "source": "dom",
+              "selector": "h2",
+              "post": ["trim"],
+              "verified": false
+            }
+          ],
+          "price": [
+            {
+              "source": "dom",
+              "selector": "[data-testid=\"product-pricing\"]",
+              "post": ["number"],
+              "verified": false
+            }
+          ]
+        }
+      },
+      "cart": {
+        "items": [
+          {
+            "source": "dom",
+            "selector": "[data-testid=\"trolley-item\"]",
+            "verified": false
+          }
+        ],
+        "fields": {
+          "name": [
+            {
+              "source": "dom",
+              "selector": "h3",
+              "post": ["trim"],
+              "verified": false
+            }
+          ],
+          "quantity": [
+            {
+              "source": "dom",
+              "selector": "input[type=\"number\"]",
+              "read": {
+                "attr": "value"
+              },
+              "post": ["number"],
+              "verified": false
+            }
+          ],
+          "price": [
+            {
+              "source": "dom",
+              "selector": "[data-testid=\"price\"]",
+              "post": ["number"],
+              "verified": false
+            }
+          ]
+        }
+      }
+    },
+    "woolworths": {
+      "product": {
+        "fields": {
+          "sku": [
+            {
+              "source": "jsonld",
+              "path": "sku",
+              "post": ["trim"],
+              "verified": false
+            }
+          ],
+          "gtin": [
+            {
+              "source": "jsonld",
+              "path": "gtin13",
+              "post": ["trim"],
+              "verified": false
+            },
+            {
+              "source": "jsonld",
+              "path": "gtin",
+              "post": ["trim"],
+              "verified": false
+            },
+            {
+              "source": "jsonld",
+              "path": "gtin14",
+              "post": ["trim"],
+              "verified": false
+            }
+          ],
+          "name": [
+            {
+              "source": "jsonld",
+              "path": "name",
+              "post": ["trim"],
+              "verified": false
+            },
+            {
+              "source": "dom",
+              "selector": "h1",
+              "post": ["trim"],
+              "verified": false
+            }
+          ],
+          "brand": [
+            {
+              "source": "jsonld",
+              "path": "brand.name",
+              "post": ["trim"],
+              "verified": false
+            },
+            {
+              "source": "jsonld",
+              "path": "brand",
+              "post": ["trim"],
+              "verified": false
+            }
+          ],
+          "price": [
+            {
+              "source": "jsonld",
+              "path": "offers.price",
+              "post": ["number"],
+              "verified": false
+            },
+            {
+              "source": "jsonld",
+              "path": "offers[0].price",
+              "post": ["number"],
+              "verified": false
+            }
+          ],
+          "packSize": [
+            {
+              "source": "script",
+              "scriptType": "application/json",
+              "path": "product.PackageSize",
+              "post": ["parsePackSize"],
+              "note": "Placeholder: embedded product JSON is assumed, not yet observed.",
+              "verified": false
+            }
+          ],
+          "servingSize": [
+            {
+              "source": "script",
+              "scriptType": "application/json",
+              "path": "product.ServingSize",
+              "post": ["parsePackSize"],
+              "verified": false
+            }
+          ],
+          "ingredients": [
+            {
+              "source": "script",
+              "scriptType": "application/json",
+              "path": "product.Ingredients",
+              "post": ["stripHtml", "trim"],
+              "verified": false
+            },
+            {
+              "source": "dom",
+              "selector": ".ingredients .view-more-content",
+              "post": ["trim"],
+              "verified": false
+            }
+          ],
+          "allergensContains": [
+            {
+              "source": "script",
+              "scriptType": "application/json",
+              "path": "product.AllergenStatement",
+              "post": ["stripHtml", "splitComma"],
+              "verified": false
+            }
+          ],
+          "allergensMayContain": [
+            {
+              "source": "script",
+              "scriptType": "application/json",
+              "path": "product.AllergyStatementMayContain",
+              "post": ["stripHtml", "splitComma"],
+              "verified": false
+            }
+          ],
+          "nutrition": [
+            {
+              "source": "script",
+              "scriptType": "application/json",
+              "path": "product.NutritionalInformation[*]",
+              "post": ["parseNutritionTable"],
+              "verified": false
+            },
+            {
+              "source": "dom",
+              "selector": ".nutrition-table",
+              "read": "html",
+              "post": ["stripHtml", "parseNutritionTable"],
+              "verified": false
+            }
+          ],
+          "hsr": [
+            {
+              "source": "script",
+              "scriptType": "application/json",
+              "path": "product.HealthStarRating",
+              "post": ["number"],
+              "verified": false
+            }
+          ],
+          "categoryPath": [
+            {
+              "source": "dom",
+              "selector": ".breadcrumbs-link",
+              "all": true,
+              "post": ["trim"],
+              "verified": false
+            }
+          ]
+        }
+      },
+      "list": {
+        "items": [
+          {
+            "source": "dom",
+            "selector": "wc-product-tile",
+            "verified": false
+          }
+        ],
+        "fields": {
+          "sku": [
+            {
+              "source": "dom",
+              "selector": "a[href*=\"/productdetails/\"]",
+              "read": {
+                "attr": "href"
+              },
+              "post": ["number"],
+              "verified": false
+            }
+          ],
+          "name": [
+            {
+              "source": "dom",
+              "selector": ".product-title-link",
+              "post": ["trim"],
+              "verified": false
+            }
+          ],
+          "price": [
+            {
+              "source": "dom",
+              "selector": ".primary",
+              "post": ["number"],
+              "verified": false
+            }
+          ]
+        }
+      },
+      "cart": {
+        "items": [
+          {
+            "source": "dom",
+            "selector": "wow-cart-item",
+            "verified": false
+          }
+        ],
+        "fields": {
+          "name": [
+            {
+              "source": "dom",
+              "selector": ".cart-item-name",
+              "post": ["trim"],
+              "verified": false
+            }
+          ],
+          "quantity": [
+            {
+              "source": "dom",
+              "selector": "input.cartControls-quantityInput",
+              "read": {
+                "attr": "value"
+              },
+              "post": ["number"],
+              "verified": false
+            }
+          ],
+          "price": [
+            {
+              "source": "dom",
+              "selector": ".cart-item-price",
+              "post": ["number"],
+              "verified": false
+            }
+          ]
+        }
+      }
+    }
+  }
+}

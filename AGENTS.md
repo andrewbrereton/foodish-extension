@@ -19,8 +19,9 @@ Breaking any of these is a bug, whatever the issue asks for.
 3. **No remote code (Chrome MV3 policy).** All logic ships in the package. Remote files (`extract-rules.json`, snapshot, deltas) are *data only*: selectors and data paths. Never add `eval`, `new Function`, remote scripts, or a rules format that amounts to an interpreter (conditionals, loops, expressions, transforms chained as a language).
 4. **Read what the user sees.** Content scripts read only the page the user has open. No background fetching of retailer pages, except the future opt-in active-verification feature.
 5. **Facts, not verdicts.** UI copy is neutral and factual, like a reference book. No "bad", "toxic", "avoid", "junk", "chemicals". State what was found and the evidence level, with a link.
-6. **Colour never carries meaning alone.** Every badge has a text label or a distinct shape too.
-7. **Host permissions stay minimal:** `*.coles.com.au`, `*.woolworths.com.au`, and Foodish's own API and R2 domains. Nothing else.
+6. **Never put extracted or remote strings into `innerHTML`** (or `dangerouslySetInnerHTML`). Render text nodes only.
+7. **Colour never carries meaning alone.** Every badge has a text label or a distinct shape too.
+8. **Host permissions stay minimal:** `*.coles.com.au`, `*.woolworths.com.au`, and Foodish's own API and R2 domains. Nothing else.
 
 ## Stack
 
@@ -68,7 +69,7 @@ tests/
 - **Identity** comes from the page's `<script type="application/ld+json">` schema.org Product: GTIN, SKU, name, brand, offers/price. **Ingredients, allergens, nutrition, pack and serving size, HSR** come from the site's embedded page data or the rendered panel, via `extract-rules.json`.
 - **content_hash** = SHA-256 of the normalised ingredients, allergens, nutrition and pack size. Normalisation trims whitespace and unifies case and punctuation. It **never reorders** anything, because ingredient order matters. The backend computes the same hash, so changes need golden-test updates in both repos. It lives in `src/contract/`; the exact algorithm is in `src/contract/README.md`.
 - **Compare flow** on a product page: same hash and confirmed → send nothing; same hash and pending → send a `match` confirmation; different hash → send a contribution (which also counts as `differ` against the pending version); not in the snapshot → send a contribution. Only when the user has opted in.
-- **Contributor token** = HMAC(install_id, daily_salt), with the salt taken from `manifest.json`. The install ID itself is never sent.
+- **Contributor token** = HMAC-SHA256(key = daily_salt from `manifest.json`, message = install_id). The install ID itself is never sent.
 - **Additives** may be declared by name, number or both ("Emulsifiers (Soy Lecithin)", "colour (102)", "Acidity Regulator (Malic Acid)"). The parser must resolve names, aliases and numbers to one INS entry.
 - **NOVA 4** if any UPF marker is present. A single-ingredient fresh product is NOVA 1 by category.
 - **Colours (defaults, user-adjustable):** green = NOVA 1–3 and no additive at level ≥2; amber = NOVA 4 or any level-2 additive; red = any level-3 additive or watch-list hit; grey = unknown.
@@ -82,7 +83,7 @@ tests/
 - **Schema:** `src/evidence/schema.ts` (zod) defines an entry; the header of `data/additives.yaml` restates the rules. `src/evidence/index.ts` exposes `lookup()` over a build-time index (number, E-number, name and alias, normalised for case, spaces, brackets and class prefixes like "colour (102)"). YAML is parsed at build time by `scripts/yaml-plugin.ts`, so no YAML parser ships in the extension.
 - **Citation strength:** every entry needs at least one citation. Level N ≥ 1 needs at least one citation of matching or stronger type: 3 → `trial`; 2 → `cohort`, `review` or `meta-analysis` (or a trial); 1 → `animal` or `in-vitro` (or anything stronger). Level 0 may rest on `regulatory` citations alone. Citations need a DOI (bare, `10.x/...`) or an https URL; never invent a DOI.
 - INS numbers, names and aliases must be unique after normalisation, so each label spelling resolves to exactly one entry. Summaries are 80 words or fewer.
-- Validate with `pnpm validate:data` (`scripts/validate-data.ts`, run by Node's built-in type stripping), which runs in CI. `nova-markers.yaml` is checked by `src/score/nova-markers-schema.ts`. Other files in `data/` without a registered schema get generic checks: valid YAML, any `citations` match the citation schema, any `url` is https. Register a schema in the `SCHEMAS` map in that script when one exists.
+- Validate with `pnpm validate:data` (`scripts/validate-data.ts`, run by Node's built-in type stripping), which runs in CI. `nova-markers.yaml` is checked by `src/score/nova-markers-schema.ts`. `fresh-categories.yaml` is checked by `src/score/fresh-categories-schema.ts`. Other files in `data/` without a registered schema get generic checks: valid YAML, any `citations` match the citation schema, any `url` is https. Register a schema in the `SCHEMAS` map in that script when one exists.
 
 ## Fixtures and retailer content
 
@@ -101,9 +102,12 @@ pnpm typecheck                  # wxt prepare && tsc --noEmit
 pnpm lint                       # Biome check (lint + format + import order)
 pnpm format                     # Biome check --write
 pnpm validate:data              # schema-check data/*.yaml and extract-rules.json
+pnpm e2e                        # build Chrome, then Playwright end-to-end tests (tests/e2e)
 ```
 
-`pnpm typecheck && pnpm lint && pnpm test` must pass before a PR. CI (`.github/workflows/ci.yml`) runs typecheck, lint, test, validate:data and build for both browsers on every PR and push to `main`. Update this section and README.md if the scripts change.
+`pnpm typecheck && pnpm lint && pnpm test` must pass before a PR. CI (`.github/workflows/ci.yml`) runs typecheck, lint, test, validate:data and build for both browsers on every PR and push to `main`, plus a separate `e2e` job.
+
+**End-to-end tests** (`pnpm e2e`, `tests/e2e/`): Playwright launches Chromium (new headless mode, `channel: 'chromium'`) with a fresh profile and the unpacked `.output/chrome-mv3`. Route handlers in `tests/e2e/fixtures.ts` serve synthetic pages from `tests/e2e/pages/` on the real retailer hostnames (so content scripts inject as on the live site), a synthetic manifest and snapshot for `data.foodish.fyi`, and 204s for `api.foodish.fyi`. Everything else is aborted, and `--host-resolver-rules` makes every hostname unresolvable, so the tests never reach the network. Content scripts set `data-foodish="ready"` on `<html>` when they run. First run locally: `pnpm exec playwright install chromium`. Reports land in `playwright-report/` (uploaded as a CI artifact on failure). The live-site canary is separate and runs on a private runner. Update this section and README.md if the scripts change.
 
 ## Working agreements
 
