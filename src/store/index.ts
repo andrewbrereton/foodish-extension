@@ -11,5 +11,7 @@ export {
   getSyncStatus,
   lookupByGtin,
   lookupBySku,
+  lookupBySkus,
+  MAX_BATCH_SKUS,
   StoreUnavailableError,
 } from './messages';

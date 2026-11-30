@@ -1,0 +1,122 @@
+/**
+ * Tile badge DOM. Built with createElement and textContent only (non-negotiable 6: no
+ * innerHTML), no Preact: a page can hold a hundred badges, and each is a few static nodes.
+ *
+ * One small shadow root per badge, rather than one shared overlay positioned over the tiles:
+ * a badge inside its tile moves with the tile through layout, scrolling, virtualised lists and
+ * re-flows for free, so there is no scroll or resize listener and no getBoundingClientRect
+ * read per tile (an overlay would have to re-measure every tile on every scroll frame, forcing
+ * layout). Retailer CSS still can't reach it. The cost per badge is one host element and a
+ * <style> whose identical text browsers parse once and share.
+ */
+import type { PanelPlacement } from '@/src/extract';
+import type { BadgeModel, BadgeState } from './model';
+import { BADGE_CSS } from './styles';
+
+export const BADGE_TAG = 'foodish-badge';
+const SVG = 'http://www.w3.org/2000/svg';
+
+export type BadgePosition = PanelPlacement['position'] | 'corner';
+
+/** A distinct shape per state, so a badge reads without colour vision (non-negotiable 7). */
+function shapeFor(doc: Document, state: BadgeState): SVGElement {
+  const el = (name: string, attrs: Record<string, string>) => {
+    const node = doc.createElementNS(SVG, name);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    return node;
+  };
+  switch (state) {
+    case 'green':
+      return el('circle', { cx: '6', cy: '6', r: '5' });
+    case 'amber':
+      return el('polygon', { points: '6,0.5 11.5,11 0.5,11' });
+    case 'red':
+      return el('polygon', { points: '6,0.5 11.5,6 6,11.5 0.5,6' });
+    case 'grey':
+      return el('rect', { x: '1.5', y: '1.5', width: '9', height: '9', rx: '1' });
+    case 'missing':
+      return el('circle', { cx: '6', cy: '6', r: '4.5', 'stroke-width': '2' });
+  }
+}
+
+function parts(host: HTMLElement) {
+  const root = host.shadowRoot;
+  const badge = root?.querySelector<HTMLElement>('.badge');
+  const svg = root?.querySelector('svg');
+  const tip = root?.querySelector<HTMLElement>('.tip');
+  if (!badge || !svg || !tip) throw new Error('not a Foodish badge');
+  return { badge, svg, tip };
+}
+
+/** Show a model in an existing badge. */
+export function updateBadge(host: HTMLElement, model: BadgeModel): void {
+  const { badge, svg, tip } = parts(host);
+  badge.dataset.state = model.state;
+  badge.setAttribute('aria-label', model.ariaLabel);
+  svg.replaceChildren(shapeFor(host.ownerDocument, model.state));
+  tip.textContent = model.line;
+  host.dataset.state = model.state;
+}
+
+/** A detached badge host (with its shadow root) showing `model`. */
+export function createBadge(
+  doc: Document,
+  model: BadgeModel,
+  position: BadgePosition,
+): HTMLElement {
+  const host = doc.createElement(BADGE_TAG);
+  host.dataset.placement = position === 'corner' ? 'corner' : 'inline';
+  const root = host.attachShadow({ mode: 'open' });
+
+  const style = doc.createElement('style');
+  style.textContent = BADGE_CSS;
+
+  const badge = doc.createElement('span');
+  badge.className = 'badge';
+  badge.tabIndex = 0;
+  badge.setAttribute('role', 'img');
+
+  const svg = doc.createElementNS(SVG, 'svg');
+  svg.setAttribute('class', 'shape');
+  svg.setAttribute('viewBox', '0 0 12 12');
+  svg.setAttribute('width', '12');
+  svg.setAttribute('height', '12');
+  svg.setAttribute('aria-hidden', 'true');
+
+  // The tooltip repeats the accessible name, so screen readers skip it.
+  const tip = doc.createElement('span');
+  tip.className = 'tip';
+  tip.setAttribute('aria-hidden', 'true');
+
+  badge.append(svg, tip);
+  root.append(style, badge);
+
+  // The badge often sits inside the tile's product link: a click on it shouldn't navigate.
+  badge.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+  });
+  // WCAG 1.4.13: hover/focus content can be dismissed without moving focus.
+  badge.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') badge.classList.add('dismissed');
+  });
+  const reset = () => badge.classList.remove('dismissed');
+  badge.addEventListener('blur', reset);
+  badge.addEventListener('mouseleave', reset);
+
+  updateBadge(host, model);
+  return host;
+}
+
+/** Insert a badge host for `tile`: at the anchor if one matched, else the tile's top-right. */
+export function placeBadge(host: HTMLElement, tile: Element, anchor: PanelPlacement | null): void {
+  if (!anchor) {
+    tile.prepend(host);
+    return;
+  }
+  const { element, position } = anchor;
+  if (position === 'after') element.after(host);
+  else if (position === 'before') element.before(host);
+  else if (position === 'first') element.prepend(host);
+  else element.append(host);
+}

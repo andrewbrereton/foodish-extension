@@ -15,6 +15,7 @@ import {
   getSyncStatus,
   LOOKUP_GTIN_MESSAGE,
   LOOKUP_SKU_MESSAGE,
+  LOOKUP_SKUS_MESSAGE,
   lookupByGtin,
   lookupBySku,
   StoreRequest,
@@ -128,6 +129,12 @@ describe('store requests', () => {
       StoreRequest.safeParse({ type: LOOKUP_SKU_MESSAGE, retailer: 'coles', sku: 'a:b' }).success,
     ).toBe(false);
     expect(StoreRequest.safeParse({ type: LOOKUP_GTIN_MESSAGE, gtin: 'abc' }).success).toBe(false);
+    const batch = (skus: string[]) =>
+      StoreRequest.safeParse({ type: LOOKUP_SKUS_MESSAGE, retailer: 'coles', skus }).success;
+    expect(batch(['1', '2'])).toBe(true);
+    expect(batch([])).toBe(false);
+    expect(batch(['1', 'a b'])).toBe(false);
+    expect(batch(Array.from({ length: 201 }, (_, i) => String(i)))).toBe(false);
     expect(StoreRequest.safeParse({ type: SYNC_STATUS_MESSAGE, extra: 1 }).success).toBe(false);
   });
 
@@ -138,6 +145,13 @@ describe('store requests', () => {
     expect(
       await handleStoreRequest(db, { type: LOOKUP_SKU_MESSAGE, retailer: 'coles', sku: '1' }),
     ).toBeNull();
+    expect(
+      await handleStoreRequest(db, {
+        type: LOOKUP_SKUS_MESSAGE,
+        retailer: 'coles',
+        skus: ['100002', '1', '100001'],
+      }),
+    ).toEqual([record(2), null, null]);
     expect(await handleStoreRequest(db, { type: LOOKUP_GTIN_MESSAGE, gtin: gtin13(1) })).toEqual([
       record(1),
     ]);
