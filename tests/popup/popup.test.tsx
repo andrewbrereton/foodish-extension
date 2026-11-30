@@ -164,15 +164,15 @@ describe('watch-list', () => {
 
   it('adds an INS number with no evidence entry', async () => {
     await mount();
-    await type('#watch-search', 'E102');
-    await click(button('Add INS 102'));
-    expect((await loadSettings()).watchlist).toEqual(['102']);
+    await type('#watch-search', 'E153');
+    await click(button('Add INS 153'));
+    expect((await loadSettings()).watchlist).toEqual(['153']);
   });
 
   it('removes an additive', async () => {
-    await saveSettings(withDefaults({ watchlist: ['102', '415'] }));
+    await saveSettings(withDefaults({ watchlist: ['153', '415'] }));
     await mount();
-    await click(button('Remove INS 102'));
+    await click(button('Remove INS 153'));
     expect((await loadSettings()).watchlist).toEqual(['415']);
   });
 
