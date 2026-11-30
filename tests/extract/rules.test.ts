@@ -547,3 +547,16 @@ describe('resultsContainerSelectors', () => {
     }
   });
 });
+
+describe('bundled rules: product-page sku (#42)', () => {
+  it('has no script sku alternatives (unreachable behind the stale-script guard)', () => {
+    const rules = bundled as {
+      retailers: Record<string, { product?: { fields: { sku?: { source: string }[] } } }>;
+    };
+    for (const [retailer, pages] of Object.entries(rules.retailers)) {
+      const sources = pages.product?.fields.sku?.map((a) => a.source) ?? [];
+      expect(sources, retailer).not.toContain('script');
+      expect(sources, retailer).toContain('jsonld');
+    }
+  });
+});

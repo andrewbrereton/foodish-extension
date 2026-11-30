@@ -17,10 +17,12 @@ function summarise(p: ParsedIngredients, c: ParseCase): Partial<ParseCase> {
   const markers: string[] = [];
   const percents: Record<string, number> = {};
   const children: Record<string, string[]> = {};
+  const fortificants: string[] = [];
   walk(p.ingredients, (t) => {
     if (t.additive) additives.push(`${t.additive.ins}:${t.additive.declaredAs}`);
     if (t.additive?.entry) entries.push(t.additive.ins);
     if (t.classLabel) classes.push(t.classLabel);
+    if (t.fortificant) fortificants.push(t.text);
     if (t.novaMarker && !markers.includes(t.novaMarker.id)) markers.push(t.novaMarker.id);
     if (t.percent !== undefined && !(t.text in percents)) percents[t.text] = t.percent;
     if (t.children && !(t.text in children)) children[t.text] = t.children.map((k) => k.text);
@@ -37,6 +39,7 @@ function summarise(p: ParsedIngredients, c: ParseCase): Partial<ParseCase> {
     mayContain: p.mayContain,
     unresolved: p.unresolvedAdditiveLike,
     notes: p.notes,
+    fortificants,
   };
   const picked: Partial<ParseCase> = {};
   for (const key of Object.keys(all) as (keyof typeof all)[]) {

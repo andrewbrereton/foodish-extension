@@ -14,6 +14,8 @@ import type { UnparsedReason } from '@/src/parse';
 //   percents    token text → percent (first token with that text)
 //   children    token text → its child texts (first token with that text)
 //   unresolved  additive-like texts with no additives.yaml entry, in order
+//   fortificants texts of tokens marked as fortificants (data/fortificants.yaml), in order
+//   notes       leading preambles removed, then sentences after an allergen statement
 //
 // `entries`, `unresolved` and any ":name" additive depend on what is in
 // data/additives.yaml, so they change as entries are added. Cases about
@@ -36,6 +38,7 @@ export interface ParseCase {
   mayContain?: string[];
   unresolved?: string[];
   notes?: string[];
+  fortificants?: string[];
 }
 
 export const cases: ParseCase[] = [
@@ -315,11 +318,13 @@ export const cases: ParseCase[] = [
     unresolved: [],
   },
   {
+    // 1422 is an accepted thickener marker by number; the text also matches the
+    // proposed modified_starch marker, and both are reported (#39).
     label: 'modified starch as a thickener number',
     input: 'Water, Cream, Thickener (Modified Starch (1422)), Salt',
     additives: ['1422:both'],
     markers: ['thickener', 'salt'],
-    proposed: [],
+    proposed: ['modified_starch'],
   },
   {
     label: 'preservatives with sulphites',
@@ -656,5 +661,105 @@ export const cases: ParseCase[] = [
     input: 'Colour (E171), Lecithin E322(ii), Thickener (INS 466), Acid (e-296)',
     additives: ['171:number', '322(ii):both', '466:number', '296:number'],
     entries: ['171', '466', '296'],
+  },
+  // ── Leading preambles (data/preambles.yaml, #39) ──────────────────────────────
+  {
+    label: 'country-of-origin preamble before the list',
+    input: 'Made in Australia from at least 90% Australian ingredients. Rolled Oats (100%).',
+    top: ['Rolled Oats'],
+    notes: ['Made in Australia from at least 90% Australian ingredients'],
+  },
+  {
+    label: 'two preambles, then an "Ingredients:" heading',
+    input:
+      'Product of Thailand, packed in Australia. Packed in Australia from imported ingredients. Ingredients: Jasmine Rice.',
+    top: ['Jasmine Rice'],
+    notes: [
+      'Product of Thailand, packed in Australia',
+      'Packed in Australia from imported ingredients',
+    ],
+  },
+  {
+    label: 'preamble with a decimal and brackets inside it',
+    input: 'Made in Australia from at least 2.5% (by weight) local ingredients. Milk, Salt.',
+    top: ['Milk', 'Salt'],
+    notes: ['Made in Australia from at least 2.5% (by weight) local ingredients'],
+  },
+  {
+    label: 'preamble with no full stop: the whole text is a preamble',
+    input: 'Made in Australia from local and imported ingredients',
+    reason: 'not_an_ingredient_list',
+  },
+  {
+    // Not stripped (else "Oats" would parse): a leading allergen statement leaves
+    // no ingredients, as before #39.
+    label: 'a leading allergen statement is never stripped as a preamble',
+    input: 'Made in a factory that also processes peanuts. Oats.',
+    reason: 'not_an_ingredient_list',
+  },
+  {
+    label: 'a preamble only counts at the start',
+    input: 'Rolled Oats. Made in Australia from local ingredients.',
+    top: ['Rolled Oats', 'Made in Australia from local ingredients'],
+    notes: [],
+  },
+  {
+    label: 'an ingredient that only begins like a prefix is kept',
+    input: 'Productive Grain Mix (Wheat, Barley), Salt',
+    top: ['Productive Grain Mix', 'Salt'],
+    notes: [],
+  },
+
+  // ── Fortificants (data/fortificants.yaml, #39) ────────────────────────────────
+  {
+    label: 'iodised salt as two ingredients',
+    input: 'Salt, Potassium Iodide',
+    top: ['Salt', 'Potassium Iodide'],
+    markers: ['salt'],
+    fortificants: ['Potassium Iodide'],
+  },
+  {
+    label: 'vitamins and minerals lists in a breakfast cereal',
+    input:
+      'Wholegrain Wheat (97%), Sugar, Salt, Barley Malt Extract, Vitamins (Niacin, Thiamin, Riboflavin, Folate), Minerals (Iron, Zinc Oxide)',
+    fortificants: [
+      'Vitamins',
+      'Niacin',
+      'Thiamin',
+      'Riboflavin',
+      'Folate',
+      'Minerals',
+      'Iron',
+      'Zinc Oxide',
+    ],
+    additives: ['101:name'],
+  },
+  {
+    label: 'riboflavin outside a vitamins list stays an additive, not a fortificant',
+    input: 'Sugar, Riboflavin',
+    additives: ['101:name'],
+    fortificants: [],
+  },
+  {
+    label: 'calcium carbonate counts only in a minerals list',
+    input: 'Milk, Calcium Carbonate, Minerals (Calcium Carbonate, Zinc)',
+    fortificants: ['Minerals', 'Calcium Carbonate', 'Zinc'],
+  },
+  {
+    label: 'short vitamin names in a list, and "Vitamins & Minerals"',
+    input: 'Oats, Vitamins & Minerals (B1, B12, D3, Iron)',
+    top: ['Oats', 'Vitamins & Minerals'],
+    fortificants: ['Vitamins & Minerals', 'B1', 'B12', 'D3', 'Iron'],
+  },
+  {
+    label: 'a vitamins heading with an unrecognised item is not neutral',
+    input: 'Oats, Vitamins (Thiamin, Coenzyme Q10)',
+    fortificants: ['Thiamin'],
+  },
+  {
+    label: 'enriched flour from a real Coles label',
+    input: 'Wheat Flour (Thiamin, Folic Acid), Water, Salt, Yeast',
+    children: { 'Wheat Flour': ['Thiamin', 'Folic Acid'] },
+    fortificants: ['Thiamin', 'Folic Acid'],
   },
 ];

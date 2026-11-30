@@ -19,32 +19,23 @@
               "post": ["trim"],
               "verified": true,
               "note": "A number in Coles' ld+json; converted to a string."
-            },
-            {
-              "source": "script",
-              "scriptId": "__NEXT_DATA__",
-              "path": "props.pageProps.product.id",
-              "verified": true
             }
           ],
           "gtin": [
             {
               "source": "jsonld",
               "path": "gtin",
-              "post": ["trim"],
               "verified": true,
               "note": "EAN-13; null for loose produce."
             },
             {
               "source": "jsonld",
               "path": "gtin13",
-              "post": ["trim"],
               "verified": false
             },
             {
               "source": "jsonld",
               "path": "gtin14",
-              "post": ["trim"],
               "verified": false
             }
           ],
@@ -299,32 +290,23 @@
               "path": "sku",
               "post": ["trim"],
               "verified": true
-            },
-            {
-              "source": "script",
-              "scriptId": "__NEXT_DATA__",
-              "path": "props.pageProps.pdDetails.Product.Stockcode",
-              "verified": true
             }
           ],
           "gtin": [
             {
               "source": "jsonld",
               "path": "gtin",
-              "post": ["trim"],
               "verified": true,
               "note": "Often a GTIN-14 with indicator digit 1; kept as published (see toGtin14)."
             },
             {
               "source": "jsonld",
               "path": "gtin13",
-              "post": ["trim"],
               "verified": false
             },
             {
               "source": "jsonld",
               "path": "gtin14",
-              "post": ["trim"],
               "verified": false
             }
           ],
