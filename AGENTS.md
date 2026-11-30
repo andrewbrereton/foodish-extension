@@ -14,7 +14,7 @@ Foodish is a browser extension (Chrome and Firefox desktop, MV3) for coles.com.a
 
 Breaking any of these is a bug, whatever the issue asks for.
 
-1. **Privacy.** Cart contents, browsing history, watch-lists, settings and the install ID never leave the device. The only network calls are: GET manifest, snapshot, deltas and extract rules from R2; POST contributions and confirmations (only when opted in); POST anonymous extraction-failure counts. Adding any other call needs Andrew's explicit sign-off in the issue.
+1. **Privacy.** Cart contents, browsing history, watch-lists, settings and the install ID never leave the device. The only network calls are: GET manifest, snapshot, deltas and extract rules from R2; POST contributions and confirmations (only when opted in); POST anonymous extraction-failure counts to `https://api.foodish.fyi/v1/failures` (at most hourly, sent regardless of the contribution setting). Adding any other call needs Andrew's explicit sign-off in the issue.
 2. **Unknown is unknown.** Missing, unparseable or image-only ingredient data scores **grey/unknown**. Never default to green, never guess.
 3. **No remote code (Chrome MV3 policy).** All logic ships in the package. Remote files (`extract-rules.json`, snapshot, deltas) are *data only*: selectors and data paths. Never add `eval`, `new Function`, remote scripts, or a rules format that amounts to an interpreter (conditionals, loops, expressions, transforms chained as a language).
 4. **Read what the user sees.** Content scripts read only the page the user has open. No background fetching of retailer pages, except the future opt-in active-verification feature.
@@ -49,6 +49,7 @@ src/
   score/                  NOVA classifier, evidence levels, colour rules, cart metrics
   store/                  IndexedDB snapshot, manifest/delta sync, settings, watch-lists
   contribute/             compare-with-local, contributor token, send
+  telemetry/              anonymous extraction-failure counts: reportFailure(), hourly flush
   ui/                     panel, tile badge, cart summary components
 data/                     CC BY-SA 4.0 (see data/LICENSE)
   additives.yaml          the evidence file: one entry per additive (INS number)
