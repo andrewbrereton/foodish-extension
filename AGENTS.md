@@ -19,8 +19,9 @@ Breaking any of these is a bug, whatever the issue asks for.
 3. **No remote code (Chrome MV3 policy).** All logic ships in the package. Remote files (`extract-rules.json`, snapshot, deltas) are *data only*: selectors and data paths. Never add `eval`, `new Function`, remote scripts, or a rules format that amounts to an interpreter (conditionals, loops, expressions, transforms chained as a language).
 4. **Read what the user sees.** Content scripts read only the page the user has open. No background fetching of retailer pages, except the future opt-in active-verification feature.
 5. **Facts, not verdicts.** UI copy is neutral and factual, like a reference book. No "bad", "toxic", "avoid", "junk", "chemicals". State what was found and the evidence level, with a link.
-6. **Colour never carries meaning alone.** Every badge has a text label or a distinct shape too.
-7. **Host permissions stay minimal:** `*.coles.com.au`, `*.woolworths.com.au`, and Foodish's own API and R2 domains. Nothing else.
+6. **Never put extracted or remote strings into `innerHTML`** (or `dangerouslySetInnerHTML`). Render text nodes only.
+7. **Colour never carries meaning alone.** Every badge has a text label or a distinct shape too.
+8. **Host permissions stay minimal:** `*.coles.com.au`, `*.woolworths.com.au`, and Foodish's own API and R2 domains. Nothing else.
 
 ## Stack
 
