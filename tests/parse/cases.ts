@@ -1,3 +1,5 @@
+import type { UnparsedReason } from '@/src/parse';
+
 // Table of ingredient lists in the style of Australian supermarket labels, with
 // the expected parse. Written for these tests (not copied from packs): they
 // reproduce the forms labels use, not any one product's text.
@@ -15,7 +17,7 @@
 export interface ParseCase {
   label: string;
   input: string | null;
-  reason?: 'empty' | 'unbalanced_brackets' | 'not_an_ingredient_list';
+  reason?: UnparsedReason;
   top?: string[];
   additives?: string[];
   entries?: string[];
