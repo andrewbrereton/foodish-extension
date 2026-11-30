@@ -57,17 +57,22 @@ What never leaves your device: your cart, your browsing history, your watch-list
 
 ## Development
 
-Requires Node 22+ and pnpm.
+Requires Node 22+ (CI uses Node 24) and pnpm.
 
 ```sh
 pnpm install
-pnpm dev            # Chrome, with hot reload
-pnpm dev:firefox    # Firefox
-pnpm test           # unit tests (Vitest)
-pnpm build          # production builds for Chrome and Firefox
+pnpm dev              # Chrome, with hot reload
+pnpm dev:firefox      # Firefox, with hot reload
+pnpm build            # production builds in .output/chrome-mv3 and .output/firefox-mv3
+pnpm zip              # store-ready zips for both browsers
+pnpm test             # unit tests (Vitest)
+pnpm typecheck        # TypeScript, strict
+pnpm lint             # Biome lint and format check
+pnpm format           # apply Biome fixes
+pnpm validate:data    # schema-check data/ (stub until #4)
 ```
 
-The scaffold is tracked in [#1](https://github.com/andrewbrereton/foodish-extension/issues/1); these commands land with it.
+To try a build, load `.output/chrome-mv3` as an unpacked extension in Chrome, or `.output/firefox-mv3/manifest.json` as a temporary add-on in Firefox.
 
 See [AGENTS.md](AGENTS.md) for the repo layout, conventions and the rules that keep the extension store-compliant.
 
