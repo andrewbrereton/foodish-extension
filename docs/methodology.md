@@ -1,0 +1,169 @@
+# Foodish methodology
+
+Status: draft, 30 November 2026
+Reviewed by: pending
+
+Licence: [CC BY-SA 4.0](../data/LICENSE). Copyright Foodish contributors.
+
+This page explains how Foodish describes a product. It covers what Foodish measures, where the rules come from, and where they fall short. The data behind it is public in [`data/`](../data/).
+
+## Three separate axes
+
+Foodish reports three things about each product. They answer different questions, so they are never added together or merged into one score.
+
+| Axis | Question it answers | Scale |
+| --- | --- | --- |
+| Processing | How was this food made? | NOVA group 1 to 4 |
+| Additive evidence | What does research say about each additive in it? | Evidence level 0 to 3, per additive |
+| Nutrition | What is in it per 100 g? | Energy (kJ), protein, fat, saturated fat, carbohydrate, sugars, fibre, sodium, from the pack |
+
+A product can be NOVA 4 with no additive of concern. A product can be NOVA 3 and high in sodium. Each axis is shown on its own.
+
+Regulatory status (for example, approval by Food Standards Australia New Zealand or a European Food Safety Authority re-evaluation) is shown as a separate badge. It is never folded into an evidence level.
+
+## Processing: NOVA
+
+### What the groups mean
+
+NOVA groups foods by the nature, extent and purpose of the processing they go through. It was developed by Carlos Monteiro and colleagues at the University of São Paulo. Foodish uses the definitions published by the NOVA authors [1, 2, 3].
+
+| Group | Name | Definition (summarised from [2], Table 1) | Examples |
+| --- | --- | --- | --- |
+| 1 | Unprocessed or minimally processed foods | Edible parts of plants, animals, fungi or algae, and water. May be cleaned, dried, ground, chilled, frozen, pasteurised, fermented (non-alcoholic) or packed. Nothing is added except, infrequently, additives that preserve the food. | Fresh fruit and vegetables, plain milk, eggs, meat cuts, plain rice, dried legumes, plain nuts, plain yoghurt |
+| 2 | Processed culinary ingredients | Substances taken from group 1 foods or from nature, used to prepare, season and cook. | Salt, sugar, honey, vegetable oils, butter, lard, starch |
+| 3 | Processed foods | Group 1 foods with group 2 ingredients added, made by methods such as canning, bottling, curing or non-alcoholic fermentation. Usually two or three ingredients. | Canned vegetables in brine, fruit in syrup, salted nuts, cured meats, simple cheeses, bread made only from flour, water, salt and yeast |
+| 4 | Ultra-processed foods | Formulations of ingredients, mostly of exclusive industrial use, made by a series of industrial processes. They contain substances of no or rare culinary use and/or classes of additives that make the product palatable or more appealing. | Soft drinks, packaged snacks, confectionery, mass-produced packaged bread, reconstituted meat products, flavoured yoghurts, many snack and protein bars |
+
+NOVA is a definition. It describes how a food was made. It is not a health claim, and NOVA group alone does not describe the effect of a particular product on a particular person. Research on the health associations of ultra-processed food is summarised under [Why processing is reported](#why-processing-is-reported).
+
+### How Foodish assigns a group
+
+Foodish reads the ingredient list as printed on the retailer's product page. It then applies these rules, in order:
+
+1. **No usable ingredient list.** If the list is missing, cannot be parsed, or is only in an image, the product is **unknown**. Foodish never guesses a group. The only exception is the fresh products in rule 2.
+2. **Single-ingredient fresh product.** A product with one ingredient that is a group 1 food (for example, "bananas", "beef mince", "full cream milk") is **NOVA 1**. Fresh produce, meat and seafood sold loose or without an ingredient list are assigned NOVA 1 by category.
+3. **Any NOVA 4 marker present.** If the list contains at least one NOVA 4 marker, the product is **NOVA 4**. This follows the NOVA authors' practical rule: one characteristic ingredient or additive class is enough [1, 2]. Markers are of two kinds:
+   - *Additive classes*: flavour, flavour enhancer, colour, emulsifier, emulsifying salt, sweetener, thickener (including vegetable gum and modified starch), gelling agent, glazing agent, bulking agent, antifoaming agent, foaming agent, carbonating agent.
+   - *Food substances of no or rare culinary use*: protein isolates and concentrates, casein, whey, isolated gluten, lactose, hydrolysed proteins, mechanically separated meat, maltodextrin, dextrose, fructose and high-fructose corn syrup, invert sugar, fruit juice concentrate, hydrogenated or interesterified oils, and isolated soluble or insoluble fibre (such as inulin or chicory root fibre).
+4. **Group 1 foods with group 2 ingredients, or with preserving additives.** If there is no NOVA 4 marker, and the list combines group 1 foods with group 2 ingredients (salt, sugar, oil, butter) or with additives that preserve the food (preservatives, antioxidants), the product is **NOVA 3**.
+5. **Group 2 only.** A product made only of group 2 ingredients (such as olive oil, or iodised salt) is **NOVA 2**.
+6. **Group 1 only.** A product made only of group 1 foods (such as mixed frozen vegetables, or rolled oats) is **NOVA 1**.
+
+The full list of markers, with Australian label spellings and a source for each, is in [`data/nova-markers.yaml`](../data/nova-markers.yaml). Australian labels name additives by class, often followed by a code number or name, such as "Thickener (1442)" or "Emulsifier (soy lecithin)" [7, 8]. Foodish matches the class name, and for some additives the code number.
+
+Some markers in the file are marked `basis: extension`. These are Foodish judgements that go beyond the lists in the NOVA papers, such as humectant, glucose syrup and modified starch. Each one says why it is included. While a decision to keep or drop one is pending, it is also marked `status: proposed`.
+
+### Why processing is reported
+
+An umbrella review of 45 pooled analyses (almost 10 million participants) found that greater exposure to ultra-processed food was associated with higher risk of 32 of the health parameters studied [4]. Evidence was graded convincing for cardiovascular disease mortality, type 2 diabetes, anxiety and common mental disorders. Most of the included studies are observational. They show associations, not cause and effect. Foodish reports the NOVA group so you can see it. It does not tell you what to buy.
+
+## Additive evidence ladder
+
+Each additive Foodish recognises has an entry in [`data/additives.yaml`](../data/additives.yaml), keyed by its International Numbering System (INS) number. Each entry has one evidence level, set from peer-reviewed research and regulators' documents, with citations.
+
+| Level | Meaning |
+| --- | --- |
+| 3 | Controlled human trials show an adverse effect. |
+| 2 | Prospective human cohort studies show associations with an adverse outcome. |
+| 1 | Animal or laboratory evidence only. |
+| 0 | No concerns found in the reviewed literature. |
+
+The level describes the type of evidence, not the size of any risk. Levels are set per additive. Being a NOVA 4 marker does not raise an additive's evidence level, and an additive's evidence level does not change the product's NOVA group.
+
+Emulsifiers illustrate the difference between the levels:
+
+- A randomised controlled feeding trial gave healthy adults either an emulsifier-free diet or the same diet with 15 g a day of carboxymethylcellulose (CMC, 466) for 11 days. The CMC group had modestly more abdominal discomfort after meals, lower gut microbiota diversity, and lower faecal short-chain fatty acids [5]. The trial was small: 16 participants in total.
+- In the French NutriNet-Santé cohort, higher intakes of some emulsifiers were associated with higher risk of cardiovascular disease (celluloses, including CMC, and mono- and diglycerides of fatty acids, 471 and 472) [6a], cancer (mono- and diglycerides of fatty acids, 471, and carrageenans, 407) [6b] and type 2 diabetes (carrageenans, guar gum, xanthan gum and others) [6c]. These are observational studies.
+
+Where each emulsifier sits on the ladder is set in `additives.yaml` and reviewed there, not on this page.
+
+### Regulatory badges
+
+Regulatory status is shown next to the evidence level as a separate badge. Examples: "Permitted in Australia (FSANZ)", "Re-evaluated by EFSA" with the year, "Not permitted in the EU". Approval and evidence answer different questions. An additive can be approved and still have level-2 evidence, because cohort findings may post-date the last review.
+
+## Default colours
+
+Each product gets one colour on search pages and product tiles. The colour is a summary of the processing and additive axes, using thresholds you can change in settings. It is always shown with a text label, never colour alone. Nutrition does not affect the colour.
+
+| Colour | Default rule |
+| --- | --- |
+| Green | NOVA 1, 2 or 3, and no additive at evidence level 2 or higher |
+| Amber | NOVA 4, or any additive at evidence level 2 |
+| Red | Any additive at evidence level 3, or a match with one of your watch-lists |
+| Grey | Unknown: no ingredient list, an unparseable list, or ingredients shown only in an image |
+
+The highest matching rule wins: red over amber over green. Grey is never treated as green.
+
+## Cart summary
+
+The cart headline is the share of the cart's energy that comes from NOVA 4 products:
+
+```
+                Σ over NOVA 4 items  (kJ per 100 g × pack size in 100 g units × quantity)
+% from NOVA 4 = ──────────────────────────────────────────────────────────────────────────── × 100
+                Σ over all items with known data  (kJ per 100 g × pack size in 100 g units × quantity)
+```
+
+For drinks, kJ per 100 mL and pack size in 100 mL units are used.
+
+- An item counts in the denominator only if Foodish knows its NOVA group, its energy per 100 g (or 100 mL) and its pack size.
+- Items with any of these unknown are left out of the percentage. They are listed separately as "unknown", with their count and their share of the cart's price.
+- The figure is energy, not weight or price, because the dietary share of ultra-processed food is commonly reported as a share of energy intake [2].
+
+Example: a cart has 2 × 500 g of a NOVA 4 cereal at 1600 kJ/100 g (16 000 kJ) and 1 × 2 L of plain milk at 270 kJ/100 mL (5400 kJ). NOVA 4 share = 16 000 ÷ 21 400 ≈ 75%.
+
+## Data verification (outline)
+
+Product data comes from what contributors' browsers read on retailer pages, if they have opted in. No personal data is sent. A new or changed product record goes live only when independent contributors have sent matching data. Until then it is shown as pending. The exact agreement rules are not published, to make the system harder to game. Every confirmed change is listed at [foodish.fyi/changes](https://foodish.fyi/changes).
+
+## Known limitations
+
+- **Labels are not processes.** NOVA is about processing, but Foodish only sees the ingredient list. Processes such as extrusion or pre-frying are not visible on a label [1].
+- **Marker lists are not exhaustive.** A product with no listed marker may still be ultra-processed. A product can also contain a marker for a reason the NOVA authors did not consider.
+- **Some markers are judgement calls.** Items marked `basis: extension` in the marker file go beyond the NOVA papers and are pending review. Examples: firming agent (used in canned vegetables), golden syrup (treated as sugar). Reconstituted juice made only from concentrate and water is a further edge case.
+- **Class names hide the additive.** "Emulsifier" without a number or name cannot be given an evidence level. Foodish shows it as "not specified" rather than guessing.
+- **Compound ingredients.** Standard 1.2.4 does not always require the ingredients of a compound ingredient to be listed. Markers inside an undeclared compound ingredient cannot be seen.
+- **Retailer pages can be wrong or out of date.** Products are reformulated. Always check the pack.
+- **Image-only ingredient lists are unknown.** Foodish does not read text from images in v1.
+- **Australian labels only.** Matching uses Australian label terms. Imported products with other spellings may be missed.
+- **Associations are not causes.** Most evidence on ultra-processed food and on emulsifiers comes from observational studies [4, 6a, 6b, 6c].
+
+## Worked example
+
+**Product:** Snack HQ "Natural" fruit bar (Coles or Woolworths listing, as read from the product page).
+
+**Markers found in the ingredient list:**
+
+| Ingredient as printed | Marker | Type |
+| --- | --- | --- |
+| Soy protein isolate | `protein_isolate` | Food substance of no or rare culinary use |
+| Hydrolysed collagen | `hydrolysed_protein` | Food substance of no or rare culinary use |
+| Chicory root fibre | `isolated_fibre` | Food substance of no or rare culinary use |
+| Natural flavour | `flavour` | Additive class |
+| Emulsifier | `emulsifier` | Additive class |
+
+**Processing:** NOVA 4. One marker would be enough; this product has five. The word "Natural" on the pack does not change the group, because NOVA is based on ingredients and processing, not on marketing terms. A flavour counts as a marker whether it is described as natural or artificial [2].
+
+**Additive evidence:** The emulsifier is not named or numbered on the label, so Foodish shows "Emulsifier (not specified)" with no evidence level. No other additive was identified.
+
+**Colour:** Amber, with the label "NOVA 4". It is amber because of the NOVA group, not because of any additive.
+
+**Nutrition:** Shown separately from the pack's nutrition information panel.
+
+## References
+
+1. Monteiro CA, Cannon G, Levy RB, Moubarac J-C, Louzada MLC, Rauber F, Khandpur N, Cediel G, Neri D, Martinez-Steele E, Baraldi LG, Jaime PC. Ultra-processed foods: what they are and how to identify them. *Public Health Nutrition*. 2019;22(5):936–941. [doi:10.1017/S1368980018003762](https://doi.org/10.1017/S1368980018003762)
+2. Monteiro CA, Cannon G, Lawrence M, Costa Louzada ML, Pereira Machado P. *Ultra-processed foods, diet quality, and health using the NOVA classification system*. Rome: Food and Agriculture Organization of the United Nations; 2019. ISBN 978-92-5-131701-3. [openknowledge.fao.org/handle/20.500.14283/CA5644EN](https://openknowledge.fao.org/handle/20.500.14283/CA5644EN)
+3. Monteiro CA, Cannon G, Moubarac J-C, Levy RB, Louzada MLC, Jaime PC. The UN Decade of Nutrition, the NOVA food classification and the trouble with ultra-processing. *Public Health Nutrition*. 2018;21(1):5–17. [doi:10.1017/S1368980017000234](https://doi.org/10.1017/S1368980017000234)
+4. Lane MM, Gamage E, Du S, Ashtree DN, McGuinness AJ, Gauci S, Baker P, Lawrence M, Rebholz CM, Srour B, Touvier M, Jacka FN, O'Neil A, Segasby T, Marx W. Ultra-processed food exposure and adverse health outcomes: umbrella review of epidemiological meta-analyses. *BMJ*. 2024;384:e077310. [doi:10.1136/bmj-2023-077310](https://doi.org/10.1136/bmj-2023-077310)
+5. Chassaing B, Compher C, Bonhomme B, Liu Q, Tian Y, Walters W, et al. Randomized controlled-feeding study of dietary emulsifier carboxymethylcellulose reveals detrimental impacts on the gut microbiota and metabolome. *Gastroenterology*. 2022;162(3):743–756. [doi:10.1053/j.gastro.2021.11.006](https://doi.org/10.1053/j.gastro.2021.11.006)
+6. NutriNet-Santé emulsifier studies:
+   - 6a. Sellem L, Srour B, Javaux G, Chazelas E, Chassaing B, Viennois E, et al. Food additive emulsifiers and risk of cardiovascular disease in the NutriNet-Santé cohort: prospective cohort study. *BMJ*. 2023;382:e076058. [doi:10.1136/bmj-2023-076058](https://doi.org/10.1136/bmj-2023-076058)
+   - 6b. Sellem L, Srour B, Javaux G, Chazelas E, Chassaing B, Viennois E, et al. Food additive emulsifiers and cancer risk: results from the French prospective NutriNet-Santé cohort. *PLOS Medicine*. 2024;21(2):e1004338. [doi:10.1371/journal.pmed.1004338](https://doi.org/10.1371/journal.pmed.1004338)
+   - 6c. Salame C, Javaux G, Sellem L, Viennois E, de Edelenyi FS, Agaësse C, et al. Food additive emulsifiers and the risk of type 2 diabetes: analysis of data from the NutriNet-Santé prospective cohort study. *Lancet Diabetes & Endocrinology*. 2024;12(5):339–349. [doi:10.1016/S2213-8587(24)00086-X](https://doi.org/10.1016/S2213-8587(24)00086-X)
+7. Australia New Zealand Food Standards Code, Schedule 7: Food additive class names (for statement of ingredients). F2015L00477. [legislation.gov.au/F2015L00477](https://www.legislation.gov.au/F2015L00477/latest/text)
+8. Australia New Zealand Food Standards Code, Standard 1.2.4: Information requirements, statement of ingredients. F2015L00392. [legislation.gov.au/F2015L00392](https://www.legislation.gov.au/F2015L00392/latest/text)
+
+## Acknowledgements
+
+Open Food Facts publishes its own NOVA heuristic as part of its open-source software. Foodish consulted it to cross-check coverage. The Foodish marker list was compiled from the NOVA publications above and does not copy Open Food Facts code or data. See the header of [`data/nova-markers.yaml`](../data/nova-markers.yaml).
