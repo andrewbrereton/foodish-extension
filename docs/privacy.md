@@ -17,7 +17,9 @@ Foodish reads the Coles and Woolworths product pages you open and describes the 
 
 ### 1. Product contributions (when contribution is on)
 
-When you open a product page, the extension compares the product with its local copy of the dataset. It sends a contribution only when the product is not in the dataset, or when the page shows different ingredients, allergens, nutrition or pack size. If nothing has changed, nothing is sent.
+When you open a product page, the extension compares the product with its local copy of the dataset. It sends a contribution only when the product is not in the dataset, or when the page shows different ingredients, allergens, nutrition or pack size. If nothing has changed, nothing is sent. The same product version is sent at most once a day, and only from a page the extension read completely: if the ingredients or nutrition could not be read, nothing is sent.
+
+Contributions go to `https://api.foodish.fyi/v1/contribute`. The request carries no cookies and no page address (referrer).
 
 A contribution contains exactly these fields, and no others (the server rejects anything extra):
 
@@ -47,6 +49,8 @@ The price, the page address, product images, reviews and marketing text are not 
 When a product version in the dataset is waiting for confirmation and you open that product's page, the extension sends a confirmation: whether the page **matches** the pending version or **differs** from it. Changes are published only after independent contributors agree.
 
 A confirmation contains exactly: `contractVersion`, `token`, `versionId` (which pending version it refers to), `contentHash` and `verdict` (`match` or `differ`).
+
+Confirmations go to `https://api.foodish.fyi/v1/confirm`, also without cookies or a page address.
 
 ### 3. Extraction-failure counts (with your consent)
 
@@ -120,7 +124,7 @@ Cloudflare processes request data under its own privacy policy (<https://www.clo
 | Where | What |
 | --- | --- |
 | IndexedDB (`foodish` database) | The product dataset, the page-reading rules, the time of the last sync, the current daily salt and sync retry counts |
-| Extension storage (local) | The install ID, your settings (including whether to send error counts, on Chrome) and your watch-lists |
+| Extension storage (local) | The install ID, your settings (including whether to send error counts, on Chrome), your watch-lists, and which product versions were contributed today (retailer product number and content fingerprint, cleared daily) so they aren't sent twice |
 | Extension storage (session) | Failure counts waiting to be sent. Cleared when the browser closes. |
 
 This storage belongs to the extension. Websites, including Coles and Woolworths, cannot read it.

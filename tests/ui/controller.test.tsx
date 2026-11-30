@@ -6,7 +6,7 @@ import { act } from 'preact/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
 import type { ContentScriptContext } from 'wxt/utils/content-script-context';
-import type { SnapshotRecord } from '../../src/contract';
+import { ExtractedProduct, type SnapshotRecord } from '../../src/contract';
 import type { PageSnapshot, PanelPlacement } from '../../src/extract';
 import { withDefaults } from '../../src/score';
 import { createProductPanel } from '../../src/ui/panel';
@@ -46,6 +46,7 @@ function deps(over: Partial<PanelDeps> = {}): Partial<PanelDeps> {
     lookup: async () => ({ status: 'unconfirmed', confirmedAt: null }) as SnapshotRecord,
     getSettings: async () => withDefaults(),
     report: vi.fn(),
+    contribute: vi.fn(),
     mount: async (placement, renderPanel: () => ComponentChild) => {
       placements.push(placement);
       act(() => render(renderPanel(), container));
@@ -73,6 +74,14 @@ describe('createProductPanel', () => {
     expect(container.querySelector('.nova')?.textContent).toBe('Ultra-processed (NOVA 4)');
     expect(container.querySelector('table')).not.toBeNull();
     expect(d.report).not.toHaveBeenCalled();
+    // A complete extraction is handed to the background for compare-and-contribute.
+    expect(d.contribute).toHaveBeenCalledTimes(1);
+    const [product, rulesVersion] = (d.contribute as ReturnType<typeof vi.fn>).mock.calls[0] ?? [];
+    expect(ExtractedProduct.parse(product)).toMatchObject({
+      retailer: 'coles',
+      retailerSku: '1234567',
+    });
+    expect(rulesVersion).toEqual(expect.any(String));
     // The bundled rules anchor the panel after the product heading in this fixture.
     expect(placements[0]?.element.tagName).toBe('H1');
   });
@@ -90,6 +99,7 @@ describe('createProductPanel', () => {
       expect.arrayContaining(['ingredients', 'nutrition', 'name', 'identity']),
     );
     expect(fields).not.toContain('hsr');
+    expect(d.contribute).not.toHaveBeenCalled();
     expect(container.querySelector('.chip')?.getAttribute('data-colour')).toBe('grey');
     expect(container.querySelector('.status')?.textContent).toBe('Not yet in Foodish');
     // No anchor matched: the floating tab.
