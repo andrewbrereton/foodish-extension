@@ -443,12 +443,13 @@ additives:
         url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-G/section-172.620
     evidence_level: 3
     summary: >-
-      Carrageenan is a carbohydrate extracted from red seaweeds. In a small randomised
-      trial in people with ulcerative colitis in remission, 3 of 12 who completed it
-      relapsed, all in the group given carrageenan capsules. In a 2-week crossover trial
-      in 20 healthy men, carrageenan increased gut permeability and lowered insulin
-      sensitivity in those who were overweight. In a French cohort, higher intake was
-      associated with higher breast cancer and type 2 diabetes risk.
+      Carrageenan is a carbohydrate extracted from red seaweeds. Two small randomised
+      trials reported adverse effects. In 12 people with ulcerative colitis in
+      remission, 3 of 5 given carrageenan relapsed and none of 7 given placebo; the
+      trial stopped early and has been criticised. In 20 healthy men, carrageenan
+      increased gut permeability; insulin sensitivity, the main outcome, did not change
+      overall but fell in those who were overweight. A French cohort linked higher
+      intake with breast cancer and type 2 diabetes.
     citations:
       - title: >-
           A randomized trial of the effects of the no-carrageenan diet on ulcerative
@@ -551,11 +552,11 @@ additives:
     evidence_level: 2
     summary: >-
       Processed eucheuma seaweed is a less refined form of carrageenan made from
-      Eucheuma red seaweed. In a French cohort, higher intake of carrageenans, counting
-      this additive and carrageenan (407) together, was associated with higher breast
-      cancer and type 2 diabetes risk. The controlled human trials of carrageenan did
-      not test this form. EFSA judged that the safety evaluation of carrageenan covers
-      it and made their shared ADI temporary in 2018.
+      Eucheuma red seaweed. In a French cohort, higher intake of carrageenans was
+      associated with higher breast cancer and type 2 diabetes risk, but this additive
+      was only analysed together with carrageenan (407), so its own association is not
+      known. The carrageenan trials did not test this form. EFSA assesses the two
+      together and made their shared ADI temporary in 2018.
     citations:
       - title: >-
           Food additive emulsifiers and cancer risk: Results from the French prospective
@@ -1176,13 +1177,14 @@ additives:
           Generally recognised as safe (GRAS) when used in accordance with good
           manufacturing practice (21 CFR 184.1588).
         url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1588
-    evidence_level: 2
+    evidence_level: 0
     summary: >-
       Pectin is a carbohydrate extracted from citrus peel or apple pulp, used to set
-      jams and jellies. In a French cohort, higher intake was associated with a higher
-      risk of breast cancer before menopause in one subgroup analysis; it was not
-      associated with overall cancer. EFSA's 2017 re-evaluation noted 36 g a day for 6
-      weeks was without adverse effects in people, and found no safety concern.
+      jams and jellies. One French cohort reported an association with breast cancer
+      before menopause in a subgroup analysis, one of many comparisons; it was not
+      associated with overall cancer and has not been replicated. EFSA's 2017
+      re-evaluation noted that 36 g a day for 6 weeks caused no adverse effects in
+      people, and found no safety concern.
     citations:
       - title: >-
           Food additive emulsifiers and cancer risk: Results from the French prospective
@@ -1256,14 +1258,14 @@ additives:
           accordance with good manufacturing practice (21 CFR 182.1087); tetrasodium
           pyrophosphate is listed as a GRAS sequestrant (21 CFR 182.6789).
         url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-B/section-182.1087
-    evidence_level: 2
+    evidence_level: 0
     summary: >-
       Diphosphates are phosphate salts used as raising agents and to keep processed
-      meats and cheeses moist. In a French cohort, higher intake was associated with a
-      higher risk of breast cancer before menopause in one subgroup analysis; no
-      association with overall cancer was reported. EFSA's 2019 re-evaluation set a
-      group limit for phosphates from all sources and found that many children's total
-      phosphorus intake exceeded it.
+      meats and cheeses moist. One French cohort reported an association with breast
+      cancer before menopause in a subgroup analysis, one of many comparisons; no
+      association with overall cancer was reported and it has not been replicated.
+      EFSA's 2019 re-evaluation set a group limit for phosphates from all sources and
+      found that many children's total phosphorus intake exceeded it.
     citations:
       - title: >-
           Food additive emulsifiers and cancer risk: Results from the French prospective
@@ -1892,9 +1894,10 @@ additives:
       Sodium stearoyl lactylate is an emulsifier made from stearic acid and lactic acid,
       used mainly in bread. No human or animal studies showing adverse effects at the
       levels used in food were found in the reviewed literature. EFSA's 2013
-      re-evaluation set an ADI and estimated that intake was below it for adults but
-      above it for some children and teenagers, mainly from bread, baked goods and
-      flavoured dairy products.
+      re-evaluation set an ADI. Its intake estimates, mainly from flavoured dairy
+      products, bread and baked goods, were below the ADI for adults on average but
+      above it for children and teenagers on average and for high consumers of every
+      age.
     citations:
       - title: >-
           Scientific Opinion on the re-evaluation of sodium stearoyl-2-lactylate (E 481)
@@ -1948,9 +1951,9 @@ additives:
       Sorbitan monostearate is an emulsifier made from sorbitol and stearic acid, used
       in cake mixes, icing and dried yeast. No controlled human trials or cohort studies
       showing adverse effects were found. In a laboratory model of human gut bacteria
-      from a single donor, it lowered bacterial diversity and raised a marker of
-      inflammatory potential. EFSA's 2017 re-evaluation set an ADI and found estimated
-      intakes below it.
+      from a single donor, it raised bacterial numbers and lowered diversity, and these
+      changes lasted after exposure stopped. EFSA's 2017 re-evaluation set an ADI and
+      found estimated intakes below it.
     citations:
       - title: >-
           Direct impact of commonly used dietary emulsifiers on human gut microbiota
