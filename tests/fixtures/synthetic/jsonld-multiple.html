@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Synthetic fixture (not a retailer page): several ld+json blocks, the Product last, with
+     the generic gtin key and no sku (the URL SKU is the fallback). -->
+<html lang="en-AU">
+<head>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Example"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[]}</script>
+<script type="application/ld+json">
+[{"@context":"https://schema.org","@type":"Product","name":"Example Tomato Sauce 500mL",
+  "brand":{"@type":"Brand","name":"Example Foods"},"gtin":"9312345678907",
+  "offers":{"@type":"Offer","price":"2.75","priceCurrency":"AUD",
+    "availability":"https://schema.org/OutOfStock"}}]
+</script>
+</head>
+<body></body>
+</html>

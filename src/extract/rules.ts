@@ -7,6 +7,7 @@
  */
 import bundledJson from '@/data/extract-rules.json';
 import {
+  isValidGtin,
   type Nutrition,
   Nutrition as NutritionSchema,
   type Quantity,
@@ -224,7 +225,11 @@ const isStringList = (v: unknown): v is string[] =>
 /** Shape check per field, so a rule that resolves to the wrong kind of value fails. */
 const CHECK: Record<FieldName, (v: unknown) => unknown> = {
   sku: (v) => (isNumber(v) ? String(v) : isString(v) ? v : undefined),
-  gtin: (v) => (isNumber(v) ? String(v) : isString(v) ? v : undefined),
+  // A GTIN with a bad check digit is dropped, so the next alternative gets a chance.
+  gtin: (v) => {
+    const s = isNumber(v) && Number.isInteger(v) ? String(v) : isString(v) ? v : undefined;
+    return s !== undefined && isValidGtin(s) ? s : undefined;
+  },
   name: (v) => (isString(v) ? v : undefined),
   brand: (v) => (isString(v) ? v : undefined),
   price: (v) => (isNumber(v) && v >= 0 ? v : undefined),
