@@ -1,0 +1,92 @@
+# fresh-categories.yaml: retailer categories treated as fresh, single-ingredient food
+#
+# Licence: CC BY-SA 4.0 (see data/LICENSE). Copyright Foodish contributors.
+#
+# What this file is for
+# ---------------------
+# Methodology rule 2: fresh produce, meat and seafood sold loose or without an
+# ingredient list are NOVA 1 by category. This file lists the retailer category
+# breadcrumbs (ExtractedProduct.categoryPath) that count as fresh. It is used
+# ONLY when the page has no ingredient text at all. A product with an ingredient
+# list is always classified from that list, and an image-only or unreadable list
+# stays unknown whatever its category.
+#
+# Data only. No expressions, conditions or code. The classifier in src/score/
+# decides how paths are matched.
+#
+# Field reference
+# ---------------
+#   paths          breadcrumb runs that mark a fresh category. A product matches
+#                  when its categoryPath contains the run as consecutive
+#                  segments, compared case-insensitively with punctuation and
+#                  "&"/"and" ignored. Use at least two segments where a top-level
+#                  aisle also holds prepared food.
+#     id           stable identifier
+#     retailer     coles | woolworths | any (informational; matching ignores it)
+#     path         list of breadcrumb segments, as shown on the site
+#     note         optional plain-English context
+#   exclude_terms  a product whose categoryPath has any segment containing one of
+#                  these words or phrases is never fresh by category, even under
+#                  a listed path (salad kits, marinated or crumbed lines, deli).
+#
+# Keep this list narrow. A wrong entry turns an unknown product green.
+
+version: 1
+updated: "2026-11-30"
+reviewed_by: null
+
+paths:
+  - id: coles_fruit
+    retailer: coles
+    path: ["Fruit & Vegetables", "Fruit"]
+  - id: coles_vegetables
+    retailer: coles
+    path: ["Fruit & Vegetables", "Vegetables"]
+  - id: woolworths_fruit
+    retailer: woolworths
+    path: ["Fruit & Veg", "Fruit"]
+  - id: woolworths_vegetables
+    retailer: woolworths
+    path: ["Fruit & Veg", "Vegetables"]
+  - id: coles_beef_veal
+    retailer: coles
+    path: ["Meat & Seafood", "Beef & Veal"]
+  - id: coles_lamb
+    retailer: coles
+    path: ["Meat & Seafood", "Lamb"]
+  - id: coles_pork
+    retailer: coles
+    path: ["Meat & Seafood", "Pork"]
+  - id: coles_chicken
+    retailer: coles
+    path: ["Meat & Seafood", "Chicken"]
+  - id: coles_seafood
+    retailer: coles
+    path: ["Meat & Seafood", "Seafood"]
+  - id: woolworths_meat
+    retailer: woolworths
+    path: ["Meat, Seafood & Deli", "Meat"]
+  - id: woolworths_poultry
+    retailer: woolworths
+    path: ["Meat, Seafood & Deli", "Poultry"]
+  - id: woolworths_seafood
+    retailer: woolworths
+    path: ["Meat, Seafood & Deli", "Seafood"]
+
+exclude_terms:
+  - kit
+  - prepared
+  - ready to
+  - marinated
+  - crumbed
+  - seasoned
+  - sausage
+  - burger
+  - smallgoods
+  - deli meat
+  - dip
+  - juice
+  - dried
+  - snack
+  - smoked
+  - cooked
