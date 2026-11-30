@@ -3,10 +3,11 @@
  * handler behind ./messages.
  */
 import { type Db, getMeta, openFoodishDb, setMeta } from './db';
-import { findByGtin, findBySku, readSyncStatus } from './lookup';
+import { findByGtin, findBySku, findBySkus, readSyncStatus } from './lookup';
 import {
   LOOKUP_GTIN_MESSAGE,
   LOOKUP_SKU_MESSAGE,
+  LOOKUP_SKUS_MESSAGE,
   type StoreReply,
   StoreRequest,
   type StoreResponses,
@@ -110,6 +111,8 @@ export async function handleStoreRequest(
     }
     case LOOKUP_SKU_MESSAGE:
       return findBySku(db, request.retailer, request.sku);
+    case LOOKUP_SKUS_MESSAGE:
+      return findBySkus(db, request.retailer, request.skus);
     case LOOKUP_GTIN_MESSAGE:
       return findByGtin(db, request.gtin);
     case SYNC_STATUS_MESSAGE:

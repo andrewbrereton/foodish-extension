@@ -9,10 +9,14 @@ export {
   applyRules,
   type FieldFailure,
   type FieldValues,
+  findBadgeAnchor,
   findPanelAnchor,
+  type ItemResult,
+  itemSelectors,
   type LoadedRules,
   loadRules,
   type PanelPlacement,
   type RemoteRules,
+  readItemFields,
 } from './rules';
 export { ExtractRules, FIELD_NAMES, PAGE_TYPES, POST_PROCESSORS } from './rules-schema';

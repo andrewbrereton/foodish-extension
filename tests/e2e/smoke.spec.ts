@@ -2,6 +2,7 @@
  * Smoke tests for the unpacked extension (issue #24). They run against synthetic pages and a
  * stubbed data host (see ./fixtures.ts); nothing reaches the live sites.
  */
+import type { BrowserContext, Page, Worker } from '@playwright/test';
 import { SYNC_RETRY_ALARM } from '../../src/store/background';
 import type { SyncStatus } from '../../src/store/lookup';
 import { SYNC_STATUS_MESSAGE } from '../../src/store/messages';
@@ -29,15 +30,13 @@ test('the content script injects on a Woolworths product page', async ({ page })
   await expect(page.locator('html')).toHaveAttribute('data-foodish', 'ready');
 });
 
-test('sync downloads the stubbed snapshot', async ({
-  context,
-  serviceWorker,
-  extensionId,
-  stub,
-}) => {
-  // The first sync runs on install, which can happen before the routes exist; it then fails
-  // (every host is unresolvable). Ask the background for its status through the real message
-  // API, and fire the retry alarm whenever the last attempt failed.
+/**
+ * Wait until the background holds the stubbed snapshot. The first sync runs on install, which
+ * can happen before the routes exist; it then fails (every host is unresolvable). So ask the
+ * background for its status through the real message API, and fire the retry alarm whenever
+ * the last attempt failed.
+ */
+async function waitForSync(context: BrowserContext, serviceWorker: Worker, extensionId: string) {
   const popup = await context.newPage();
   await popup.goto(`chrome-extension://${extensionId}/popup.html`);
   const status = () =>
@@ -67,7 +66,16 @@ test('sync downloads the stubbed snapshot', async ({
       rulesVersion: '2026-11-30',
       lastError: null,
     });
+  await popup.close();
+}
 
+test('sync downloads the stubbed snapshot', async ({
+  context,
+  serviceWorker,
+  extensionId,
+  stub,
+}) => {
+  await waitForSync(context, serviceWorker, extensionId);
   expect(stub.requests).toContain(MANIFEST_URL);
   expect(stub.requests).toContain(`https://data.foodish.fyi/snapshot-${SNAPSHOT_VERSION}.json`);
 });
@@ -126,9 +134,82 @@ test('product panel is replaced, not duplicated, on SPA navigation', async ({ pa
   await expect(page.locator('foodish-panel section.panel')).toBeVisible();
 });
 
+const tileBadge = (page: Page, tile: string, sku: string) =>
+  page.locator(`${tile}[data-foodish-sku="${sku}"] foodish-badge .badge`);
+
+test('tile badges render on a Coles list page', async ({
+  page,
+  context,
+  serviceWorker,
+  extensionId,
+}) => {
+  await waitForSync(context, serviceWorker, extensionId);
+  await page.goto(PAGES.colesList);
+  const tile = 'section[data-testid="product-tile"]';
+
+  // coles:100002 is in the stubbed snapshot (NOVA 4 crackers); 9999991 is not.
+  const known = tileBadge(page, tile, '100002');
+  await expect(known).toHaveAttribute('data-state', 'amber');
+  await expect(known).toHaveAttribute('aria-label', 'Foodish, amber: NOVA 4');
+  const missing = tileBadge(page, tile, '9999991');
+  await expect(missing).toHaveAttribute('data-state', 'missing');
+  await expect(missing).toHaveAttribute('aria-label', 'Foodish, not rated: Not yet in Foodish');
+
+  // No badge anchor in the bundled rules: the badge is the tile's first child (top-right).
+  expect(
+    await page.evaluate(
+      (sel) => [...document.querySelectorAll(sel)].map((t) => t.firstElementChild?.localName),
+      tile,
+    ),
+  ).toEqual(['foodish-badge', 'foodish-badge']);
+
+  // Keyboard: the badge is focusable and focus shows its one line.
+  await known.focus();
+  await expect(known).toBeFocused();
+  await expect(known.locator('.tip')).toBeVisible();
+  await expect(known.locator('.tip')).toHaveText('NOVA 4');
+  await page.keyboard.press('Escape');
+  await expect(known.locator('.tip')).toBeHidden();
+
+  // Infinite scroll: a tile added later gets a badge; the first ones are left alone.
+  const firstHost = await known.evaluateHandle((b) => (b.getRootNode() as ShadowRoot).host);
+  await page.evaluate(() => {
+    const grid = document.querySelector('.product-grid');
+    const copy = grid?.lastElementChild?.cloneNode(true) as HTMLElement;
+    copy.removeAttribute('data-foodish-sku');
+    copy.querySelector('foodish-badge')?.remove();
+    for (const a of copy.querySelectorAll('a')) a.href = '/product/synthetic-oat-crackers-9999992';
+    grid?.append(copy);
+  });
+  await expect(tileBadge(page, tile, '9999992')).toHaveAttribute('data-state', 'missing');
+  await expect(page.locator('foodish-badge')).toHaveCount(3);
+  expect(
+    await firstHost.evaluate(
+      (h) => h.isConnected && h.parentElement?.getAttribute('data-foodish-sku') === '100002',
+    ),
+  ).toBe(true);
+
+  // SPA navigation to a product page removes the badges.
+  await page.evaluate(() => history.pushState({}, '', '/product/example-muesli-bar-1234567'));
+  await expect(page.locator('foodish-badge')).toHaveCount(0);
+});
+
+test('tile badges render on a Woolworths list page', async ({
+  page,
+  context,
+  serviceWorker,
+  extensionId,
+}) => {
+  await waitForSync(context, serviceWorker, extensionId);
+  await page.goto(PAGES.woolworthsList);
+  // Tiles are rendered client-side after load, as on the live site.
+  const tile = '[class*="product-tile_component_product-tile__"]';
+  await expect(tileBadge(page, tile, '100003')).toHaveAttribute('data-state', 'amber');
+  await expect(tileBadge(page, tile, '9999993')).toHaveAttribute('data-state', 'missing');
+  await expect(page.locator('foodish-badge')).toHaveCount(2);
+});
+
 // Placeholders for UI that doesn't exist yet. Fill these in as the features land.
 test.fixme('product panel renders on a Woolworths product page', async () => {});
-test.fixme('tile badges render on a Coles list page', async () => {});
-test.fixme('tile badges render on a Woolworths list page', async () => {});
 test.fixme('cart summary renders on the Coles cart', async () => {});
 test.fixme('cart summary renders on the Woolworths cart', async () => {});

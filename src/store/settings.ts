@@ -1,7 +1,7 @@
 /**
  * Scoring settings (thresholds and watch-list) in storage.local. Never storage.sync: that
  * uploads to the browser vendor, and settings never leave the device. The popup (#22) writes
- * them; the product panel reads them.
+ * them; the product panel and the list-page tile badges read them.
  */
 import { storage } from 'wxt/utils/storage';
 import { migrateSettings, type ScoreSettings, ScoreSettingsSchema } from '@/src/score';

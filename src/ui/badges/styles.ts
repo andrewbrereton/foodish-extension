@@ -1,0 +1,49 @@
+/**
+ * Tile badge CSS. Each badge has its own shadow root with a copy of this text in a <style>.
+ * Browsers share the parsed stylesheet between shadow roots whose <style> text is identical,
+ * so a page of badges costs one parse. Shape colours match the panel's (WCAG 3:1 for
+ * graphics against the badge background in both schemes).
+ */
+export const BADGE_CSS = `
+:host { all: initial; }
+:host([data-placement="corner"]) {
+  display: block; position: relative; height: 0; z-index: 2;
+}
+:host([data-placement="inline"]) {
+  display: inline-block; position: relative; vertical-align: middle; margin: 0 4px;
+}
+.badge {
+  --bg: #ffffff; --fg: #1f2328; --border: #c9ced4; --focus: #0b57d0;
+  --green: #1e7b34; --amber: #a35f00; --red: #b42318; --grey: #5f6b76; --missing: #4b535c;
+  position: relative; display: inline-grid; place-items: center;
+  width: 22px; height: 22px; border-radius: 999px;
+  background: var(--bg); border: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  cursor: default; outline: none;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  .badge {
+    --bg: #1c2128; --fg: #e6edf3; --border: #444c56; --focus: #8ab4f8;
+    --green: #4cc46d; --amber: #f0a531; --red: #ff7b72; --grey: #9aa5b1; --missing: #b1bac4;
+  }
+}
+:host([data-placement="corner"]) .badge { position: absolute; top: 6px; right: 6px; }
+.badge:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.shape { display: block; }
+.badge[data-state="green"] .shape { fill: var(--green); }
+.badge[data-state="amber"] .shape { fill: var(--amber); }
+.badge[data-state="red"] .shape { fill: var(--red); }
+.badge[data-state="grey"] .shape { fill: var(--grey); }
+.badge[data-state="missing"] .shape { fill: none; stroke: var(--missing); }
+.tip {
+  display: none; position: absolute; top: calc(100% + 4px); right: 0; z-index: 1;
+  width: max-content; max-width: 220px; padding: 4px 8px; border-radius: 4px;
+  background: var(--fg); color: var(--bg);
+  font-size: 12px; line-height: 1.4; font-weight: 500; text-align: left; white-space: normal;
+  pointer-events: none;
+}
+:host([data-placement="inline"]) .tip { right: auto; left: 0; }
+.badge:hover .tip, .badge:focus .tip { display: block; }
+.badge.dismissed .tip { display: none; }
+`;
