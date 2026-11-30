@@ -1,1 +1,391 @@
-export {};
+// Ingredient text → an ordered tree of tokens, with additives resolved to INS
+// entries (src/evidence) and NOVA markers marked (data/nova-markers.yaml).
+//
+// Anything the parser can't make sense of (unbalanced brackets, placeholder text,
+// markup, prose) gives `status: 'unparsed'` with no tokens at all: callers score
+// that as unknown (grey), never as a clean result.
+
+import { type AdditiveEntry, lookup } from '@/src/evidence';
+import { normaliseName } from '@/src/evidence/normalise';
+import { FUNCTIONAL_CLASSES } from '@/src/evidence/schema';
+import { matchMarker } from './markers';
+import { groups, headText, type RawItem, TokeniseError, tokenise } from './tokenise';
+
+export type FunctionalClass = (typeof FUNCTIONAL_CLASSES)[number];
+
+export interface AdditiveRef {
+  /** Canonical INS number, e.g. "322(i)". */
+  ins: string;
+  /** The evidence entry, or null when additives.yaml has none for this number yet. */
+  entry: AdditiveEntry | null;
+  /** "colour (102)" → number, "Malic Acid" → name, "Malic Acid (296)" → both. */
+  declaredAs: 'number' | 'name' | 'both';
+}
+
+export interface IngredientToken {
+  /** As printed, without percentage or trailing punctuation. */
+  text: string;
+  percent?: number;
+  children?: IngredientToken[];
+  additive?: AdditiveRef;
+  /** An accepted NOVA marker. Proposed markers are reported in `proposedMarkers` only. */
+  novaMarker?: { id: string; group: 2 | 3 | 4 };
+  /** The FSANZ functional class when the token names one ("Emulsifiers" → emulsifier). */
+  classLabel?: FunctionalClass;
+}
+
+export interface ProposedMarker {
+  id: string;
+  group: 2 | 3 | 4;
+  /** The token text that matched. */
+  text: string;
+}
+
+export interface ParsedIngredients {
+  status: 'parsed';
+  ingredients: IngredientToken[];
+  /** "Contains: …" allergen statement items. */
+  contains: string[];
+  /** "May contain: …" (and "made on equipment that also processes …") items. */
+  mayContain: string[];
+  /**
+   * Additive declarations with no evidence entry: class-prefixed names that don't
+   * resolve ("Emulsifiers (Soy Lecithin)") and numbers missing from additives.yaml.
+   * Feeds the "missing from additives.yaml" report. In label order, de-duplicated.
+   */
+  unresolvedAdditiveLike: string[];
+  /** Matches on `status: proposed` markers (#31): for display only, not for scoring. */
+  proposedMarkers: ProposedMarker[];
+  /** Other sentences after an allergen statement, e.g. "Made in Australia…". */
+  notes: string[];
+}
+
+export type UnparsedReason = 'empty' | 'unbalanced_brackets' | 'not_an_ingredient_list';
+
+/** Unparseable input. Deliberately carries no tokens: score it as unknown (grey). */
+export interface UnparsedIngredients {
+  status: 'unparsed';
+  reason: UnparsedReason;
+}
+
+export type IngredientsParse = ParsedIngredients | UnparsedIngredients;
+
+// ── Additive-shaped text ─────────────────────────────────────────────────────
+
+const ROMAN = '(?:i{1,3}|iv|vi{0,3}|ix|x)';
+const CODE_SRC = `(?:ins\\s*|e\\s*-?\\s*)?(\\d{3,4})\\s?([a-h])?\\s?(?:\\(\\s*(${ROMAN})\\s*\\)|(${ROMAN}))?`;
+/** "102", "E322", "322(i)", "322i", "150d", "160a(ii)", "INS 471". */
+const CODE = new RegExp(`^${CODE_SRC}$`, 'i');
+/** "Lecithin 322", "Caramel 150d": a name followed by its number. */
+const NAME_THEN_CODE = new RegExp(`^(.*?[a-z].*?)\\s+(${CODE_SRC})$`, 'i');
+/** "307b from soy": a source note after the additive. */
+const SOURCE_NOTE = /^(.+?)\s+(?:derived\s+)?from\s+.+$/i;
+const PERCENT = /^(?:min(?:imum)?\.?\s*)?(\d+(?:[.,]\d+)?)\s*%$/i;
+const TRAILING_PERCENT = /\s*(?:min(?:imum)?\.?\s*)?(\d+(?:[.,]\d+)?)\s*%$/i;
+
+/** Canonical INS for a code-shaped string ("E322(i)" → "322(i)"), or null. */
+function parseCode(text: string): string | null {
+  const m = CODE.exec(text.trim().replace(SOURCE_NOTE, '$1'));
+  if (!m) return null;
+  const [, digits, letter = '', roman = m[4] ?? ''] = m;
+  return `${digits}${letter.toLowerCase()}${roman ? `(${roman.toLowerCase()})` : ''}`;
+}
+
+function resolveCode(ins: string, declaredAs: AdditiveRef['declaredAs']): AdditiveRef {
+  const entry = lookup(ins) ?? null;
+  return { ins: entry?.ins ?? ins, entry, declaredAs };
+}
+
+function resolveName(text: string): AdditiveEntry | undefined {
+  return lookup(text) ?? lookup(text.replace(SOURCE_NOTE, '$1'));
+}
+
+// ── Functional classes ───────────────────────────────────────────────────────
+
+const CLASS_SPELLINGS = new Map<string, FunctionalClass>([
+  ...FUNCTIONAL_CLASSES.map((c) => [normaliseName(c), c] as const),
+  ['anti caking agent', 'anticaking agent'],
+  ['color', 'colour'],
+  ['colouring', 'colour'],
+  ['coloring', 'colour'],
+  ['stabilizer', 'stabiliser'],
+  ['flavor enhancer', 'flavour enhancer'],
+  ['acid', 'food acid'],
+]);
+const CLASS_MODIFIER = /^(?:natural|artificial|added|permitted)\s+/;
+
+/** The FSANZ class a head like "Emulsifiers", "Anti-caking Agent" or "Natural Colours" names. */
+function classOf(text: string): FunctionalClass | undefined {
+  const name = normaliseName(text).replace(CLASS_MODIFIER, '');
+  const singular = name.endsWith('s') ? name.slice(0, -1) : name;
+  return CLASS_SPELLINGS.get(name) ?? CLASS_SPELLINGS.get(singular);
+}
+
+/** "Colour 102", "Mineral Salt: 341" → [class, ins]. */
+function inlineClassCode(text: string): [FunctionalClass, string] | undefined {
+  const m = /^(.+?)[\s:]+(\S.*)$/.exec(text);
+  if (!m?.[1] || !m[2]) return undefined;
+  const cls = classOf(m[1]);
+  const ins = cls && parseCode(m[2]);
+  return cls && ins ? [cls, ins] : undefined;
+}
+
+function isAdditiveLike(item: RawItem): boolean {
+  const head = headText(item);
+  return parseCode(head) !== null || classOf(head) !== undefined || !!inlineClassCode(head);
+}
+
+// ── Statements after the list ────────────────────────────────────────────────
+
+const CONTAINS = /^contains?\b\s*:?\s*/i;
+const MAY_CONTAIN =
+  /^(?:may\s+(?:also\s+)?(?:contain|be\s+present)|(?:made|manufactured|produced|packed|processed)\s+(?:on|in)\s+(?:equipment|a\s+(?:facility|factory|premises|site))\s+(?:that|which)?\s*(?:also\s+)?(?:processes|handles|uses|packs|produces)|traces?\s+of)\b\s*:?\s*(?:traces?\s+of\s+)?/i;
+
+// ── Garbage ──────────────────────────────────────────────────────────────────
+
+const PLACEHOLDER =
+  /^(?:see\b|refer\b|please\b|check\b|n\/?a$|nil$|none$|not\s+(?:available|applicable|provided)|ingredients?\s+(?:not|un)\s*available|information\s+(?:not|un)\s*available|image\b)/i;
+/** A single ingredient name longer than this is prose, not an ingredient. */
+const MAX_HEAD_WORDS = 12;
+
+class Unparsed extends Error {
+  constructor(readonly reason: UnparsedReason) {
+    super(reason);
+  }
+}
+
+// ── Parser ───────────────────────────────────────────────────────────────────
+
+/** Parse a label's ingredient text (ExtractedProduct.ingredientsRaw). */
+export function parseIngredients(raw: string | null | undefined): IngredientsParse {
+  const text = clean(raw ?? '');
+  if (!text) return { status: 'unparsed', reason: 'empty' };
+  if (PLACEHOLDER.test(text) || /[<>]/.test(text) || !/\p{L}/u.test(text)) {
+    return { status: 'unparsed', reason: 'not_an_ingredient_list' };
+  }
+
+  let items: RawItem[];
+  try {
+    items = tokenise(text);
+  } catch (e) {
+    if (e instanceof TokeniseError) return { status: 'unparsed', reason: 'unbalanced_brackets' };
+    throw e;
+  }
+
+  const out: ParsedIngredients = {
+    status: 'parsed',
+    ingredients: [],
+    contains: [],
+    mayContain: [],
+    unresolvedAdditiveLike: [],
+    proposedMarkers: [],
+    notes: [],
+  };
+  const builder = new Builder(out);
+
+  try {
+    let mode: 'ingredients' | 'contains' | 'mayContain' | 'notes' = 'ingredients';
+    let sentenceStart = true;
+    for (const item of items) {
+      const trailer = trailerOf(item.raw);
+      if (trailer) {
+        mode = trailer.mode;
+        if (trailer.rest) out[mode].push(...splitAnd(trailer.rest));
+      } else if (mode === 'ingredients') {
+        for (const part of splitConjunction(item)) out.ingredients.push(builder.token(part, null));
+      } else if (mode === 'notes' || sentenceStart) {
+        // A new sentence after an allergen statement that isn't another statement.
+        mode = 'notes';
+        out.notes.push(item.raw);
+      } else {
+        out[mode].push(...splitAnd(item.raw));
+      }
+      sentenceStart = item.sentenceEnd;
+    }
+  } catch (e) {
+    if (e instanceof Unparsed) return { status: 'unparsed', reason: e.reason };
+    throw e;
+  }
+
+  if (out.ingredients.length === 0) return { status: 'unparsed', reason: 'not_an_ingredient_list' };
+  return out;
+}
+
+function clean(raw: string): string {
+  return raw
+    .normalize('NFKC')
+    .replace(/[​-‍﻿]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/^ingredients?\s*[:\-–]\s*/i, '')
+    .trim();
+}
+
+function trailerOf(raw: string): { mode: 'contains' | 'mayContain'; rest: string } | undefined {
+  const may = MAY_CONTAIN.exec(raw);
+  if (may) return { mode: 'mayContain', rest: raw.slice(may[0].length) };
+  const contains = CONTAINS.exec(raw);
+  if (contains) return { mode: 'contains', rest: raw.slice(contains[0].length) };
+  return undefined;
+}
+
+function splitAnd(text: string): string[] {
+  return text
+    .split(/\s+(?:and|or)\s+|\s*&\s*/i)
+    .map((s) => s.trim().replace(/[.,;:]+$/, ''))
+    .filter(Boolean);
+}
+
+/**
+ * Split "Salt and Raising Agents (500, 503)" or "471 & 472e" into separate items,
+ * but only when one side is additive-shaped: "Herbs and Spices" and
+ * "Mono- and Diglycerides" stay whole.
+ */
+function splitConjunction(item: RawItem): RawItem[] {
+  const pieces: RawItem[] = [];
+  let current: RawItem['parts'] = [];
+  for (const part of item.parts) {
+    if (typeof part !== 'string') {
+      current.push(part);
+      continue;
+    }
+    part.split(/\s+(?:and|&)\s+|\s+&|&\s+/i).forEach((seg, i) => {
+      if (i > 0) {
+        pieces.push(makeItem(current));
+        current = [];
+      }
+      if (seg.trim()) current.push(seg);
+    });
+  }
+  pieces.push(makeItem(current));
+  if (pieces.length < 2 || pieces.some((p) => p.parts.length === 0)) return [item];
+  return pieces.some(isAdditiveLike) ? pieces : [item];
+}
+
+function makeItem(parts: RawItem['parts']): RawItem {
+  return { parts, raw: render(parts), sentenceEnd: false };
+}
+
+function render(parts: RawItem['parts']): string {
+  return parts
+    .map((p) => (typeof p === 'string' ? p : `(${p.items.map((i) => render(i.parts)).join(', ')})`))
+    .join('')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function parsePercent(text: string): number {
+  return Number(text.replace(',', '.'));
+}
+
+const isCodeItem = (item: RawItem) =>
+  groups(item).length === 0 && parseCode(headText(item)) !== null;
+
+class Builder {
+  private readonly unresolved = new Set<string>();
+  private readonly proposed = new Set<string>();
+
+  constructor(private readonly out: ParsedIngredients) {}
+
+  /**
+   * Build a token from an item. `parent` is the class head the item sits under
+   * ("Emulsifiers" for "Soy Lecithin"), so every child of a class is treated as an
+   * additive declaration. `describes` marks children that only describe an
+   * already-resolved additive ("322 (soy lecithin)"): they are not resolved again.
+   */
+  token(item: RawItem, parent: { text: string } | null, describes = false): IngredientToken {
+    let head = headText(item)
+      .replace(/[.:]+$/, '')
+      .trim();
+    const token: IngredientToken = { text: head };
+
+    const pct = TRAILING_PERCENT.exec(head);
+    if (pct?.[1] && pct.index > 0) {
+      token.percent = parsePercent(pct[1]);
+      head = head.slice(0, pct.index).trim();
+      token.text = head;
+    }
+
+    // Children: bracket items, minus any percentage-only ones.
+    const childItems: RawItem[] = [];
+    for (const g of groups(item)) {
+      for (const child of g.items) {
+        const p = PERCENT.exec(headText(child));
+        if (p?.[1] && groups(child).length === 0) token.percent ??= parsePercent(p[1]);
+        else childItems.push(...splitConjunction(child));
+      }
+    }
+
+    if (!head || head.split(' ').length > MAX_HEAD_WORDS) {
+      throw new Unparsed('not_an_ingredient_list');
+    }
+
+    if (!describes) this.resolve(token, head, childItems);
+
+    const reportable =
+      token.additive?.entry === null || (parent && !token.additive && !token.classLabel);
+    if (reportable) this.report(parent ? `${parent.text} (${token.text})` : token.text);
+
+    const marker = matchMarker(head, token.additive?.ins);
+    if (marker?.proposed) this.propose(marker.id, marker.group, token.text);
+    else if (marker) token.novaMarker = { id: marker.id, group: marker.group };
+
+    if (childItems.length > 0) {
+      const under = token.classLabel ? { text: token.text } : null;
+      const describing = describes || (!!token.additive && !token.classLabel);
+      token.children = childItems.map((c) => this.token(c, under, describing));
+    }
+    return token;
+  }
+
+  /** Set classLabel and additive. May consume a "(296)" child as the token's number. */
+  private resolve(token: IngredientToken, head: string, childItems: RawItem[]) {
+    const code = parseCode(head);
+    if (code) {
+      // "102", "E322", "307b from soy"; "322 (soy lecithin)" names it too.
+      token.additive = resolveCode(code, childItems.length > 0 ? 'both' : 'number');
+      return;
+    }
+    const cls = classOf(head);
+    if (cls) {
+      token.classLabel = cls;
+      return;
+    }
+    const inline = inlineClassCode(head);
+    if (inline) {
+      // "Colour 102"
+      token.classLabel = inline[0];
+      token.additive = resolveCode(inline[1], 'number');
+      return;
+    }
+    const named = NAME_THEN_CODE.exec(head);
+    const namedCode = named?.[2] ? parseCode(named[2]) : null;
+    if (namedCode) {
+      // "Lecithin 322"
+      token.additive = resolveCode(namedCode, 'both');
+      return;
+    }
+    const only = childItems[0];
+    if (childItems.length === 1 && only && isCodeItem(only)) {
+      // "Malic Acid (296)": the number in brackets belongs to the name.
+      childItems.length = 0;
+      token.additive = resolveCode(parseCode(headText(only)) as string, 'both');
+      return;
+    }
+    const entry = resolveName(head);
+    if (entry) token.additive = { ins: entry.ins, entry, declaredAs: 'name' };
+  }
+
+  private report(text: string) {
+    if (this.unresolved.has(text)) return;
+    this.unresolved.add(text);
+    this.out.unresolvedAdditiveLike.push(text);
+  }
+
+  private propose(id: string, group: 2 | 3 | 4, text: string) {
+    const key = `${id}\u0000${text.toLowerCase()}`;
+    if (this.proposed.has(key)) return;
+    this.proposed.add(key);
+    this.out.proposedMarkers.push({ id, group, text });
+  }
+}
