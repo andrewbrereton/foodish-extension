@@ -109,6 +109,101 @@ describe('loadRules', () => {
     loadRules({ data: remote, version: 'remote-1' });
     expect(loadRules(null).source).toBe('bundled');
   });
+
+  describe('forward compatibility', () => {
+    // A file from a later release: new keys at every level, a new field, a new source kind,
+    // a new post-processor and a new anchor position, next to rules this build knows.
+    const newer = {
+      formatVersion: 1,
+      rulesVersion: 'r',
+      futureTopLevel: { anything: true },
+      retailers: {
+        coles: {
+          futurePageKey: 1,
+          product: {
+            futureFieldKey: [],
+            fields: {
+              name: [
+                { source: 'dom', selector: 'h1', post: ['trim', 'futureProcessor'] },
+                { source: 'futureSource', selector: 'h1' },
+                { source: 'dom', selector: 'h1', post: ['trim'], futureAltKey: 'x' },
+              ],
+              packSize: [
+                {
+                  source: 'dom',
+                  selector: '.pack',
+                  read: { attr: 'data-size' },
+                  post: ['parsePackSize'],
+                },
+              ],
+              futureField: [{ source: 'dom', selector: 'h1' }],
+            },
+            panelAnchor: [
+              { selector: 'h1', position: 'futurePosition' },
+              { selector: 'h1', position: 'after' },
+            ],
+          },
+        },
+        futureRetailer: { product: { fields: {} } },
+      },
+    };
+
+    it('loads a newer file: unknown keys stripped, unknown vocabulary skipped and counted', () => {
+      const r = loadRules({ data: newer, version: 'r' });
+      expect(r).toMatchObject({ source: 'remote', version: 'r', skipped: 3 });
+      expect(r.rejected).toBeUndefined();
+      const product = r.rules.retailers.coles?.product;
+      expect(product?.fields.name).toHaveLength(1);
+      expect(Object.keys(product?.fields ?? {})).toEqual(['name', 'packSize']);
+      expect(product?.panelAnchor).toEqual([
+        { selector: 'h1', position: 'after', verified: false },
+      ]);
+      expect(r.rules).not.toHaveProperty('futureTopLevel');
+      expect(r.rules.retailers).not.toHaveProperty('futureRetailer');
+      expect(applyRules(fixture('product-dom.html'), 'coles', 'product').fields).toMatchObject({
+        name: 'Example Apple Juice',
+        packSize: { value: 2, unit: 'L' },
+      });
+    });
+
+    it('still validates the keys it knows', () => {
+      const bad = structuredClone(newer);
+      (bad.retailers.coles.product.fields.name[2] as { selector: unknown }).selector = 42;
+      const r = loadRules({ data: bad, version: 'r' });
+      expect(r.source).toBe('bundled');
+      expect(r.rejected).toMatch(/^invalid: /);
+    });
+
+    it('rejects the file if skipping leaves a field with no alternatives', () => {
+      const r = loadRules({
+        data: {
+          ...newer,
+          retailers: {
+            coles: { product: { fields: { name: [{ source: 'futureSource', selector: 'h1' }] } } },
+          },
+        },
+        version: 'r',
+      });
+      expect(r.source).toBe('bundled');
+    });
+
+    it('keeps the bundled rules when the extension is older than minExtVersion', () => {
+      const data = { ...newer, minExtVersion: '1.10.0' };
+      expect(loadRules({ data, version: 'r' }, '1.9.3')).toMatchObject({
+        source: 'bundled',
+        rejected: 'needs extension 1.10.0, this is 1.9.3',
+      });
+      expect(loadRules({ data, version: 'r' }, null).source).toBe('bundled');
+      expect(loadRules({ data, version: 'r' }, '1.10').source).toBe('remote');
+      expect(loadRules({ data, version: 'r' }, '2.0.0.1').source).toBe('remote');
+    });
+
+    it('the strict schema (bundled file, CI) still rejects unknown keys and vocabulary', () => {
+      expect(ExtractRules.safeParse(newer).success).toBe(false);
+      expect(ExtractRules.safeParse({ ...bundled, minExtVersion: '1.2.3' }).success).toBe(true);
+      expect(ExtractRules.safeParse({ ...bundled, minExtVersion: '1.x' }).success).toBe(false);
+    });
+  });
 });
 
 describe('applyRules (generic rules on a synthetic page)', () => {
