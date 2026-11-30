@@ -1,0 +1,1390 @@
+{
+  "hashVersion": 1,
+  "description": "Golden vectors for contentHash(). Each case: input (an ExtractedProduct), the canonical string, and its SHA-256. sameAs/differsFrom name another case whose hash must be equal/different. See src/contract/README.md.",
+  "cases": [
+    {
+      "id": "base",
+      "note": "Reference product. Other cases are compared with it.",
+      "input": {
+        "retailer": "coles",
+        "retailerSku": "1234567",
+        "gtin": "9300000000002",
+        "name": "Example White Sandwich Bread",
+        "brand": "Example",
+        "packSize": {
+          "value": 650,
+          "unit": "g"
+        },
+        "servingSize": {
+          "value": 76,
+          "unit": "g"
+        },
+        "ingredientsRaw": "Wheat Flour (65%), Water, Sugar, Vegetable Oil (Canola), Yeast, Salt, Emulsifier (471), Preservative (282), Flavour ('Smoky' - Natural), Vitamins [Thiamin, Folic Acid].",
+        "ingredientsIsImage": false,
+        "allergens": {
+          "contains": ["Wheat", "Gluten"],
+          "mayContain": ["Sesame", "Soy"]
+        },
+        "nutrition": {
+          "basis": "100g",
+          "per100": {
+            "energyKj": 1050,
+            "proteinG": 8.9,
+            "fatTotalG": 3.2,
+            "fatSaturatedG": 0.5,
+            "carbohydrateG": 43.1,
+            "sugarsG": 3.4,
+            "dietaryFibreG": 2.9,
+            "sodiumMg": 450
+          },
+          "perServe": {
+            "energyKj": 798,
+            "proteinG": 6.8,
+            "fatTotalG": 2.4,
+            "fatSaturatedG": 0.4,
+            "carbohydrateG": 32.8,
+            "sugarsG": 2.6,
+            "dietaryFibreG": 2.2,
+            "sodiumMg": 342
+          }
+        },
+        "hsr": 4,
+        "categoryPath": ["Bakery", "Bread"],
+        "extractedAt": "2026-11-30T01:00:00.000Z"
+      },
+      "canonical": "{\"hashVersion\":1,\"ingredients\":\"wheat flour (65%), water, sugar, vegetable oil (canola), yeast, salt, emulsifier (471), preservative (282), flavour ('smoky' - natural), vitamins [thiamin, folic acid].\",\"allergens\":{\"contains\":[\"wheat\",\"gluten\"],\"mayContain\":[\"sesame\",\"soy\"]},\"nutrition\":{\"basis\":\"100g\",\"per100\":{\"energyKj\":1050,\"proteinG\":8.9,\"fatTotalG\":3.2,\"fatSaturatedG\":0.5,\"carbohydrateG\":43.1,\"sugarsG\":3.4,\"dietaryFibreG\":2.9,\"sodiumMg\":450},\"perServe\":{\"energyKj\":798,\"proteinG\":6.8,\"fatTotalG\":2.4,\"fatSaturatedG\":0.4,\"carbohydrateG\":32.8,\"sugarsG\":2.6,\"dietaryFibreG\":2.2,\"sodiumMg\":342}},\"packSize\":{\"value\":650,\"unit\":\"g\"}}",
+      "sha256": "cb123e9d6edd5d84a5f4a2329cde8d3d4c9fb88c1e277100e059a1799ecdebe0"
+    },
+    {
+      "id": "whitespace",
+      "note": "Extra spaces, tabs, newlines, no-break spaces and leading/trailing whitespace collapse.",
+      "sameAs": "base",
+      "input": {
+        "retailer": "coles",
+        "retailerSku": "1234567",
+        "gtin": "9300000000002",
+        "name": "Example White Sandwich Bread",
+        "brand": "Example",
+        "packSize": {
+          "value": 650,
+          "unit": "g"
+        },
+        "servingSize": {
+          "value": 76,
+          "unit": "g"
+        },
+        "ingredientsRaw": "  Wheat  Flour (65%),\n Water,\tSugar, Vegetable\u00a0Oil (Canola), Yeast,  Salt, Emulsifier (471), Preservative (282), Flavour ('Smoky' - Natural), Vitamins [Thiamin, Folic Acid]. \n",
+        "ingredientsIsImage": false,
+        "allergens": {
+          "contains": [" Wheat ", "Gluten\n"],
+          "mayContain": ["Sesame", "Soy"]
+        },
+        "nutrition": {
+          "basis": "100g",
+          "per100": {
+            "energyKj": 1050,
+            "proteinG": 8.9,
+            "fatTotalG": 3.2,
+            "fatSaturatedG": 0.5,
+            "carbohydrateG": 43.1,
+            "sugarsG": 3.4,
+            "dietaryFibreG": 2.9,
+            "sodiumMg": 450
+          },
+          "perServe": {
+            "energyKj": 798,
+            "proteinG": 6.8,
+            "fatTotalG": 2.4,
+            "fatSaturatedG": 0.4,
+            "carbohydrateG": 32.8,
+            "sugarsG": 2.6,
+            "dietaryFibreG": 2.2,
+            "sodiumMg": 342
+          }
+        },
+        "hsr": 4,
+        "categoryPath": ["Bakery", "Bread"],
+        "extractedAt": "2026-11-30T01:00:00.000Z"
+      },
+      "canonical": "{\"hashVersion\":1,\"ingredients\":\"wheat flour (65%), water, sugar, vegetable oil (canola), yeast, salt, emulsifier (471), preservative (282), flavour ('smoky' - natural), vitamins [thiamin, folic acid].\",\"allergens\":{\"contains\":[\"wheat\",\"gluten\"],\"mayContain\":[\"sesame\",\"soy\"]},\"nutrition\":{\"basis\":\"100g\",\"per100\":{\"energyKj\":1050,\"proteinG\":8.9,\"fatTotalG\":3.2,\"fatSaturatedG\":0.5,\"carbohydrateG\":43.1,\"sugarsG\":3.4,\"dietaryFibreG\":2.9,\"sodiumMg\":450},\"perServe\":{\"energyKj\":798,\"proteinG\":6.8,\"fatTotalG\":2.4,\"fatSaturatedG\":0.4,\"carbohydrateG\":32.8,\"sugarsG\":2.6,\"dietaryFibreG\":2.2,\"sodiumMg\":342}},\"packSize\":{\"value\":650,\"unit\":\"g\"}}",
+      "sha256": "cb123e9d6edd5d84a5f4a2329cde8d3d4c9fb88c1e277100e059a1799ecdebe0"
+    },
+    {
+      "id": "case",
+      "note": "Upper and mixed case are lowercased.",
+      "sameAs": "base",
+      "input": {
+        "retailer": "coles",
+        "retailerSku": "1234567",
+        "gtin": "9300000000002",
+        "name": "Example White Sandwich Bread",
+        "brand": "Example",
+        "packSize": {
+          "value": 650,
+          "unit": "g"
+        },
+        "servingSize": {
+          "value": 76,
+          "unit": "g"
+        },
+        "ingredientsRaw": "WHEAT FLOUR (65%), WATER, SUGAR, VEGETABLE OIL (CANOLA), YEAST, SALT, EMULSIFIER (471), PRESERVATIVE (282), FLAVOUR ('SMOKY' - NATURAL), VITAMINS [THIAMIN, FOLIC ACID].",
+        "ingredientsIsImage": false,
+        "allergens": {
+          "contains": ["WHEAT", "gluten"],
+          "mayContain": ["SESAME", "SoY"]
+        },
+        "nutrition": {
+          "basis": "100g",
+          "per100": {
+            "energyKj": 1050,
+            "proteinG": 8.9,
+            "fatTotalG": 3.2,
+            "fatSaturatedG": 0.5,
+            "carbohydrateG": 43.1,
+            "sugarsG": 3.4,
+            "dietaryFibreG": 2.9,
+            "sodiumMg": 450
+          },
+          "perServe": {
+            "energyKj": 798,
+            "proteinG": 6.8,
+            "fatTotalG": 2.4,
+            "fatSaturatedG": 0.4,
+            "carbohydrateG": 32.8,
+            "sugarsG": 2.6,
+            "dietaryFibreG": 2.2,
+            "sodiumMg": 342
+          }
+        },
+        "hsr": 4,
+        "categoryPath": ["Bakery", "Bread"],
+        "extractedAt": "2026-11-30T01:00:00.000Z"
+      },
+      "canonical": "{\"hashVersion\":1,\"ingredients\":\"wheat flour (65%), water, sugar, vegetable oil (canola), yeast, salt, emulsifier (471), preservative (282), flavour ('smoky' - natural), vitamins [thiamin, folic acid].\",\"allergens\":{\"contains\":[\"wheat\",\"gluten\"],\"mayContain\":[\"sesame\",\"soy\"]},\"nutrition\":{\"basis\":\"100g\",\"per100\":{\"energyKj\":1050,\"proteinG\":8.9,\"fatTotalG\":3.2,\"fatSaturatedG\":0.5,\"carbohydrateG\":43.1,\"sugarsG\":3.4,\"dietaryFibreG\":2.9,\"sodiumMg\":450},\"perServe\":{\"energyKj\":798,\"proteinG\":6.8,\"fatTotalG\":2.4,\"fatSaturatedG\":0.4,\"carbohydrateG\":32.8,\"sugarsG\":2.6,\"dietaryFibreG\":2.2,\"sodiumMg\":342}},\"packSize\":{\"value\":650,\"unit\":\"g\"}}",
+      "sha256": "cb123e9d6edd5d84a5f4a2329cde8d3d4c9fb88c1e277100e059a1799ecdebe0"
+    },
+    {
+      "id": "typographic",
+      "note": "Curly quotes, en dash and full-width brackets become ASCII.",
+      "sameAs": "base",
+      "input": {
+        "retailer": "coles",
+        "retailerSku": "1234567",
+        "gtin": "9300000000002",
+        "name": "Example White Sandwich Bread",
+        "brand": "Example",
+        "packSize": {
+          "value": 650,
+          "unit": "g"
+        },
+        "servingSize": {
+          "value": 76,
+          "unit": "g"
+        },
+        "ingredientsRaw": "Wheat Flour \uff0865%\uff09, Water, Sugar, Vegetable Oil (Canola), Yeast, Salt, Emulsifier (471), Preservative (282), Flavour (\u2018Smoky\u2019 \u2013 Natural), Vitamins \uff3bThiamin, Folic Acid\uff3d.",
+        "ingredientsIsImage": false,
+        "allergens": {
+          "contains": ["Wheat", "Gluten"],
+          "mayContain": ["Sesame", "Soy"]
+        },
+        "nutrition": {
+          "basis": "100g",
+          "per100": {
+            "energyKj": 1050,
+            "proteinG": 8.9,
+            "fatTotalG": 3.2,
+            "fatSaturatedG": 0.5,
+            "carbohydrateG": 43.1,
+            "sugarsG": 3.4,
+            "dietaryFibreG": 2.9,
+            "sodiumMg": 450
+          },
+          "perServe": {
+            "energyKj": 798,
+            "proteinG": 6.8,
+            "fatTotalG": 2.4,
+            "fatSaturatedG": 0.4,
+            "carbohydrateG": 32.8,
+            "sugarsG": 2.6,
+            "dietaryFibreG": 2.2,
+            "sodiumMg": 342
+          }
+        },
+        "hsr": 4,
+        "categoryPath": ["Bakery", "Bread"],
+        "extractedAt": "2026-11-30T01:00:00.000Z"
+      },
+      "canonical": "{\"hashVersion\":1,\"ingredients\":\"wheat flour (65%), water, sugar, vegetable oil (canola), yeast, salt, emulsifier (471), preservative (282), flavour ('smoky' - natural), vitamins [thiamin, folic acid].\",\"allergens\":{\"contains\":[\"wheat\",\"gluten\"],\"mayContain\":[\"sesame\",\"soy\"]},\"nutrition\":{\"basis\":\"100g\",\"per100\":{\"energyKj\":1050,\"proteinG\":8.9,\"fatTotalG\":3.2,\"fatSaturatedG\":0.5,\"carbohydrateG\":43.1,\"sugarsG\":3.4,\"dietaryFibreG\":2.9,\"sodiumMg\":450},\"perServe\":{\"energyKj\":798,\"proteinG\":6.8,\"fatTotalG\":2.4,\"fatSaturatedG\":0.4,\"carbohydrateG\":32.8,\"sugarsG\":2.6,\"dietaryFibreG\":2.2,\"sodiumMg\":342}},\"packSize\":{\"value\":650,\"unit\":\"g\"}}",
+      "sha256": "cb123e9d6edd5d84a5f4a2329cde8d3d4c9fb88c1e277100e059a1799ecdebe0"
+    },
+    {
+      "id": "punctuation-spacing",
+      "note": "Spaces before , ; : . ) ] % and after ( [ are removed.",
+      "sameAs": "base",
+      "input": {
+        "retailer": "coles",
+        "retailerSku": "1234567",
+        "gtin": "9300000000002",
+        "name": "Example White Sandwich Bread",
+        "brand": "Example",
+        "packSize": {
+          "value": 650,
+          "unit": "g"
+        },
+        "servingSize": {
+          "value": 76,
+          "unit": "g"
+        },
+        "ingredientsRaw": "Wheat Flour ( 65 % ) , Water , Sugar, Vegetable Oil ( Canola ), Yeast, Salt, Emulsifier (471 ), Preservative (282), Flavour ('Smoky' - Natural), Vitamins [ Thiamin, Folic Acid ] .",
+        "ingredientsIsImage": false,
+        "allergens": {
+          "contains": ["Wheat", "Gluten"],
+          "mayContain": ["Sesame", "Soy"]
+        },
+        "nutrition": {
+          "basis": "100g",
+          "per100": {
+            "energyKj": 1050,
+            "proteinG": 8.9,
+            "fatTotalG": 3.2,
+            "fatSaturatedG": 0.5,
+            "carbohydrateG": 43.1,
+            "sugarsG": 3.4,
+            "dietaryFibreG": 2.9,
+            "sodiumMg": 450
+          },
+          "perServe": {
+            "energyKj": 798,
+            "proteinG": 6.8,
+            "fatTotalG": 2.4,
+            "fatSaturatedG": 0.4,
+            "carbohydrateG": 32.8,
+            "sugarsG": 2.6,
+            "dietaryFibreG": 2.2,
+            "sodiumMg": 342
+          }
+        },
+        "hsr": 4,
+        "categoryPath": ["Bakery", "Bread"],
+        "extractedAt": "2026-11-30T01:00:00.000Z"
+      },
+      "canonical": "{\"hashVersion\":1,\"ingredients\":\"wheat flour (65%), water, sugar, vegetable oil (canola), yeast, salt, emulsifier (471), preservative (282), flavour ('smoky' - natural), vitamins [thiamin, folic acid].\",\"allergens\":{\"contains\":[\"wheat\",\"gluten\"],\"mayContain\":[\"sesame\",\"soy\"]},\"nutrition\":{\"basis\":\"100g\",\"per100\":{\"energyKj\":1050,\"proteinG\":8.9,\"fatTotalG\":3.2,\"fatSaturatedG\":0.5,\"carbohydrateG\":43.1,\"sugarsG\":3.4,\"dietaryFibreG\":2.9,\"sodiumMg\":450},\"perServe\":{\"energyKj\":798,\"proteinG\":6.8,\"fatTotalG\":2.4,\"fatSaturatedG\":0.4,\"carbohydrateG\":32.8,\"sugarsG\":2.6,\"dietaryFibreG\":2.2,\"sodiumMg\":342}},\"packSize\":{\"value\":650,\"unit\":\"g\"}}",
+      "sha256": "cb123e9d6edd5d84a5f4a2329cde8d3d4c9fb88c1e277100e059a1799ecdebe0"
+    },
+    {
+      "id": "number-text",
+      "note": "Trailing zeros in decimals are dropped: 65.00% equals 65%.",
+      "sameAs": "base",
+      "input": {
+        "retailer": "coles",
+        "retailerSku": "1234567",
+        "gtin": "9300000000002",
+        "name": "Example White Sandwich Bread",
+        "brand": "Example",
+        "packSize": {
+          "value": 650,
+          "unit": "g"
+        },
+        "servingSize": {
+          "value": 76,
+          "unit": "g"
+        },
+        "ingredientsRaw": "Wheat Flour (65.00%), Water, Sugar, Vegetable Oil (Canola), Yeast, Salt, Emulsifier (471), Preservative (282), Flavour ('Smoky' - Natural), Vitamins [Thiamin, Folic Acid].",
+        "ingredientsIsImage": false,
+        "allergens": {
+          "contains": ["Wheat", "Gluten"],
+          "mayContain": ["Sesame", "Soy"]
+        },
+        "nutrition": {
+          "basis": "100g",
+          "per100": {
+            "energyKj": 1050,
+            "proteinG": 8.9,
+            "fatTotalG": 3.2,
+            "fatSaturatedG": 0.5,
+            "carbohydrateG": 43.1,
+            "sugarsG": 3.4,
+            "dietaryFibreG": 2.9,
+            "sodiumMg": 450
+          },
+          "perServe": {
+            "energyKj": 798,
+            "proteinG": 6.8,
+            "fatTotalG": 2.4,
+            "fatSaturatedG": 0.4,
+            "carbohydrateG": 32.8,
+            "sugarsG": 2.6,
+            "dietaryFibreG": 2.2,
+            "sodiumMg": 342
+          }
+        },
+        "hsr": 4,
+        "categoryPath": ["Bakery", "Bread"],
+        "extractedAt": "2026-11-30T01:00:00.000Z"
+      },
+      "canonical": "{\"hashVersion\":1,\"ingredients\":\"wheat flour (65%), water, sugar, vegetable oil (canola), yeast, salt, emulsifier (471), preservative (282), flavour ('smoky' - natural), vitamins [thiamin, folic acid].\",\"allergens\":{\"contains\":[\"wheat\",\"gluten\"],\"mayContain\":[\"sesame\",\"soy\"]},\"nutrition\":{\"basis\":\"100g\",\"per100\":{\"energyKj\":1050,\"proteinG\":8.9,\"fatTotalG\":3.2,\"fatSaturatedG\":0.5,\"carbohydrateG\":43.1,\"sugarsG\":3.4,\"dietaryFibreG\":2.9,\"sodiumMg\":450},\"perServe\":{\"energyKj\":798,\"proteinG\":6.8,\"fatTotalG\":2.4,\"fatSaturatedG\":0.4,\"carbohydrateG\":32.8,\"sugarsG\":2.6,\"dietaryFibreG\":2.2,\"sodiumMg\":342}},\"packSize\":{\"value\":650,\"unit\":\"g\"}}",
+      "sha256": "cb123e9d6edd5d84a5f4a2329cde8d3d4c9fb88c1e277100e059a1799ecdebe0"
+    },
+    {
+      "id": "invisible",
+      "note": "Zero-width space, zero-width joiner, soft hyphen and BOM are removed.",
+      "sameAs": "base",
+      "input": {
+        "retailer": "coles",
+        "retailerSku": "1234567",
+        "gtin": "9300000000002",
+        "name": "Example White Sandwich Bread",
+        "brand": "Example",
+        "packSize": {
+          "value": 650,
+          "unit": "g"
+        },
+        "servingSize": {
+          "value": 76,
+          "unit": "g"
+        },
+        "ingredientsRaw": "\ufeffWh\u00adeat Flour (65%), Wa\u200bter, Sugar, Vegetable Oil (Canola), Ye\u200dast, Salt, Emulsifier (471), Preservative (282), Flavour ('Smoky' - Natural), Vitamins [Thiamin, Folic Acid].",
+        "ingredientsIsImage": false,
+        "allergens": {
+          "contains": ["Wheat", "Gluten"],
+          "mayContain": ["Sesame", "Soy"]
+        },
+        "nutrition": {
+          "basis": "100g",
+          "per100": {
+            "energyKj": 1050,
+            "proteinG": 8.9,
+            "fatTotalG": 3.2,
+            "fatSaturatedG": 0.5,
+            "carbohydrateG": 43.1,
+            "sugarsG": 3.4,
+            "dietaryFibreG": 2.9,
+            "sodiumMg": 450
+          },
+          "perServe": {
+            "energyKj": 798,
+            "proteinG": 6.8,
+            "fatTotalG": 2.4,
+            "fatSaturatedG": 0.4,
+            "carbohydrateG": 32.8,
+            "sugarsG": 2.6,
+            "dietaryFibreG": 2.2,
+            "sodiumMg": 342
+          }
+        },
+        "hsr": 4,
+        "categoryPath": ["Bakery", "Bread"],
+        "extractedAt": "2026-11-30T01:00:00.000Z"
+      },
+      "canonical": "{\"hashVersion\":1,\"ingredients\":\"wheat flour (65%), water, sugar, vegetable oil (canola), yeast, salt, emulsifier (471), preservative (282), flavour ('smoky' - natural), vitamins [thiamin, folic acid].\",\"allergens\":{\"contains\":[\"wheat\",\"gluten\"],\"mayContain\":[\"sesame\",\"soy\"]},\"nutrition\":{\"basis\":\"100g\",\"per100\":{\"energyKj\":1050,\"proteinG\":8.9,\"fatTotalG\":3.2,\"fatSaturatedG\":0.5,\"carbohydrateG\":43.1,\"sugarsG\":3.4,\"dietaryFibreG\":2.9,\"sodiumMg\":450},\"perServe\":{\"energyKj\":798,\"proteinG\":6.8,\"fatTotalG\":2.4,\"fatSaturatedG\":0.4,\"carbohydrateG\":32.8,\"sugarsG\":2.6,\"dietaryFibreG\":2.2,\"sodiumMg\":342}},\"packSize\":{\"value\":650,\"unit\":\"g\"}}",
+      "sha256": "cb123e9d6edd5d84a5f4a2329cde8d3d4c9fb88c1e277100e059a1799ecdebe0"
+    },
+    {
+      "id": "number-float",
+      "note": "Nutrient values are rounded to 3 decimal places.",
+      "sameAs": "base",
+      "input": {
+        "retailer": "coles",
+        "retailerSku": "1234567",
+        "gtin": "9300000000002",
+        "name": "Example White Sandwich Bread",
+        "brand": "Example",
+        "packSize": {
+          "value": 650,
+          "unit": "g"
+        },
+        "servingSize": {
+          "value": 76,
+          "unit": "g"
+        },
+        "ingredientsRaw": "Wheat Flour (65%), Water, Sugar, Vegetable Oil (Canola), Yeast, Salt, Emulsifier (471), Preservative (282), Flavour ('Smoky' - Natural), Vitamins [Thiamin, Folic Acid].",
+        "ingredientsIsImage": false,
+        "allergens": {
+          "contains": ["Wheat", "Gluten"],
+          "mayContain": ["Sesame", "Soy"]
+        },
+        "nutrition": {
+          "basis": "100g",
+          "per100": {
+            "energyKj": 1050,
+            "proteinG": 8.9000000001,
+            "fatTotalG": 3.2,
+            "fatSaturatedG": 0.5,
+            "carbohydrateG": 43.1,
+            "sugarsG": 3.40004,
+            "dietaryFibreG": 2.9,
+            "sodiumMg": 450
+          },
+          "perServe": {
+            "energyKj": 798,
+            "proteinG": 6.8,
+            "fatTotalG": 2.4,
+            "fatSaturatedG": 0.4,
+            "carbohydrateG": 32.8,
+            "sugarsG": 2.6,
+            "dietaryFibreG": 2.2,
+            "sodiumMg": 342
+          }
+        },
+        "hsr": 4,
+        "categoryPath": ["Bakery", "Bread"],
+        "extractedAt": "2026-11-30T01:00:00.000Z"
+      },
+      "canonical": "{\"hashVersion\":1,\"ingredients\":\"wheat flour (65%), water, sugar, vegetable oil (canola), yeast, salt, emulsifier (471), preservative (282), flavour ('smoky' - natural), vitamins [thiamin, folic acid].\",\"allergens\":{\"contains\":[\"wheat\",\"gluten\"],\"mayContain\":[\"sesame\",\"soy\"]},\"nutrition\":{\"basis\":\"100g\",\"per100\":{\"energyKj\":1050,\"proteinG\":8.9,\"fatTotalG\":3.2,\"fatSaturatedG\":0.5,\"carbohydrateG\":43.1,\"sugarsG\":3.4,\"dietaryFibreG\":2.9,\"sodiumMg\":450},\"perServe\":{\"energyKj\":798,\"proteinG\":6.8,\"fatTotalG\":2.4,\"fatSaturatedG\":0.4,\"carbohydrateG\":32.8,\"sugarsG\":2.6,\"dietaryFibreG\":2.2,\"sodiumMg\":342}},\"packSize\":{\"value\":650,\"unit\":\"g\"}}",
+      "sha256": "cb123e9d6edd5d84a5f4a2329cde8d3d4c9fb88c1e277100e059a1799ecdebe0"
+    },
+    {
+      "id": "pack-kg",
+      "note": "0.65 kg equals 650 g.",
+      "sameAs": "base",
+      "input": {
+        "retailer": "coles",
+        "retailerSku": "1234567",
+        "gtin": "9300000000002",
+        "name": "Example White Sandwich Bread",
+        "brand": "Example",
+        "packSize": {
+          "value": 0.65,
+          "unit": "kg"
+        },
+        "servingSize": {
+          "value": 76,
+          "unit": "g"
+        },
+        "ingredientsRaw": "Wheat Flour (65%), Water, Sugar, Vegetable Oil (Canola), Yeast, Salt, Emulsifier (471), Preservative (282), Flavour ('Smoky' - Natural), Vitamins [Thiamin, Folic Acid].",
+        "ingredientsIsImage": false,
+        "allergens": {
+          "contains": ["Wheat", "Gluten"],
+          "mayContain": ["Sesame", "Soy"]
+        },
+        "nutrition": {
+          "basis": "100g",
+          "per100": {
+            "energyKj": 1050,
+            "proteinG": 8.9,
+            "fatTotalG": 3.2,
+            "fatSaturatedG": 0.5,
+            "carbohydrateG": 43.1,
+            "sugarsG": 3.4,
+            "dietaryFibreG": 2.9,
+            "sodiumMg": 450
+          },
+          "perServe": {
+            "energyKj": 798,
+            "proteinG": 6.8,
+            "fatTotalG": 2.4,
+            "fatSaturatedG": 0.4,
+            "carbohydrateG": 32.8,
+            "sugarsG": 2.6,
+            "dietaryFibreG": 2.2,
+            "sodiumMg": 342
+          }
+        },
+        "hsr": 4,
+        "categoryPath": ["Bakery", "Bread"],
+        "extractedAt": "2026-11-30T01:00:00.000Z"
+      },
+      "canonical": "{\"hashVersion\":1,\"ingredients\":\"wheat flour (65%), water, sugar, vegetable oil (canola), yeast, salt, emulsifier (471), preservative (282), flavour ('smoky' - natural), vitamins [thiamin, folic acid].\",\"allergens\":{\"contains\":[\"wheat\",\"gluten\"],\"mayContain\":[\"sesame\",\"soy\"]},\"nutrition\":{\"basis\":\"100g\",\"per100\":{\"energyKj\":1050,\"proteinG\":8.9,\"fatTotalG\":3.2,\"fatSaturatedG\":0.5,\"carbohydrateG\":43.1,\"sugarsG\":3.4,\"dietaryFibreG\":2.9,\"sodiumMg\":450},\"perServe\":{\"energyKj\":798,\"proteinG\":6.8,\"fatTotalG\":2.4,\"fatSaturatedG\":0.4,\"carbohydrateG\":32.8,\"sugarsG\":2.6,\"dietaryFibreG\":2.2,\"sodiumMg\":342}},\"packSize\":{\"value\":650,\"unit\":\"g\"}}",
+      "sha256": "cb123e9d6edd5d84a5f4a2329cde8d3d4c9fb88c1e277100e059a1799ecdebe0"
+    },
+    {
+      "id": "unhashed-fields",
+      "note": "Name, brand, SKU, GTIN, serving size, HSR, category, ingredientsIsImage and extractedAt are not hashed.",
+      "sameAs": "base",
+      "input": {
+        "retailer": "woolworths",
+        "retailerSku": "999",
+        "name": "Renamed",
+        "brand": null,
+        "packSize": {
+          "value": 650,
+          "unit": "g"
+        },
+        "servingSize": null,
+        "ingredientsRaw": "Wheat Flour (65%), Water, Sugar, Vegetable Oil (Canola), Yeast, Salt, Emulsifier (471), Preservative (282), Flavour ('Smoky' - Natural), Vitamins [Thiamin, Folic Acid].",
+        "ingredientsIsImage": true,
+        "allergens": {
+          "contains": ["Wheat", "Gluten"],
+          "mayContain": ["Sesame", "Soy"]
+        },
+        "nutrition": {
+          "basis": "100g",
+          "per100": {
+            "energyKj": 1050,
+            "proteinG": 8.9,
+            "fatTotalG": 3.2,
+            "fatSaturatedG": 0.5,
+            "carbohydrateG": 43.1,
+            "sugarsG": 3.4,
+            "dietaryFibreG": 2.9,
+            "sodiumMg": 450
+          },
+          "perServe": {
+            "energyKj": 798,
+            "proteinG": 6.8,
+            "fatTotalG": 2.4,
+            "fatSaturatedG": 0.4,
+            "carbohydrateG": 32.8,
+            "sugarsG": 2.6,
+            "dietaryFibreG": 2.2,
+            "sodiumMg": 342
+          }
+        },
+        "hsr": 2.5,
+        "extractedAt": "2026-12-01T00:00:00Z"
+      },
+      "canonical": "{\"hashVersion\":1,\"ingredients\":\"wheat flour (65%), water, sugar, vegetable oil (canola), yeast, salt, emulsifier (471), preservative (282), flavour ('smoky' - natural), vitamins [thiamin, folic acid].\",\"allergens\":{\"contains\":[\"wheat\",\"gluten\"],\"mayContain\":[\"sesame\",\"soy\"]},\"nutrition\":{\"basis\":\"100g\",\"per100\":{\"energyKj\":1050,\"proteinG\":8.9,\"fatTotalG\":3.2,\"fatSaturatedG\":0.5,\"carbohydrateG\":43.1,\"sugarsG\":3.4,\"dietaryFibreG\":2.9,\"sodiumMg\":450},\"perServe\":{\"energyKj\":798,\"proteinG\":6.8,\"fatTotalG\":2.4,\"fatSaturatedG\":0.4,\"carbohydrateG\":32.8,\"sugarsG\":2.6,\"dietaryFibreG\":2.2,\"sodiumMg\":342}},\"packSize\":{\"value\":650,\"unit\":\"g\"}}",
+      "sha256": "cb123e9d6edd5d84a5f4a2329cde8d3d4c9fb88c1e277100e059a1799ecdebe0"
+    },
+    {
+      "id": "nfc",
+      "note": "Composed accented characters.",
+      "input": {
+        "retailer": "coles",
+        "retailerSku": "1234567",
+        "gtin": "9300000000002",
+        "name": "Example White Sandwich Bread",
+        "brand": "Example",
+        "packSize": {
+          "value": 650,
+          "unit": "g"
+        },
+        "servingSize": {
+          "value": 76,
+          "unit": "g"
+        },
+        "ingredientsRaw": "Milk, Cream, Cr\u00e8me Fra\u00eeche (2%), Salt.",
+        "ingredientsIsImage": false,
+        "allergens": {
+          "contains": ["Milk"],
+          "mayContain": []
+        },
+        "nutrition": {
+          "basis": "100g",
+          "per100": {
+            "energyKj": 1050,
+            "proteinG": 8.9,
+            "fatTotalG": 3.2,
+            "fatSaturatedG": 0.5,
+            "carbohydrateG": 43.1,
+            "sugarsG": 3.4,
+            "dietaryFibreG": 2.9,
+            "sodiumMg": 450
+          },
+          "perServe": {
+            "energyKj": 798,
+            "proteinG": 6.8,
+            "fatTotalG": 2.4,
+            "fatSaturatedG": 0.4,
+            "carbohydrateG": 32.8,
+            "sugarsG": 2.6,
+            "dietaryFibreG": 2.2,
+            "sodiumMg": 342
+          }
+        },
+        "hsr": 4,
+        "categoryPath": ["Bakery", "Bread"],
+        "extractedAt": "2026-11-30T01:00:00.000Z"
+      },
+      "canonical": "{\"hashVersion\":1,\"ingredients\":\"milk, cream, cr\u00e8me fra\u00eeche (2%), salt.\",\"allergens\":{\"contains\":[\"milk\"],\"mayContain\":[]},\"nutrition\":{\"basis\":\"100g\",\"per100\":{\"energyKj\":1050,\"proteinG\":8.9,\"fatTotalG\":3.2,\"fatSaturatedG\":0.5,\"carbohydrateG\":43.1,\"sugarsG\":3.4,\"dietaryFibreG\":2.9,\"sodiumMg\":450},\"perServe\":{\"energyKj\":798,\"proteinG\":6.8,\"fatTotalG\":2.4,\"fatSaturatedG\":0.4,\"carbohydrateG\":32.8,\"sugarsG\":2.6,\"dietaryFibreG\":2.2,\"sodiumMg\":342}},\"packSize\":{\"value\":650,\"unit\":\"g\"}}",
+      "sha256": "d0e36e903feca1e80ec03880d1cdaf501a4a2e38cad7998f598b476e1f75d577"
+    },
+    {
+      "id": "nfd",
+      "note": "Decomposed (NFD) accents equal composed (NFC) ones.",
+      "sameAs": "nfc",
+      "input": {
+        "retailer": "coles",
+        "retailerSku": "1234567",
+        "gtin": "9300000000002",
+        "name": "Example White Sandwich Bread",
+        "brand": "Example",
+        "packSize": {
+          "value": 650,
+          "unit": "g"
+        },
+        "servingSize": {
+          "value": 76,
+          "unit": "g"
+        },
+        "ingredientsRaw": "Milk, Cream, Cre\u0300me Frai\u0302che (2%), Salt.",
+        "ingredientsIsImage": false,
+        "allergens": {
+          "contains": ["Milk"],
+          "mayContain": []
+        },
+        "nutrition": {
+          "basis": "100g",
+          "per100": {
+            "energyKj": 1050,
+            "proteinG": 8.9,
+            "fatTotalG": 3.2,
+            "fatSaturatedG": 0.5,
+            "carbohydrateG": 43.1,
+            "sugarsG": 3.4,
+            "dietaryFibreG": 2.9,
+            "sodiumMg": 450
+          },
+          "perServe": {
+            "energyKj": 798,
+            "proteinG": 6.8,
+            "fatTotalG": 2.4,
+            "fatSaturatedG": 0.4,
+            "carbohydrateG": 32.8,
+            "sugarsG": 2.6,
+            "dietaryFibreG": 2.2,
+            "sodiumMg": 342
+          }
+        },
+        "hsr": 4,
+        "categoryPath": ["Bakery", "Bread"],
+        "extractedAt": "2026-11-30T01:00:00.000Z"
+      },
+      "canonical": "{\"hashVersion\":1,\"ingredients\":\"milk, cream, cr\u00e8me fra\u00eeche (2%), salt.\",\"allergens\":{\"contains\":[\"milk\"],\"mayContain\":[]},\"nutrition\":{\"basis\":\"100g\",\"per100\":{\"energyKj\":1050,\"proteinG\":8.9,\"fatTotalG\":3.2,\"fatSaturatedG\":0.5,\"carbohydrateG\":43.1,\"sugarsG\":3.4,\"dietaryFibreG\":2.9,\"sodiumMg\":450},\"perServe\":{\"energyKj\":798,\"proteinG\":6.8,\"fatTotalG\":2.4,\"fatSaturatedG\":0.4,\"carbohydrateG\":32.8,\"sugarsG\":2.6,\"dietaryFibreG\":2.2,\"sodiumMg\":342}},\"packSize\":{\"value\":650,\"unit\":\"g\"}}",
+      "sha256": "d0e36e903feca1e80ec03880d1cdaf501a4a2e38cad7998f598b476e1f75d577"
+    },
+    {
+      "id": "fibre-null",
+      "note": "Fibre not stated (omitted).",
+      "input": {
+        "retailer": "coles",
+        "retailerSku": "1234567",
+        "gtin": "9300000000002",
+        "name": "Example White Sandwich Bread",
+        "brand": "Example",
+        "packSize": {
+          "value": 650,
+          "unit": "g"
+        },
+        "servingSize": {
+          "value": 76,
+          "unit": "g"
+        },
+        "ingredientsRaw": "Wheat Flour (65%), Water, Sugar, Vegetable Oil (Canola), Yeast, Salt, Emulsifier (471), Preservative (282), Flavour ('Smoky' - Natural), Vitamins [Thiamin, Folic Acid].",
+        "ingredientsIsImage": false,
+        "allergens": {
+          "contains": ["Wheat", "Gluten"],
+          "mayContain": ["Sesame", "Soy"]
+        },
+        "nutrition": {
+          "basis": "100g",
+          "per100": {
+            "energyKj": 1050,
+            "proteinG": 8.9,
+            "fatTotalG": 3.2,
+            "fatSaturatedG": 0.5,
+            "carbohydrateG": 43.1,
+            "sugarsG": 3.4,
+            "sodiumMg": 450
+          },
+          "perServe": {
+            "energyKj": 798,
+            "proteinG": 6.8,
+            "fatTotalG": 2.4,
+            "fatSaturatedG": 0.4,
+            "carbohydrateG": 32.8,
+            "sugarsG": 2.6,
+            "sodiumMg": 342
+          }
+        },
+        "hsr": 4,
+        "categoryPath": ["Bakery", "Bread"],
+        "extractedAt": "2026-11-30T01:00:00.000Z"
+      },
+      "canonical": "{\"hashVersion\":1,\"ingredients\":\"wheat flour (65%), water, sugar, vegetable oil (canola), yeast, salt, emulsifier (471), preservative (282), flavour ('smoky' - natural), vitamins [thiamin, folic acid].\",\"allergens\":{\"contains\":[\"wheat\",\"gluten\"],\"mayContain\":[\"sesame\",\"soy\"]},\"nutrition\":{\"basis\":\"100g\",\"per100\":{\"energyKj\":1050,\"proteinG\":8.9,\"fatTotalG\":3.2,\"fatSaturatedG\":0.5,\"carbohydrateG\":43.1,\"sugarsG\":3.4,\"dietaryFibreG\":null,\"sodiumMg\":450},\"perServe\":{\"energyKj\":798,\"proteinG\":6.8,\"fatTotalG\":2.4,\"fatSaturatedG\":0.4,\"carbohydrateG\":32.8,\"sugarsG\":2.6,\"dietaryFibreG\":null,\"sodiumMg\":342}},\"packSize\":{\"value\":650,\"unit\":\"g\"}}",
+      "sha256": "27ab8aa2a4fe0e00caccdc0b6e1c6d27fa60a38612654c95b39b29ff6ce9bcec"
+    },
+    {
+      "id": "fibre-explicit-null",
+      "note": "dietaryFibreG: null equals an omitted dietaryFibreG.",
+      "sameAs": "fibre-null",
+      "input": {
+        "retailer": "coles",
+        "retailerSku": "1234567",
+        "gtin": "9300000000002",
+        "name": "Example White Sandwich Bread",
+        "brand": "Example",
+        "packSize": {
+          "value": 650,
+          "unit": "g"
+        },
+        "servingSize": {
+          "value": 76,
+          "unit": "g"
+        },
+        "ingredientsRaw": "Wheat Flour (65%), Water, Sugar, Vegetable Oil (Canola), Yeast, Salt, Emulsifier (471), Preservative (282), Flavour ('Smoky' - Natural), Vitamins [Thiamin, Folic Acid].",
+        "ingredientsIsImage": false,
+        "allergens": {
+          "contains": ["Wheat", "Gluten"],
+          "mayContain": ["Sesame", "Soy"]
+        },
+        "nutrition": {
+          "basis": "100g",
+          "per100": {
+            "energyKj": 1050,
+            "proteinG": 8.9,
+            "fatTotalG": 3.2,
+            "fatSaturatedG": 0.5,
+            "carbohydrateG": 43.1,
+            "sugarsG": 3.4,
+            "dietaryFibreG": null,
+            "sodiumMg": 450
+          },
+          "perServe": {
+            "energyKj": 798,
+            "proteinG": 6.8,
+            "fatTotalG": 2.4,
+            "fatSaturatedG": 0.4,
+            "carbohydrateG": 32.8,
+            "sugarsG": 2.6,
+            "dietaryFibreG": null,
+            "sodiumMg": 342
+          }
+        },
+        "hsr": 4,
+        "categoryPath": ["Bakery", "Bread"],
+        "extractedAt": "2026-11-30T01:00:00.000Z"
+      },
+      "canonical": "{\"hashVersion\":1,\"ingredients\":\"wheat flour (65%), water, sugar, vegetable oil (canola), yeast, salt, emulsifier (471), preservative (282), flavour ('smoky' - natural), vitamins [thiamin, folic acid].\",\"allergens\":{\"contains\":[\"wheat\",\"gluten\"],\"mayContain\":[\"sesame\",\"soy\"]},\"nutrition\":{\"basis\":\"100g\",\"per100\":{\"energyKj\":1050,\"proteinG\":8.9,\"fatTotalG\":3.2,\"fatSaturatedG\":0.5,\"carbohydrateG\":43.1,\"sugarsG\":3.4,\"dietaryFibreG\":null,\"sodiumMg\":450},\"perServe\":{\"energyKj\":798,\"proteinG\":6.8,\"fatTotalG\":2.4,\"fatSaturatedG\":0.4,\"carbohydrateG\":32.8,\"sugarsG\":2.6,\"dietaryFibreG\":null,\"sodiumMg\":342}},\"packSize\":{\"value\":650,\"unit\":\"g\"}}",
+      "sha256": "27ab8aa2a4fe0e00caccdc0b6e1c6d27fa60a38612654c95b39b29ff6ce9bcec"
+    },
+    {
+      "id": "ingredients-null",
+      "note": "No ingredient text.",
+      "input": {
+        "retailer": "coles",
+        "retailerSku": "1234567",
+        "gtin": "9300000000002",
+        "name": "Example White Sandwich Bread",
+        "brand": "Example",
+        "packSize": {
+          "value": 650,
+          "unit": "g"
+        },
+        "servingSize": {
+          "value": 76,
+          "unit": "g"
+        },
+        "ingredientsRaw": null,
+        "ingredientsIsImage": false,
+        "allergens": {
+          "contains": ["Wheat", "Gluten"],
+          "mayContain": ["Sesame", "Soy"]
+        },
+        "nutrition": {
+          "basis": "100g",
+          "per100": {
+            "energyKj": 1050,
+            "proteinG": 8.9,
+            "fatTotalG": 3.2,
+            "fatSaturatedG": 0.5,
+            "carbohydrateG": 43.1,
+            "sugarsG": 3.4,
+            "dietaryFibreG": 2.9,
+            "sodiumMg": 450
+          },
+          "perServe": {
+            "energyKj": 798,
+            "proteinG": 6.8,
+            "fatTotalG": 2.4,
+            "fatSaturatedG": 0.4,
+            "carbohydrateG": 32.8,
+            "sugarsG": 2.6,
+            "dietaryFibreG": 2.2,
+            "sodiumMg": 342
+          }
+        },
+        "hsr": 4,
+        "categoryPath": ["Bakery", "Bread"],
+        "extractedAt": "2026-11-30T01:00:00.000Z"
+      },
+      "canonical": "{\"hashVersion\":1,\"ingredients\":null,\"allergens\":{\"contains\":[\"wheat\",\"gluten\"],\"mayContain\":[\"sesame\",\"soy\"]},\"nutrition\":{\"basis\":\"100g\",\"per100\":{\"energyKj\":1050,\"proteinG\":8.9,\"fatTotalG\":3.2,\"fatSaturatedG\":0.5,\"carbohydrateG\":43.1,\"sugarsG\":3.4,\"dietaryFibreG\":2.9,\"sodiumMg\":450},\"perServe\":{\"energyKj\":798,\"proteinG\":6.8,\"fatTotalG\":2.4,\"fatSaturatedG\":0.4,\"carbohydrateG\":32.8,\"sugarsG\":2.6,\"dietaryFibreG\":2.2,\"sodiumMg\":342}},\"packSize\":{\"value\":650,\"unit\":\"g\"}}",
+      "sha256": "16893b154c86a7d8c74cb7e10678bd8bc7f26ec277e7209646e600c6053499c7"
+    },
+    {
+      "id": "ingredients-blank",
+      "note": "Whitespace-only ingredient text equals null.",
+      "sameAs": "ingredients-null",
+      "input": {
+        "retailer": "coles",
+        "retailerSku": "1234567",
+        "gtin": "9300000000002",
+        "name": "Example White Sandwich Bread",
+        "brand": "Example",
+        "packSize": {
+          "value": 650,
+          "unit": "g"
+        },
+        "servingSize": {
+          "value": 76,
+          "unit": "g"
+        },
+        "ingredientsRaw": " \n\t ",
+        "ingredientsIsImage": false,
+        "allergens": {
+          "contains": ["Wheat", "Gluten"],
+          "mayContain": ["Sesame", "Soy"]
+        },
+        "nutrition": {
+          "basis": "100g",
+          "per100": {
+            "energyKj": 1050,
+            "proteinG": 8.9,
+            "fatTotalG": 3.2,
+            "fatSaturatedG": 0.5,
+            "carbohydrateG": 43.1,
+            "sugarsG": 3.4,
+            "dietaryFibreG": 2.9,
+            "sodiumMg": 450
+          },
+          "perServe": {
+            "energyKj": 798,
+            "proteinG": 6.8,
+            "fatTotalG": 2.4,
+            "fatSaturatedG": 0.4,
+            "carbohydrateG": 32.8,
+            "sugarsG": 2.6,
+            "dietaryFibreG": 2.2,
+            "sodiumMg": 342
+          }
+        },
+        "hsr": 4,
+        "categoryPath": ["Bakery", "Bread"],
+        "extractedAt": "2026-11-30T01:00:00.000Z"
+      },
+      "canonical": "{\"hashVersion\":1,\"ingredients\":null,\"allergens\":{\"contains\":[\"wheat\",\"gluten\"],\"mayContain\":[\"sesame\",\"soy\"]},\"nutrition\":{\"basis\":\"100g\",\"per100\":{\"energyKj\":1050,\"proteinG\":8.9,\"fatTotalG\":3.2,\"fatSaturatedG\":0.5,\"carbohydrateG\":43.1,\"sugarsG\":3.4,\"dietaryFibreG\":2.9,\"sodiumMg\":450},\"perServe\":{\"energyKj\":798,\"proteinG\":6.8,\"fatTotalG\":2.4,\"fatSaturatedG\":0.4,\"carbohydrateG\":32.8,\"sugarsG\":2.6,\"dietaryFibreG\":2.2,\"sodiumMg\":342}},\"packSize\":{\"value\":650,\"unit\":\"g\"}}",
+      "sha256": "16893b154c86a7d8c74cb7e10678bd8bc7f26ec277e7209646e600c6053499c7"
+    },
+    {
+      "id": "ingredients-null-vs-base",
+      "note": "Missing ingredients differ from present ones.",
+      "differsFrom": "base",
+      "input": {
+        "retailer": "coles",
+        "retailerSku": "1234567",
+        "gtin": "9300000000002",
+        "name": "Example White Sandwich Bread",
+        "brand": "Example",
+        "packSize": {
+          "value": 650,
+          "unit": "g"
+        },
+        "servingSize": {
+          "value": 76,
+          "unit": "g"
+        },
+        "ingredientsRaw": null,
+        "ingredientsIsImage": false,
+        "allergens": {
+          "contains": ["Wheat", "Gluten"],
+          "mayContain": ["Sesame", "Soy"]
+        },
+        "nutrition": {
+          "basis": "100g",
+          "per100": {
+            "energyKj": 1050,
+            "proteinG": 8.9,
+            "fatTotalG": 3.2,
+            "fatSaturatedG": 0.5,
+            "carbohydrateG": 43.1,
+            "sugarsG": 3.4,
+            "dietaryFibreG": 2.9,
+            "sodiumMg": 450
+          },
+          "perServe": {
+            "energyKj": 798,
+            "proteinG": 6.8,
+            "fatTotalG": 2.4,
+            "fatSaturatedG": 0.4,
+            "carbohydrateG": 32.8,
+            "sugarsG": 2.6,
+            "dietaryFibreG": 2.2,
+            "sodiumMg": 342
+          }
+        },
+        "hsr": 4,
+        "categoryPath": ["Bakery", "Bread"],
+        "extractedAt": "2026-11-30T01:00:00.000Z"
+      },
+      "canonical": "{\"hashVersion\":1,\"ingredients\":null,\"allergens\":{\"contains\":[\"wheat\",\"gluten\"],\"mayContain\":[\"sesame\",\"soy\"]},\"nutrition\":{\"basis\":\"100g\",\"per100\":{\"energyKj\":1050,\"proteinG\":8.9,\"fatTotalG\":3.2,\"fatSaturatedG\":0.5,\"carbohydrateG\":43.1,\"sugarsG\":3.4,\"dietaryFibreG\":2.9,\"sodiumMg\":450},\"perServe\":{\"energyKj\":798,\"proteinG\":6.8,\"fatTotalG\":2.4,\"fatSaturatedG\":0.4,\"carbohydrateG\":32.8,\"sugarsG\":2.6,\"dietaryFibreG\":2.2,\"sodiumMg\":342}},\"packSize\":{\"value\":650,\"unit\":\"g\"}}",
+      "sha256": "16893b154c86a7d8c74cb7e10678bd8bc7f26ec277e7209646e600c6053499c7"
+    },
+    {
+      "id": "ingredient-order",
+      "note": "Swapping two ingredients changes the hash: order is never normalised.",
+      "differsFrom": "base",
+      "input": {
+        "retailer": "coles",
+        "retailerSku": "1234567",
+        "gtin": "9300000000002",
+        "name": "Example White Sandwich Bread",
+        "brand": "Example",
+        "packSize": {
+          "value": 650,
+          "unit": "g"
+        },
+        "servingSize": {
+          "value": 76,
+          "unit": "g"
+        },
+        "ingredientsRaw": "Wheat Flour (65%), Sugar, Water, Vegetable Oil (Canola), Yeast, Salt, Emulsifier (471), Preservative (282), Flavour ('Smoky' - Natural), Vitamins [Thiamin, Folic Acid].",
+        "ingredientsIsImage": false,
+        "allergens": {
+          "contains": ["Wheat", "Gluten"],
+          "mayContain": ["Sesame", "Soy"]
+        },
+        "nutrition": {
+          "basis": "100g",
+          "per100": {
+            "energyKj": 1050,
+            "proteinG": 8.9,
+            "fatTotalG": 3.2,
+            "fatSaturatedG": 0.5,
+            "carbohydrateG": 43.1,
+            "sugarsG": 3.4,
+            "dietaryFibreG": 2.9,
+            "sodiumMg": 450
+          },
+          "perServe": {
+            "energyKj": 798,
+            "proteinG": 6.8,
+            "fatTotalG": 2.4,
+            "fatSaturatedG": 0.4,
+            "carbohydrateG": 32.8,
+            "sugarsG": 2.6,
+            "dietaryFibreG": 2.2,
+            "sodiumMg": 342
+          }
+        },
+        "hsr": 4,
+        "categoryPath": ["Bakery", "Bread"],
+        "extractedAt": "2026-11-30T01:00:00.000Z"
+      },
+      "canonical": "{\"hashVersion\":1,\"ingredients\":\"wheat flour (65%), sugar, water, vegetable oil (canola), yeast, salt, emulsifier (471), preservative (282), flavour ('smoky' - natural), vitamins [thiamin, folic acid].\",\"allergens\":{\"contains\":[\"wheat\",\"gluten\"],\"mayContain\":[\"sesame\",\"soy\"]},\"nutrition\":{\"basis\":\"100g\",\"per100\":{\"energyKj\":1050,\"proteinG\":8.9,\"fatTotalG\":3.2,\"fatSaturatedG\":0.5,\"carbohydrateG\":43.1,\"sugarsG\":3.4,\"dietaryFibreG\":2.9,\"sodiumMg\":450},\"perServe\":{\"energyKj\":798,\"proteinG\":6.8,\"fatTotalG\":2.4,\"fatSaturatedG\":0.4,\"carbohydrateG\":32.8,\"sugarsG\":2.6,\"dietaryFibreG\":2.2,\"sodiumMg\":342}},\"packSize\":{\"value\":650,\"unit\":\"g\"}}",
+      "sha256": "357654fa2d4baf4c6053cc2304ce88c9524651d15b4a9eb511cc8c2bcce10d9b"
+    },
+    {
+      "id": "ingredient-percent",
+      "note": "A changed percentage changes the hash.",
+      "differsFrom": "base",
+      "input": {
+        "retailer": "coles",
+        "retailerSku": "1234567",
+        "gtin": "9300000000002",
+        "name": "Example White Sandwich Bread",
+        "brand": "Example",
+        "packSize": {
+          "value": 650,
+          "unit": "g"
+        },
+        "servingSize": {
+          "value": 76,
+          "unit": "g"
+        },
+        "ingredientsRaw": "Wheat Flour (66%), Water, Sugar, Vegetable Oil (Canola), Yeast, Salt, Emulsifier (471), Preservative (282), Flavour ('Smoky' - Natural), Vitamins [Thiamin, Folic Acid].",
+        "ingredientsIsImage": false,
+        "allergens": {
+          "contains": ["Wheat", "Gluten"],
+          "mayContain": ["Sesame", "Soy"]
+        },
+        "nutrition": {
+          "basis": "100g",
+          "per100": {
+            "energyKj": 1050,
+            "proteinG": 8.9,
+            "fatTotalG": 3.2,
+            "fatSaturatedG": 0.5,
+            "carbohydrateG": 43.1,
+            "sugarsG": 3.4,
+            "dietaryFibreG": 2.9,
+            "sodiumMg": 450
+          },
+          "perServe": {
+            "energyKj": 798,
+            "proteinG": 6.8,
+            "fatTotalG": 2.4,
+            "fatSaturatedG": 0.4,
+            "carbohydrateG": 32.8,
+            "sugarsG": 2.6,
+            "dietaryFibreG": 2.2,
+            "sodiumMg": 342
+          }
+        },
+        "hsr": 4,
+        "categoryPath": ["Bakery", "Bread"],
+        "extractedAt": "2026-11-30T01:00:00.000Z"
+      },
+      "canonical": "{\"hashVersion\":1,\"ingredients\":\"wheat flour (66%), water, sugar, vegetable oil (canola), yeast, salt, emulsifier (471), preservative (282), flavour ('smoky' - natural), vitamins [thiamin, folic acid].\",\"allergens\":{\"contains\":[\"wheat\",\"gluten\"],\"mayContain\":[\"sesame\",\"soy\"]},\"nutrition\":{\"basis\":\"100g\",\"per100\":{\"energyKj\":1050,\"proteinG\":8.9,\"fatTotalG\":3.2,\"fatSaturatedG\":0.5,\"carbohydrateG\":43.1,\"sugarsG\":3.4,\"dietaryFibreG\":2.9,\"sodiumMg\":450},\"perServe\":{\"energyKj\":798,\"proteinG\":6.8,\"fatTotalG\":2.4,\"fatSaturatedG\":0.4,\"carbohydrateG\":32.8,\"sugarsG\":2.6,\"dietaryFibreG\":2.2,\"sodiumMg\":342}},\"packSize\":{\"value\":650,\"unit\":\"g\"}}",
+      "sha256": "7dcf3b886bdee70dbb9fd8ee60ae9b5b2b2c83174cc620dae27538c987e2d2ba"
+    },
+    {
+      "id": "ingredient-comma",
+      "note": "Removing a comma changes the hash: punctuation is unified, not dropped.",
+      "differsFrom": "base",
+      "input": {
+        "retailer": "coles",
+        "retailerSku": "1234567",
+        "gtin": "9300000000002",
+        "name": "Example White Sandwich Bread",
+        "brand": "Example",
+        "packSize": {
+          "value": 650,
+          "unit": "g"
+        },
+        "servingSize": {
+          "value": 76,
+          "unit": "g"
+        },
+        "ingredientsRaw": "Wheat Flour (65%), Water Sugar, Vegetable Oil (Canola), Yeast, Salt, Emulsifier (471), Preservative (282), Flavour ('Smoky' - Natural), Vitamins [Thiamin, Folic Acid].",
+        "ingredientsIsImage": false,
+        "allergens": {
+          "contains": ["Wheat", "Gluten"],
+          "mayContain": ["Sesame", "Soy"]
+        },
+        "nutrition": {
+          "basis": "100g",
+          "per100": {
+            "energyKj": 1050,
+            "proteinG": 8.9,
+            "fatTotalG": 3.2,
+            "fatSaturatedG": 0.5,
+            "carbohydrateG": 43.1,
+            "sugarsG": 3.4,
+            "dietaryFibreG": 2.9,
+            "sodiumMg": 450
+          },
+          "perServe": {
+            "energyKj": 798,
+            "proteinG": 6.8,
+            "fatTotalG": 2.4,
+            "fatSaturatedG": 0.4,
+            "carbohydrateG": 32.8,
+            "sugarsG": 2.6,
+            "dietaryFibreG": 2.2,
+            "sodiumMg": 342
+          }
+        },
+        "hsr": 4,
+        "categoryPath": ["Bakery", "Bread"],
+        "extractedAt": "2026-11-30T01:00:00.000Z"
+      },
+      "canonical": "{\"hashVersion\":1,\"ingredients\":\"wheat flour (65%), water sugar, vegetable oil (canola), yeast, salt, emulsifier (471), preservative (282), flavour ('smoky' - natural), vitamins [thiamin, folic acid].\",\"allergens\":{\"contains\":[\"wheat\",\"gluten\"],\"mayContain\":[\"sesame\",\"soy\"]},\"nutrition\":{\"basis\":\"100g\",\"per100\":{\"energyKj\":1050,\"proteinG\":8.9,\"fatTotalG\":3.2,\"fatSaturatedG\":0.5,\"carbohydrateG\":43.1,\"sugarsG\":3.4,\"dietaryFibreG\":2.9,\"sodiumMg\":450},\"perServe\":{\"energyKj\":798,\"proteinG\":6.8,\"fatTotalG\":2.4,\"fatSaturatedG\":0.4,\"carbohydrateG\":32.8,\"sugarsG\":2.6,\"dietaryFibreG\":2.2,\"sodiumMg\":342}},\"packSize\":{\"value\":650,\"unit\":\"g\"}}",
+      "sha256": "176d0b6af6cfc2a8547ced5c5188bcbce97817789e557133fef8e4fc6a69c820"
+    },
+    {
+      "id": "allergen-order",
+      "note": "Allergen order is kept as shown.",
+      "differsFrom": "base",
+      "input": {
+        "retailer": "coles",
+        "retailerSku": "1234567",
+        "gtin": "9300000000002",
+        "name": "Example White Sandwich Bread",
+        "brand": "Example",
+        "packSize": {
+          "value": 650,
+          "unit": "g"
+        },
+        "servingSize": {
+          "value": 76,
+          "unit": "g"
+        },
+        "ingredientsRaw": "Wheat Flour (65%), Water, Sugar, Vegetable Oil (Canola), Yeast, Salt, Emulsifier (471), Preservative (282), Flavour ('Smoky' - Natural), Vitamins [Thiamin, Folic Acid].",
+        "ingredientsIsImage": false,
+        "allergens": {
+          "contains": ["Gluten", "Wheat"],
+          "mayContain": ["Sesame", "Soy"]
+        },
+        "nutrition": {
+          "basis": "100g",
+          "per100": {
+            "energyKj": 1050,
+            "proteinG": 8.9,
+            "fatTotalG": 3.2,
+            "fatSaturatedG": 0.5,
+            "carbohydrateG": 43.1,
+            "sugarsG": 3.4,
+            "dietaryFibreG": 2.9,
+            "sodiumMg": 450
+          },
+          "perServe": {
+            "energyKj": 798,
+            "proteinG": 6.8,
+            "fatTotalG": 2.4,
+            "fatSaturatedG": 0.4,
+            "carbohydrateG": 32.8,
+            "sugarsG": 2.6,
+            "dietaryFibreG": 2.2,
+            "sodiumMg": 342
+          }
+        },
+        "hsr": 4,
+        "categoryPath": ["Bakery", "Bread"],
+        "extractedAt": "2026-11-30T01:00:00.000Z"
+      },
+      "canonical": "{\"hashVersion\":1,\"ingredients\":\"wheat flour (65%), water, sugar, vegetable oil (canola), yeast, salt, emulsifier (471), preservative (282), flavour ('smoky' - natural), vitamins [thiamin, folic acid].\",\"allergens\":{\"contains\":[\"gluten\",\"wheat\"],\"mayContain\":[\"sesame\",\"soy\"]},\"nutrition\":{\"basis\":\"100g\",\"per100\":{\"energyKj\":1050,\"proteinG\":8.9,\"fatTotalG\":3.2,\"fatSaturatedG\":0.5,\"carbohydrateG\":43.1,\"sugarsG\":3.4,\"dietaryFibreG\":2.9,\"sodiumMg\":450},\"perServe\":{\"energyKj\":798,\"proteinG\":6.8,\"fatTotalG\":2.4,\"fatSaturatedG\":0.4,\"carbohydrateG\":32.8,\"sugarsG\":2.6,\"dietaryFibreG\":2.2,\"sodiumMg\":342}},\"packSize\":{\"value\":650,\"unit\":\"g\"}}",
+      "sha256": "593edd51d1db44a565b80a4ba4ea603f72a7f48daaf195d35f5d25f9838b57d3"
+    },
+    {
+      "id": "allergen-moved",
+      "note": "Moving an allergen from mayContain to contains changes the hash.",
+      "differsFrom": "base",
+      "input": {
+        "retailer": "coles",
+        "retailerSku": "1234567",
+        "gtin": "9300000000002",
+        "name": "Example White Sandwich Bread",
+        "brand": "Example",
+        "packSize": {
+          "value": 650,
+          "unit": "g"
+        },
+        "servingSize": {
+          "value": 76,
+          "unit": "g"
+        },
+        "ingredientsRaw": "Wheat Flour (65%), Water, Sugar, Vegetable Oil (Canola), Yeast, Salt, Emulsifier (471), Preservative (282), Flavour ('Smoky' - Natural), Vitamins [Thiamin, Folic Acid].",
+        "ingredientsIsImage": false,
+        "allergens": {
+          "contains": ["Wheat", "Gluten", "Sesame"],
+          "mayContain": ["Soy"]
+        },
+        "nutrition": {
+          "basis": "100g",
+          "per100": {
+            "energyKj": 1050,
+            "proteinG": 8.9,
+            "fatTotalG": 3.2,
+            "fatSaturatedG": 0.5,
+            "carbohydrateG": 43.1,
+            "sugarsG": 3.4,
+            "dietaryFibreG": 2.9,
+            "sodiumMg": 450
+          },
+          "perServe": {
+            "energyKj": 798,
+            "proteinG": 6.8,
+            "fatTotalG": 2.4,
+            "fatSaturatedG": 0.4,
+            "carbohydrateG": 32.8,
+            "sugarsG": 2.6,
+            "dietaryFibreG": 2.2,
+            "sodiumMg": 342
+          }
+        },
+        "hsr": 4,
+        "categoryPath": ["Bakery", "Bread"],
+        "extractedAt": "2026-11-30T01:00:00.000Z"
+      },
+      "canonical": "{\"hashVersion\":1,\"ingredients\":\"wheat flour (65%), water, sugar, vegetable oil (canola), yeast, salt, emulsifier (471), preservative (282), flavour ('smoky' - natural), vitamins [thiamin, folic acid].\",\"allergens\":{\"contains\":[\"wheat\",\"gluten\",\"sesame\"],\"mayContain\":[\"soy\"]},\"nutrition\":{\"basis\":\"100g\",\"per100\":{\"energyKj\":1050,\"proteinG\":8.9,\"fatTotalG\":3.2,\"fatSaturatedG\":0.5,\"carbohydrateG\":43.1,\"sugarsG\":3.4,\"dietaryFibreG\":2.9,\"sodiumMg\":450},\"perServe\":{\"energyKj\":798,\"proteinG\":6.8,\"fatTotalG\":2.4,\"fatSaturatedG\":0.4,\"carbohydrateG\":32.8,\"sugarsG\":2.6,\"dietaryFibreG\":2.2,\"sodiumMg\":342}},\"packSize\":{\"value\":650,\"unit\":\"g\"}}",
+      "sha256": "bf3b030a4800cac15592060e7b7dfac2c88978508d2073a921039f951ef057e0"
+    },
+    {
+      "id": "nutrition-sugars",
+      "note": "A changed nutrient value changes the hash.",
+      "differsFrom": "base",
+      "input": {
+        "retailer": "coles",
+        "retailerSku": "1234567",
+        "gtin": "9300000000002",
+        "name": "Example White Sandwich Bread",
+        "brand": "Example",
+        "packSize": {
+          "value": 650,
+          "unit": "g"
+        },
+        "servingSize": {
+          "value": 76,
+          "unit": "g"
+        },
+        "ingredientsRaw": "Wheat Flour (65%), Water, Sugar, Vegetable Oil (Canola), Yeast, Salt, Emulsifier (471), Preservative (282), Flavour ('Smoky' - Natural), Vitamins [Thiamin, Folic Acid].",
+        "ingredientsIsImage": false,
+        "allergens": {
+          "contains": ["Wheat", "Gluten"],
+          "mayContain": ["Sesame", "Soy"]
+        },
+        "nutrition": {
+          "basis": "100g",
+          "per100": {
+            "energyKj": 1050,
+            "proteinG": 8.9,
+            "fatTotalG": 3.2,
+            "fatSaturatedG": 0.5,
+            "carbohydrateG": 43.1,
+            "sugarsG": 3.5,
+            "dietaryFibreG": 2.9,
+            "sodiumMg": 450
+          },
+          "perServe": {
+            "energyKj": 798,
+            "proteinG": 6.8,
+            "fatTotalG": 2.4,
+            "fatSaturatedG": 0.4,
+            "carbohydrateG": 32.8,
+            "sugarsG": 2.6,
+            "dietaryFibreG": 2.2,
+            "sodiumMg": 342
+          }
+        },
+        "hsr": 4,
+        "categoryPath": ["Bakery", "Bread"],
+        "extractedAt": "2026-11-30T01:00:00.000Z"
+      },
+      "canonical": "{\"hashVersion\":1,\"ingredients\":\"wheat flour (65%), water, sugar, vegetable oil (canola), yeast, salt, emulsifier (471), preservative (282), flavour ('smoky' - natural), vitamins [thiamin, folic acid].\",\"allergens\":{\"contains\":[\"wheat\",\"gluten\"],\"mayContain\":[\"sesame\",\"soy\"]},\"nutrition\":{\"basis\":\"100g\",\"per100\":{\"energyKj\":1050,\"proteinG\":8.9,\"fatTotalG\":3.2,\"fatSaturatedG\":0.5,\"carbohydrateG\":43.1,\"sugarsG\":3.5,\"dietaryFibreG\":2.9,\"sodiumMg\":450},\"perServe\":{\"energyKj\":798,\"proteinG\":6.8,\"fatTotalG\":2.4,\"fatSaturatedG\":0.4,\"carbohydrateG\":32.8,\"sugarsG\":2.6,\"dietaryFibreG\":2.2,\"sodiumMg\":342}},\"packSize\":{\"value\":650,\"unit\":\"g\"}}",
+      "sha256": "f48415332b4f91fb04d1c013b525869c38127008856e32b366c838b54b63c640"
+    },
+    {
+      "id": "nutrition-per-serve-null",
+      "note": "Dropping the per-serve column changes the hash.",
+      "differsFrom": "base",
+      "input": {
+        "retailer": "coles",
+        "retailerSku": "1234567",
+        "gtin": "9300000000002",
+        "name": "Example White Sandwich Bread",
+        "brand": "Example",
+        "packSize": {
+          "value": 650,
+          "unit": "g"
+        },
+        "servingSize": {
+          "value": 76,
+          "unit": "g"
+        },
+        "ingredientsRaw": "Wheat Flour (65%), Water, Sugar, Vegetable Oil (Canola), Yeast, Salt, Emulsifier (471), Preservative (282), Flavour ('Smoky' - Natural), Vitamins [Thiamin, Folic Acid].",
+        "ingredientsIsImage": false,
+        "allergens": {
+          "contains": ["Wheat", "Gluten"],
+          "mayContain": ["Sesame", "Soy"]
+        },
+        "nutrition": {
+          "basis": "100g",
+          "per100": {
+            "energyKj": 1050,
+            "proteinG": 8.9,
+            "fatTotalG": 3.2,
+            "fatSaturatedG": 0.5,
+            "carbohydrateG": 43.1,
+            "sugarsG": 3.4,
+            "dietaryFibreG": 2.9,
+            "sodiumMg": 450
+          },
+          "perServe": null
+        },
+        "hsr": 4,
+        "categoryPath": ["Bakery", "Bread"],
+        "extractedAt": "2026-11-30T01:00:00.000Z"
+      },
+      "canonical": "{\"hashVersion\":1,\"ingredients\":\"wheat flour (65%), water, sugar, vegetable oil (canola), yeast, salt, emulsifier (471), preservative (282), flavour ('smoky' - natural), vitamins [thiamin, folic acid].\",\"allergens\":{\"contains\":[\"wheat\",\"gluten\"],\"mayContain\":[\"sesame\",\"soy\"]},\"nutrition\":{\"basis\":\"100g\",\"per100\":{\"energyKj\":1050,\"proteinG\":8.9,\"fatTotalG\":3.2,\"fatSaturatedG\":0.5,\"carbohydrateG\":43.1,\"sugarsG\":3.4,\"dietaryFibreG\":2.9,\"sodiumMg\":450},\"perServe\":null},\"packSize\":{\"value\":650,\"unit\":\"g\"}}",
+      "sha256": "4d7c0b7c3724a1b9a986e7777b6a4a0490f903fe14017c8808fa43f6ee1080b2"
+    },
+    {
+      "id": "nutrition-basis",
+      "note": "Per 100 mL differs from per 100 g.",
+      "differsFrom": "base",
+      "input": {
+        "retailer": "coles",
+        "retailerSku": "1234567",
+        "gtin": "9300000000002",
+        "name": "Example White Sandwich Bread",
+        "brand": "Example",
+        "packSize": {
+          "value": 650,
+          "unit": "g"
+        },
+        "servingSize": {
+          "value": 76,
+          "unit": "g"
+        },
+        "ingredientsRaw": "Wheat Flour (65%), Water, Sugar, Vegetable Oil (Canola), Yeast, Salt, Emulsifier (471), Preservative (282), Flavour ('Smoky' - Natural), Vitamins [Thiamin, Folic Acid].",
+        "ingredientsIsImage": false,
+        "allergens": {
+          "contains": ["Wheat", "Gluten"],
+          "mayContain": ["Sesame", "Soy"]
+        },
+        "nutrition": {
+          "basis": "100mL",
+          "per100": {
+            "energyKj": 1050,
+            "proteinG": 8.9,
+            "fatTotalG": 3.2,
+            "fatSaturatedG": 0.5,
+            "carbohydrateG": 43.1,
+            "sugarsG": 3.4,
+            "dietaryFibreG": 2.9,
+            "sodiumMg": 450
+          },
+          "perServe": {
+            "energyKj": 798,
+            "proteinG": 6.8,
+            "fatTotalG": 2.4,
+            "fatSaturatedG": 0.4,
+            "carbohydrateG": 32.8,
+            "sugarsG": 2.6,
+            "dietaryFibreG": 2.2,
+            "sodiumMg": 342
+          }
+        },
+        "hsr": 4,
+        "categoryPath": ["Bakery", "Bread"],
+        "extractedAt": "2026-11-30T01:00:00.000Z"
+      },
+      "canonical": "{\"hashVersion\":1,\"ingredients\":\"wheat flour (65%), water, sugar, vegetable oil (canola), yeast, salt, emulsifier (471), preservative (282), flavour ('smoky' - natural), vitamins [thiamin, folic acid].\",\"allergens\":{\"contains\":[\"wheat\",\"gluten\"],\"mayContain\":[\"sesame\",\"soy\"]},\"nutrition\":{\"basis\":\"100mL\",\"per100\":{\"energyKj\":1050,\"proteinG\":8.9,\"fatTotalG\":3.2,\"fatSaturatedG\":0.5,\"carbohydrateG\":43.1,\"sugarsG\":3.4,\"dietaryFibreG\":2.9,\"sodiumMg\":450},\"perServe\":{\"energyKj\":798,\"proteinG\":6.8,\"fatTotalG\":2.4,\"fatSaturatedG\":0.4,\"carbohydrateG\":32.8,\"sugarsG\":2.6,\"dietaryFibreG\":2.2,\"sodiumMg\":342}},\"packSize\":{\"value\":650,\"unit\":\"g\"}}",
+      "sha256": "bff706a88ed7170bc733cd16a5d38e53d93d01790b6863245e143cc3fe899453"
+    },
+    {
+      "id": "pack-size",
+      "note": "A changed pack size changes the hash.",
+      "differsFrom": "base",
+      "input": {
+        "retailer": "coles",
+        "retailerSku": "1234567",
+        "gtin": "9300000000002",
+        "name": "Example White Sandwich Bread",
+        "brand": "Example",
+        "packSize": {
+          "value": 600,
+          "unit": "g"
+        },
+        "servingSize": {
+          "value": 76,
+          "unit": "g"
+        },
+        "ingredientsRaw": "Wheat Flour (65%), Water, Sugar, Vegetable Oil (Canola), Yeast, Salt, Emulsifier (471), Preservative (282), Flavour ('Smoky' - Natural), Vitamins [Thiamin, Folic Acid].",
+        "ingredientsIsImage": false,
+        "allergens": {
+          "contains": ["Wheat", "Gluten"],
+          "mayContain": ["Sesame", "Soy"]
+        },
+        "nutrition": {
+          "basis": "100g",
+          "per100": {
+            "energyKj": 1050,
+            "proteinG": 8.9,
+            "fatTotalG": 3.2,
+            "fatSaturatedG": 0.5,
+            "carbohydrateG": 43.1,
+            "sugarsG": 3.4,
+            "dietaryFibreG": 2.9,
+            "sodiumMg": 450
+          },
+          "perServe": {
+            "energyKj": 798,
+            "proteinG": 6.8,
+            "fatTotalG": 2.4,
+            "fatSaturatedG": 0.4,
+            "carbohydrateG": 32.8,
+            "sugarsG": 2.6,
+            "dietaryFibreG": 2.2,
+            "sodiumMg": 342
+          }
+        },
+        "hsr": 4,
+        "categoryPath": ["Bakery", "Bread"],
+        "extractedAt": "2026-11-30T01:00:00.000Z"
+      },
+      "canonical": "{\"hashVersion\":1,\"ingredients\":\"wheat flour (65%), water, sugar, vegetable oil (canola), yeast, salt, emulsifier (471), preservative (282), flavour ('smoky' - natural), vitamins [thiamin, folic acid].\",\"allergens\":{\"contains\":[\"wheat\",\"gluten\"],\"mayContain\":[\"sesame\",\"soy\"]},\"nutrition\":{\"basis\":\"100g\",\"per100\":{\"energyKj\":1050,\"proteinG\":8.9,\"fatTotalG\":3.2,\"fatSaturatedG\":0.5,\"carbohydrateG\":43.1,\"sugarsG\":3.4,\"dietaryFibreG\":2.9,\"sodiumMg\":450},\"perServe\":{\"energyKj\":798,\"proteinG\":6.8,\"fatTotalG\":2.4,\"fatSaturatedG\":0.4,\"carbohydrateG\":32.8,\"sugarsG\":2.6,\"dietaryFibreG\":2.2,\"sodiumMg\":342}},\"packSize\":{\"value\":600,\"unit\":\"g\"}}",
+      "sha256": "5b8ad24f57a3d6297924f048df6404a51dcab3c1b19da409408db1396380b0ca"
+    }
+  ]
+}
