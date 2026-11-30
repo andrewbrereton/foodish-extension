@@ -178,13 +178,14 @@ additives:
         url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-74/subpart-A/section-74.705
     evidence_level: 3
     summary: >-
-      In a Melbourne double-blind trial, children referred for suspected
-      hyperactivity were given tartrazine alone or placebo; 24 of 54 reacted with
-      irritability, restlessness and poor sleep, with a dose response. In a UK
-      trial of 297 children from the general population, colour mixtures including
-      tartrazine, plus sodium benzoate, slightly raised hyperactivity scores; the
-      mixture design means its own effect is not known. EFSA judged this evidence
-      limited, but agrees tartrazine causes intolerance in a few people.
+      In a Melbourne double-blind trial, 34 children referred for suspected
+      hyperactivity and 20 comparison children took tartrazine alone or placebo on
+      different days. Parents rated 24, mostly from the referred group, as more
+      irritable and restless and sleeping worse, with a dose response. A UK trial in
+      297 children found mixtures including tartrazine, plus sodium benzoate,
+      slightly raised hyperactivity scores; its own effect there is unknown. EFSA
+      judged the evidence limited. Tartrazine can cause intolerance reactions in a
+      few people.
     citations:
       - title: >-
           Synthetic food coloring and behavior: a dose response effect in a
@@ -258,7 +259,7 @@ additives:
         status: not_permitted
         note: Not listed as a colour additive for food in the US (21 CFR part 74, subpart A).
         url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-74/subpart-A
-    evidence_level: 3
+    evidence_level: 2
     summary: >-
       In a UK randomised double-blind trial of 297 children from the general
       population, a drink with a mixture of four colours including quinoline yellow,
@@ -331,7 +332,7 @@ additives:
         status: permitted
         note: Listed as FD&C Yellow No. 6 for foods generally (21 CFR 74.706).
         url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-74/subpart-A/section-74.706
-    evidence_level: 3
+    evidence_level: 2
     summary: >-
       In a UK randomised double-blind trial of 297 children from the general
       population, sunset yellow was in both colour mixtures tested, each given with
@@ -418,10 +419,11 @@ additives:
     evidence_level: 0
     summary: >-
       Cochineal and carmine are red colours made from insects. Animal studies did
-      not show toxic effects, and no human trials or cohort studies showing
-      adverse effects in the general population were found. Insect proteins left in
-      the colour can cause allergic reactions in some people; EFSA advised removing
-      them during manufacture, and the US requires carmine to be named on labels.
+      not show toxic effects, and no human trials or cohort studies showing adverse
+      effects in the general population were found. Insect proteins left in the
+      colour can cause allergic reactions in a small number of people; EFSA advised
+      removing them during manufacture, and the US requires carmine to be named on
+      labels.
     citations:
       - title: >-
           Scientific Opinion on the re-evaluation of cochineal, carminic acid,
@@ -469,7 +471,7 @@ additives:
         status: not_permitted
         note: Not listed as a colour additive for food in the US (21 CFR part 74, subpart A).
         url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-74/subpart-A
-    evidence_level: 3
+    evidence_level: 2
     summary: >-
       In a UK randomised double-blind trial of 297 children from the general
       population, azorubine was in both colour mixtures tested, each given with
@@ -593,7 +595,7 @@ additives:
         status: not_permitted
         note: Not listed as a colour additive for food in the US (21 CFR part 74, subpart A).
         url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-74/subpart-A
-    evidence_level: 3
+    evidence_level: 2
     summary: >-
       In a UK randomised double-blind trial of 297 children from the general
       population, a drink with a mixture of four colours including ponceau 4R, plus
@@ -667,12 +669,12 @@ additives:
         url: https://www.federalregister.gov/documents/2025/01/16/2025-00830/color-additive-petition-from-center-for-science-in-the-public-interest-et-al-request-to-revoke-color
     evidence_level: 1
     summary: >-
-      In a lifetime rat study, male rats fed very high doses developed more
-      thyroid tumours. In 30 healthy men, 200 mg a day for 14 days raised thyroid
-      stimulating hormone slightly; 20 and 60 mg did not. Regulators attribute the
-      tumours to thyroid hormone disruption in rats rather than DNA damage. EFSA
-      kept its ADI; the US is ending its use in food from 2027 under a law that
-      bans additives causing cancer in animals.
+      Male rats fed very high doses for life developed more thyroid tumours,
+      attributed to thyroid hormone disruption, not DNA damage. In 30 healthy men,
+      200 mg a day for 14 days (about 30 times the ADI) slightly raised thyroid
+      stimulating hormone, within the normal range, but not thyroid hormones; 20 and
+      60 mg did not. EFSA kept its ADI. The US is ending its use in food from 2027
+      under a law banning additives that cause cancer in animals.
     citations:
       - title: >-
           Lifetime toxicity/carcinogenicity study of FD & C Red No. 3 (erythrosine)
@@ -739,14 +741,15 @@ additives:
         status: permitted
         note: Listed as FD&C Red No. 40 for foods generally (21 CFR 74.340).
         url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-74/subpart-A/section-74.340
-    evidence_level: 3
+    evidence_level: 2
     summary: >-
       In a UK randomised double-blind trial of 297 children from the general
       population, a drink with a mixture of four colours including allura red, plus
       sodium benzoate, slightly raised hyperactivity scores in 8- to 9-year-olds
       who drank most of it, but not in 3-year-olds. Mixtures were tested, so allura
       red's own effect is not known. EFSA judged the evidence limited. In mice, long
-      exposure made experimental colitis worse.
+      exposure made experimental colitis worse; whether this applies to people is
+      not known.
     citations:
       - title: >-
           Food additives and hyperactive behaviour in 3-year-old and 8/9-year-old
@@ -818,8 +821,9 @@ additives:
       Indigotine is a synthetic blue dye. No human trials or cohort studies showing
       adverse effects were found. EFSA's 2014 re-evaluation found no genotoxicity
       concern and no adverse effects in most animal studies. One rat study reported
-      effects on the testis at low doses; EFSA considered it unreliable but said
-      such effects would be a concern if confirmed.
+      effects on the testis at low doses; EFSA judged it unreliable. A 2023 mouse
+      study submitted to EFSA did not confirm those effects at much higher doses,
+      and EFSA confirmed the ADI.
     citations:
       - title: >-
           Scientific Opinion on the re-evaluation of Indigo Carmine (E 132) as a food
@@ -828,6 +832,12 @@ additives:
         year: 2014
         journal: EFSA Journal 12(7):3768
         doi: 10.2903/j.efsa.2014.3768
+        type: regulatory
+      - title: Follow-up of the re-evaluation of indigo carmine (E 132) as a food additive
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2023
+        journal: EFSA Journal 21(7):8103
+        doi: 10.2903/j.efsa.2023.8103
         type: regulatory
       - title: "21 CFR 74.102: FD&C Blue No. 2"
         authors: US Food and Drug Administration
@@ -1940,9 +1950,10 @@ additives:
     summary: >-
       Iron oxides are mineral pigments, poorly absorbed from the gut. No human
       studies showing adverse effects were found. Some forms tested positive in
-      laboratory DNA-damage tests on mammalian cells, and EFSA's 2015
-      re-evaluation could not complete a safety assessment because the data were
-      insufficient. They remain permitted in Australia and the EU.
+      laboratory DNA-damage tests on mammalian cells, but EFSA said the data were
+      too limited to judge genotoxicity. Its 2015 re-evaluation could not complete
+      a safety assessment because the data were insufficient. They remain
+      permitted in Australia and the EU.
     citations:
       - title: >-
           Scientific Opinion on the re-evaluation of iron oxides and hydroxides
