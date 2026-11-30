@@ -28,7 +28,8 @@ Breaking any of these is a bug, whatever the issue asks for.
 - Vitest for unit tests; Playwright for end-to-end tests with the unpacked extension
 - zod for every schema that crosses a boundary (remote data in, contributions out)
 - IndexedDB (via `idb`) for the local snapshot
-- UI: plain DOM or a light framework (Preact or Svelte, decided in #1). Content-script UI renders inside a Shadow DOM so retailer CSS can't leak in or out.
+- UI: **Preact** (decided in #1). It adds a few kB to the bundle, uses JSX with plain TypeScript tooling (no compiler plugin; `tsconfig.json` sets `jsxImportSource: "preact"`), and renders into any container, including a shadow root. Content-script UI renders inside a Shadow DOM so retailer CSS can't leak in or out: use `mountShadowUi()` from `src/ui/mount.tsx`, which wraps WXT's `createShadowRootUi`. Popup and onboarding pages use Preact directly. Import project code with the `@/` alias (the repo root), e.g. `@/src/ui/mount`.
+- Biome for lint and format (`biome.json`; Markdown is excluded). Run `pnpm format` to apply fixes.
 
 ## Layout (target; created by the scaffold issue)
 
@@ -84,15 +85,19 @@ This repo is public. Don't commit full saved retailer pages, product images or m
 ## Commands
 
 ```sh
-pnpm dev | pnpm dev:firefox     # run with hot reload
-pnpm test                       # Vitest
-pnpm typecheck && pnpm lint     # must pass before a PR
-pnpm validate:data              # schema-check data/*.yaml and extract-rules.json
-pnpm build                      # .output/ for chrome-mv3 and firefox-mv3
-pnpm zip                        # store-ready zips
+pnpm install                    # also runs `wxt prepare` (generates .wxt/ types)
+pnpm dev                        # Chrome, with hot reload
+pnpm dev:firefox                # Firefox, with hot reload
+pnpm build                      # .output/chrome-mv3 and .output/firefox-mv3
+pnpm zip                        # store-ready zips for both browsers in .output/
+pnpm test                       # Vitest (tests/**/*.test.ts, src/**/*.test.ts)
+pnpm typecheck                  # wxt prepare && tsc --noEmit
+pnpm lint                       # Biome check (lint + format + import order)
+pnpm format                     # Biome check --write
+pnpm validate:data              # schema-check data/*.yaml and extract-rules.json (stub until #4)
 ```
 
-(Until #1 lands these don't exist. Update this section if the scripts change.)
+`pnpm typecheck && pnpm lint && pnpm test` must pass before a PR. CI (`.github/workflows/ci.yml`) runs typecheck, lint, test, validate:data and build for both browsers on every PR and push to `main`. Update this section and README.md if the scripts change.
 
 ## Working agreements
 
