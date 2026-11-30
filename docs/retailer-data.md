@@ -7,7 +7,7 @@ Short version:
 - **Both sites are Next.js.** On a full page load, everything we need (where it exists) is in `<script id="__NEXT_DATA__">`. GTIN, SKU, name, brand and price are also in the ld+json Product.
 - **Neither site puts a GTIN on list tiles**, and the Coles trolley has none either. The Woolworths cart wasn't captured (logged out).
 - **SPA navigation leaves `__NEXT_DATA__` stale.** After a client-side route change, the ld+json updates but `__NEXT_DATA__` still describes the first product loaded. Details below.
-- **Some fields can't be expressed in the current rules format** (gaps listed at the end). The current format reads two fields wrongly with no error: Woolworths nutrition and Coles list SKU.
+- **Some fields can't be expressed in the current rules format** (gaps listed at the end). The current format reads three fields wrongly with no error: Woolworths nutrition, Coles list SKU and Coles cart quantity.
 
 ## Woolworths
 
