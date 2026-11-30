@@ -1,7 +1,7 @@
 import { defineConfig } from 'wxt';
 import { yamlPlugin } from './scripts/yaml-plugin';
 
-// Host permissions stay minimal (AGENTS.md non-negotiable 7): the two retailers,
+// Host permissions stay minimal (AGENTS.md non-negotiable 8): the two retailers,
 // plus Foodish's own API and R2 data domains. Nothing else. All HTTPS-only.
 const HOST_PERMISSIONS = [
   'https://*.coles.com.au/*',

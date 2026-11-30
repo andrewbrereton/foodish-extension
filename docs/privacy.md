@@ -58,7 +58,7 @@ A report carries no token, no product, no page address and no time. Counts from 
 
 Failure counts are optional, and Foodish works the same without them. They are counted and sent only while you consent:
 
-- **Firefox:** they are "technical and interaction data". Firefox's install prompt shows this as a choice you can switch off, and you can change it later in the Add-ons Manager (`about:addons`, Foodish, Permissions).
+- **Firefox:** they are "technical and interaction data". Firefox's install prompt shows this as a choice you can switch off, and you can change it later in the Add-ons Manager (`about:addons`, Foodish, the "Permissions and data" section).
 - **Chrome:** the **Send anonymous error counts** setting. It is on by default, the welcome screen tells you about it, and you can turn it off in the extension's settings.
 
 If you withdraw consent, counts not yet sent are discarded, not sent.
