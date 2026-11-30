@@ -117,7 +117,8 @@ After post-processing, each field's value must have the right shape, or the alte
 
 | Field | Shape |
 | --- | --- |
-| `sku`, `gtin` | Non-empty string (a number is converted to a string) |
+| `sku` | Non-empty string (a number is converted to a string) |
+| `gtin` | GTIN-8, -12, -13 or -14 with a valid check digit (`isValidGtin` in `src/contract`); a number is converted to a string |
 | `name`, `brand`, `ingredients` | Non-empty string |
 | `price`, `quantity` | Number ≥ 0 |
 | `packSize`, `servingSize` | `Quantity` from `src/contract` |

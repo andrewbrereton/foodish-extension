@@ -1,3 +1,7 @@
+export { inspectPage, type PageSnapshot, startPageWatcher } from './content';
+export { findProduct, type ProductIdentity } from './jsonld';
+export { type NavigationOptions, type NavigationWatcher, watchNavigation } from './navigation';
+export { type DetectedPageType, detectPage, type PageInfo } from './page';
 export {
   type ApplyResult,
   activeRules,
