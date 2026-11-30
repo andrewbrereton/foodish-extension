@@ -93,7 +93,7 @@ describe('applyRules (bundled placeholder rules on a synthetic page)', () => {
     expect(failures).toEqual([]);
     expect(fields).toEqual({
       sku: '1234567',
-      gtin: '9300000000003',
+      gtin: '9300000000002',
       name: 'Example Muesli Bar',
       brand: 'Example Brand',
       price: 4.5,
