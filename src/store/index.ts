@@ -12,4 +12,6 @@ export {
   lookupByGtin,
   lookupBySku,
   StoreUnavailableError,
+  type SyncOutcome,
+  syncNow,
 } from './messages';
