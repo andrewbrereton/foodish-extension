@@ -11,6 +11,7 @@ import {
   findPanelAnchor,
   loadRules,
   resolvePath,
+  resultsContainerSelectors,
 } from '../../src/extract/rules';
 import { ExtractRules, type ExtractRulesInput } from '../../src/extract/rules-schema';
 
@@ -378,5 +379,76 @@ describe('findPanelAnchor', () => {
     const b = ExtractRules.parse(bundled);
     expect(b.retailers.coles?.product?.panelAnchor?.length).toBeGreaterThan(0);
     expect(b.retailers.woolworths?.product?.panelAnchor?.length).toBeGreaterThan(0);
+  });
+
+  it('rejects the badge-only corner positions', () => {
+    expect(() => withAnchors([{ selector: 'h1', position: 'top-right' }])).toThrow();
+  });
+
+  // Element skeletons of the live product pages (checked 2026-12-01): attributes the selectors
+  // use, no content.
+  it.each([
+    [
+      'coles',
+      '<div data-testid="pdp-image"></div><div data-testid="pdp-cta"><div data-testid="product-hat"></div><div data-testid="product-buy"><h1 data-testid="title"></h1></div><div></div></div>',
+      'product-buy',
+    ],
+    [
+      'woolworths',
+      '<div class="image-gallery"></div><div><div id="product-details-panel"><section><div id="product-details-panel"><h1></h1></div></section></div></div>',
+      'outer product-details-panel',
+    ],
+  ] as const)('the bundled %s anchor matches the live layout', (retailer, html, want) => {
+    const page = parseHTML(`<main>${html}</main>`).document as unknown as Document;
+    const found = findPanelAnchor(page, retailer);
+    expect(found?.position).toBe('after');
+    if (retailer === 'coles') expect(found?.element.getAttribute('data-testid')).toBe(want);
+    // The id is used twice (nested): the outer element, before the details section, wins.
+    else expect(found?.element.querySelector('section')).not.toBeNull();
+  });
+});
+
+describe('resultsContainerSelectors', () => {
+  it('lists the rules in order, or nothing', () => {
+    const r = rules({
+      formatVersion: 1,
+      rulesVersion: 't',
+      retailers: {
+        coles: {
+          list: {
+            items: [{ source: 'dom', selector: 'li' }],
+            fields: {},
+            resultsContainer: [{ selector: '#a' }, { selector: '.b', verified: true }],
+          },
+        },
+      },
+    } as ExtractRulesInput);
+    expect(resultsContainerSelectors('coles', r)).toEqual(['#a', '.b']);
+    expect(resultsContainerSelectors('woolworths', r)).toEqual([]);
+  });
+
+  it('rejects a container rule that is not just a selector', () => {
+    const withContainer = (resultsContainer: unknown) =>
+      rules({
+        formatVersion: 1,
+        rulesVersion: 't',
+        retailers: {
+          coles: {
+            list: { items: [{ source: 'dom', selector: 'li' }], fields: {}, resultsContainer },
+          },
+        },
+      } as ExtractRulesInput);
+    expect(() => withContainer([])).toThrow();
+    expect(() => withContainer([{ selector: '#a', position: 'after' }])).toThrow();
+    expect(() => withContainer([{ selector: '#a', read: 'html' }])).toThrow();
+  });
+
+  it('is in the bundled rules for both retailers, verified', () => {
+    const b = ExtractRules.parse(bundled);
+    for (const retailer of ['coles', 'woolworths'] as const) {
+      const list = b.retailers[retailer]?.list;
+      expect(list?.resultsContainer?.every((c) => c.verified)).toBe(true);
+      expect(list?.badgeAnchor?.every((a) => a.verified)).toBe(true);
+    }
   });
 });

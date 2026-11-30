@@ -6,8 +6,14 @@
  */
 export const BADGE_CSS = `
 :host { all: initial; }
-:host([data-placement="corner"]) {
-  display: block; position: relative; height: 0; z-index: 2;
+/* Corners: out of the tile's layout, pinned to the (positioned) box the host is in. */
+:host([data-placement="top-right"]), :host([data-placement="bottom-right"]) {
+  display: block; position: absolute; top: 0; right: 0; width: 0; height: 0; z-index: 2;
+}
+:host([data-placement="bottom-right"]) { top: auto; bottom: 0; }
+/* Fallback when that box is not positioned: an in-flow, zero-height row (block/grid tiles). */
+:host([data-placement="top-right"][data-flow]) {
+  position: relative; width: auto; height: 0;
 }
 :host([data-placement="inline"]) {
   display: inline-block; position: relative; vertical-align: middle; margin: 0 4px;
@@ -28,7 +34,8 @@ export const BADGE_CSS = `
     --green: #4cc46d; --amber: #f0a531; --red: #ff7b72; --grey: #9aa5b1; --missing: #b1bac4;
   }
 }
-:host([data-placement="corner"]) .badge { position: absolute; top: 6px; right: 6px; }
+:host([data-placement="top-right"]) .badge { position: absolute; top: 6px; right: 6px; }
+:host([data-placement="bottom-right"]) .badge { position: absolute; bottom: 6px; right: 6px; }
 .badge:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .shape { display: block; }
 .badge[data-state="green"] .shape { fill: var(--green); }
@@ -44,6 +51,7 @@ export const BADGE_CSS = `
   pointer-events: none;
 }
 :host([data-placement="inline"]) .tip { right: auto; left: 0; }
+:host([data-placement="bottom-right"]) .tip { top: auto; bottom: calc(100% + 4px); }
 .badge:hover .tip, .badge:focus .tip { display: block; }
 .badge.dismissed .tip { display: none; }
 `;

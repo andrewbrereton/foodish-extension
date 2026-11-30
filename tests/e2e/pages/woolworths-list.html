@@ -14,6 +14,12 @@
   function wowTile(stockcode, name) {
     var tile = document.createElement('div');
     tile.className = 'product-tile_component_product-tile__KXWs5';
+    // As live: a flex-column tile, and a positioned image container (the badge anchor).
+    tile.style.cssText = 'position: relative; display: flex; flex-direction: column; align-items: center; width: 200px';
+    var image = document.createElement('div');
+    image.className = 'product-tile_component_image-container__8dCuo';
+    image.style.cssText = 'position: relative; display: flex; justify-content: center; width: 190px; height: 140px';
+    tile.append(image);
     var link = document.createElement('a');
     link.className = 'product-tile-name_product-tile-link__XQ_NZ';
     link.href = `/shop/productdetails/${stockcode}/synthetic-product`;
@@ -26,7 +32,7 @@
   }
   setTimeout(() => {
     var grid = document.createElement('div');
-    grid.setAttribute('data-testid', 'search-results-products');
+    grid.setAttribute('data-testid', 'search-results-product-scrollable-content');
     grid.append(wowTile('100003', 'Synthetic Wholemeal Crackers 250g'), wowTile('9999993', 'Synthetic Rice Crackers 100g'));
     document.getElementById('app').append(grid);
   }, 300);

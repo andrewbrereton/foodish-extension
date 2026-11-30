@@ -7,6 +7,7 @@ export {
   activeRules,
   applyItemRules,
   applyRules,
+  type BadgePlacement,
   type FieldFailure,
   type FieldValues,
   findBadgeAnchor,
@@ -18,5 +19,6 @@ export {
   type PanelPlacement,
   type RemoteRules,
   readItemFields,
+  resultsContainerSelectors,
 } from './rules';
 export { ExtractRules, FIELD_NAMES, PAGE_TYPES, POST_PROCESSORS } from './rules-schema';

@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "rulesVersion": "2026-12-01.1",
+  "rulesVersion": "2026-12-01.2",
   "retailers": {
     "coles": {
       "product": {
@@ -170,16 +170,22 @@
         },
         "panelAnchor": [
           {
-            "selector": "[data-testid=\"product-details\"]",
+            "selector": "[data-testid=\"product-buy\"]",
             "position": "after",
-            "verified": false,
-            "note": "Placeholder: not yet checked against a live Coles page."
+            "verified": true,
+            "note": "Checked live 2026-12-01: title, price and add-to-trolley block in the right column (inside [data-testid=pdp-cta]); the panel goes below it. [data-testid=product-details] does not exist."
+          },
+          {
+            "selector": "[data-testid=\"pdp-cta\"]",
+            "position": "last",
+            "verified": true,
+            "note": "Checked live 2026-12-01: the right-hand column that holds product-buy."
           },
           {
             "selector": "h1",
             "position": "after",
-            "verified": false,
-            "note": "Fallback: just below the product name."
+            "verified": true,
+            "note": "Fallback: just below the product name (h1[data-testid=title], one per page, checked live 2026-12-01)."
           }
         ]
       },
@@ -189,6 +195,13 @@
             "source": "dom",
             "selector": "section[data-testid=\"product-tile\"]",
             "verified": true
+          }
+        ],
+        "resultsContainer": [
+          {
+            "selector": "[data-testid=\"product-tiles\"]",
+            "verified": true,
+            "note": "Checked live 2026-12-01 on search and browse: holds every tile, including the sponsored [data-testid=unit] tiles mixed into the grid."
           }
         ],
         "fields": {
@@ -221,7 +234,15 @@
               "verified": true
             }
           ]
-        }
+        },
+        "badgeAnchor": [
+          {
+            "selector": "[class*=\"ProductTileImageWrapper\"]",
+            "position": "top-right",
+            "verified": true,
+            "note": "Image wrapper, position: relative (checked live 2026-12-01; no data-testid on it). Top-right is clear; the promo roundel is top-left."
+          }
+        ]
       },
       "cart": {
         "items": [
@@ -441,16 +462,16 @@
         },
         "panelAnchor": [
           {
-            "selector": ".product-detail-view",
+            "selector": "#product-details-panel",
             "position": "after",
-            "verified": false,
-            "note": "Placeholder: not yet checked against a live Woolworths page."
+            "verified": true,
+            "note": "Checked live 2026-12-01: title, price and buttons block beside or below the image gallery. The id is used twice (nested); the first match is the outer one. .product-detail-view does not exist."
           },
           {
             "selector": "h1",
             "position": "after",
-            "verified": false,
-            "note": "Fallback: just below the product name."
+            "verified": true,
+            "note": "Fallback: just below the product name (one h1 per page, checked live 2026-12-01)."
           }
         ]
       },
@@ -461,6 +482,18 @@
             "selector": "[class*=\"product-tile_component_product-tile__\"]",
             "verified": true,
             "note": "CSS-module class; match the stable prefix."
+          }
+        ],
+        "resultsContainer": [
+          {
+            "selector": "[data-testid=\"search-results-product-scrollable-content\"]",
+            "verified": true,
+            "note": "Search results grid (checked live 2026-12-01)."
+          },
+          {
+            "selector": ".grid-v2",
+            "verified": true,
+            "note": "Browse page grid, after the carousels that render first (checked live 2026-12-01); also the search grid. Its data-testid there is \"undefined-scrollable-content\"."
           }
         ],
         "fields": {
@@ -492,7 +525,15 @@
               "verified": true
             }
           ]
-        }
+        },
+        "badgeAnchor": [
+          {
+            "selector": "[class*=\"product-tile_component_image-container\"]",
+            "position": "bottom-right",
+            "verified": true,
+            "note": "CSS-module class, position: relative (checked live 2026-12-01). Top-right holds the save-to-list heart and top-left the promo roundel; bottom-right is clear."
+          }
+        ]
       },
       "cart": {
         "items": [

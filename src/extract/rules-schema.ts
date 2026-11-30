@@ -245,11 +245,38 @@ const ItemPageRules = z.strictObject({
 
 /**
  * List pages also take optional badge anchors: a selector matched *inside each tile*, and
- * where the tile badge goes relative to it (same shape as panelAnchor). Tried in order; if
- * none matches (or the key is absent), the badge sits at the tile's top-right corner.
+ * where the tile badge goes relative to it (panelAnchor's shape, plus corner positions).
+ * Tried in order; if none matches (or the key is absent), the badge sits at the tile's
+ * top-right corner. And an optional results container (see ResultsContainer).
  */
+const BadgeAnchor = PanelAnchor.extend({
+  /**
+   * after/before/first/last: an inline badge, as for panelAnchor. top-right/bottom-right: the
+   * badge is pinned to that corner of the match, which should be a positioned box (e.g. the
+   * tile's image wrapper). If the match is not positioned, top-right is used, in the flow.
+   */
+  position: z
+    .enum(['after', 'before', 'first', 'last', 'top-right', 'bottom-right'])
+    .default('after'),
+});
+export type BadgeAnchor = z.infer<typeof BadgeAnchor>;
+
+/**
+ * The element that holds the main results grid, matched on the whole page. The tile badges'
+ * MutationObserver watches only this subtree, so carousels or sponsored strips that render
+ * before the grid can't capture it. Used only once it contains a tile. Display and scoping
+ * only; nothing is read from it.
+ */
+const ResultsContainer = z.strictObject({
+  selector: z.string().min(1).max(300),
+  verified: common.verified,
+  note: common.note,
+});
+export type ResultsContainer = z.infer<typeof ResultsContainer>;
+
 const ListPageRules = ItemPageRules.extend({
-  badgeAnchor: z.array(PanelAnchor).min(1).max(8).optional(),
+  badgeAnchor: z.array(BadgeAnchor).min(1).max(8).optional(),
+  resultsContainer: z.array(ResultsContainer).min(1).max(8).optional(),
 });
 
 const RetailerRules = z.strictObject({

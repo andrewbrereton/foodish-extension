@@ -4,7 +4,8 @@
      id/name/brand/size/pricing for every tile (no gtin); a trimmed copy of the first two is kept.
      Tiles: the first two section[data-testid="product-tile"] from the live DOM with images, SVGs,
      buttons (add to trolley / lists), promo badges, multibuy offers, "Sponsored" labels and all attributes except class, data-testid and href removed. Image links keep a src-less
-     <img alt="Pack shot"> in place of the real image. -->
+     <img alt="Pack shot"> in place of the real image. The tiles sit in div[data-testid="product-tiles"]
+     (the results grid, checked live 2026-12-01; its classes removed). -->
 <html lang="en-AU">
 <head>
 <script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"searchResults":{"results":[
@@ -13,7 +14,9 @@
 ]}}},"page":"/search/products"}</script>
 </head>
 <body>
+<div data-testid="product-tiles">
 <section data-testid="product-tile" class="coles-targeting-ProductTileProductTileWrapper list-item css-1t5gwss"><div class="coles-targeting-ProductTileHeaderWrapper css-16n8xtn ef8e5kx12"><header class="product__header"><div class="coles-targeting-ProductTileImageWrapper css-79elbk ef8e5kx24"><div class="product__image_area"><a class="product__link product__image" href="/product/nice-and-natural-nut-bars-chocolate-peanut-and-almond-180g-8221386"><img alt="Pack shot"></a></div></div></header></div><div class="product__message-title_area"><a class="coles-targeting-ProductTileLinkTitle product__link product__link__analytics css-0 ef8e5kx23" href="/product/nice-and-natural-nut-bars-chocolate-peanut-and-almond-180g-8221386"><h2 class="product__title">Nice &amp; Natural Nut Bars Chocolate Peanut &amp; Almond | 180g</h2></a></div><div class="product__cta_section"><div class="product__pricing_area" data-testid="pricing"><div class="offer-unit-pricing-row css-1katrbs ef8e5kx18"><section data-testid="product_price" class="coles-targeting-ProductPricingViewWrapper product__pricing css-dc5c4u"><div class="price"><span class="price__value" data-testid="product-pricing">$5.50</span><div class="css-diwta9 e1h5qf3c1"></div></div><div class="css-afeywj"><div class="price__calculation_method">$3.06/ 100g</div></div><div class="price__calculation_additional_info"></div></section></div><div class="product__availability_area" data-testid="product-availablity"></div></div></div></section>
 <section data-testid="product-tile" class="coles-targeting-ProductTileProductTileWrapper list-item css-13q6yqv"><div class="coles-targeting-ProductTileHeaderWrapper css-16n8xtn ef8e5kx12"><header class="product__header"><div class="coles-targeting-ProductTileImageWrapper css-79elbk ef8e5kx24"><div class="product__image_area"><a class="product__link product__image" href="/product/uncle-tobys-yoghurt-variety-muesli-bars-value-pack-school-lunchbox-snacks-15-pack-5993316"><img alt="Pack shot"></a></div></div></header></div><div class="product__message-title_area"><a class="coles-targeting-ProductTileLinkTitle product__link product__link__analytics css-0 ef8e5kx23" href="/product/uncle-tobys-yoghurt-variety-muesli-bars-value-pack-school-lunchbox-snacks-15-pack-5993316"><h2 class="product__title">Uncle Tobys Yoghurt Variety Muesli Bars Value Pack School Lunchbox ... 15 Pack</h2></a></div><div class="product__cta_section"><div class="product__pricing_area" data-testid="pricing"><div class="offer-unit-pricing-row css-1katrbs ef8e5kx18"><section data-testid="product_price" class="coles-targeting-ProductPricingViewWrapper product__pricing css-dc5c4u"><div class="price"><span class="price__value" data-testid="product-pricing">$8.00</span><div class="css-diwta9 e1h5qf3c1"></div></div><div class="css-afeywj"><div class="price__calculation_method">$1.71/ 100g</div></div><div class="price__calculation_additional_info"></div></section></div><div class="product__availability_area" data-testid="product-availablity"></div></div></div></section>
+</div>
 </body>
 </html>

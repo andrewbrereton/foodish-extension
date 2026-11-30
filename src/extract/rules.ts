@@ -17,6 +17,7 @@ import {
 import { type AllergenSplit, isAllergenSplit, isApproximate, POST } from './post';
 import {
   type Alternative,
+  type BadgeAnchor,
   type DomAlternative,
   ExtractRules,
   type FieldName,
@@ -491,6 +492,12 @@ export function findPanelAnchor(
   return null;
 }
 
+/** Where a tile badge goes, from the first `badgeAnchor` rule that matches inside the tile. */
+export interface BadgePlacement {
+  element: Element;
+  position: BadgeAnchor['position'];
+}
+
 export interface ItemResult extends ApplyResult {
   element: Element;
 }
@@ -568,7 +575,7 @@ export function findBadgeAnchor(
   tile: Element,
   retailer: Retailer,
   rules: ExtractRules = active.rules,
-): PanelPlacement | null {
+): BadgePlacement | null {
   for (const anchor of rules.retailers[retailer]?.list?.badgeAnchor ?? []) {
     let element: Element | null = null;
     try {
@@ -579,4 +586,15 @@ export function findBadgeAnchor(
     if (element) return { element, position: anchor.position };
   }
   return null;
+}
+
+/**
+ * The `resultsContainer` selectors for a retailer's list pages, in rule order (empty if none).
+ * The tile badges scope their observer to the first match that contains a tile.
+ */
+export function resultsContainerSelectors(
+  retailer: Retailer,
+  rules: ExtractRules = active.rules,
+): string[] {
+  return (rules.retailers[retailer]?.list?.resultsContainer ?? []).map((c) => c.selector);
 }
