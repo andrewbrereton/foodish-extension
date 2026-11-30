@@ -5,8 +5,10 @@
  */
 import type { ComponentChild } from 'preact';
 import type { ContentScriptContext } from 'wxt/utils/content-script-context';
-import type { FAILURE_FIELDS, Retailer } from '@/src/contract';
+import type { ExtractedProduct, FAILURE_FIELDS, Retailer } from '@/src/contract';
+import { getContributeEnabled, offerProduct, toExtractedProduct } from '@/src/contribute';
 import {
+  activeRules,
   applyRules,
   type FieldFailure,
   findPanelAnchor,
@@ -40,6 +42,8 @@ export interface PanelDeps {
   lookup: (retailer: Retailer, sku?: string, gtin?: string) => Promise<RecordLookup>;
   getSettings: () => Promise<ScoreSettings>;
   report: (event: FailureEvent) => void;
+  /** Hand a complete extraction to the background, which decides whether to contribute. */
+  contribute: (product: ExtractedProduct, rulesVersion: string) => void;
   mount: (placement: PanelPlacement | null, render: () => ComponentChild) => Promise<MountedPanel>;
 }
 
@@ -80,6 +84,11 @@ export function createProductPanel(
     lookup: lookupRecord,
     getSettings: loadSettings,
     report: (event) => void reportFailure(event),
+    // Checked here too, so nothing crosses to the background while contribution is off.
+    contribute: (product, rulesVersion) =>
+      void getContributeEnabled().then((on) =>
+        on ? offerProduct(product, rulesVersion) : undefined,
+      ),
     mount: (placement, render) =>
       mountShadowUi(ctx, {
         name: 'foodish-panel',
@@ -103,7 +112,8 @@ export function createProductPanel(
       clear();
       if (snapshot.page?.retailer !== retailer || snapshot.page.pageType !== 'product') return;
 
-      const { fields, failures } = applyRules(deps.doc, retailer, 'product');
+      const extraction = applyRules(deps.doc, retailer, 'product');
+      const { fields, failures } = extraction;
       for (const f of failures) {
         const field = REPORTED[f.field];
         if (field && f.reason !== 'no-rules') deps.report({ retailer, pageType: 'product', field });
@@ -111,6 +121,9 @@ export function createProductPanel(
       const sku = fields.sku ?? snapshot.identity?.sku;
       const gtin = fields.gtin ?? snapshot.identity?.gtin;
       if (!sku && !gtin) deps.report({ retailer, pageType: 'product', field: 'identity' });
+      // Partial or failed extractions are never contributed (toExtractedProduct gives null).
+      const product = toExtractedProduct(retailer, extraction, snapshot.identity);
+      if (product) deps.contribute(product, activeRules().version);
 
       const [record, settings] = await Promise.all([
         deps.lookup(retailer, sku, gtin),
