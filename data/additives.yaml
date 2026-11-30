@@ -1,0 +1,241 @@
+# Foodish additive evidence data
+#
+# Licence: CC BY-SA 4.0 (see data/LICENSE). Copyright the Foodish contributors.
+# Schema: src/evidence/schema.ts
+#   https://github.com/andrewbrereton/foodish-extension/blob/main/src/evidence/schema.ts
+# Validate: pnpm validate:data (runs in CI)
+#
+# Rules (see also AGENTS.md, "Evidence data rules", and docs/methodology.md):
+# - One entry per additive, keyed by INS number ("471", "322(i)", "150d").
+#   INS numbers, names and aliases must be unique after normalisation (case,
+#   "E" prefix, spaces and brackets are ignored), so each label spelling resolves
+#   to exactly one entry. Put the primary name first in `names`.
+# - Every claim needs a citation: a peer-reviewed paper (DOI preferred) or a
+#   regulator's document (FSANZ, EFSA, FDA, IARC). No blogs, news or secondary
+#   summaries as primary sources. Never invent a DOI: open the source first.
+# - evidence_level is about human health evidence only:
+#     3 = controlled human trials show an adverse effect
+#     2 = prospective human cohorts show associations
+#     1 = animal or lab evidence only
+#     0 = no concerns found in the reviewed literature
+#   Regulatory status and IARC group are separate badges, never folded into the level.
+# - Citation strength: every entry needs at least one citation. An entry at level
+#   N >= 1 must cite at least one source of matching or stronger type:
+#     3 -> trial; 2 -> cohort, review or meta-analysis (or a trial);
+#     1 -> animal or in-vitro (or anything stronger).
+#   Level 0 may rest on regulatory citations alone.
+# - summary: plain, neutral English, 80 words or fewer. Facts, not verdicts.
+# - Australian English. Dates are YYYY-MM-DD. URLs are https.
+# - Agents may draft entries but must leave reviewed_by and reviewed_at null
+#   until Andrew (or the named reviewer) signs off.
+
+additives:
+  - ins: "171"
+    names:
+      - Titanium dioxide
+    aliases:
+      - E171
+      - TiO2
+    class:
+      - colour
+    source: A white mineral pigment manufactured from titanium ores.
+    function: Makes foods white or opaque, for example confectionery coatings and icing.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Listed in Schedule 16 (S16—3) as a colouring permitted at GMP. A 2022
+          FSANZ review found no evidence that dietary exposure to food-grade
+          titanium dioxide is a concern for human health.
+        url: https://www.foodstandards.gov.au/consumer/foodtech/Review-of-titanium-dioxide-as-a-food-additive
+      efsa:
+        status: not_permitted
+        note: >-
+          EFSA concluded in 2021 that E 171 can no longer be considered safe as a
+          food additive because a concern for genotoxicity could not be ruled out.
+          Commission Regulation (EU) 2022/63 removed its authorisation; the
+          transition period ended on 7 August 2022.
+        date: "2022-01-14"
+        url: https://eur-lex.europa.eu/eli/reg/2022/63/oj
+      fda:
+        status: permitted
+        note: >-
+          Listed as a colour additive for foods, up to 1% of the food's weight
+          (21 CFR 73.575). FDA is reviewing a 2023 petition to repeal the listing.
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.575
+    iarc:
+      group: 2B
+      note: >-
+        Possibly carcinogenic to humans (IARC Monographs volume 93, 2010), based on
+        lung tumours in rats exposed by inhalation; evidence in humans was
+        inadequate. It is not an assessment of titanium dioxide eaten in food.
+      url: https://publications.iarc.who.int/111
+    evidence_level: 1
+    summary: >-
+      No controlled human trials or cohort studies have shown adverse effects from
+      titanium dioxide in food. In rats, food-grade titanium dioxide changed
+      intestinal immune responses and, over 100 days, promoted early precancerous
+      lesions in the colon. EFSA could not rule out DNA damage from titanium dioxide
+      particles and in 2021 concluded it could no longer be considered safe; the EU
+      removed it in 2022. FSANZ reviewed the evidence and found no health concern.
+    citations:
+      - title: >-
+          Food-grade TiO2 impairs intestinal and systemic immune homeostasis,
+          initiates preneoplastic lesions and promotes aberrant crypt development
+          in the rat colon
+        authors: Bettini S, Boutet-Robinet E, Cartier C, et al.
+        year: 2017
+        journal: Scientific Reports 7:40373
+        doi: 10.1038/srep40373
+        type: animal
+      - title: Safety assessment of titanium dioxide (E171) as a food additive
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2021
+        journal: EFSA Journal 19(5):6585
+        doi: 10.2903/j.efsa.2021.6585
+        type: regulatory
+      - title: Review of titanium dioxide as a food additive
+        authors: Food Standards Australia New Zealand
+        year: 2022
+        url: https://www.foodstandards.gov.au/consumer/foodtech/Review-of-titanium-dioxide-as-a-food-additive
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "296"
+    names:
+      - Malic acid
+    aliases:
+      - E296
+      - L-malic acid
+      - DL-malic acid
+    class:
+      - acidity regulator
+      - food acid
+    source: >-
+      Occurs naturally in many fruits. The additive is usually made commercially
+      from fumaric or maleic acid.
+    function: Adds sourness and controls acidity.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives. EFSA's re-evaluation of
+          malic acid and malates was still open; it called for data in 2024.
+        date: "2011-11-11"
+        url: https://eur-lex.europa.eu/eli/reg/2011/1129/oj
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS) as a flavour enhancer, flavouring and
+          pH control agent; not permitted in baby food (21 CFR 184.1069).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1069
+    evidence_level: 0
+    summary: >-
+      Malic acid occurs naturally in many fruits. No studies showing adverse
+      effects at the levels used in food were found in the reviewed literature. It
+      is permitted in Australia and New Zealand, the EU and the US. EFSA's
+      re-evaluation of malic acid had not been completed at the time of writing.
+    citations:
+      - title: "21 CFR 184.1069: Malic acid"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1069
+        type: regulatory
+      - title: >-
+          Call for data for the re-evaluation of malic acid and malates (E 296;
+          E 350-352) as food additives
+        authors: European Food Safety Authority
+        year: 2024
+        url: https://www.efsa.europa.eu/en/call/call-data-re-evaluation-malic-acid-and-malates-e-296-e-350-352-food-additives
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
+
+  - ins: "466"
+    names:
+      - Sodium carboxymethylcellulose
+      - Carboxymethylcellulose
+      - Cellulose gum
+    aliases:
+      - E466
+      - CMC
+      - Sodium CMC
+      - Carboxymethyl cellulose
+      - Sodium carboxymethyl cellulose
+      - Carboxy methyl cellulose
+    class:
+      - thickener
+      - stabiliser
+      - emulsifier
+      - vegetable gum
+    source: Cellulose from plant fibre, chemically modified.
+    function: Thickens, stabilises and keeps ingredients evenly mixed.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2018 re-evaluation of celluloses found no need for a numerical
+          acceptable daily intake and no safety concern at the reported uses.
+        url: https://doi.org/10.2903/j.efsa.2018.5047
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS) when used in accordance with good
+          manufacturing practice (21 CFR 182.1745).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-G/section-182.1745
+    evidence_level: 3
+    summary: >-
+      In a double-blind controlled-feeding trial, 7 healthy adults ate 15 g of
+      carboxymethylcellulose a day for 11 days. Compared with 9 controls, they had
+      modestly more abdominal discomfort after meals, less diverse gut bacteria and
+      lower faecal short-chain fatty acids. In a French cohort of about 95,000
+      adults, higher intake was associated with a slightly higher risk of
+      cardiovascular disease. Earlier mouse studies prompted this research.
+    citations:
+      - title: >-
+          Randomized Controlled-Feeding Study of Dietary Emulsifier
+          Carboxymethylcellulose Reveals Detrimental Impacts on the Gut Microbiota
+          and Metabolome
+        authors: Chassaing B, Compher C, Bonhomme B, et al.
+        year: 2022
+        journal: Gastroenterology 162(3):743-756
+        doi: 10.1053/j.gastro.2021.11.006
+        type: trial
+      - title: >-
+          Food additive emulsifiers and risk of cardiovascular disease in the
+          NutriNet-Santé cohort: prospective cohort study
+        authors: Sellem L, Srour B, Javaux G, et al.
+        year: 2023
+        journal: BMJ 382:e076058
+        doi: 10.1136/bmj-2023-076058
+        type: cohort
+      - title: >-
+          Dietary emulsifiers impact the mouse gut microbiota promoting colitis and
+          metabolic syndrome
+        authors: Chassaing B, Koren O, Goodrich JK, et al.
+        year: 2015
+        journal: Nature 519:92-96
+        doi: 10.1038/nature14232
+        type: animal
+      - title: >-
+          Re-evaluation of celluloses E 460(i), E 460(ii), E 461, E 462, E 463,
+          E 464, E 465, E 466, E 468 and E 469 as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2018
+        journal: EFSA Journal 16(1):5047
+        doi: 10.2903/j.efsa.2018.5047
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-11-30"
