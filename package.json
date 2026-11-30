@@ -19,7 +19,8 @@
     "lint": "biome check .",
     "format": "biome check --write .",
     "validate:data": "node scripts/validate-data.ts",
-    "postinstall": "wxt prepare"
+    "postinstall": "wxt prepare",
+    "e2e": "wxt build -b chrome && playwright test"
   },
   "dependencies": {
     "idb": "^8.0.4",
@@ -28,6 +29,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
+    "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.11",
     "fake-indexeddb": "^6.2.8",
     "happy-dom": "^21.0.4",

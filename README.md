@@ -32,7 +32,7 @@ v1 supports Coles and Woolworths on desktop Chrome and Firefox.
  ───────────────────────────────────         ───────────────────────────────
  Product page ─► extract ─► compare with      ┌─► Ingest API ─► queue ─► D1
                             local copy        │   (only new or changed data,
-                              │               │    opt-in, anonymous)
+                              │               │    on by default, anonymous)
                               ├── unchanged: send nothing
                               └── new/changed ─┘
  Local copy (IndexedDB) ◄── daily sync ◄────── R2: snapshot, deltas, manifest
@@ -41,16 +41,16 @@ v1 supports Coles and Woolworths on desktop Chrome and Firefox.
 
 1. You open a product page. The extension reads the product's identity, ingredients, allergens and nutrition from the page.
 2. It looks up the product in its local copy of the dataset and scores it on your device.
-3. If you've opted in and the product is new or has changed, it sends the product data (never anything about you) with an anonymous token that rotates daily.
+3. If the product is new or has changed, it sends the product data (never anything about you) with an anonymous token that rotates daily. Contribution is on by default: the welcome screen explains it when you install and lets you turn it off, and you can change it in settings at any time.
 4. Changes go live only once independent users agree. Every confirmed change is published at [foodish.fyi/changes](https://foodish.fyi/changes).
 
 ### What leaves your device
 
 | Data | When | Linked to you? |
 | --- | --- | --- |
-| Product record (identity, ingredients, nutrition) | Opt-in, only when new or changed | No: a token that rotates daily |
-| Confirmation that a pending record matches | Opt-in, only for pending records | No: a token that rotates daily |
-| Count of pages the extension failed to read | Always, aggregated | No |
+| Product record (identity, ingredients, nutrition) | Contribution on (the default, explained on the welcome screen), only when new or changed | No: a token that rotates daily |
+| Confirmation that a pending record matches | Contribution on, only for pending records | No: a token that rotates daily |
+| Count of page fields the extension failed to read | With your consent, at most hourly, aggregated. Firefox: the optional "technical and interaction data" choice when you install (or later in Add-ons Manager). Chrome: "Send anonymous error counts", on by default and shown on the welcome screen | No |
 | Daily dataset download | Daily | Cloudflare sees your IP address, as with any download |
 
 What never leaves your device: your cart, your browsing history, your watch-lists, your settings and your install ID.
@@ -70,6 +70,7 @@ pnpm typecheck        # TypeScript, strict
 pnpm lint             # Biome lint and format check
 pnpm format           # apply Biome fixes
 pnpm validate:data    # schema-check data/
+pnpm e2e              # end-to-end tests with the unpacked extension (Playwright)
 ```
 
 To try a build, load `.output/chrome-mv3` as an unpacked extension in Chrome, or `.output/firefox-mv3/manifest.json` as a temporary add-on in Firefox.

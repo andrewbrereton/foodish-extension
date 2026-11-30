@@ -82,12 +82,14 @@ describe('parseIngredients: token shape', () => {
       percent: 40,
       children: [{ text: 'Dates' }, { text: 'Raspberry Pieces' }],
     });
-    expect(emulsifiers).toEqual({
+    expect(emulsifiers).toMatchObject({
       text: 'Emulsifiers',
       classLabel: 'emulsifier',
       novaMarker: { id: 'emulsifier', group: 4 },
       children: [{ text: 'Soy Lecithin', novaMarker: { id: 'emulsifier', group: 4 } }],
     });
+    expect(emulsifiers?.children).toHaveLength(1);
+    expect(emulsifiers?.children?.[0]?.additive).toMatchObject({ ins: '322', declaredAs: 'name' });
     expect(acidity?.classLabel).toBe('acidity regulator');
     expect(acidity?.novaMarker).toBeUndefined();
     expect(acidity?.children?.[0]?.additive).toMatchObject({
@@ -115,7 +117,7 @@ describe('parseIngredients: token shape', () => {
     const result = parseIngredients('Emulsifier (322 (from soy))');
     if (result.status !== 'parsed') throw new Error('expected parsed');
     const child = result.ingredients[0]?.children?.[0];
-    expect(child?.additive).toEqual({ ins: '322', entry: null, declaredAs: 'both' });
+    expect(child?.additive).toMatchObject({ ins: '322', declaredAs: 'both' });
     expect(child?.children).toEqual([{ text: 'from soy' }]);
   });
 

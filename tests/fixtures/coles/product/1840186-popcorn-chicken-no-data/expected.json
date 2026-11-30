@@ -1,0 +1,24 @@
+{
+  "_source": "https://www.coles.com.au/product/fropro-fpfc-popcorn-chicken-southern-style-300g-1840186 (captured 2026-11-30)",
+  "gtin": "9350539002404",
+  "sku": "1840186",
+  "name": "Fropro Fpfc Popcorn Chicken Southern Style | 300g",
+  "brand": "Fropro",
+  "price": 11,
+  "packSize": {
+    "value": 300,
+    "unit": "g"
+  },
+  "servingSize": null,
+  "ingredientsRaw": null,
+  "ingredientsIsImage": false,
+  "allergens": {
+    "contains": [],
+    "mayContain": []
+  },
+  "nutrition": null,
+  "hsr": null,
+  "_notes": [
+    "Coles publishes no ingredients/allergens/nutrition for this product, in data or in the rendered panel. Not an image-only case: there is just one pack-shot image."
+  ]
+}

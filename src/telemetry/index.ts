@@ -1,4 +1,10 @@
 export {
+  canSendTelemetry,
+  getSendErrorCounts,
+  setSendErrorCounts,
+  TELEMETRY_DATA_PERMISSION,
+} from './consent';
+export {
   buildPayload,
   createFailureTelemetry,
   FAILURES_ENDPOINT,

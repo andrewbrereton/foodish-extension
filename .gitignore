@@ -8,3 +8,7 @@ web-ext.config.ts
 .DS_Store
 .env
 .env.*
+
+# Playwright (pnpm e2e)
+playwright-report/
+test-results/

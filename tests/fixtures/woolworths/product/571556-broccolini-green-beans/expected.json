@@ -1,0 +1,24 @@
+{
+  "_source": "https://www.woolworths.com.au/shop/productdetails/571556 (captured 2026-11-30)",
+  "gtin": "19339687445582",
+  "sku": "571556",
+  "name": "Woolworths Broccolini & Green Beans With Almond Flakes 170g",
+  "brand": "Woolworths",
+  "price": 5.5,
+  "packSize": {
+    "value": 170,
+    "unit": "g"
+  },
+  "servingSize": null,
+  "ingredientsRaw": null,
+  "ingredientsIsImage": false,
+  "allergens": {
+    "contains": [],
+    "mayContain": []
+  },
+  "nutrition": null,
+  "hsr": 4,
+  "_notes": [
+    "Fresh-cut veg: no ingredients, allergens or nutrition in data or in the rendered page; only HSR (AdditionalAttributes.healthstarrating = \"4\")."
+  ]
+}

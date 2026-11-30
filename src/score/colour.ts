@@ -55,7 +55,7 @@ export function colourFor(input: ColourInput, settings: ScoreSettings): ColourRe
   if (watchlistHits.length > 0) {
     const reasons: ColourReason[] = watchlistHits.map((a) => ({
       kind: 'watchlist',
-      text: `On your watch-list: ${describe(a)}`,
+      text: `On your watch-list: ${additiveLabel(a)}`,
       ins: a.ins,
     }));
     return { colour: 'red', label: 'Watch-list match', reasons: [...reasons, ...levelReasons()] };
@@ -98,13 +98,13 @@ export function colourFor(input: ColourInput, settings: ScoreSettings): ColourRe
       .sort((a, b) => (b.level ?? 0) - (a.level ?? 0))
       .map((a) => ({
         kind: 'additive',
-        text: `${describe(a)}: evidence level ${a.level}`,
+        text: `${additiveLabel(a)}: evidence level ${a.level}`,
         ins: a.ins,
       }));
   }
 }
 
-function describe(a: FoundAdditive): string {
+function additiveLabel(a: FoundAdditive): string {
   return a.name === a.ins ? a.ins : `${a.name} (${a.ins})`;
 }
 
