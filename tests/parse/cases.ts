@@ -13,6 +13,12 @@ import type { UnparsedReason } from '@/src/parse';
 //   proposed    proposed marker ids, in order, de-duplicated
 //   percents    token text → percent (first token with that text)
 //   children    token text → its child texts (first token with that text)
+//   unresolved  additive-like texts with no additives.yaml entry, in order
+//
+// `entries`, `unresolved` and any ":name" additive depend on what is in
+// data/additives.yaml, so they change as entries are added. Cases about
+// parsing structure should leave `entries` and `unresolved` out and assert
+// `top`, `children` and the INS codes in `additives` instead.
 
 export interface ParseCase {
   label: string;
@@ -49,12 +55,12 @@ export const cases: ParseCase[] = [
     ],
     percents: { Fruit: 40, Almonds: 10 },
     children: { Fruit: ['Dates', 'Raspberry Pieces'], Emulsifiers: ['Soy Lecithin'] },
-    additives: ['296:name'],
-    entries: ['296'],
+    additives: ['322:name', '296:name'],
+    entries: ['322', '296'],
     classes: ['emulsifier', 'acidity regulator'],
     markers: ['protein_isolate', 'hydrolysed_protein', 'isolated_fibre', 'flavour', 'emulsifier'],
     proposed: ['acidity_regulator'],
-    unresolved: ['Emulsifiers (Soy Lecithin)'],
+    unresolved: [],
     contains: [],
     mayContain: [],
   },
@@ -107,17 +113,16 @@ export const cases: ParseCase[] = [
     additives: ['471:number', '472e:number'],
     classes: ['emulsifier'],
     markers: ['vegetable_oil', 'emulsifier', 'salt'],
-    unresolved: ['Emulsifiers (471)', 'Emulsifiers (472e)'],
   },
   {
     label: 'bare E-number',
     input: 'Sugar, Corn Syrup, E322, E171, Flavour',
     top: ['Sugar', 'Corn Syrup', 'E322', 'E171', 'Flavour'],
     additives: ['322:number', '171:number'],
-    entries: ['171'],
+    entries: ['322', '171'],
     markers: ['sugar', 'emulsifier', 'colour', 'flavour'],
     proposed: ['glucose_syrup'],
-    unresolved: ['E322'],
+    unresolved: [],
   },
   {
     label: 'INS sub-number 322(i)',
@@ -139,7 +144,6 @@ export const cases: ParseCase[] = [
     additives: ['1442:number'],
     classes: ['thickener'],
     markers: ['sugar', 'thickener', 'salt'],
-    unresolved: ['Thickener (1442 from maize)'],
   },
   {
     label: 'antioxidant (307b from soy)',
@@ -177,10 +181,10 @@ export const cases: ParseCase[] = [
       'INGREDIENTS: WHEAT FLOUR, SUGAR, VEGETABLE OIL, COCOA (4%), EMULSIFIER (SOY LECITHIN), RAISING AGENT (500), SALT. CONTAINS WHEAT, SOY.',
     top: ['WHEAT FLOUR', 'SUGAR', 'VEGETABLE OIL', 'COCOA', 'EMULSIFIER', 'RAISING AGENT', 'SALT'],
     percents: { COCOA: 4 },
-    additives: ['500:number'],
+    additives: ['322:name', '500:number'],
     classes: ['emulsifier', 'raising agent'],
     markers: ['sugar', 'vegetable_oil', 'emulsifier', 'salt'],
-    unresolved: ['EMULSIFIER (SOY LECITHIN)', 'RAISING AGENT (500)'],
+    unresolved: ['RAISING AGENT (500)'],
     contains: ['WHEAT', 'SOY'],
   },
   {
@@ -247,8 +251,7 @@ export const cases: ParseCase[] = [
     top: ['Milk Chocolate', 'Wheat Flour', 'Sugar', 'Vegetable Oil'],
     percents: { 'Milk Chocolate': 35 },
     children: { Emulsifiers: ['Soy Lecithin', '476'] },
-    additives: ['476:number'],
-    unresolved: ['Emulsifiers (Soy Lecithin)', 'Emulsifiers (476)'],
+    additives: ['322:name', '476:number'],
   },
   {
     label: 'percentage after the name without brackets',
@@ -369,7 +372,7 @@ export const cases: ParseCase[] = [
     markers: ['sugar', 'thickener', 'flavour', 'colour'],
     proposed: [],
     additives: ['1442:number'],
-    unresolved: ['Thickener (1442)', 'Colour (Carmine)'],
+    unresolved: ['Colour (Carmine)'],
   },
   {
     label: 'diet soft drink',
@@ -418,7 +421,7 @@ export const cases: ParseCase[] = [
     input:
       'Vegetable Oils (65%), Water, Salt (1.5%), Emulsifiers (Soy Lecithin, 471), Preservative (202), Acid (330), Natural Colour (160a), Vitamins A & D, Flavour.',
     percents: { 'Vegetable Oils': 65, Salt: 1.5 },
-    additives: ['471:number', '202:number', '330:number', '160a:number'],
+    additives: ['322:name', '471:number', '202:number', '330:number', '160a:number'],
     classes: ['emulsifier', 'preservative', 'food acid', 'colour'],
   },
   {
@@ -434,7 +437,7 @@ export const cases: ParseCase[] = [
     input:
       'Whey Protein Isolate (Milk), Whey Protein Concentrate (Milk), Cocoa, Natural Flavours, Thickener (Xanthan Gum), Sweetener (Steviol Glycosides). Contains Milk.',
     markers: ['protein_isolate', 'protein_concentrate', 'flavour', 'thickener', 'sweetener'],
-    unresolved: ['Thickener (Xanthan Gum)', 'Sweetener (Steviol Glycosides)'],
+    unresolved: ['Sweetener (Steviol Glycosides)'],
     contains: ['Milk'],
   },
   {
@@ -589,10 +592,10 @@ export const cases: ParseCase[] = [
   {
     label: 'review: milk chocolate',
     input: 'Milk Solids, Sugar, Cocoa Butter, Cocoa Mass, Emulsifiers (Soy Lecithin, 476), Flavour',
-    additives: ['476:number'],
+    additives: ['322:name', '476:number'],
     markers: ['sugar', 'emulsifier', 'flavour'],
     proposed: [],
-    unresolved: ['Emulsifiers (Soy Lecithin)', 'Emulsifiers (476)'],
+    unresolved: [],
   },
   {
     label: 'review: canned tomatoes (proposed acid marker only)',
