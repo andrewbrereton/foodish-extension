@@ -6,7 +6,7 @@
 import type { ComponentChild } from 'preact';
 import type { ContentScriptContext } from 'wxt/utils/content-script-context';
 import type { ExtractedProduct, FAILURE_FIELDS, Retailer } from '@/src/contract';
-import { offerProduct, toExtractedProduct } from '@/src/contribute';
+import { getContributeEnabled, offerProduct, toExtractedProduct } from '@/src/contribute';
 import {
   activeRules,
   applyRules,
@@ -84,7 +84,11 @@ export function createProductPanel(
     lookup: lookupRecord,
     getSettings: loadSettings,
     report: (event) => void reportFailure(event),
-    contribute: (product, rulesVersion) => void offerProduct(product, rulesVersion),
+    // Checked here too, so nothing crosses to the background while contribution is off.
+    contribute: (product, rulesVersion) =>
+      void getContributeEnabled().then((on) =>
+        on ? offerProduct(product, rulesVersion) : undefined,
+      ),
     mount: (placement, render) =>
       mountShadowUi(ctx, {
         name: 'foodish-panel',

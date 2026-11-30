@@ -147,8 +147,15 @@ export function createSender(deps: SenderDeps) {
     if (!(await deps.isEnabled())) return 'disabled';
     const salt = await deps.getSalt();
     if (!salt) return 'no-manifest';
+    // Forget an earlier saltDay's log as soon as the day changes, not only on the next send.
+    const log = await deps.state.getSent();
+    if (log && log.saltDay !== salt.saltDay)
+      await deps.state.setSent({ saltDay: salt.saltDay, entries: [] });
     const pausedUntil = await deps.state.getPausedUntil();
-    if (pausedUntil !== null && now() < pausedUntil) return 'paused';
+    // A pause further out than MAX_PAUSE_MS (e.g. the clock went back) is ignored.
+    if (pausedUntil !== null && now() < pausedUntil && pausedUntil - now() <= MAX_PAUSE_MS) {
+      return 'paused';
+    }
 
     const hash = await contentHash(product);
     const decision = decide(await deps.findRecord(product), hash);

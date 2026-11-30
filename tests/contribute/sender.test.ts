@@ -292,6 +292,14 @@ describe('createSender: local dedupe', () => {
     });
   });
 
+  it("prunes an earlier saltDay's log even when nothing is sent", async () => {
+    const p = product();
+    const t = setup({ record: await recordFor(p, { status: 'confirmed' }) });
+    t.state.sent = { saltDay: '2026-11-30', entries: ['coles:1|abc'] };
+    expect(await t.sender.offer(p, RULES)).toBe('unchanged');
+    expect(t.state.sent).toEqual({ saltDay: SALT.saltDay, entries: [] });
+  });
+
   it('dedupes confirmations too, and concurrent offers send once', async () => {
     const p = product();
     const t = setup({ record: await recordFor(p, { status: 'pending' }) });
@@ -318,6 +326,12 @@ describe('createSender: 429', () => {
     status = 204;
     expect(await t.sender.offer(product(), RULES)).toBe('sent');
     expect(t.fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('ignores a stored pause longer than the cap (e.g. the clock went back)', async () => {
+    const t = setup();
+    t.state.paused = Date.parse('2026-12-01T00:00:00Z') + MAX_PAUSE_MS + 60_000;
+    expect(await t.sender.offer(product(), RULES)).toBe('sent');
   });
 
   it('parses Retry-After as seconds or an HTTP date, with a default and a cap', () => {
