@@ -129,6 +129,86 @@ describe('classifyNova', () => {
   });
 });
 
+describe('classifyNova: fortificants and preambles (#39)', () => {
+  it.each<[string, string, 1 | 2 | 3 | 4, string[]]>([
+    ['iodised salt as two ingredients is group 2', 'Salt, Potassium Iodide', 2, ['culinary:Salt']],
+    [
+      'iodised salt as a compound is group 2',
+      'Iodised Salt (Salt, Potassium Iodate)',
+      2,
+      ['culinary:Iodised Salt'],
+    ],
+    [
+      'fortified cereal: vitamins and minerals do not count',
+      'Wholegrain Wheat (97%), Vitamins (Niacin, Thiamin, Riboflavin, Folate), Minerals (Iron, Zinc Oxide)',
+      1,
+      ['single_ingredient:Wholegrain Wheat'],
+    ],
+    [
+      'fortified cereal with sugar and salt is group 3 from those alone',
+      'Wholegrain Wheat (97%), Sugar, Salt, Barley Malt Extract, Vitamins (Niacin, Thiamin, Riboflavin, Folate), Minerals (Iron, Zinc Oxide)',
+      3,
+      ['culinary:Sugar', 'culinary:Salt'],
+    ],
+    [
+      'enriched flour is still one group 1 food',
+      'Wheat Flour (Thiamin, Folic Acid)',
+      1,
+      ['single_ingredient:Wheat Flour'],
+    ],
+    ['milk with vitamin D', 'Milk, Vitamin D3', 1, ['single_ingredient:Milk']],
+    [
+      'riboflavin outside a vitamins list is an additive (colour 101)',
+      'Rolled Oats, Riboflavin',
+      3,
+      ['processed:Riboflavin'],
+    ],
+    [
+      'ferrous gluconate outside a minerals list is counted, not set aside (579 in olives)',
+      'Olives, Ferrous Gluconate',
+      1,
+      ['whole_foods:Olives', 'whole_foods:Ferrous Gluconate'],
+    ],
+    [
+      'a vitamins heading with an unknown item is counted as before',
+      'Oats, Vitamins (Thiamin, Coenzyme Q10)',
+      1,
+      ['whole_foods:Oats', 'whole_foods:Coenzyme Q10'],
+    ],
+    [
+      'a NOVA 4 marker still wins',
+      'Wheat Flour (Thiamin, Folic Acid), Flavour, Vitamins (B1, B2)',
+      4,
+      ['marker:Flavour'],
+    ],
+    [
+      'a leading preamble is not a group 1 food',
+      'Made in Australia from at least 90% Australian ingredients. Rolled Oats, Sugar.',
+      3,
+      ['culinary:Sugar'],
+    ],
+  ])('%s', (_label, text, group, reasons) => {
+    const r = nova(text);
+    expect(r.group).toBe(group);
+    expect(r.reasons.map((x) => `${x.kind}:${x.text}`)).toEqual(reasons);
+  });
+
+  it('a list of only fortificants is unknown, not NOVA 1', () => {
+    expect(nova('Vitamin C')).toMatchObject({ group: null, unknown: 'fortificants_only' });
+    expect(nova('Vitamins (A, D3, E)')).toMatchObject({
+      group: null,
+      unknown: 'fortificants_only',
+    });
+  });
+
+  it('a list that is only a preamble is unknown', () => {
+    expect(nova('Made in Australia from local and imported ingredients.')).toMatchObject({
+      group: null,
+      unknown: 'not_an_ingredient_list',
+    });
+  });
+});
+
 describe('freshCategory', () => {
   it.each<[string[] | undefined, string | null]>([
     [['Fruit & Veg', 'Fruit', 'Bananas'], 'Bananas'],

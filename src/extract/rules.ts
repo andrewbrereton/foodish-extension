@@ -305,14 +305,36 @@ const isNumber = (v: unknown): v is number => typeof v === 'number' && Number.is
 const isStringList = (v: unknown): v is string[] =>
   Array.isArray(v) && v.length > 0 && v.every(isString);
 
+/** A GTIN published as text: used as published (trimmed), if the check digit passes. */
+function gtinFromText(v: string): string | undefined {
+  const s = v.trim();
+  return isValidGtin(s) ? s : undefined;
+}
+
+/**
+ * A GTIN published as a JSON number. A string is always used as published (the raw
+ * text); a number has lost its leading zeros, because JSON numbers can't carry them
+ * (RFC 8259), so the published digits are gone. Every GTIN fits in a double exactly
+ * (14 digits < 2^53), so String(v) is the number's raw text. Left-pad to 13 digits, then
+ * 14, and keep the first that passes the check digit; otherwise drop it (unknown, not
+ * guessed). Exported for tests.
+ */
+export function gtinFromNumber(v: unknown): string | undefined {
+  if (!isNumber(v) || !Number.isSafeInteger(v) || v <= 0) return undefined;
+  const digits = String(v);
+  for (const length of [13, 14]) {
+    if (digits.length > length) continue;
+    const padded = digits.padStart(length, '0');
+    if (isValidGtin(padded)) return padded;
+  }
+  return undefined;
+}
+
 /** Shape check per field, so a rule that resolves to the wrong kind of value fails. */
 const CHECK: Record<FieldName, (v: unknown) => unknown> = {
   sku: (v) => (isNumber(v) ? String(v) : isString(v) ? v : undefined),
   // A GTIN with a bad check digit is dropped, so the next alternative gets a chance.
-  gtin: (v) => {
-    const s = isNumber(v) && Number.isInteger(v) ? String(v) : isString(v) ? v : undefined;
-    return s !== undefined && isValidGtin(s) ? s : undefined;
-  },
+  gtin: (v) => (isString(v) ? gtinFromText(v) : gtinFromNumber(v)),
   name: (v) => (isString(v) ? v : undefined),
   brand: (v) => (isString(v) ? v : undefined),
   price: (v) => (isNumber(v) && v >= 0 ? v : undefined),

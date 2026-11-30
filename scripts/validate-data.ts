@@ -4,6 +4,8 @@
 // - data/nova-markers.yaml     NovaMarkersFileSchema (src/score/nova-markers-schema.ts)
 // - data/fresh-categories.yaml FreshCategoriesFileSchema (src/score/fresh-categories-schema.ts)
 // - data/presets.yaml          PresetsFileSchema (src/score/presets-schema.ts)
+// - data/fortificants.yaml     FortificantsFileSchema (src/parse/label-text-schema.ts)
+// - data/preambles.yaml        PreamblesFileSchema (src/parse/label-text-schema.ts)
 // - data/*.yaml (others)       generic checks until a schema is registered below:
 //                              valid YAML, top-level mapping, any `citations` match
 //                              CitationSchema, any `url` is https
@@ -19,6 +21,7 @@ import { isMap, isScalar, isSeq, LineCounter, parseDocument } from 'yaml';
 import type { z } from 'zod';
 import { AdditivesFileSchema, CitationSchema } from '../src/evidence/schema.ts';
 import { ExtractRules } from '../src/extract/rules-schema.ts';
+import { FortificantsFileSchema, PreamblesFileSchema } from '../src/parse/label-text-schema.ts';
 import { FreshCategoriesFileSchema } from '../src/score/fresh-categories-schema.ts';
 import { NovaMarkersFileSchema } from '../src/score/nova-markers-schema.ts';
 import { PresetsFileSchema } from '../src/score/presets-schema.ts';
@@ -31,6 +34,8 @@ const SCHEMAS: Record<string, z.ZodType> = {
   'nova-markers.yaml': NovaMarkersFileSchema,
   'fresh-categories.yaml': FreshCategoriesFileSchema,
   'presets.yaml': PresetsFileSchema,
+  'fortificants.yaml': FortificantsFileSchema,
+  'preambles.yaml': PreamblesFileSchema,
 };
 
 const root = fileURLToPath(new URL('..', import.meta.url));
