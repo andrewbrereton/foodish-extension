@@ -107,14 +107,17 @@ export function createContributorToken(store: InstallIdStore): ContributorToken 
       cache = null;
       await pendingId?.catch(() => {});
       await store.remove();
+      // A getToken() that started during the removal may have read the old ID; don't let it cache.
+      generation++;
+      cache = null;
     },
   };
 }
 
 const installIdItem = storage.defineItem<string>(INSTALL_ID_STORAGE_KEY);
 
-/** The extension's install ID store, in browser.storage.local. */
-export const wxtInstallIdStore: InstallIdStore = {
+/** The extension's install ID store, in browser.storage.local. Not exported: the ID stays here. */
+const wxtInstallIdStore: InstallIdStore = {
   get: () => installIdItem.getValue(),
   set: (value) => installIdItem.setValue(value),
   remove: () => installIdItem.removeValue(),

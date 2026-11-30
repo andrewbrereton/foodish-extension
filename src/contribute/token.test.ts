@@ -153,6 +153,14 @@ describe('createContributorToken', () => {
     expect(peek()).not.toBe(oldId);
     expect(after).not.toBe(before);
   });
+
+  it('does not cache an old-ID token derived while clearInstallId() runs', async () => {
+    const { store } = memoryStore();
+    const t = createContributorToken(store);
+    const before = await t.getToken(DAY1);
+    await Promise.all([t.clearInstallId(), t.getToken(DAY1)]);
+    expect(await t.getToken(DAY1)).not.toBe(before);
+  });
 });
 
 describe('default instance (WXT storage)', () => {
