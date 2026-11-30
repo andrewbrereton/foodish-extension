@@ -70,6 +70,7 @@ pnpm typecheck        # TypeScript, strict
 pnpm lint             # Biome lint and format check
 pnpm format           # apply Biome fixes
 pnpm validate:data    # schema-check data/
+pnpm e2e              # end-to-end tests with the unpacked extension (Playwright)
 ```
 
 To try a build, load `.output/chrome-mv3` as an unpacked extension in Chrome, or `.output/firefox-mv3/manifest.json` as a temporary add-on in Firefox.
