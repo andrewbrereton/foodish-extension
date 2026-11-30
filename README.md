@@ -1,0 +1,85 @@
+# Foodish
+
+**What's actually in it.** Foodish is a free browser extension for Coles and Woolworths online. It shows how processed each product is, flags additives with the evidence behind each flag, and tells you how much of your cart's energy comes from ultra-processed food.
+
+The Health Star Rating scores nutrients and ignores processing. Foodish fills that gap with facts you can check.
+
+> Status: pre-alpha. Nothing to install yet. Follow the [milestones](https://github.com/andrewbrereton/foodish-extension/milestones) for progress.
+
+## What it does
+
+| Where | What you see |
+| --- | --- |
+| Product page | Processing level (NOVA 1–4), additives highlighted with their evidence level, your watch-list alerts, a nutrition summary |
+| Search and category pages | A coloured badge on each product tile |
+| Cart | "38% of this shop's energy comes from ultra-processed food", plus spend, protein, fibre, sugar and unknown items |
+| [foodish.org.au](https://foodish.org.au) | A plain-English encyclopaedia of every additive, with citations |
+
+v1 supports Coles and Woolworths on desktop Chrome and Firefox.
+
+## Principles
+
+- **Facts, not verdicts.** Every flag says what was found and how strong the evidence is. You set the thresholds.
+- **Show the working.** Every additive links to its sources. The [methodology](docs/methodology.md) and the [evidence data](data/additives.yaml) are public.
+- **Private by design.** Lookups run on your device against a synced local copy of the dataset. The server never sees what you browse or buy. Watch-lists never leave your device.
+- **Unknown is unknown.** Missing or image-only ingredient data shows as unknown. It is never guessed and never treated as safe.
+- **Always check the pack.** Products get reformulated.
+
+## How it works
+
+```
+ Your browser                                Foodish servers (Cloudflare)
+ ───────────────────────────────────         ───────────────────────────────
+ Product page ─► extract ─► compare with      ┌─► Ingest API ─► queue ─► D1
+                            local copy        │   (only new or changed data,
+                              │               │    opt-in, anonymous)
+                              ├── unchanged: send nothing
+                              └── new/changed ─┘
+ Local copy (IndexedDB) ◄── daily sync ◄────── R2: snapshot, deltas, manifest
+ Scoring, cart summary, watch-list: all on-device
+```
+
+1. You open a product page. The extension reads the product's identity, ingredients, allergens and nutrition from the page.
+2. It looks up the product in its local copy of the dataset and scores it on your device.
+3. If you've opted in and the product is new or has changed, it sends the product data (never anything about you) with an anonymous token that rotates daily.
+4. Changes go live only once independent users agree. Every confirmed change is published at [foodish.org.au/changes](https://foodish.org.au/changes).
+
+### What leaves your device
+
+| Data | When | Linked to you? |
+| --- | --- | --- |
+| Product record (identity, ingredients, nutrition) | Opt-in, only when new or changed | No: a token that rotates daily |
+| Confirmation that a pending record matches | Opt-in, only for pending records | No: a token that rotates daily |
+| Count of pages the extension failed to read | Always, aggregated | No |
+| Daily dataset download | Daily | Cloudflare sees your IP address, as with any download |
+
+What never leaves your device: your cart, your browsing history, your watch-lists, your settings and your install ID.
+
+## Development
+
+Requires Node 22+ and pnpm.
+
+```sh
+pnpm install
+pnpm dev            # Chrome, with hot reload
+pnpm dev:firefox    # Firefox
+pnpm test           # unit tests (Vitest)
+pnpm build          # production builds for Chrome and Firefox
+```
+
+The scaffold is tracked in [#1](https://github.com/andrewbrereton/foodish-extension/issues/1); these commands land with it.
+
+See [AGENTS.md](AGENTS.md) for the repo layout, conventions and the rules that keep the extension store-compliant.
+
+## Contributing
+
+Corrections to the evidence data are very welcome. Open an issue with the additive, the claim, and a citation (a peer-reviewed paper or a regulator's opinion). Code pull requests may not be accepted while v1 takes shape.
+
+## Funding
+
+Foodish is free, with no ads, affiliate links, brand partnerships or sponsored placements, ever. It is funded by donations.
+
+## Licence
+
+- Extension code: [GPL-3.0](LICENSE)
+- Evidence data and methodology (`data/`, `docs/methodology.md`): [CC BY-SA 4.0](data/LICENSE)
