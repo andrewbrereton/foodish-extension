@@ -262,8 +262,13 @@ export function nutritionOf(v: Value): Nutrition | null {
 
   for (const cells of rows) {
     const label = (cells[0] ?? '').toLowerCase();
-    const headerIdx100 = cells.findIndex((c) => /per\s*100\s*(g|ml)|100\s*(g|ml)/i.test(c));
-    const headerIdxServe = cells.findIndex((c) => /per\s*serv/i.test(c));
+    const entry = LABELS.find(([, re]) => re.test(label));
+    // A nutrient row ("Fat, total | 9g | 100g") or "Serving size | 100g" is never a header.
+    const maybeHeader = !entry && !/^serv/.test(label);
+    const headerIdx100 = maybeHeader
+      ? cells.findIndex((c) => /per\s*100\s*(g|ml)|100\s*(g|ml)/i.test(c))
+      : -1;
+    const headerIdxServe = maybeHeader ? cells.findIndex((c) => /per\s*serv/i.test(c)) : -1;
     if (headerIdx100 >= 0 || headerIdxServe >= 0) {
       // A header row with no label cell (its first cell is already a column heading)
       // is one column short of the data rows.
@@ -275,7 +280,6 @@ export function nutritionOf(v: Value): Nutrition | null {
       if (headerIdxServe >= 0) serveCol = headerIdxServe + shift;
       continue;
     }
-    const entry = LABELS.find(([, re]) => re.test(label));
     if (!entry) continue;
     const [key] = entry;
     const c100 = per100Col ?? (cells.length >= 3 ? 2 : 1);

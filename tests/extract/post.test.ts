@@ -102,6 +102,14 @@ describe('nutritionOf', () => {
     expect(n?.perServe?.energyKj).toBe(540);
   });
 
+  it('never reads a 100g nutrient value or serving size as a header row', () => {
+    const text = 'Serving size\t100g\nEnergy\t555kJ\t3700kJ\nFat, total\t15g\t100g\nSugars\t0g\t0g';
+    const n = nutritionOf(text);
+    expect(n?.per100.energyKj).toBe(3700);
+    expect(n?.per100.fatTotalG).toBe(100);
+    expect(n?.perServe?.fatTotalG).toBe(15);
+  });
+
   it('assumes the FSANZ layout (serve, then 100) without a header', () => {
     const text = 'Energy\t540kJ\t1800kJ\nSodium\t0.03g\t0.1g\nCarbohydrate\t18g\t60g';
     const n = nutritionOf(text);
