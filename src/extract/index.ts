@@ -1,6 +1,6 @@
 export {
-  activeRules,
   type ApplyResult,
+  activeRules,
   applyItemRules,
   applyRules,
   type FieldFailure,
