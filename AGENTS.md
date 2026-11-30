@@ -68,7 +68,7 @@ tests/
 - **Identity** comes from the page's `<script type="application/ld+json">` schema.org Product: GTIN, SKU, name, brand, offers/price. **Ingredients, allergens, nutrition, pack and serving size, HSR** come from the site's embedded page data or the rendered panel, via `extract-rules.json`.
 - **content_hash** = SHA-256 of the normalised ingredients, allergens, nutrition and pack size. Normalisation trims whitespace and unifies case and punctuation. It **never reorders** anything, because ingredient order matters. The backend computes the same hash, so changes need golden-test updates in both repos. It lives in `src/contract/`; the exact algorithm is in `src/contract/README.md`.
 - **Compare flow** on a product page: same hash and confirmed → send nothing; same hash and pending → send a `match` confirmation; different hash → send a contribution (which also counts as `differ` against the pending version); not in the snapshot → send a contribution. Only when the user has opted in.
-- **Contributor token** = HMAC(install_id, daily_salt), with the salt taken from `manifest.json`. The install ID itself is never sent.
+- **Contributor token** = HMAC-SHA256(key = daily_salt from `manifest.json`, message = install_id). The install ID itself is never sent.
 - **Additives** may be declared by name, number or both ("Emulsifiers (Soy Lecithin)", "colour (102)", "Acidity Regulator (Malic Acid)"). The parser must resolve names, aliases and numbers to one INS entry.
 - **NOVA 4** if any UPF marker is present. A single-ingredient fresh product is NOVA 1 by category.
 - **Colours (defaults, user-adjustable):** green = NOVA 1–3 and no additive at level ≥2; amber = NOVA 4 or any level-2 additive; red = any level-3 additive or watch-list hit; grey = unknown.
