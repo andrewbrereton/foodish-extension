@@ -1,0 +1,203 @@
+/**
+ * Schema of data/extract-rules.json (documented in docs/extract-rules.md).
+ *
+ * The rules are DATA ONLY: where to look (a JSON path or a CSS selector) and which shipped
+ * post-processors to run, from a closed list. There are no conditionals, loops, expressions
+ * or arguments, so a remote copy can't change what the extension's code does, only where it
+ * reads from (Chrome MV3 remote-code policy, AGENTS.md non-negotiable 3).
+ *
+ * This file imports nothing but zod, because scripts/validate-data.ts loads it directly with
+ * Node's type stripping.
+ */
+import { z } from 'zod';
+
+/** Rules files this build understands. A file with any other formatVersion is rejected. */
+export const RULES_FORMAT_VERSION = 1;
+
+export const PAGE_TYPES = ['product', 'list', 'cart'] as const;
+export type PageType = (typeof PAGE_TYPES)[number];
+
+/**
+ * Fields the rules can extract. Product pages use the page-level fields; list and cart
+ * pages use the item fields, read inside each tile or cart line.
+ */
+export const FIELD_NAMES = [
+  'sku',
+  'gtin',
+  'name',
+  'brand',
+  'price',
+  'quantity',
+  'packSize',
+  'servingSize',
+  'ingredients',
+  'allergensContains',
+  'allergensMayContain',
+  'nutrition',
+  'hsr',
+  'categoryPath',
+] as const;
+export type FieldName = (typeof FIELD_NAMES)[number];
+
+/** Post-processors, in the order listed in `post`. Each is a pure function in post.ts. */
+export const POST_PROCESSORS = [
+  'trim',
+  'number',
+  'splitLines',
+  'splitComma',
+  'lowercase',
+  'stripHtml',
+  'parseNutritionTable',
+  'parsePackSize',
+] as const;
+export type PostProcessor = (typeof POST_PROCESSORS)[number];
+
+/** Same constraint as RulesVersion in src/contract (duplicated to keep this file zod-only). */
+const RulesVersion = z.string().min(1).max(64);
+
+// ── Paths ────────────────────────────────────────────────────────────────────
+
+/** One step of a data path: an object key, an array index, or the `[*]` wildcard. */
+export type PathSegment = string | number | '*';
+
+/**
+ * Parse a data path: dotted keys, `[n]` indexes, `["quoted key"]` and at most one `[*]`.
+ * Examples: `offers.price`, `props.pageProps.product.nutrition[0].value`,
+ * `items[*].sku`, `["@graph"][0].name`. Returns null if the path is not valid.
+ */
+export function parsePath(path: string): PathSegment[] | null {
+  const segments: PathSegment[] = [];
+  let i = 0;
+  let wildcards = 0;
+  const key = /^[A-Za-z0-9_$@-]+/;
+  while (i < path.length) {
+    if (path[i] === '[') {
+      const rest = path.slice(i);
+      const m = /^\[(?:(\d{1,6})|(\*)|"([^"\\]{1,100})")\]/.exec(rest);
+      if (!m) return null;
+      if (m[1] !== undefined) segments.push(Number(m[1]));
+      else if (m[2] !== undefined) {
+        segments.push('*');
+        wildcards++;
+      } else segments.push(m[3] as string);
+      i += m[0].length;
+    } else {
+      if (segments.length > 0) {
+        if (path[i] !== '.') return null;
+        i++;
+      }
+      const m = key.exec(path.slice(i));
+      if (!m) return null;
+      segments.push(m[0]);
+      i += m[0].length;
+    }
+  }
+  if (segments.length === 0 || wildcards > 1) return null;
+  return segments;
+}
+
+const DataPath = z
+  .string()
+  .min(1)
+  .max(300)
+  .refine((p) => parsePath(p) !== null, {
+    message: 'invalid path: use dotted keys, [n], ["key"] and at most one [*]',
+  });
+
+// ── Alternatives ─────────────────────────────────────────────────────────────
+
+const common = {
+  post: z.array(z.enum(POST_PROCESSORS)).max(4).default([]),
+  /** False until someone has checked the rule against a live page. Informational only. */
+  verified: z.boolean().default(false),
+  /** Free-text note for maintainers. Never read by code. */
+  note: z.string().max(300).optional(),
+};
+
+/** A path into the page's schema.org Product (from `<script type="application/ld+json">`). */
+const JsonLdAlternative = z.strictObject({
+  source: z.literal('jsonld'),
+  path: DataPath,
+  ...common,
+});
+
+/**
+ * A path into a JSON blob embedded in a `<script>` element, picked by id or by type. With
+ * scriptType, every matching script is tried in document order until the path resolves.
+ */
+const ScriptAlternative = z
+  .strictObject({
+    source: z.literal('script'),
+    scriptId: z
+      .string()
+      .regex(/^[A-Za-z_][A-Za-z0-9_:.-]{0,99}$/)
+      .optional(),
+    scriptType: z
+      .string()
+      .regex(/^[a-z0-9.+-]{1,50}\/[a-z0-9.+-]{1,50}$/)
+      .optional(),
+    path: DataPath,
+    ...common,
+  })
+  .refine((a) => (a.scriptId === undefined) !== (a.scriptType === undefined), {
+    message: 'give exactly one of scriptId or scriptType',
+  });
+
+const DomRead = z.union([
+  z.literal('text'),
+  z.literal('html'),
+  z.strictObject({
+    attr: z
+      .string()
+      .regex(/^[a-zA-Z_:][a-zA-Z0-9_.:-]{0,63}$/)
+      .refine((a) => !/^on/i.test(a), 'event-handler attributes are not readable'),
+  }),
+]);
+
+/** A CSS selector plus what to read: text, inner HTML or one attribute. */
+const DomAlternative = z.strictObject({
+  source: z.literal('dom'),
+  selector: z.string().min(1).max(300),
+  read: DomRead.default('text'),
+  /** Read every match (an array) instead of the first. */
+  all: z.boolean().default(false),
+  ...common,
+});
+
+export const Alternative = z.union([JsonLdAlternative, ScriptAlternative, DomAlternative]);
+export type Alternative = z.infer<typeof Alternative>;
+export type DomAlternative = z.infer<typeof DomAlternative>;
+
+// ── File ─────────────────────────────────────────────────────────────────────
+
+/** Ordered alternatives per field; the first one that yields a valid value wins. */
+const FieldRules = z.partialRecord(z.enum(FIELD_NAMES), z.array(Alternative).min(1).max(8));
+
+/** Product pages: page-level fields. */
+const ProductPageRules = z.strictObject({ fields: FieldRules });
+
+/**
+ * List and cart pages: `items` finds each tile or cart line (DOM only), and `fields` are
+ * read inside each item, so they must be DOM alternatives too.
+ */
+const ItemPageRules = z.strictObject({
+  items: z.array(DomAlternative).min(1).max(8),
+  fields: z.partialRecord(z.enum(FIELD_NAMES), z.array(DomAlternative).min(1).max(8)),
+});
+
+const RetailerRules = z.strictObject({
+  product: ProductPageRules.optional(),
+  list: ItemPageRules.optional(),
+  cart: ItemPageRules.optional(),
+});
+
+export const ExtractRules = z.strictObject({
+  formatVersion: z.literal(RULES_FORMAT_VERSION),
+  rulesVersion: RulesVersion,
+  retailers: z.strictObject({
+    coles: RetailerRules.optional(),
+    woolworths: RetailerRules.optional(),
+  }),
+});
+export type ExtractRules = z.infer<typeof ExtractRules>;
+export type ExtractRulesInput = z.input<typeof ExtractRules>;

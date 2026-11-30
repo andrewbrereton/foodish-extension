@@ -57,7 +57,7 @@ What never leaves your device: your cart, your browsing history, your watch-list
 
 ## Development
 
-Requires Node 22+ (CI uses Node 24) and pnpm.
+Requires Node 22.18+ (CI uses Node 24) and pnpm.
 
 ```sh
 pnpm install
@@ -69,7 +69,7 @@ pnpm test             # unit tests (Vitest)
 pnpm typecheck        # TypeScript, strict
 pnpm lint             # Biome lint and format check
 pnpm format           # apply Biome fixes
-pnpm validate:data    # schema-check data/ (stub until #4)
+pnpm validate:data    # schema-check data/ (extract-rules.json; YAML from #4)
 ```
 
 To try a build, load `.output/chrome-mv3` as an unpacked extension in Chrome, or `.output/firefox-mv3/manifest.json` as a temporary add-on in Firefox.

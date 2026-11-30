@@ -95,7 +95,7 @@ pnpm test                       # Vitest (tests/**/*.test.ts, src/**/*.test.ts)
 pnpm typecheck                  # wxt prepare && tsc --noEmit
 pnpm lint                       # Biome check (lint + format + import order)
 pnpm format                     # Biome check --write
-pnpm validate:data              # schema-check data/*.yaml and extract-rules.json (stub until #4)
+pnpm validate:data              # schema-check data/extract-rules.json (YAML files from #4)
 ```
 
 `pnpm typecheck && pnpm lint && pnpm test` must pass before a PR. CI (`.github/workflows/ci.yml`) runs typecheck, lint, test, validate:data and build for both browsers on every PR and push to `main`. Update this section and README.md if the scripts change.
