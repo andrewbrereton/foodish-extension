@@ -17,13 +17,16 @@ import {
 import { type AllergenSplit, isAllergenSplit, isApproximate, POST } from './post';
 import {
   type Alternative,
+  type BadgeAnchor,
+  compareVersions,
   type DomAlternative,
-  ExtractRules,
+  type ExtractRules,
   type FieldName,
   type PageType,
   type PanelAnchor,
   type PathSegment,
   parsePath,
+  parseRules,
   type ScriptIdentity,
 } from './rules-schema';
 
@@ -36,6 +39,11 @@ export interface LoadedRules {
   version: string;
   /** Why the remote rules were not used, if they were offered and rejected. */
   rejected?: string;
+  /**
+   * Remote entries skipped because they name a source, read kind, post-processor or position
+   * this build doesn't know (present only when non-zero). See docs/extract-rules.md.
+   */
+  skipped?: number;
 }
 
 /** The R2 copy as handed over by the sync layer: parsed JSON, checksum already verified. */
@@ -45,10 +53,22 @@ export interface RemoteRules {
   version: string;
 }
 
+/** This build's version (manifest.json), for the rules' `minExtVersion`; null if unknown. */
+function runningExtVersion(): string | null {
+  try {
+    const rt = (
+      globalThis as { chrome?: { runtime?: { getManifest?: () => { version?: string } } } }
+    ).chrome?.runtime;
+    return rt?.getManifest?.().version ?? null;
+  } catch {
+    return null;
+  }
+}
+
 const EMPTY: ExtractRules = { formatVersion: 1, rulesVersion: 'none', retailers: {} };
 
 function loadBundled(): LoadedRules {
-  const parsed = ExtractRules.safeParse(bundledJson);
+  const parsed = parseRules(bundledJson, 'strict');
   // CI validates the bundled file, so this only fails on a broken build. Extract nothing
   // (every field shows as unknown) rather than throw in a content script.
   if (!parsed.success) return { rules: EMPTY, source: 'none', version: 'none' };
@@ -62,10 +82,15 @@ let active: LoadedRules = bundled;
  * Choose the rules to use: the remote copy if it is valid, otherwise the bundled default.
  * Pass null (or nothing) to go back to the bundled rules. Never throws.
  */
-export function loadRules(remote?: RemoteRules | null): LoadedRules {
+export function loadRules(
+  remote?: RemoteRules | null,
+  extVersion: string | null = runningExtVersion(),
+): LoadedRules {
   active = bundled;
   if (!remote) return active;
-  const parsed = ExtractRules.safeParse(remote.data);
+  // Compatible mode: a newer file's unknown keys are ignored and entries that use unknown
+  // vocabulary are skipped, so additions don't cost older builds the whole file.
+  const parsed = parseRules(remote.data, 'compatible');
   if (!parsed.success) {
     const first = parsed.error.issues[0];
     active = {
@@ -77,8 +102,17 @@ export function loadRules(remote?: RemoteRules | null): LoadedRules {
       ...bundled,
       rejected: `version mismatch: manifest ${remote.version}, file ${parsed.data.rulesVersion}`,
     };
+  } else if (
+    parsed.data.minExtVersion !== undefined &&
+    (extVersion === null || compareVersions(extVersion, parsed.data.minExtVersion) < 0)
+  ) {
+    active = {
+      ...bundled,
+      rejected: `needs extension ${parsed.data.minExtVersion}, this is ${extVersion ?? 'unknown'}`,
+    };
   } else {
     active = { rules: parsed.data, source: 'remote', version: parsed.data.rulesVersion };
+    if (parsed.skipped > 0) active.skipped = parsed.skipped;
   }
   return active;
 }
@@ -513,6 +547,12 @@ export function findPanelAnchor(
   return null;
 }
 
+/** Where a tile badge goes, from the first `badgeAnchor` rule that matches inside the tile. */
+export interface BadgePlacement {
+  element: Element;
+  position: BadgeAnchor['position'];
+}
+
 export interface ItemResult extends ApplyResult {
   element: Element;
 }
@@ -590,7 +630,7 @@ export function findBadgeAnchor(
   tile: Element,
   retailer: Retailer,
   rules: ExtractRules = active.rules,
-): PanelPlacement | null {
+): BadgePlacement | null {
   for (const anchor of rules.retailers[retailer]?.list?.badgeAnchor ?? []) {
     let element: Element | null = null;
     try {
@@ -601,4 +641,15 @@ export function findBadgeAnchor(
     if (element) return { element, position: anchor.position };
   }
   return null;
+}
+
+/**
+ * The `resultsContainer` selectors for a retailer's list pages, in rule order (empty if none).
+ * The tile badges scope their observer to the first match that contains a tile.
+ */
+export function resultsContainerSelectors(
+  retailer: Retailer,
+  rules: ExtractRules = active.rules,
+): string[] {
+  return (rules.retailers[retailer]?.list?.resultsContainer ?? []).map((c) => c.selector);
 }

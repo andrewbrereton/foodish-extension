@@ -11,6 +11,7 @@ import {
   findPanelAnchor,
   loadRules,
   resolvePath,
+  resultsContainerSelectors,
 } from '../../src/extract/rules';
 import { ExtractRules, type ExtractRulesInput } from '../../src/extract/rules-schema';
 
@@ -107,6 +108,101 @@ describe('loadRules', () => {
   it('goes back to bundled when the remote is withdrawn', () => {
     loadRules({ data: remote, version: 'remote-1' });
     expect(loadRules(null).source).toBe('bundled');
+  });
+
+  describe('forward compatibility', () => {
+    // A file from a later release: new keys at every level, a new field, a new source kind,
+    // a new post-processor and a new anchor position, next to rules this build knows.
+    const newer = {
+      formatVersion: 1,
+      rulesVersion: 'r',
+      futureTopLevel: { anything: true },
+      retailers: {
+        coles: {
+          futurePageKey: 1,
+          product: {
+            futureFieldKey: [],
+            fields: {
+              name: [
+                { source: 'dom', selector: 'h1', post: ['trim', 'futureProcessor'] },
+                { source: 'futureSource', selector: 'h1' },
+                { source: 'dom', selector: 'h1', post: ['trim'], futureAltKey: 'x' },
+              ],
+              packSize: [
+                {
+                  source: 'dom',
+                  selector: '.pack',
+                  read: { attr: 'data-size' },
+                  post: ['parsePackSize'],
+                },
+              ],
+              futureField: [{ source: 'dom', selector: 'h1' }],
+            },
+            panelAnchor: [
+              { selector: 'h1', position: 'futurePosition' },
+              { selector: 'h1', position: 'after' },
+            ],
+          },
+        },
+        futureRetailer: { product: { fields: {} } },
+      },
+    };
+
+    it('loads a newer file: unknown keys stripped, unknown vocabulary skipped and counted', () => {
+      const r = loadRules({ data: newer, version: 'r' });
+      expect(r).toMatchObject({ source: 'remote', version: 'r', skipped: 3 });
+      expect(r.rejected).toBeUndefined();
+      const product = r.rules.retailers.coles?.product;
+      expect(product?.fields.name).toHaveLength(1);
+      expect(Object.keys(product?.fields ?? {})).toEqual(['name', 'packSize']);
+      expect(product?.panelAnchor).toEqual([
+        { selector: 'h1', position: 'after', verified: false },
+      ]);
+      expect(r.rules).not.toHaveProperty('futureTopLevel');
+      expect(r.rules.retailers).not.toHaveProperty('futureRetailer');
+      expect(applyRules(fixture('product-dom.html'), 'coles', 'product').fields).toMatchObject({
+        name: 'Example Apple Juice',
+        packSize: { value: 2, unit: 'L' },
+      });
+    });
+
+    it('still validates the keys it knows', () => {
+      const bad = structuredClone(newer);
+      (bad.retailers.coles.product.fields.name[2] as { selector: unknown }).selector = 42;
+      const r = loadRules({ data: bad, version: 'r' });
+      expect(r.source).toBe('bundled');
+      expect(r.rejected).toMatch(/^invalid: /);
+    });
+
+    it('rejects the file if skipping leaves a field with no alternatives', () => {
+      const r = loadRules({
+        data: {
+          ...newer,
+          retailers: {
+            coles: { product: { fields: { name: [{ source: 'futureSource', selector: 'h1' }] } } },
+          },
+        },
+        version: 'r',
+      });
+      expect(r.source).toBe('bundled');
+    });
+
+    it('keeps the bundled rules when the extension is older than minExtVersion', () => {
+      const data = { ...newer, minExtVersion: '1.10.0' };
+      expect(loadRules({ data, version: 'r' }, '1.9.3')).toMatchObject({
+        source: 'bundled',
+        rejected: 'needs extension 1.10.0, this is 1.9.3',
+      });
+      expect(loadRules({ data, version: 'r' }, null).source).toBe('bundled');
+      expect(loadRules({ data, version: 'r' }, '1.10').source).toBe('remote');
+      expect(loadRules({ data, version: 'r' }, '2.0.0.1').source).toBe('remote');
+    });
+
+    it('the strict schema (bundled file, CI) still rejects unknown keys and vocabulary', () => {
+      expect(ExtractRules.safeParse(newer).success).toBe(false);
+      expect(ExtractRules.safeParse({ ...bundled, minExtVersion: '1.2.3' }).success).toBe(true);
+      expect(ExtractRules.safeParse({ ...bundled, minExtVersion: '1.x' }).success).toBe(false);
+    });
   });
 });
 
@@ -378,6 +474,77 @@ describe('findPanelAnchor', () => {
     const b = ExtractRules.parse(bundled);
     expect(b.retailers.coles?.product?.panelAnchor?.length).toBeGreaterThan(0);
     expect(b.retailers.woolworths?.product?.panelAnchor?.length).toBeGreaterThan(0);
+  });
+
+  it('rejects the badge-only corner positions', () => {
+    expect(() => withAnchors([{ selector: 'h1', position: 'top-right' }])).toThrow();
+  });
+
+  // Element skeletons of the live product pages (checked 2026-12-01): attributes the selectors
+  // use, no content.
+  it.each([
+    [
+      'coles',
+      '<div data-testid="pdp-image"></div><div data-testid="pdp-cta"><div data-testid="product-hat"></div><div data-testid="product-buy"><h1 data-testid="title"></h1></div><div></div></div>',
+      'product-buy',
+    ],
+    [
+      'woolworths',
+      '<div class="image-gallery"></div><div><div id="product-details-panel"><section><div id="product-details-panel"><h1></h1></div></section></div></div>',
+      'outer product-details-panel',
+    ],
+  ] as const)('the bundled %s anchor matches the live layout', (retailer, html, want) => {
+    const page = parseHTML(`<main>${html}</main>`).document as unknown as Document;
+    const found = findPanelAnchor(page, retailer);
+    expect(found?.position).toBe('after');
+    if (retailer === 'coles') expect(found?.element.getAttribute('data-testid')).toBe(want);
+    // The id is used twice (nested): the outer element, before the details section, wins.
+    else expect(found?.element.querySelector('section')).not.toBeNull();
+  });
+});
+
+describe('resultsContainerSelectors', () => {
+  it('lists the rules in order, or nothing', () => {
+    const r = rules({
+      formatVersion: 1,
+      rulesVersion: 't',
+      retailers: {
+        coles: {
+          list: {
+            items: [{ source: 'dom', selector: 'li' }],
+            fields: {},
+            resultsContainer: [{ selector: '#a' }, { selector: '.b', verified: true }],
+          },
+        },
+      },
+    } as ExtractRulesInput);
+    expect(resultsContainerSelectors('coles', r)).toEqual(['#a', '.b']);
+    expect(resultsContainerSelectors('woolworths', r)).toEqual([]);
+  });
+
+  it('rejects a container rule that is not just a selector', () => {
+    const withContainer = (resultsContainer: unknown) =>
+      rules({
+        formatVersion: 1,
+        rulesVersion: 't',
+        retailers: {
+          coles: {
+            list: { items: [{ source: 'dom', selector: 'li' }], fields: {}, resultsContainer },
+          },
+        },
+      } as ExtractRulesInput);
+    expect(() => withContainer([])).toThrow();
+    expect(() => withContainer([{ selector: '#a', position: 'after' }])).toThrow();
+    expect(() => withContainer([{ selector: '#a', read: 'html' }])).toThrow();
+  });
+
+  it('is in the bundled rules for both retailers, verified', () => {
+    const b = ExtractRules.parse(bundled);
+    for (const retailer of ['coles', 'woolworths'] as const) {
+      const list = b.retailers[retailer]?.list;
+      expect(list?.resultsContainer?.every((c) => c.verified)).toBe(true);
+      expect(list?.badgeAnchor?.every((a) => a.verified)).toBe(true);
+    }
   });
 });
 

@@ -13,6 +13,7 @@ The rules are **data only** (Chrome MV3 remote-code policy; AGENTS.md non-negoti
 {
   "formatVersion": 1,              // format this build understands; anything else is rejected
   "rulesVersion": "2026-12-01.1",  // 1–64 chars; sent with contributions and failure reports
+  "minExtVersion": "1.4.0",        // optional; older builds keep their bundled rules (see Compatibility)
   "retailers": {
     "coles": {
       "product": {
@@ -20,7 +21,7 @@ The rules are **data only** (Chrome MV3 remote-code policy; AGENTS.md non-negoti
         "panelAnchor": [ /* optional */ ],
         "scriptIdentity": [ /* where each embedded script names its product (stale guard) */ ]
       },
-      "list":    { "items": [ /* dom alternatives */ ], "fields": { "<field>": [ /* dom alternatives */ ] }, "badgeAnchor": [ /* optional */ ] },
+      "list":    { "items": [ /* dom alternatives */ ], "fields": { "<field>": [ /* dom alternatives */ ] }, "badgeAnchor": [ /* optional */ ], "resultsContainer": [ /* optional */ ] },
       "cart":    { "items": [ /* dom alternatives */ ], "fields": { "<field>": [ /* dom alternatives */ ] } }
     },
     "woolworths": { /* same */ }
@@ -28,7 +29,7 @@ The rules are **data only** (Chrome MV3 remote-code policy; AGENTS.md non-negoti
 }
 ```
 
-Every object is strict: an unknown key, retailer, page type, field, source or post-processor fails validation.
+In the bundled file every object is strict: an unknown key, retailer, page type, field, source or post-processor fails `pnpm validate:data`. The remote copy is read more leniently, so that additions in a later release don't cost older builds the whole file (see [Compatibility](#compatibility)).
 
 **Fields:** `sku`, `gtin`, `name`, `brand`, `price`, `quantity`, `packSize`, `servingSize`, `ingredients`, `allergensContains`, `allergensMayContain`, `nutrition`, `hsr`, `categoryPath`. All are optional; leave a field out if the page doesn't show it.
 
@@ -44,7 +45,13 @@ Every object is strict: an unknown key, retailer, page type, field, source or po
 "panelAnchor": [{ "selector": "[data-testid=\"product-details\"]", "position": "after" }]
 ```
 
-**Badge anchor (list pages, optional):** where each tile's Foodish badge goes. Same entry shape as `panelAnchor`, but the selector is matched *inside each tile*. Tried in order; if none matches (or the key is absent, as in the bundled rules today), the badge sits at the tile's top-right corner. Added in #20, so older builds reject a remote file that uses it (see [Compatibility](#compatibility)).
+**Badge anchor (list pages, optional):** where each tile's Foodish badge goes. Same entry shape as `panelAnchor`, but the selector is matched *inside each tile*, and `position` also takes `top-right` or `bottom-right`: the badge is pinned to that corner of the match, out of the tile's flex or grid layout. The match should be a positioned box (`position: relative` or similar, such as the tile's image wrapper); if it is not, the badge falls back to an in-flow top-right row. Tried in order; if none matches (or the key is absent), the badge sits at the tile's own top-right corner, the same way. Added in #20 (corner positions in #65); see [Compatibility](#compatibility) for how older builds treat it.
+
+```json
+"badgeAnchor": [{ "selector": "[class*=\"ProductTileImageWrapper\"]", "position": "top-right" }]
+```
+
+**Results container (list pages, optional):** `resultsContainer` is a list of `{ "selector": "…" }` entries (plus `verified` and `note`), matched on the whole page: the element that holds the main results grid. The tile badges' observer watches only that subtree, so a carousel or sponsored strip that renders before the grid can't capture it. The first entry whose match contains a tile wins. With none (or the key absent), the observer narrows to the first tiles' lowest common ancestor, and if a rule's container later fills in, it switches to that within a second. Every tile on the page still gets a badge on the first scan. Added in #65.
 
 ## Alternatives
 
@@ -187,14 +194,24 @@ const { fields, failures } = applyRules(document, 'coles', 'product');
 const { items, failures: listFailures } = applyItemRules(document, 'coles', 'list');
 ```
 
-- `loadRules(remote)` picks the rules for later calls and returns `{ rules, source, version, rejected? }`. The sync layer fetches the R2 copy and verifies its SHA-256 against the manifest first; `loadRules` only takes the parsed object. It falls back to the bundled rules if the object fails validation or its `rulesVersion` differs from the manifest's. It never throws.
+- `loadRules(remote)` picks the rules for later calls and returns `{ rules, source, version, rejected?, skipped? }`. The sync layer fetches the R2 copy and verifies its SHA-256 against the manifest first; `loadRules` only takes the parsed object. It falls back to the bundled rules if the object fails validation, its `rulesVersion` differs from the manifest's, or its `minExtVersion` is newer than the running extension (`loadRules(remote, extVersion)`; by default the manifest version). `skipped` counts remote entries ignored as unknown vocabulary. It never throws.
 - `applyRules(doc, retailer, pageType)` returns the fields found and a `failures` list of `{ field, reason }`, where reason is `not-found` (no alternative found anything), `invalid` (something was found but rejected) or `no-rules`; on product pages a first entry `{ field: "page", reason: "stale" | "unverified" }` means a script was skipped by the [stale script guard](#stale-script-guard). A missing field is not always a problem (many products have no HSR); the caller decides what to report. `approximate` (present only when non-empty) lists fields whose value the page gives as approximate, such as `packSize` for `"approx. 170g"`; the value itself is a plain `Quantity`, so the contract is unchanged.
 - `applyItemRules(doc, retailer, 'list' | 'cart')` returns one `{ element, fields, failures }` per tile or cart line, so the caller can attach a badge to `element`.
-- For incremental work (tile badges on infinite scroll): `itemSelectors(retailer, pageType)` gives the `items` selectors, `readItemFields(element, retailer, pageType, ['sku'])` reads only the named fields inside one item, and `findBadgeAnchor(tile, retailer)` applies `badgeAnchor`.
+- For incremental work (tile badges on infinite scroll): `itemSelectors(retailer, pageType)` gives the `items` selectors, `readItemFields(element, retailer, pageType, ['sku'])` reads only the named fields inside one item, and `findBadgeAnchor(tile, retailer)` applies `badgeAnchor`, and `resultsContainerSelectors(retailer)` gives the `resultsContainer` selectors.
 
 ## Compatibility
 
-The format is strict and versioned. A build accepts only its own `formatVersion` and the names it knows, so a remote file that uses a post-processor, path syntax, key or field added in a later release is rejected as a whole by older builds, which keep using their bundled rules. `[key=value]`, `scriptIdentity`, `lastNumber`, `splitAllergenStatement`, `colesNutrition` and `woolworthsNutrition` were added in #51, and list `badgeAnchor` in #20 (still `formatVersion` 1, as additions). Rules published to R2 must therefore use only the vocabulary of the oldest supported extension version. Adding vocabulary is a code change; bump `formatVersion` only for a breaking change.
+Remote rules exist so that a broken selector can be fixed without a store release, so a file published to R2 must keep working in builds older than the vocabulary it uses. The remote copy is therefore parsed in **compatible** mode (`parseRules(data, 'compatible')` in `src/extract/rules-schema.ts`); the bundled file and `pnpm validate:data` use **strict** mode, so typos still fail CI.
+
+- **Unknown keys are ignored.** At any level (top level, retailer, page type, field name, alternative, anchor), a key this build doesn't know is stripped. A new retailer, page type or field simply has no rules in an older build.
+- **Unknown vocabulary skips the entry, not the file.** An alternative or anchor that names a `source`, `read` kind, post-processor or `position` this build doesn't have is skipped, and counted in `loadRules(...).skipped`. The remaining alternatives are tried as usual. So put a new-vocabulary alternative *before* one older builds understand. If skipping leaves a list that needs at least one entry (a field's alternatives, `items`) empty, the whole file is invalid and the bundled rules are used.
+- **Known keys are validated as strictly as ever.** A wrong type, a bad selector length, an invalid path or a script alternative with both `scriptId` and `scriptType` still rejects the whole file.
+- **`minExtVersion`** (optional, top level; a dotted version such as `1.4.0`): a build older than this keeps its bundled rules. Use it for the rare change that additions can't express, such as a known key whose meaning changed. If the running version can't be read, a file with `minExtVersion` is not used.
+- **`formatVersion`** stays 1. A build accepts only its own, so bumping it cuts off every older build; prefer `minExtVersion`.
+
+This is still data only (AGENTS.md non-negotiable 3): an older build ignores what it doesn't know and never interprets it. Adding vocabulary (a post-processor, source, position or key) is a code change and a store release; only builds that have it use it.
+
+History: `[key=value]`, `scriptIdentity`, `lastNumber`, `splitAllergenStatement`, `colesNutrition` and `woolworthsNutrition` were added in #51, list `badgeAnchor` in #20, and list `resultsContainer`, the `top-right`/`bottom-right` badge positions and compatible mode in #65. Builds from before #65 parse remote files strictly and reject any file with vocabulary they don't know; until those builds are gone, files published to R2 should use only their vocabulary (or rely on them falling back to bundled rules).
 
 ## Status of the bundled rules
 
