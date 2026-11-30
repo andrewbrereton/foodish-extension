@@ -14,7 +14,7 @@ import {
   Quantity as QuantitySchema,
   type Retailer,
 } from '@/src/contract';
-import { POST } from './post';
+import { type AllergenSplit, isAllergenSplit, isApproximate, POST } from './post';
 import {
   type Alternative,
   type DomAlternative,
@@ -24,6 +24,7 @@ import {
   type PanelAnchor,
   type PathSegment,
   parsePath,
+  type ScriptIdentity,
 } from './rules-schema';
 
 // ── Loading ──────────────────────────────────────────────────────────────────
@@ -90,7 +91,21 @@ export function activeRules(): LoadedRules {
 
 const MISSING = Symbol('missing');
 
-function step(node: unknown, seg: string | number): unknown {
+function step(node: unknown, seg: Exclude<PathSegment, '*'>): unknown {
+  if (typeof seg === 'object') {
+    // [key=value]: exactly one element must match, so a duplicated entry (two
+    // "Ingredients" blocks) is treated as missing rather than guessed.
+    if (!Array.isArray(node)) return MISSING;
+    const hits = node.filter(
+      (el) =>
+        el !== null &&
+        typeof el === 'object' &&
+        !Array.isArray(el) &&
+        Object.hasOwn(el, seg.key) &&
+        (el as Record<string, unknown>)[seg.key] === seg.value,
+    );
+    return hits.length === 1 ? hits[0] : MISSING;
+  }
   if (typeof seg === 'number')
     return Array.isArray(node) && seg < node.length ? node[seg] : MISSING;
   if (node && typeof node === 'object' && !Array.isArray(node) && Object.hasOwn(node, seg)) {
@@ -102,6 +117,7 @@ function step(node: unknown, seg: string | number): unknown {
 function walk(node: unknown, segments: PathSegment[]): unknown {
   let cur = node;
   for (const seg of segments) {
+    if (seg === '*') return MISSING; // resolvePath handles the wildcard
     cur = step(cur, seg);
     if (cur === MISSING) return MISSING;
   }
@@ -155,8 +171,78 @@ export function findJsonLdProduct(root: ParentNode): Record<string, unknown> | u
   return undefined;
 }
 
-/** Per-call cache so each script blob is parsed once per applyRules(). */
-type Cache = { jsonld?: Record<string, unknown> | null; scripts: Map<Element, unknown> };
+/** Per-call state: parsed blobs, plus what the stale-script guard needs and found. */
+interface Cache {
+  jsonld?: Record<string, unknown> | null;
+  scripts: Map<Element, unknown>;
+  /** Product pages: the guard is on. List and cart items have no script alternatives. */
+  guard?: {
+    identity: ScriptIdentity[];
+    skuAlts: Alternative[];
+    /** The ld+json sku, once computed (null: none). */
+    sku?: string | null;
+    trusted: Map<Element, ScriptTrust>;
+    /** Strongest problem seen: a script was skipped because it was stale or unverifiable. */
+    problem?: 'stale' | 'unverified';
+  };
+}
+
+type ScriptTrust = 'ok' | 'stale' | 'unverified';
+
+function scriptSelector(a: { scriptId?: string; scriptType?: string }): string {
+  return a.scriptId !== undefined ? `script[id="${a.scriptId}"]` : `script[type="${a.scriptType}"]`;
+}
+
+function parsedScript(el: Element, cache: Cache): unknown {
+  if (!cache.scripts.has(el)) cache.scripts.set(el, parseJson(el.textContent));
+  return cache.scripts.get(el);
+}
+
+/** The ld+json sku, read with the sku field's jsonld alternatives only. */
+function jsonLdSku(root: ParentNode, cache: Cache): string | null {
+  const guard = cache.guard;
+  if (!guard) return null;
+  if (guard.sku === undefined) {
+    const alts = guard.skuAlts.filter((a) => a.source === 'jsonld');
+    const r = alts.length > 0 ? applyField(root, 'sku', alts, cache) : null;
+    guard.sku = r && 'value' in r ? (r.value as string).trim() : null;
+  }
+  return guard.sku;
+}
+
+/**
+ * Stale-script guard. A script element may be read on a product page only if one of the
+ * `scriptIdentity` entries for it resolves, in that element's JSON, to the ld+json sku.
+ * Next.js keeps the first page's `__NEXT_DATA__` after a client-side navigation, so without
+ * this the previous product's ingredients and nutrition would be attached to the new one.
+ * Missing identity rules, a missing ld+json sku or a missing id all count as unverifiable,
+ * and the script is not read.
+ */
+function scriptTrust(root: ParentNode, el: Element, cache: Cache): ScriptTrust {
+  const guard = cache.guard;
+  if (!guard) return 'ok';
+  const known = guard.trusted.get(el);
+  if (known) return known;
+  let trust: ScriptTrust = 'unverified';
+  const sku = jsonLdSku(root, cache);
+  if (sku) {
+    const data = parsedScript(el, cache);
+    for (const id of guard.identity) {
+      if (!el.matches(scriptSelector(id))) continue;
+      const v = resolvePath(data, id.path);
+      const s = isNumber(v) ? String(v) : typeof v === 'string' ? v.trim() : undefined;
+      if (s === undefined || s === '') continue;
+      if (s === sku) {
+        trust = 'ok';
+        break;
+      }
+      trust = 'stale';
+    }
+  }
+  guard.trusted.set(el, trust);
+  if (trust !== 'ok' && guard.problem !== 'stale') guard.problem = trust;
+  return trust;
+}
 
 function readDom(root: ParentNode, alt: DomAlternative): unknown {
   let elements: Element[];
@@ -183,13 +269,9 @@ function readAlternative(root: ParentNode, alt: Alternative, cache: Cache): unkn
       return cache.jsonld ? resolvePath(cache.jsonld, alt.path) : undefined;
     }
     case 'script': {
-      const selector =
-        alt.scriptId !== undefined
-          ? `script[id="${alt.scriptId}"]`
-          : `script[type="${alt.scriptType}"]`;
-      for (const el of root.querySelectorAll(selector)) {
-        if (!cache.scripts.has(el)) cache.scripts.set(el, parseJson(el.textContent));
-        const v = resolvePath(cache.scripts.get(el), alt.path);
+      for (const el of root.querySelectorAll(scriptSelector(alt))) {
+        if (scriptTrust(root, el, cache) !== 'ok') continue;
+        const v = resolvePath(parsedScript(el, cache), alt.path);
         if (!isEmpty(v)) return v;
       }
       return undefined;
@@ -262,7 +344,14 @@ export type FailureReason =
   /** No alternative found anything on the page. */
   | 'not-found'
   /** Something was found, but post-processing or the shape check rejected it. */
-  | 'invalid';
+  | 'invalid'
+  /**
+   * field 'page' only: an embedded script describes a different product than the ld+json
+   * (stale after a client-side navigation), so it was not read.
+   */
+  | 'stale'
+  /** field 'page' only: a script could not be matched to the ld+json sku, so it was not read. */
+  | 'unverified';
 
 export interface FieldFailure {
   /** 'page': no rules for this retailer and page type. 'items': no tile or cart line found. */
@@ -273,9 +362,33 @@ export interface FieldFailure {
 export interface ApplyResult {
   fields: FieldValues;
   failures: FieldFailure[];
+  /**
+   * Fields whose value the page gives as approximate ("approx. 170g"). The value is still
+   * in `fields`; this only marks it. Absent when nothing is approximate.
+   */
+  approximate?: FieldName[];
 }
 
-function applyField(root: ParentNode, field: FieldName, alts: Alternative[], cache: Cache) {
+type FieldResult = { value: unknown; approximate: boolean } | { reason: FailureReason };
+
+/**
+ * A splitAllergenStatement result feeds both allergen fields: each takes its own half. An
+ * empty half means the statement names none of that kind, which is not-found, not invalid.
+ */
+function allergenPart(
+  field: 'allergensContains' | 'allergensMayContain',
+  v: AllergenSplit,
+): string[] | null {
+  const part = field === 'allergensContains' ? v.contains : v.mayContain;
+  return part.length > 0 ? part : null;
+}
+
+function applyField(
+  root: ParentNode,
+  field: FieldName,
+  alts: Alternative[],
+  cache: Cache,
+): FieldResult {
   let reason: FailureReason = 'not-found';
   for (const alt of alts) {
     let v = readAlternative(root, alt, cache);
@@ -284,8 +397,22 @@ function applyField(root: ParentNode, field: FieldName, alts: Alternative[], cac
       v = POST[name](v);
       if (isEmpty(v)) break;
     }
+    if (isAllergenSplit(v)) {
+      if (field !== 'allergensContains' && field !== 'allergensMayContain') {
+        reason = 'invalid';
+        continue;
+      }
+      const part = allergenPart(field, v);
+      if (part === null) continue; // a statement, but none of this kind
+      v = part;
+    }
+    let approximate = false;
+    if (isApproximate(v)) {
+      approximate = true;
+      v = { value: v.value, unit: v.unit };
+    }
     const checked = isEmpty(v) ? undefined : CHECK[field](v);
-    if (checked !== undefined) return { value: checked };
+    if (checked !== undefined) return { value: checked, approximate };
     reason = 'invalid';
   }
   return { reason };
@@ -294,16 +421,26 @@ function applyField(root: ParentNode, field: FieldName, alts: Alternative[], cac
 function applyFields(
   root: ParentNode,
   fieldRules: Partial<Record<FieldName, Alternative[]>>,
+  identity?: ScriptIdentity[],
 ): ApplyResult {
   const cache: Cache = { scripts: new Map() };
+  if (identity !== undefined) {
+    cache.guard = { identity, skuAlts: fieldRules.sku ?? [], trusted: new Map() };
+  }
   const fields: Record<string, unknown> = {};
   const failures: FieldFailure[] = [];
+  const approximate: FieldName[] = [];
   for (const [field, alts] of Object.entries(fieldRules) as [FieldName, Alternative[]][]) {
     const r = applyField(root, field, alts, cache);
-    if ('value' in r) fields[field] = r.value;
-    else failures.push({ field, reason: r.reason });
+    if ('value' in r) {
+      fields[field] = r.value;
+      if (r.approximate) approximate.push(field);
+    } else failures.push({ field, reason: r.reason });
   }
-  return { fields: fields as FieldValues, failures };
+  if (cache.guard?.problem) failures.unshift({ field: 'page', reason: cache.guard.problem });
+  const result: ApplyResult = { fields: fields as FieldValues, failures };
+  if (approximate.length > 0) result.approximate = approximate;
+  return result;
 }
 
 /**
@@ -321,7 +458,10 @@ export function applyRules(
   const page = rules.retailers[retailer]?.[pageType];
   if (!page) return { fields: {}, failures: [{ field: 'page', reason: 'no-rules' }] };
   if (pageType !== 'product') return { fields: {}, failures: [] };
-  return applyFields(doc, page.fields);
+  // Product pages always run the stale-script guard; with no scriptIdentity rules, no
+  // script alternative can be verified, so none is read.
+  const identity = 'scriptIdentity' in page ? (page.scriptIdentity ?? []) : [];
+  return applyFields(doc, page.fields, identity);
 }
 
 /** Where the product panel goes, from the first `panelAnchor` rule that matches. */

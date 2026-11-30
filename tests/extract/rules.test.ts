@@ -37,8 +37,30 @@ describe('resolvePath', () => {
     ['a[*]', undefined],
     ['constructor', undefined],
     ['a.b.length', undefined],
+    ['a.b[c=2]', undefined], // a number never equals the text "2"
   ])('%s → %j', (path, expected) => {
     expect(resolvePath(data, path)).toEqual(expected);
+  });
+});
+
+describe('resolvePath [key=value]', () => {
+  const info = {
+    additionalInfo: [
+      { title: 'Dimensions', description: '1 x 2 mm' },
+      { title: 'Ingredients', description: 'Oats' },
+      { title: 'Allergen', description: 'Contains Milk' },
+      { title: 'Allergen', description: 'Contains Soy' },
+    ],
+  };
+  it.each([
+    ['additionalInfo[title=Ingredients].description', 'Oats'],
+    ['additionalInfo[title=ingredients].description', undefined], // exact match only
+    ['additionalInfo[title=Ingredient].description', undefined],
+    ['additionalInfo[title=Allergen].description', undefined], // two matches: ambiguous
+    ['additionalInfo[nope=Ingredients]', undefined],
+    ['additionalInfo[0][title=Dimensions]', undefined], // not an array
+  ])('%s → %j', (path, expected) => {
+    expect(resolvePath(info, path)).toEqual(expected);
   });
 });
 
@@ -88,9 +110,21 @@ describe('loadRules', () => {
   });
 });
 
-describe('applyRules (bundled placeholder rules on a synthetic page)', () => {
+describe('applyRules (generic rules on a synthetic page)', () => {
+  // The pre-#51 placeholder rules, kept as a synthetic test of the generic post-processors.
+  const generic = rules(
+    JSON.parse(
+      readFileSync(join(__dirname, '../fixtures/synthetic/generic-rules.json'), 'utf8'),
+    ) as ExtractRulesInput,
+  );
+
   it('extracts every product field from the Coles-shaped fixture', () => {
-    const { fields, failures } = applyRules(fixture('product-embedded.html'), 'coles', 'product');
+    const { fields, failures } = applyRules(
+      fixture('product-embedded.html'),
+      'coles',
+      'product',
+      generic,
+    );
     expect(failures).toEqual([]);
     expect(fields).toEqual({
       sku: '1234567',

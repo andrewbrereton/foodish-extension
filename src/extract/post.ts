@@ -3,8 +3,13 @@
  * function of its input. They return null when the input can't be processed, which makes
  * the alternative fail so the next one is tried.
  *
- * Scalar processors (trim, number, lowercase, stripHtml, parsePackSize) map over arrays.
- * splitLines and splitComma flatten. parseNutritionTable consumes the whole value.
+ * Scalar processors (trim, number, lastNumber, lowercase, stripHtml, parsePackSize) map
+ * over arrays. splitLines and splitComma flatten. parseNutritionTable, colesNutrition,
+ * woolworthsNutrition and splitAllergenStatement consume the whole value.
+ *
+ * Wrong-but-silent values are worse than unknown: the nutrition and pack-size parsers
+ * return null for anything they can't fully account for (an unknown unit, an unknown
+ * column or block, a duplicated nutrient), and the rules engine reports that as `invalid`.
  */
 import type { Nutrients, Nutrition, Quantity } from '@/src/contract';
 import type { PostProcessor } from './rules-schema';
@@ -42,6 +47,21 @@ export function toNumber(s: unknown): number | null {
 
 export function number(v: Value): Value {
   return mapScalar(v, toNumber);
+}
+
+/** Last number in the text: "/product/nut-bars-180g-8221386" → 8221386. Never negative. */
+export function toLastNumber(s: unknown): number | null {
+  if (typeof s === 'number') return Number.isFinite(s) && s >= 0 ? s : null;
+  if (typeof s !== 'string') return null;
+  const all = s.match(/\d+(?:\.\d+)?/g);
+  const last = all?.[all.length - 1];
+  if (last === undefined) return null;
+  const n = Number(last);
+  return Number.isFinite(n) ? n : null;
+}
+
+export function lastNumber(v: Value): Value {
+  return mapScalar(v, toLastNumber);
 }
 
 const ENTITIES: Record<string, string> = {
@@ -148,21 +168,52 @@ const UNITS: Record<string, Quantity['unit']> = {
   pk: 'each',
 };
 
+/** Marks a parsePackSize result that the page gives as approximate ("approx. 170g"). */
+const APPROX: unique symbol = Symbol('approximate');
+
+export type ApproxQuantity = Quantity & { [APPROX]: true };
+
+/** True for a quantity parsePackSize marked as approximate. */
+export function isApproximate(v: unknown): v is ApproxQuantity {
+  return v !== null && typeof v === 'object' && APPROX in v;
+}
+
+const APPROX_PREFIX = /^(?:approx(?:imately|\.)?|about|around|ca\.|~)\s*/;
+const APPROX_SUFFIX = /\s*\b(?:approx(?:imately|\.)?)$/;
+
 /**
  * "500g" → 500 g, "1.25L" → 1.25 L, "6 x 375mL" → 2250 mL, "12 pack" → 12 each,
- * "each" → 1 each. Anything else → null.
+ * "each" → 1 each. "approx. 170g", "Approx. 50g (2 pieces)" and "170g approx" give the
+ * quantity marked approximate (see isApproximate). After the unit, only a parenthesised
+ * note or plain words may follow ("(2 pieces)", "bottle"); another number ("500g + 100g")
+ * or an unknown unit makes the result null.
  */
-export function packSizeOf(raw: unknown): Quantity | null {
-  const s = asText(raw)?.toLowerCase().trim();
+export function packSizeOf(raw: unknown): Quantity | ApproxQuantity | null {
+  let s = asText(raw)?.toLowerCase().replace(/\s+/g, ' ').trim();
   if (!s) return null;
-  if (/^(1\s*)?(each|ea)$/.test(s)) return { value: 1, unit: 'each' };
-  const m = /^(?:(\d{1,4})\s*[x×]\s*)?(\d+(?:\.\d+)?)\s*([a-z]+)\b/.exec(s);
-  if (!m) return null;
-  const unit = UNITS[m[3] as string];
-  if (!unit) return null;
-  const value = Number(m[2]) * (m[1] ? Number(m[1]) : 1);
-  if (!(value > 0) || value > 1_000_000) return null;
-  return { value: Math.round(value * 1000) / 1000, unit };
+  let approximate = false;
+  if (APPROX_PREFIX.test(s)) {
+    approximate = true;
+    s = s.replace(APPROX_PREFIX, '');
+  }
+  if (APPROX_SUFFIX.test(s)) {
+    approximate = true;
+    s = s.replace(APPROX_SUFFIX, '');
+  }
+  let q: Quantity | null = null;
+  if (/^(1\s*)?(each|ea)$/.test(s)) q = { value: 1, unit: 'each' };
+  else {
+    const m = /^(?:(\d{1,4})\s*[x×]\s*)?(\d+(?:\.\d+)?)\s*([a-z]+)\b(.*)$/.exec(s);
+    if (!m) return null;
+    const unit = UNITS[m[3] as string];
+    if (!unit) return null;
+    const rest = (m[4] as string).trim();
+    if (rest !== '' && !/^\([^()]*\)$/.test(rest) && !/^[a-z][a-z ]*$/.test(rest)) return null;
+    const value = Number(m[2]) * (m[1] ? Number(m[1]) : 1);
+    if (!(value > 0) || value > 1_000_000) return null;
+    q = { value: Math.round(value * 1000) / 1000, unit };
+  }
+  return approximate ? Object.assign(q, { [APPROX]: true as const }) : q;
 }
 
 export function parsePackSize(v: Value): Value {
@@ -247,7 +298,8 @@ function emptyNutrients(): Nutrients {
  * (cells separated by tabs, `|` or 2+ spaces), arrays of cells, or objects (values in
  * order). A header row naming "per 100g/mL" and "per serve" sets the column order;
  * without one, a 3-column table is assumed to be label, per serve, per 100 (the FSANZ
- * layout) and a 2-column table label, per 100. Returns null if no nutrient is found.
+ * layout) and a 2-column table label, per 100. Returns null if no nutrient is found, or
+ * if the same nutrient row appears twice with a value.
  */
 export function nutritionOf(v: Value): Nutrition | null {
   const rows = rowsOf(v);
@@ -259,6 +311,9 @@ export function nutritionOf(v: Value): Nutrition | null {
   const perServe = emptyNutrients();
   let found = 0;
   let foundServe = 0;
+  // The label each nutrient was first read from. The same row twice ("Protein" with two
+  // different values) can't be resolved, so the table is rejected rather than guessed at.
+  const seen = new Map<NutrientKey, string>();
 
   for (const cells of rows) {
     const label = (cells[0] ?? '').toLowerCase();
@@ -285,6 +340,8 @@ export function nutritionOf(v: Value): Nutrition | null {
     const c100 = per100Col ?? (cells.length >= 3 ? 2 : 1);
     const cServe = serveCol ?? (cells.length >= 3 ? 1 : null);
     const a = amount(key, label, cells[c100]);
+    if (a !== null && seen.get(key) === label) return null;
+    if (a !== null && !seen.has(key)) seen.set(key, label);
     if (a !== null && per100[key] == null) {
       per100[key] = a;
       found++;
@@ -307,6 +364,303 @@ export function parseNutritionTable(v: Value): Value {
   return nutritionOf(v);
 }
 
+// ── Structured nutrition (retailer JSON) ─────────────────────────────────────
+
+/**
+ * Thrown inside the structured parsers for anything they can't account for. Caught at the
+ * top, where it becomes null (reported as `invalid`).
+ */
+class Unaccountable extends Error {}
+
+const reject = (why: string): never => {
+  throw new Unaccountable(why);
+};
+
+/** Structured nutrient labels, normalised (lowercase, no dashes or commas, no "(unit)"). */
+const STRUCTURED_LABELS: Record<string, NutrientKey> = {
+  energy: 'energyKj',
+  protein: 'proteinG',
+  fat: 'fatTotalG',
+  'fat total': 'fatTotalG',
+  'total fat': 'fatTotalG',
+  saturated: 'fatSaturatedG',
+  'fat saturated': 'fatSaturatedG',
+  'saturated fat': 'fatSaturatedG',
+  carbohydrate: 'carbohydrateG',
+  carbohydrates: 'carbohydrateG',
+  'carbohydrate total': 'carbohydrateG',
+  'total carbohydrate': 'carbohydrateG',
+  sugar: 'sugarsG',
+  sugars: 'sugarsG',
+  'sugars total': 'sugarsG',
+  'total sugars': 'sugarsG',
+  fibre: 'dietaryFibreG',
+  fiber: 'dietaryFibreG',
+  'dietary fibre': 'dietaryFibreG',
+  'dietary fiber': 'dietaryFibreG',
+  sodium: 'sodiumMg',
+};
+
+/**
+ * A row label → the nutrient it states, plus a unit given in the label ("Energy (kJ)").
+ * Labels not in the list (trans fat, calcium, added sugars, …) are ignored: their values
+ * are never used, so they can't be misread.
+ */
+function structuredLabel(raw: unknown): { key: NutrientKey | null; unit: string } {
+  if (typeof raw !== 'string') return reject('row without a label');
+  let label = raw.toLowerCase();
+  let unit = '';
+  const u = /\(\s*(kj|cal|kcal|g|mg)\s*\)/.exec(label);
+  if (u) {
+    unit = u[1] as string;
+    label = label.replace(u[0], ' ');
+  }
+  label = label
+    .replace(/[-–—,.:]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return { key: STRUCTURED_LABELS[label] ?? null, unit };
+}
+
+const SKIP = Symbol('skip');
+
+/**
+ * One nutrient value in the panel's own unit, converted to kJ, g or mg (sodium). Returns
+ * null for "not stated" and for a value given only as a bound ("LESS THAN 1 g", "<1g"),
+ * SKIP for energy given in Cal/kcal (never converted), and rejects anything else it can't
+ * read: no number, a range, an unknown unit or a unit of the wrong kind.
+ */
+function structuredAmount(
+  key: NutrientKey,
+  labelUnit: string,
+  raw: unknown,
+): number | null | typeof SKIP {
+  if (raw === null || raw === undefined) return null;
+  if (typeof raw === 'number') {
+    if (!labelUnit) reject(`bare number for ${key}`);
+    return structuredAmount(key, labelUnit, `${raw}`);
+  }
+  if (typeof raw !== 'string') return reject(`value for ${key} is not text`);
+  const text = raw
+    .toLowerCase()
+    .replace(/(\d),(\d{3})/g, '$1$2')
+    .trim();
+  if (text === '') return null;
+  if (/^(less than|<|lt\b)/.test(text)) return null;
+  const m = /^(\d+(?:\.\d+)?)\s*([a-z]*)$/.exec(text);
+  if (!m) return reject(`unreadable value for ${key}: ${raw}`);
+  const n = Number(m[1]);
+  const unit = (m[2] as string) || labelUnit;
+  if (key === 'energyKj') {
+    if (unit === 'kj') return n;
+    if (unit === 'cal' || unit === 'kcal') return SKIP;
+    return reject(`energy unit "${unit}"`);
+  }
+  if (key === 'sodiumMg') {
+    if (unit === 'mg') return n;
+    if (unit === 'g') return Math.round(n * 1000 * 1e6) / 1e6;
+    return reject(`sodium unit "${unit}"`);
+  }
+  if (unit === 'g') return n;
+  if (unit === 'mg') return Math.round((n / 1000) * 1e6) / 1e6;
+  return reject(`${key} unit "${unit}"`);
+}
+
+/** Collects one block (per 100 or per serve). A nutrient stated twice is rejected. */
+class Block {
+  readonly values: Partial<Record<NutrientKey, number | null>> = {};
+  add(label: unknown, raw: unknown): void {
+    const { key, unit } = structuredLabel(label);
+    if (key === null) return;
+    const a = structuredAmount(key, unit, raw);
+    if (a === SKIP) return;
+    if (key in this.values) reject(`${key} stated twice`);
+    this.values[key] = a;
+  }
+  /** null if the block states no nutrient at all. */
+  nutrients(): Nutrients | null {
+    const n = emptyNutrients();
+    let found = 0;
+    for (const [k, v] of Object.entries(this.values) as [NutrientKey, number | null][]) {
+      n[k] = v;
+      if (v !== null) found++;
+    }
+    if (!('dietaryFibreG' in this.values)) delete n.dietaryFibreG;
+    return found > 0 ? n : null;
+  }
+}
+
+type Column = 'per100' | 'perServe';
+
+/** A block title or column key: per 100 or per serve. Anything else is rejected. */
+function columnOf(heading: unknown): Column {
+  if (typeof heading !== 'string') return reject('heading is not text');
+  const h = heading.toLowerCase();
+  const serve = /per\s*serv/.test(h);
+  const hundred = /per\s*100\s*(g|ml)/.test(h);
+  if (serve === hundred) return reject(`unknown column "${heading}"`);
+  return serve ? 'perServe' : 'per100';
+}
+
+/**
+ * The basis from the per-100 heading. Both retailers write "100g/ml" or "100g / 100mL";
+ * then the serving size's unit decides (a solid is served in g, a liquid in mL). If it
+ * still can't be told, the whole panel is rejected.
+ */
+function basisOf(heading: string, servingSize: unknown): Nutrition['basis'] {
+  const h = heading.toLowerCase();
+  const g = /100\s*g/.test(h);
+  const ml = /100\s*ml|\/\s*ml/.test(h);
+  if (g && !ml) return '100g';
+  if (ml && !g) return '100mL';
+  const serve = packSizeOf(servingSize);
+  if (serve?.unit === 'g' || serve?.unit === 'kg') return '100g';
+  if (serve?.unit === 'mL' || serve?.unit === 'L') return '100mL';
+  return reject(`can't tell 100g from 100mL in "${heading}"`);
+}
+
+function assemble(blocks: Map<Column, Block>, heading100: string, servingSize: unknown): Nutrition {
+  const per100 = blocks.get('per100')?.nutrients() ?? reject('no per-100 values');
+  const perServe = blocks.get('perServe')?.nutrients() ?? null;
+  return { basis: basisOf(heading100, servingSize), per100, perServe };
+}
+
+function guarded(f: () => Nutrition): Nutrition | null {
+  try {
+    return f();
+  } catch (e) {
+    if (e instanceof Unaccountable) return null;
+    throw e;
+  }
+}
+
+/**
+ * Coles `product.nutrition`: `{ servingSize, breakdown: [{ title: "Per Serving" |
+ * "Per 100g/ml", nutrients: [{ nutrient, value }] }] }`. Blocks are told apart by title,
+ * never by position.
+ */
+export function colesNutritionOf(v: Value): Nutrition | null {
+  return guarded(() => {
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return reject('not an object');
+    const o = v as Record<string, unknown>;
+    if (!Array.isArray(o.breakdown)) return reject('no breakdown');
+    const blocks = new Map<Column, Block>();
+    let heading100 = '';
+    for (const b of o.breakdown) {
+      if (!b || typeof b !== 'object') return reject('block is not an object');
+      const { title, nutrients } = b as Record<string, unknown>;
+      const col = columnOf(title);
+      if (blocks.has(col)) reject(`two ${col} blocks`);
+      if (!Array.isArray(nutrients)) return reject('block without nutrients');
+      const block = new Block();
+      for (const row of nutrients) {
+        if (!row || typeof row !== 'object') return reject('row is not an object');
+        const r = row as Record<string, unknown>;
+        block.add(r.nutrient, r.value);
+      }
+      blocks.set(col, block);
+      if (col === 'per100') heading100 = title as string;
+    }
+    return assemble(blocks, heading100, o.servingSize);
+  });
+}
+
+/**
+ * Woolworths `pdDetails.NutritionalInformation`: rows `{ Name, Values: { "Quantity Per
+ * Serving": "696.0kJ", "Quantity Per 100g / 100mL": "1740.0kJ" }, ServingSize }`. Columns
+ * are told apart by their key, never by position; every row must give the same
+ * ServingSize.
+ */
+export function woolworthsNutritionOf(v: Value): Nutrition | null {
+  return guarded(() => {
+    if (!Array.isArray(v) || v.length === 0) return reject('not a list of rows');
+    const blocks = new Map<Column, Block>();
+    let heading100 = '';
+    let servingSize: unknown;
+    for (const row of v) {
+      if (!row || typeof row !== 'object' || Array.isArray(row))
+        return reject('row is not an object');
+      const { Name, Values, ServingSize } = row as Record<string, unknown>;
+      if (!Values || typeof Values !== 'object' || Array.isArray(Values))
+        return reject('no Values');
+      if (ServingSize !== undefined && ServingSize !== null && ServingSize !== '') {
+        if (servingSize !== undefined && servingSize !== ServingSize)
+          reject('serving sizes differ');
+        servingSize = ServingSize;
+      }
+      for (const [heading, raw] of Object.entries(Values)) {
+        const col = columnOf(heading);
+        if (col === 'per100') {
+          if (heading100 && heading100 !== heading) reject('two per-100 columns');
+          heading100 = heading;
+        }
+        let block = blocks.get(col);
+        if (!block) {
+          block = new Block();
+          blocks.set(col, block);
+        }
+        block.add(Name, raw);
+      }
+    }
+    return assemble(blocks, heading100, servingSize);
+  });
+}
+
+// ── Allergen statement ───────────────────────────────────────────────────────
+
+const ALLERGEN_SPLIT: unique symbol = Symbol('allergenSplit');
+
+/** Both halves of an allergen statement. Each allergen field takes its own half. */
+export interface AllergenSplit {
+  contains: string[];
+  mayContain: string[];
+  [ALLERGEN_SPLIT]: true;
+}
+
+export function isAllergenSplit(v: unknown): v is AllergenSplit {
+  return v !== null && typeof v === 'object' && ALLERGEN_SPLIT in v;
+}
+
+function allergenList(s: string): string[] {
+  const parts = splitComma(s.replace(/[.;]\s*$/, ''));
+  return Array.isArray(parts)
+    ? parts.map((p) => String(p).replace(/[.;]$/, '').trim()).filter(Boolean)
+    : [];
+}
+
+/**
+ * One statement holding both lists, as Coles publishes it:
+ * "Contains Egg, Gluten, Milk<br/>May Contain Pine Nut, Sesame" →
+ * { contains: [Egg, Gluten, Milk], mayContain: [Pine Nut, Sesame] }. Either half may be
+ * absent. Null for anything else: text before the "May contain" half that doesn't start
+ * with "Contains", two "May contain" markers, or other precautionary wording ("may be
+ * present", "traces") that would otherwise land in the contains list.
+ */
+export function allergenStatementOf(v: Value): AllergenSplit | null {
+  const text = asText(stripHtml(v));
+  if (!text) return null;
+  const s = text.replace(/\s+/g, ' ').trim();
+  const markers = s.match(/\bmay\s+contain\b/gi) ?? [];
+  if (markers.length > 1) return null;
+  const at = markers.length === 1 ? s.search(/\bmay\s+contain\b/i) : s.length;
+  let before = s.slice(0, at).trim();
+  const after = s
+    .slice(at)
+    .replace(/^may\s+contain\s*(?:traces\s+of\s*)?:?\s*/i, '')
+    .trim();
+  if (before !== '') {
+    const m = /^contains\b\s*:?\s*/i.exec(before);
+    if (!m) return null;
+    before = before.slice(m[0].length);
+    if (/\b(may|traces?|present|free)\b/i.test(before)) return null;
+  }
+  if (/\b(contains|may|present|free)\b/i.test(after)) return null;
+  const contains = allergenList(before);
+  const mayContain = allergenList(after);
+  if (contains.length === 0 && mayContain.length === 0) return null;
+  return { contains, mayContain, [ALLERGEN_SPLIT]: true };
+}
+
 export const POST: Record<PostProcessor, (v: Value) => Value> = {
   trim,
   number,
@@ -316,4 +670,8 @@ export const POST: Record<PostProcessor, (v: Value) => Value> = {
   stripHtml,
   parseNutritionTable,
   parsePackSize,
+  lastNumber,
+  splitAllergenStatement: allergenStatementOf,
+  colesNutrition: colesNutritionOf,
+  woolworthsNutrition: woolworthsNutritionOf,
 };

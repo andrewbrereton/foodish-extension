@@ -154,6 +154,8 @@ Without that check, ingredients and nutrition from the previous product get atta
 
 These came from running candidate rules over the fixtures with `applyRules` / `applyItemRules`. Silent wrong values are the worst case.
 
+**Update (#51):** gaps 1–7 are now handled: `woolworthsNutrition` and `colesNutrition` (1, 5), `lastNumber` (2), `[title=Ingredients]` path segments (3), `splitAllergenStatement` (4), approximate sizes in `parsePackSize` (6) and the stale script guard with `scriptIdentity` (7). See [extract-rules.md](extract-rules.md). Gap 8 remains.
+
 1. **Woolworths nutrition gives wrong numbers with no error.** `pdDetails.NutritionalInformation[*]` rows are objects whose second value is itself an object. `parseNutritionTable` reads `ServingSize` (`"40.0 G"`) as the value column, giving per100 protein/fat/sugars = 40 and sodium = 40000 mg. It needs a post-processor for `{Name, Values: {...}}` rows, or one that parses the `nutritionalinformation` JSON string.
 2. **Coles list SKU is wrong.** It needs "last number" (or "trailing digits of the href") as a post-processor; `number` returns `-180`.
 3. **Coles `additionalInfo` lookup by title.** Ingredients and allergens are list entries keyed by `title`, and index positions differ per product (on the no-data samples `additionalInfo[0]` is "Dimensions", which a positional rule returns as the ingredients). It needs a path filter such as `additionalInfo[title=Ingredients].description` or a keyed-lookup post-processor.

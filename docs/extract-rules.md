@@ -15,7 +15,11 @@ The rules are **data only** (Chrome MV3 remote-code policy; AGENTS.md non-negoti
   "rulesVersion": "2026-12-01.1",  // 1–64 chars; sent with contributions and failure reports
   "retailers": {
     "coles": {
-      "product": { "fields": { "<field>": [ /* alternatives */ ] }, "panelAnchor": [ /* optional */ ] },
+      "product": {
+        "fields": { "<field>": [ /* alternatives */ ] },
+        "panelAnchor": [ /* optional */ ],
+        "scriptIdentity": [ /* where each embedded script names its product (stale guard) */ ]
+      },
       "list":    { "items": [ /* dom alternatives */ ], "fields": { "<field>": [ /* dom alternatives */ ] } },
       "cart":    { "items": [ /* dom alternatives */ ], "fields": { "<field>": [ /* dom alternatives */ ] } }
     },
@@ -29,6 +33,8 @@ Every object is strict: an unknown key, retailer, page type, field, source or po
 **Fields:** `sku`, `gtin`, `name`, `brand`, `price`, `quantity`, `packSize`, `servingSize`, `ingredients`, `allergensContains`, `allergensMayContain`, `nutrition`, `hsr`, `categoryPath`. All are optional; leave a field out if the page doesn't show it.
 
 **Alternatives** are tried in order. The first one that finds a value, survives its post-processors and has the right shape for the field wins. Each field takes 1–8 alternatives.
+
+**Stale script guard (product pages):** see [below](#stale-script-guard).
 
 **List and cart pages:** `items` finds each product tile or cart line (the first selector that matches anything wins). The `fields` are then read *inside* each item, so they must be `dom` alternatives.
 
@@ -97,8 +103,31 @@ A path is dotted keys plus brackets. Nothing else:
 | `[n]` | `offers[0].price` | Array index |
 | `["key"]` | `["@graph"][1]`, `["a.b"]` | Key with other characters (no `"` or `\`) |
 | `[*]` | `items[*].sku` | Every element of an array; the result is an array. **At most one per path** |
+| `[key=value]` | `additionalInfo[title=Ingredients].description` | The one array element whose own property `key` is exactly the string `value` |
 
-No filters, slices, negative indexes, recursive descent or expressions. Only own properties are read, so `constructor` or `length` never resolve.
+`[key=value]` is an exact, case-sensitive string match on one property of one element, and nothing more: no operators (`!=`, `~=`), patterns, quotes, nesting or numbers (`[id=5]` never matches the number 5). `key` uses the same characters as a dotted key; `value` may contain letters, digits, spaces and `_ & / ( ) . , ' % + -`. If no element matches, or **more than one** does, the path doesn't resolve (a duplicated "Ingredients" block is not guessed at).
+
+No other filters, slices, negative indexes, recursive descent or expressions. Only own properties are read, so `constructor` or `length` never resolve.
+
+## Stale script guard
+
+Both retailers are Next.js sites. After a client-side navigation from product A to product B, the ld+json moves on to B but `<script id="__NEXT_DATA__">` still describes A ([retailer-data.md](retailer-data.md#spa-navigation-both-sites)). A `script` rule would then attach A's ingredients and nutrition to B's GTIN.
+
+So on product pages the engine reads a script element only if it can prove the script describes the product in the ld+json:
+
+```json
+"scriptIdentity": [
+  { "scriptId": "__NEXT_DATA__", "path": "props.pageProps.product.id" }
+]
+```
+
+Each entry names a script (exactly one of `scriptId` or `scriptType`, as in a `script` alternative) and the path to the product id inside it (1–4 entries, optional `note`). Before a `script` alternative reads an element, the engine resolves every matching entry in that element and compares the result, as a string, with the ld+json sku (from the `sku` field's `jsonld` alternatives, post-processed and checked as usual).
+
+- Equal: the script is read.
+- Different: the script is **stale** and is not read. Those fields fall through to their later alternatives (usually `dom`, the rendered panel), or are reported as not found, never filled from the old product. `failures` starts with `{ field: "page", reason: "stale" }`.
+- No ld+json sku, no matching `scriptIdentity` entry, or no id at the path: the script is **unverified** and is not read either (`{ field: "page", reason: "unverified" }`). This is deliberate: a remote rules file that leaves out `scriptIdentity` can't switch the guard off, it only stops script reads.
+
+The guard runs in code; the rules only say where the id lives. List and cart pages have no `script` alternatives, so they have no guard.
 
 ## Post-processors
 
@@ -112,10 +141,24 @@ A closed list implemented in `src/extract/post.ts`. Each is a pure function with
 | `stripHtml` | Remove tags and decode entities. Block ends (`</p>`, `<br>`, `</li>`, `</tr>`) become newlines and cell ends (`</td>`, `</th>`) become tabs. Maps over arrays |
 | `splitLines` | Split on newlines, drop blank lines. Flattens arrays |
 | `splitComma` | Split on commas outside `()` and `[]`, so `Emulsifier (322, 471)` stays whole. Flattens arrays |
-| `parsePackSize` | `"500g"`, `"1.25L"`, `"6 x 375mL"` (→ 2250 mL), `"12 pack"` (→ 12 each), `"each"` → `{ value, unit }` with unit `g`, `kg`, `mL`, `L` or `each`. Maps over arrays |
+| `parsePackSize` | `"500g"`, `"1.25L"`, `"6 x 375mL"` (→ 2250 mL), `"12 pack"` (→ 12 each), `"each"` → `{ value, unit }` with unit `g`, `kg`, `mL`, `L` or `each`. `"approx. 170g"`, `"Approx. 50g (2 pieces)"` and `"170g approx"` give the quantity marked approximate (listed in the result's `approximate`). After the unit only a `( … )` note or plain words may follow; `"500g + 100g"`, ranges and unknown units give nothing. Maps over arrays |
+| `lastNumber` | Last number in the text, never negative: `"/product/nut-bars-180g-8221386"` → 8221386. Maps over arrays |
 | `parseNutritionTable` | A nutrition information panel → `{ basis, per100, perServe }` (see below) |
+| `colesNutrition` | Coles `product.nutrition` → `{ basis, per100, perServe }` (see below) |
+| `woolworthsNutrition` | Woolworths `pdDetails.NutritionalInformation` → `{ basis, per100, perServe }` (see below) |
+| `splitAllergenStatement` | `"Contains Egg, Milk<br/>May Contain Sesame"` → both allergen lists (see below) |
 
-**`parseNutritionTable`** takes text lines (cells split by tabs, `|` or 2+ spaces), an array of rows (each an array of cells, or an object whose values are the cells in order), and reads the label in the first cell. A header row mentioning "per 100g/mL" and "per serve" sets the columns and the basis; without one, 3 columns are read as label, per serve, per 100 (the FSANZ layout) and 2 columns as label, per 100. Units are converted to kJ, g and mg (sodium). Energy given only in Cal/kcal is left `null`, not converted: unknown stays unknown.
+**`parseNutritionTable`** takes text lines (cells split by tabs, `|` or 2+ spaces), an array of rows (each an array of cells, or an object whose values are the cells in order), and reads the label in the first cell. A header row mentioning "per 100g/mL" and "per serve" sets the columns and the basis; without one, 3 columns are read as label, per serve, per 100 (the FSANZ layout) and 2 columns as label, per 100. Units are converted to kJ, g and mg (sodium). Energy given only in Cal/kcal is left `null`, not converted: unknown stays unknown. The same nutrient row twice with values rejects the table. Use it for rendered tables; for the retailers' JSON use the structured parsers below, which are stricter.
+
+**`colesNutrition` and `woolworthsNutrition`** read the retailers' structured nutrition. Wrong-but-silent values are worse than unknown, so they return nothing (the field is reported `invalid`) for anything they can't account for:
+
+- Per-100 and per-serve are told apart **by heading, never by position**: Coles block `title` (`"Per Serving"`, `"Per 100g/ml"`), Woolworths `Values` key (`"Quantity Per Serving"`, `"Quantity Per 100g / 100mL"`). Any other heading, two blocks of the same kind, or no per-100 block rejects the panel. A missing per-serve block gives `perServe: null`.
+- The basis comes from the per-100 heading. Both sites write "100g/ml"; then the serving size decides (g or kg → `100g`, mL or L → `100mL`). If that can't tell, the panel is rejected. Woolworths rows must all give the same `ServingSize`.
+- Labels are matched exactly after normalising case, dashes and commas ("Fat - Total", "Fat, Total", "– Saturated", "Sugars - Total", "Energy (kJ)"). Other rows (trans fat, "Energy (Cal)", calcium, added sugars) are ignored. A nutrient stated twice in one block rejects the panel.
+- Each value must be a number plus a unit it can convert: kJ for energy (a Cal/kcal value is skipped, never converted), g or mg for the rest, mg or g for sodium. A unit may come from the label ("Energy (kJ)"). No number, a range, a missing or unknown unit (`µg`, `oz`, `%`) rejects the panel. A value given only as a bound (`"LESS THAN 1 g"`, `"<1g"`) is `null` for that nutrient; empty or null values are `null`.
+- `dietaryFibreG` is present only when the panel has a fibre row.
+
+**`splitAllergenStatement`** reads Coles' single statement, after `stripHtml`: text before "May contain" must start with "Contains" (with or without a colon) and becomes `allergensContains`; text after "May contain" (optionally "traces of") becomes `allergensMayContain`. Both are split like `splitComma`. Either half may be missing; a missing half is reported `not-found` for its field, not `invalid`. It returns nothing for a statement it can't place (no "Contains", two "May contain" markers, or other precautionary wording such as "may be present" or "traces" in the contains half). Use the same alternative, with the same path, on both allergen fields; each takes its own half. On any other field the result is `invalid`.
 
 ## Field shapes
 
@@ -143,13 +186,15 @@ const { items, failures: listFailures } = applyItemRules(document, 'coles', 'lis
 ```
 
 - `loadRules(remote)` picks the rules for later calls and returns `{ rules, source, version, rejected? }`. The sync layer fetches the R2 copy and verifies its SHA-256 against the manifest first; `loadRules` only takes the parsed object. It falls back to the bundled rules if the object fails validation or its `rulesVersion` differs from the manifest's. It never throws.
-- `applyRules(doc, retailer, pageType)` returns the fields found and a `failures` list of `{ field, reason }`, where reason is `not-found` (no alternative found anything), `invalid` (something was found but rejected) or `no-rules`. A missing field is not always a problem (many products have no HSR); the caller decides what to report.
+- `applyRules(doc, retailer, pageType)` returns the fields found and a `failures` list of `{ field, reason }`, where reason is `not-found` (no alternative found anything), `invalid` (something was found but rejected) or `no-rules`; on product pages a first entry `{ field: "page", reason: "stale" | "unverified" }` means a script was skipped by the [stale script guard](#stale-script-guard). A missing field is not always a problem (many products have no HSR); the caller decides what to report. `approximate` (present only when non-empty) lists fields whose value the page gives as approximate, such as `packSize` for `"approx. 170g"`; the value itself is a plain `Quantity`, so the contract is unchanged.
 - `applyItemRules(doc, retailer, 'list' | 'cart')` returns one `{ element, fields, failures }` per tile or cart line, so the caller can attach a badge to `element`.
 
 ## Compatibility
 
-The format is strict and versioned. A build accepts only its own `formatVersion` and the names it knows, so a remote file that uses a post-processor or field added in a later release is rejected as a whole by older builds, which keep using their bundled rules. Rules published to R2 must therefore use only the vocabulary of the oldest supported extension version. Adding vocabulary is a code change; bump `formatVersion` only for a breaking change.
+The format is strict and versioned. A build accepts only its own `formatVersion` and the names it knows, so a remote file that uses a post-processor, path syntax, key or field added in a later release is rejected as a whole by older builds, which keep using their bundled rules. `[key=value]`, `scriptIdentity`, `lastNumber`, `splitAllergenStatement`, `colesNutrition` and `woolworthsNutrition` were added in #51 (still `formatVersion` 1, as additions). Rules published to R2 must therefore use only the vocabulary of the oldest supported extension version. Adding vocabulary is a code change; bump `formatVersion` only for a breaking change.
 
 ## Status of the bundled rules
 
-The bundled rules are **placeholders** (`"verified": false` on every alternative): real page samples haven't been collected yet. Replace them, and set `verified: true`, as each rule is checked against a live page. Tests use synthetic fixtures in `tests/fixtures/synthetic/`, not retailer pages.
+The product-page and list-page rules for both retailers were written against the real pages captured in #2 ([retailer-data.md](retailer-data.md)) and are `"verified": true` where `tests/extract/fixtures.test.ts` checks them: `applyRules` / `applyItemRules` on every fixture under `tests/fixtures/<retailer>/` must equal its `expected.json` exactly. `tests/extract/stale-guard.test.ts` simulates an SPA navigation (product B's ld+json with product A's `__NEXT_DATA__`) and checks that nothing of A comes back.
+
+Still `"verified": false`: the `dom` fallbacks on product pages (the rendered panel wasn't captured), `categoryPath`, the `gtin13`/`gtin14`/alternative `offers` and `brand` paths, and all cart rules (carts need a logged-in session). Coles has no `hsr` rule: no HSR was found in any Coles sample. Generic post-processor tests use synthetic fixtures in `tests/fixtures/synthetic/`, including `generic-rules.json` (the pre-#51 placeholder rules).

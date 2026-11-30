@@ -3,7 +3,7 @@
  * submodule, so everything here must run in browsers and Cloudflare Workers alike:
  * WebCrypto and TextEncoder only, no Node or DOM APIs, and zod as the only dependency.
  */
-export { isValidGtin } from './gtin';
+export { isValidGtin, toGtin14 } from './gtin';
 export {
   canonicalContent,
   canonicalNumber,

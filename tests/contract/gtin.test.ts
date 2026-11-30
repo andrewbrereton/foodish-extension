@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isValidGtin } from '../../src/contract';
+import { isValidGtin, toGtin14 } from '../../src/contract';
 
 describe('isValidGtin', () => {
   it.each([
@@ -27,5 +27,23 @@ describe('isValidGtin', () => {
     ['', 'empty'],
   ])('rejects %j (%s)', (gtin) => {
     expect(isValidGtin(gtin)).toBe(false);
+  });
+});
+
+describe('toGtin14', () => {
+  it.each([
+    ['9300633627164', '09300633627164'],
+    ['19361485000878', '19361485000878'],
+    ['96385074', '00000096385074'],
+    ['036000291452', '00036000291452'],
+    ['9300633627165', null],
+    ['', null],
+  ])('%j → %j', (input, expected) => {
+    expect(toGtin14(input)).toBe(expected);
+  });
+
+  it('keeps the indicator digit: a GTIN-14 with indicator 1 is not its EAN-13', () => {
+    // Woolworths 6094113 publishes 19361485000878; the base EAN-13 would be 9361485000871.
+    expect(toGtin14('19361485000878')).not.toBe(toGtin14('9361485000871'));
   });
 });

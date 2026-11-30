@@ -20,7 +20,7 @@ This directory is the source of truth for everything that crosses the wire betwe
 | `Snapshot`, `SnapshotRecord` | R2 → client | lenient |
 | `Delta` | R2 → client | lenient |
 | `contentHash`, `canonicalContent`, `normaliseText` | both sides | |
-| `isValidGtin`, `listingKey` | both sides | |
+| `isValidGtin`, `toGtin14`, `listingKey` | both sides | |
 | `serializeContribution`, `MAX_CONTRIBUTION_BYTES` | client (server enforces the same limit) | |
 | `parseContributionBody` | server: size check, then strict parse | |
 | `CONTRACT_VERSION`, `HASH_VERSION` | both sides | |
@@ -35,6 +35,7 @@ Field names are camelCase on the wire, the same as in TypeScript, so payloads ne
 
 - A **listing key** is `<retailer>:<retailerSku>`, e.g. `coles:1234567`. Use `listingKey()`. The lenient schemas accept any lowercase retailer id, so old installs tolerate retailers added later. A SKU never contains whitespace or `:`.
 - `gtin` is all digits, GTIN-8, -12, -13 or -14, with a valid GS1 check digit (`isValidGtin`). It is not padded or trimmed; `src/extract/` must clean it before it gets here.
+- **GTIN matching.** A `gtin` is stored and sent exactly as the retailer publishes it. To compare or index GTINs, use `toGtin14()`, which left-pads a valid GTIN-8/12/13 with zeros to 14 digits (GS1's normal form), so `9300633627164` and `09300633627164` match. It does **not** fold the indicator digit: Woolworths often publishes a GTIN-14 with indicator `1` (`19361485000878`) where the pack and Coles carry an EAN-13. In GS1 terms a non-zero indicator is a different trade item with its own check digit, and folding it could merge a case or multipack with a single unit, so those two only meet through the retailer listing (`<retailer>:<sku>`).
 - `packSize` and `servingSize` are `{ value, unit }` with unit `g | kg | mL | L | each`, or `null` when the page doesn't state them.
 - `ingredientsRaw` is `null` when the page has no machine-readable ingredient text. `ingredientsIsImage` says whether the retailer shows ingredients only as an image. Both mean unknown, never "no ingredients".
 - Nutrients are numbers or `null` (not stated). `dietaryFibreG` may also be omitted, because the Australian panel doesn't require it.
