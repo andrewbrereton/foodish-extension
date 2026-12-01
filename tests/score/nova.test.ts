@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import data from '@/data/fresh-categories.yaml';
 import { parseIngredients } from '@/src/parse';
-import { classifyNova, freshCategory, type NovaProduct } from '@/src/score';
+import { classifyNova, freshCategory, type NovaGroup, type NovaProduct } from '@/src/score';
 import { FreshCategoriesFileSchema } from '@/src/score/fresh-categories-schema';
 
 const product = (patch: Partial<NovaProduct> = {}): NovaProduct => ({
@@ -69,9 +69,9 @@ describe('classifyNova', () => {
     expect(r.reasons.map((x) => `${x.kind}:${x.text}`)).toEqual(reasons);
   });
 
-  it('ignores proposed markers for NOVA 4, but does not call them group 1 foods', () => {
+  it('ignores not-adopted markers for NOVA 4, but does not call them group 1 foods', () => {
     const parsed = parseIngredients('Rolled Oats, Glucose Syrup');
-    expect(parsed.status === 'parsed' && parsed.proposedMarkers.map((m) => m.id)).toEqual([
+    expect(parsed.status === 'parsed' && parsed.uncountedMarkers.map((m) => m.id)).toEqual([
       'glucose_syrup',
     ]);
     const r = classifyNova(parsed, product());
@@ -79,14 +79,25 @@ describe('classifyNova', () => {
     expect(r.reasons).toEqual([{ kind: 'processed', text: 'Glucose Syrup' }]);
   });
 
-  it('a proposed group 2 marker alone is not NOVA 2', () => {
+  it('a not-adopted group 2 marker alone is not NOVA 2', () => {
     const parsed = parseIngredients('Vinegar');
-    expect(parsed.status === 'parsed' && parsed.proposedMarkers.map((m) => m.group)).toEqual([2]);
+    expect(parsed.status === 'parsed' && parsed.uncountedMarkers.map((m) => m.group)).toEqual([2]);
     expect(classifyNova(parsed, product()).group).toBe(3);
   });
 
+  it.each<[string, string, NovaGroup]>([
+    ['golden syrup alone is NOVA 2, like sugar', 'Golden Syrup', 2],
+    ['golden syrup with oats is NOVA 3, not NOVA 1', 'Rolled Oats, Golden Syrup', 3],
+    ['gelatine alone is NOVA 2', 'Gelatine', 2],
+    ['gelatine with fruit juice is NOVA 3, not NOVA 4', 'Apple Juice, Sugar, Gelatine', 3],
+  ])('golden syrup and gelatine are ordinary ingredients (#31): %s', (_label, text, group) => {
+    const r = nova(text);
+    expect(r.group).toBe(group);
+    expect(r.reasons.some((x) => x.kind === 'marker')).toBe(false);
+  });
+
   it('never takes a NOVA 4 marker from a class label alone', () => {
-    // Humectant is a proposed marker (#31): the class name is parsed, but it is not a marker.
+    // Humectant is not adopted as a marker (#31): the class name is parsed, but it is not one.
     const r = nova('Apples, Humectant (422)');
     expect(r.group).toBe(3);
     expect(r.reasons.some((x) => x.kind === 'marker')).toBe(false);

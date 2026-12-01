@@ -27,14 +27,14 @@ function summarise(p: ParsedIngredients, c: ParseCase): Partial<ParseCase> {
     if (t.percent !== undefined && !(t.text in percents)) percents[t.text] = t.percent;
     if (t.children && !(t.text in children)) children[t.text] = t.children.map((k) => k.text);
   });
-  const proposed = [...new Set(p.proposedMarkers.map((m) => m.id))];
+  const uncounted = [...new Set(p.uncountedMarkers.map((m) => m.id))];
   const all: Partial<ParseCase> = {
     top: p.ingredients.map((t) => t.text),
     additives,
     entries,
     classes,
     markers,
-    proposed,
+    uncounted,
     contains: p.contains,
     mayContain: p.mayContain,
     unresolved: p.unresolvedAdditiveLike,
@@ -100,9 +100,9 @@ describe('parseIngredients: token shape', () => {
       declaredAs: 'name',
       entry: { ins: '296', names: ['Malic acid'] },
     });
-    expect(result.proposedMarkers).toEqual([
-      { id: 'acidity_regulator', group: 3, text: 'Acidity Regulator' },
-      { id: 'acidity_regulator', group: 3, text: 'Malic Acid' },
+    expect(result.uncountedMarkers).toEqual([
+      { id: 'acidity_regulator', group: 3, status: 'not_adopted', text: 'Acidity Regulator' },
+      { id: 'acidity_regulator', group: 3, status: 'not_adopted', text: 'Malic Acid' },
     ]);
   });
 

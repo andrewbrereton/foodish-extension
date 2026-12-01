@@ -26,7 +26,6 @@ const common = {
   basis: z.enum(['nova_listed', 'extension']),
   terms: z.array(lowerTerm).min(1),
   sources: z.array(nonEmpty),
-  status: z.literal('proposed').optional(),
   note: nonEmpty.optional(),
 };
 
@@ -38,14 +37,27 @@ const marker = (group: 2 | 3 | 4) =>
       kind: z.enum(['additive_class', 'ingredient']),
       sources: z.array(nonEmpty).min(1, 'at least one source'),
       ins: z.array(z.string().regex(INS_PATTERN, 'expected an INS number')).optional(),
+      // Absent = accepted. proposed: awaiting a decision. not_adopted: decided
+      // against and never counted, kept for reference (#31).
+      status: z.enum(['proposed', 'not_adopted']).optional(),
     })
     .strict()
     .refine((m) => m.basis === 'extension' || m.status === undefined, {
-      message: 'only basis: extension markers can be proposed',
+      message: 'only basis: extension markers can be proposed or not adopted',
       path: ['status'],
     });
 
-const NotMarkerSchema = z.object({ ...common, basis: common.basis.optional() }).strict();
+const NotMarkerSchema = z
+  .object({
+    ...common,
+    basis: common.basis.optional(),
+    // Absent or not_a_marker = decided: the terms never match a marker. proposed:
+    // awaiting a decision, so the terms block nothing yet (#31).
+    status: z.enum(['proposed', 'not_a_marker']).optional(),
+    // An ordinary ingredient of this NOVA group (golden syrup is used like sugar).
+    nova_group: z.literal(2).optional(),
+  })
+  .strict();
 
 export const NovaMarkersFileSchema = z
   .object({
