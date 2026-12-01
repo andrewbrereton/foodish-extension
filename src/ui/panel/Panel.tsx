@@ -17,10 +17,12 @@ import {
   FOOTER,
   formatNumber,
   formatQuantity,
+  NOT_YET_ASSESSED,
   novaWords,
   REGULATORS,
   REGULATORY_WORDS,
   statusText,
+  unassessedText,
   watchlistAlert,
 } from './copy';
 import type { IngredientsView, PanelModel } from './model';
@@ -89,6 +91,9 @@ export function Panel({ model, floating = false }: PanelProps) {
             <span class="nova">{novaWords(model.nova)}</span>
             <ColourChip colour={model.colour.colour} label={model.colour.label} />
             <span class="status">{statusText(model.status)}</span>
+            {model.unassessed.length > 0 && (
+              <span class="unassessed">{unassessedText(model.unassessed.length)}</span>
+            )}
           </span>
           <span class="chevron" aria-hidden="true" />
         </button>
@@ -248,6 +253,7 @@ function Token({
           <span class="sr-only">additive </span>
           {additive.declaredAs === 'number' ? 'INS' : additive.ins}
         </span>
+        {!additive.entry && <span class="tag tag-unassessed">{NOT_YET_ASSESSED}</span>}
         {upfTag}
       </button>
     );
@@ -329,7 +335,10 @@ function AdditiveCard({ card, onClose }: { card: OpenCard; onClose: () => void }
           </p>
         </>
       ) : (
-        <p class="unknown">Foodish has no evidence entry for this additive yet.</p>
+        <p class="unknown">
+          <span class="label">{NOT_YET_ASSESSED}. </span>
+          Foodish has no evidence entry for this additive yet, so it does not affect the colour.
+        </p>
       )}
       <button type="button" class="close" onClick={onClose}>
         Close<span class="sr-only"> additive details</span>

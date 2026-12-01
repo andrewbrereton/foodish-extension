@@ -91,7 +91,7 @@ a { color: var(--link); }
 .brand { font-weight: 700; flex: none; }
 .summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; flex: 1; }
 .nova { font-weight: 600; }
-.status { color: var(--muted); font-size: 13px; }
+.status, .unassessed { color: var(--muted); font-size: 13px; }
 .chevron {
   flex: none; width: 8px; height: 8px;
   border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
@@ -145,6 +145,7 @@ mark.upf, .additive.upf { background: var(--upf-bg); color: var(--upf-fg); paddi
 }
 .tag-additive { color: var(--additive-line); }
 .tag-upf { color: var(--upf-fg); }
+.tag-unassessed { color: var(--muted); font-weight: 400; border-style: dashed; }
 .legend { margin-top: 4px; font-size: 12px; color: var(--muted); }
 
 .card {
