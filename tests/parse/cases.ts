@@ -90,18 +90,18 @@ export const cases: ParseCase[] = [
     classes: ['food acid'],
     markers: ['salt'],
     uncounted: ['acidity_regulator'],
-    unresolved: ['Food Acid (Citric Acid)'],
+    unresolved: [],
   },
   {
     label: 'class + number: colour (102)',
     input: 'Sugar, Gelatine, Food Acid (330), Flavour, colour (102).',
     top: ['Sugar', 'Gelatine', 'Food Acid', 'Flavour', 'colour'],
     additives: ['330:number', '102:number'],
-    entries: ['102'],
+    entries: ['330', '102'],
     classes: ['food acid', 'colour'],
     markers: ['sugar', 'gelatine', 'flavour', 'colour'],
     uncounted: ['acidity_regulator'],
-    unresolved: ['Food Acid (330)'],
+    unresolved: [],
   },
   {
     label: 'trailing full stop straight after a number (#10 review)',
@@ -187,7 +187,7 @@ export const cases: ParseCase[] = [
     additives: ['322:name', '500:number'],
     classes: ['emulsifier', 'raising agent'],
     markers: ['sugar', 'vegetable_oil', 'emulsifier', 'salt'],
-    unresolved: ['RAISING AGENT (500)'],
+    unresolved: [],
     contains: ['WHEAT', 'SOY'],
   },
   {
@@ -218,15 +218,15 @@ export const cases: ParseCase[] = [
     input:
       'Sugar, Gum Base, Thickener (Cellulose Gum), Glazing Agent (903), Colour (Titanium Dioxide)',
     additives: ['466:name', '903:number', '171:name'],
-    entries: ['466', '171'],
+    entries: ['466', '903', '171'],
     classes: ['thickener', 'glazing agent', 'colour'],
     markers: ['sugar', 'thickener', 'glazing_agent', 'colour'],
-    unresolved: ['Glazing Agent (903)'],
+    unresolved: [],
   },
   {
     label: 'titanium dioxide declared with its number',
     input: 'Sugar, Corn Starch, Titanium Dioxide (171), Carnauba Wax',
-    additives: ['171:both'],
+    additives: ['171:both', '903:name'],
     markers: ['sugar', 'starch', 'colour', 'glazing_agent'],
   },
   {
@@ -609,11 +609,10 @@ export const cases: ParseCase[] = [
     label: 'review: acids are never accepted markers',
     input:
       'Ascorbic Acid, Acetic Acid, Lactic Acid (270), Sorbic Acid, Omega-3 Fatty Acids (DHA), Folic Acid',
-    additives: ['270:both', '200:name'],
+    additives: ['300:name', '260:name', '270:both', '200:name'],
     markers: [],
     uncounted: ['acidity_regulator'],
-    // Ascorbic (300) and acetic (260) acids have no entry yet (#68).
-    unresolved: ['Ascorbic Acid', 'Acetic Acid', 'Lactic Acid (270)'],
+    unresolved: [],
   },
   {
     label: 'review: nested seasoning in square brackets',
@@ -624,7 +623,7 @@ export const cases: ParseCase[] = [
     children: {
       Seasoning: ['Salt', 'Maltodextrin', 'Flavour Enhancers', 'Food Acid', 'Natural Colour'],
     },
-    additives: ['621:number', '635:number', '160c:name'],
+    additives: ['621:number', '635:number', '330:name', '160c:name'],
     markers: ['vegetable_oil', 'salt', 'maltodextrin', 'flavour_enhancer', 'colour'],
   },
   {
@@ -640,7 +639,7 @@ export const cases: ParseCase[] = [
     input:
       'Beef (75%), Salt, Preservative (223 (Sulphites)), Antioxidant (E301), Colour (Cochineal (120)). Contains: Sulphites.',
     additives: ['223:both', '301:number', '120:both'],
-    unresolved: ['Antioxidant (E301)'],
+    unresolved: [],
     contains: ['Sulphites'],
   },
   {

@@ -47,7 +47,7 @@ export interface IngredientToken {
    */
   fortificant?: true;
   /**
-   * Named like an additive ("Calcium Carbonate", "Fumaric Acid") but no additives.yaml
+   * Named like an additive ("Magnesium Sulphate", "Succinic Acid") but no additives.yaml
    * entry matches: not yet assessed (#68). Listed in `unresolvedAdditiveLike`, and the
    * NOVA classifier never counts it as a group 1 food.
    */
@@ -163,8 +163,8 @@ function inlineClassCode(text: string): [FunctionalClass, string] | undefined {
 
 /**
  * A bare chemical name that is not in additives.yaml yet: a mineral salt
- * ("Calcium Carbonate", "Ferrous Gluconate", "Trisodium Phosphate") or an "-ic acid"
- * ("Fumaric Acid"). Checked only after resolution, fortificants and NOVA markers, so
+ * ("Magnesium Sulphate", "Sodium Fumarate") or an "-ic acid"
+ * ("Succinic Acid"). Checked only after resolution, fortificants and NOVA markers, so
  * "Folic Acid" (a fortificant) and "Citric Acid" (an entry) never get here.
  */
 const SALT_NAME =

@@ -256,15 +256,15 @@ describe('additive card', () => {
 
   it('counts additive-like names with no entry as not yet assessed (#70)', () => {
     // A mineral salt name and an "-ic acid" name with no entry; the repeat is counted once.
-    show({ ingredients: 'Apples, Calcium Carbonate, Fumaric Acid, calcium carbonate' });
+    show({ ingredients: 'Apples, Magnesium Sulphate, Succinic Acid, magnesium sulphate' });
     expect(text('.unassessed')).toBe('2 additives not yet assessed');
     expect(text('.nova')).toBe('Processed (NOVA 3)');
     expect(text('.chip')).toBe('No flagged additives');
     const tags = $$('.tag-unassessed');
     expect(tags.map((t) => t.parentElement?.textContent)).toEqual([
-      'Calcium CarbonateNot yet assessed',
-      'Fumaric AcidNot yet assessed',
-      'calcium carbonateNot yet assessed',
+      'Magnesium SulphateNot yet assessed',
+      'Succinic AcidNot yet assessed',
+      'magnesium sulphateNot yet assessed',
     ]);
     // A name has no INS number, so it is not a button and opens no card.
     expect(tags[0]?.closest('button')).toBeNull();
@@ -272,12 +272,12 @@ describe('additive card', () => {
 
   it('lists not-yet-assessed additives in label order, once each', () => {
     const m = buildPanelModel(
-      { ingredients: 'Fumaric Acid, Colour (153), Water, Colour (153), FUMARIC ACID' },
+      { ingredients: 'Succinic Acid, Colour (153), Water, Colour (153), SUCCINIC ACID' },
       null,
       withDefaults(),
     );
     expect(m.unassessed).toEqual([
-      { name: 'Fumaric Acid', ins: null },
+      { name: 'Succinic Acid', ins: null },
       { name: '153', ins: '153' },
     ]);
   });
