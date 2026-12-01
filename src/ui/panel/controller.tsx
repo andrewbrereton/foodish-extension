@@ -131,7 +131,7 @@ export function createProductPanel(
       ]);
       if (gen !== generation) return;
 
-      const model = buildPanelModel(fields, record, settings);
+      const model = buildPanelModel({ ...fields, sku, gtin }, record, settings);
       const placement = findPanelAnchor(deps.doc, retailer);
       const ui = await deps.mount(placement, () => (
         <Panel model={model} floating={placement === null} />

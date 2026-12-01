@@ -183,6 +183,6 @@ The extension is open source (GPL-3.0), so you can check these claims: <https://
 
 ## Contact
 
-Questions or concerns about privacy: `privacy@foodish.fyi` <!-- TODO(Andrew): confirm or create this address before publishing. -->
+Questions or concerns about privacy: [privacy@foodish.fyi](mailto:privacy@foodish.fyi)
 
 If you are not satisfied with the response, you can contact the Office of the Australian Information Commissioner: <https://www.oaic.gov.au>.

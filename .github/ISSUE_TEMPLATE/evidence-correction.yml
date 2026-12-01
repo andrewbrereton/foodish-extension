@@ -1,0 +1,39 @@
+name: Evidence correction
+description: Report an error in an additive's evidence entry (data/additives.yaml).
+title: "Evidence correction: INS "
+labels: ["area:evidence"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping. Entries are compiled from regulators' documents and peer-reviewed studies using the rules in [docs/methodology.md](https://github.com/andrewbrereton/foodish-extension/blob/main/docs/methodology.md). Please cite a peer-reviewed paper (DOI preferred) or a regulator's document (FSANZ, EFSA, JECFA, FDA, IARC). Blogs and news articles can't be used as sources.
+  - type: input
+    id: additive
+    attributes:
+      label: Additive number
+      description: The INS or E number, for example 102 or E471.
+      placeholder: "102"
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: Claim
+      description: What the entry says now, and what you think it should say.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source link
+      description: A DOI or https link to the paper or regulator's document that supports the correction.
+      placeholder: https://doi.org/10....
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Optional. Relevant quotes, page numbers, or your expertise if you'd like it noted.
+    validations:
+      required: false

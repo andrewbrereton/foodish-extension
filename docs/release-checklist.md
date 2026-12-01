@@ -5,7 +5,7 @@ For Andrew, by hand. Nothing here is automated: the release workflow only builds
 ## 0. Before tagging
 
 - [ ] `package.json` `version` is the version to release (currently `1.0.0`). WXT copies it into both manifests.
-- [ ] The privacy policy is live at <https://foodish.fyi/privacy/> and matches `docs/privacy.md`. Remove the "draft, not yet in force" status line and the `privacy@foodish.fyi` TODO in the same change, once the mailbox exists.
+- [ ] The privacy policy is live at <https://foodish.fyi/privacy/> and matches `docs/privacy.md`. Remove the "draft, not yet in force" status line from `docs/privacy.md`, and check that the `privacy@foodish.fyi` mailbox receives mail.
 - [ ] <https://foodish.fyi> and <https://github.com/andrewbrereton/foodish-extension/issues> load.
 - [ ] `data.foodish.fyi/manifest.json` is served, and `api.foodish.fyi` answers. The build has these hosts hard-coded (`src/store/sync.ts`, `src/contribute/sender.ts`, `src/telemetry/failures.ts`). There is no other environment.
 - [ ] CI is green on `main`.

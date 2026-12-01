@@ -160,6 +160,7 @@ mark.upf, .additive.upf { background: var(--upf-bg); color: var(--upf-fg); paddi
   border-left: 4px solid var(--additive-line); border-radius: 6px;
 }
 .card p { margin: 4px 0; }
+.card .sources { font-size: calc(12em / 14); color: var(--muted); }
 .card .ins { color: var(--muted); font-weight: 400; font-size: calc(13em / 15); /* in the 15px h4 */ }
 .label { font-weight: 600; }
 .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
