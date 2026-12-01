@@ -5997,12 +5997,11 @@ additives:
     evidence_level: 2
     summary: >-
       In a French cohort of about 109,000 adults, higher intake of added MSG was
-      associated with ischaemic heart disease but not stroke. Chinese cohorts linked
-      MSG used in cooking to overweight and rising blood pressure. These are
-      observational findings. Some people report symptoms after eating MSG, but in a
-      blinded trial of people who said they reacted, responses to 5 g without food
-      were inconsistent on retesting, so this is reported sensitivity, not an
-      established effect.
+      associated with ischaemic heart disease but not stroke; the analysis adjusted
+      for dietary sodium. Chinese cohorts linked MSG used in cooking to overweight and
+      rising blood pressure, which may partly reflect its sodium. These are
+      observational findings. In a blinded trial of people who said they reacted to
+      MSG, responses to 5 g without food were inconsistent on retesting.
     citations:
       - title: >-
           Food additive and naturally occurring glutamate and risk of cardiovascular
@@ -6587,13 +6586,12 @@ additives:
       url: https://publications.iarc.who.int/627
     evidence_level: 2
     summary: >-
-      In a French cohort of about 103,000 adults, higher aspartame intake was
-      associated with cancer, cerebrovascular disease and type 2 diabetes; this is
-      observational and not replicated outside NutriNet-Santé. In a small blinded
-      trial, 28 adults reported more irritability and depression on a high- than a
-      low-aspartame diet, but a 1998 placebo-controlled trial at higher doses found
-      no effects. Aspartame contains phenylalanine, which people with phenylketonuria
-      must limit.
+      In a French cohort of about 103,000 adults, aspartame intake was associated with
+      cancer, cerebrovascular disease and type 2 diabetes; this is observational. In a
+      blinded trial, 28 adults reported more irritability and depression on a high-
+      than a low-aspartame diet, but a placebo-controlled trial of 48 adults at up to
+      45 mg/kg a day found no effects. IARC classed aspartame as possibly carcinogenic
+      (2B) on limited evidence; JECFA kept its ADI. It contains phenylalanine.
     citations:
       - title: >-
           Artificial sweeteners and cancer risk: results from the NutriNet-Santé
@@ -6832,9 +6830,9 @@ additives:
     evidence_level: 2
     summary: >-
       In a French cohort of about 103,000 adults, saccharin was counted only as part
-      of total artificial sweeteners, which was associated with cancer,
-      cardiovascular disease and type 2 diabetes; it was not analysed on its own. In
-      a two-week randomised trial of 120 healthy adults, saccharin below the ADI
+      of total artificial sweeteners, which was associated with cancer, cardiovascular
+      disease and type 2 diabetes; it was not analysed on its own. In a two-week
+      randomised trial of 120 healthy adults in six groups, saccharin below the ADI
       changed gut bacteria and impaired glucose tolerance on average, with large
       differences between people. That is a metabolic marker, not a health outcome.
     citations:
@@ -7151,10 +7149,10 @@ additives:
     summary: >-
       In a French cohort of about 103,000 adults, steviol glycosides were counted only
       as part of total artificial sweeteners, which was associated with cancer,
-      cardiovascular disease and type 2 diabetes; they were not analysed on their
-      own, and six sweeteners including them made up about 3% of the total. In a
-      two-week randomised trial of 120 adults, stevia changed gut bacteria but did
-      not significantly change glucose tolerance.
+      cardiovascular disease and type 2 diabetes; they were not analysed on their own,
+      and six sweeteners including them made up about 3% of the total. In a two-week
+      randomised trial of 120 adults in six groups, stevia changed gut bacteria but
+      did not significantly change glucose tolerance.
     citations:
       - title: >-
           Artificial sweeteners and cancer risk: results from the NutriNet-Santé
@@ -7473,14 +7471,14 @@ additives:
         status: permitted
         note: Permitted in foods for special dietary uses (21 CFR 172.395).
         url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-172/subpart-D/section-172.395
-    evidence_level: 2
+    evidence_level: 1
     summary: >-
-      In a US cohort of 2,149 people having heart checks, higher blood xylitol was
-      associated with heart attack, stroke or death over three years; blood levels
-      also reflect xylitol the body makes, and intake was not measured. In 10
-      healthy adults, a drink with 30 g xylitol made platelets react more strongly in
-      laboratory tests, compared with before the drink: a marker, not a health
-      outcome, with no control group. Large amounts can have a laxative effect.
+      No cohort study of xylitol intake was found. In a US cohort of 2,149 people
+      having heart checks, higher fasting blood xylitol, which includes xylitol the
+      body makes, was associated with heart attack, stroke or death over three years.
+      Xylitol made platelets more reactive in laboratory and mouse studies, and in 10
+      adults after a 30 g drink, with no control group: a marker, not a health
+      outcome. Large amounts can have a laxative effect.
     citations:
       - title: Xylitol is prothrombotic and associated with cardiovascular risk
         authors: Witkowski M, Nemet I, Li XS, et al.
@@ -7537,14 +7535,15 @@ additives:
           observational studies did not establish that erythritol caused the
           cardiovascular effects seen.
         url: https://www.fda.gov/food/food-additives-petitions/aspartame-and-other-sweeteners-food
-    evidence_level: 2
+    evidence_level: 1
     summary: >-
-      In US and European cohorts of about 3,000 people having heart checks, higher
-      blood erythritol was associated with heart attack, stroke or death over three
-      years; blood levels also reflect erythritol the body makes, and intake was not
-      measured. In a small study not reported as randomised or blinded, 30 g of
-      erythritol made platelets react more strongly in laboratory tests, but glucose
-      did not: a marker, not a health outcome. Large amounts can cause diarrhoea.
+      No cohort study of erythritol intake was found. In US and European cohorts of
+      about 3,000 people having heart checks, higher fasting blood erythritol, which
+      includes erythritol the body makes, was associated with heart attack, stroke or
+      death over three years. Erythritol made platelets more reactive in laboratory
+      and mouse studies, and in 10 adults after 30 g but not glucose, in a study not
+      reported as randomised or blinded: a marker, not a health outcome. Large amounts
+      cause diarrhoea.
     citations:
       - title: The artificial sweetener erythritol and cardiovascular event risk
         authors: Witkowski M, Nemet I, Alamri H, et al.
