@@ -10,7 +10,7 @@ import type { UnparsedReason } from '@/src/parse';
 //   entries     INS numbers that resolved to an additives.yaml entry
 //   classes     every classLabel in the tree, in order
 //   markers     accepted NOVA marker ids in the tree, in order, de-duplicated
-//   proposed    proposed marker ids, in order, de-duplicated
+//   uncounted   ids of matched markers that are proposed or not adopted, in order, de-duplicated
 //   percents    token text → percent (first token with that text)
 //   children    token text → its child texts (first token with that text)
 //   unresolved  additive-like texts with no additives.yaml entry, in order
@@ -31,7 +31,7 @@ export interface ParseCase {
   entries?: string[];
   classes?: string[];
   markers?: string[];
-  proposed?: string[];
+  uncounted?: string[];
   percents?: Record<string, number>;
   children?: Record<string, string[]>;
   contains?: string[];
@@ -62,7 +62,7 @@ export const cases: ParseCase[] = [
     entries: ['322', '296'],
     classes: ['emulsifier', 'acidity regulator'],
     markers: ['protein_isolate', 'hydrolysed_protein', 'isolated_fibre', 'flavour', 'emulsifier'],
-    proposed: ['acidity_regulator'],
+    uncounted: ['acidity_regulator'],
     unresolved: [],
     contains: [],
     mayContain: [],
@@ -89,7 +89,7 @@ export const cases: ParseCase[] = [
     percents: { Tomatoes: 98 },
     classes: ['food acid'],
     markers: ['salt'],
-    proposed: ['acidity_regulator'],
+    uncounted: ['acidity_regulator'],
     unresolved: [],
   },
   {
@@ -99,8 +99,8 @@ export const cases: ParseCase[] = [
     additives: ['330:number', '102:number'],
     entries: ['330', '102'],
     classes: ['food acid', 'colour'],
-    markers: ['sugar', 'flavour', 'colour'],
-    proposed: ['acidity_regulator'],
+    markers: ['sugar', 'gelatine', 'flavour', 'colour'],
+    uncounted: ['acidity_regulator'],
     unresolved: [],
   },
   {
@@ -124,7 +124,7 @@ export const cases: ParseCase[] = [
     additives: ['322:number', '171:number'],
     entries: ['322', '171'],
     markers: ['sugar', 'emulsifier', 'colour', 'flavour'],
-    proposed: ['glucose_syrup'],
+    uncounted: ['glucose_syrup'],
     unresolved: [],
   },
   {
@@ -313,18 +313,18 @@ export const cases: ParseCase[] = [
     input: 'Sugar, Glucose Syrup, Natural Colours (Paprika Extract, Beetroot Red), Flavour',
     classes: ['colour'],
     markers: ['sugar', 'colour', 'flavour'],
-    proposed: ['glucose_syrup'],
+    uncounted: ['glucose_syrup'],
     additives: ['160c:name', '162:name'],
     unresolved: [],
   },
   {
     // 1422 is an accepted thickener marker by number; the text also matches the
-    // proposed modified_starch marker, and both are reported (#39).
+    // not-adopted modified_starch marker, and both are reported (#39).
     label: 'modified starch as a thickener number',
     input: 'Water, Cream, Thickener (Modified Starch (1422)), Salt',
     additives: ['1422:both'],
     markers: ['thickener', 'salt'],
-    proposed: ['modified_starch'],
+    uncounted: ['modified_starch'],
   },
   {
     label: 'preservatives with sulphites',
@@ -367,7 +367,7 @@ export const cases: ParseCase[] = [
     input:
       'Wheat Flour, Water, Wheat Gluten, Yeast, Iodised Salt, Canola Oil, Vinegar, Emulsifiers (481, 472e), Soy Flour, Vitamins (Thiamin, Folic Acid). Contains Wheat, Soy.',
     markers: ['gluten', 'salt', 'vegetable_oil', 'emulsifier'],
-    proposed: ['vinegar'],
+    uncounted: ['vinegar'],
     additives: ['481:number', '472e:number'],
     contains: ['Wheat', 'Soy'],
   },
@@ -375,8 +375,8 @@ export const cases: ParseCase[] = [
     label: 'flavoured yoghurt',
     input:
       'Milk, Skim Milk Powder, Sugar, Strawberry (8%), Thickener (1442), Gelatine, Natural Flavour, Colour (Carmine), Cultures.',
-    markers: ['sugar', 'thickener', 'flavour', 'colour'],
-    proposed: [],
+    markers: ['sugar', 'thickener', 'gelatine', 'flavour', 'colour'],
+    uncounted: [],
     additives: ['1442:number', '120:name'],
     unresolved: [],
   },
@@ -413,7 +413,7 @@ export const cases: ParseCase[] = [
       'flavour_enhancer',
       'colour',
     ],
-    proposed: ['yeast_extract'],
+    uncounted: ['yeast_extract'],
   },
   {
     label: 'ham with curing salts',
@@ -450,7 +450,7 @@ export const cases: ParseCase[] = [
     label: 'muesli bar with glucose syrup and humectant',
     input:
       'Rolled Oats (35%), Glucose Syrup, Sugar, Rice Bubbles (Rice, Sugar, Salt), Vegetable Oil, Humectant (Glycerol), Honey (2%), Inulin, Emulsifier (Soy Lecithin), Natural Flavour. Contains Gluten, Soy.',
-    proposed: ['glucose_syrup', 'humectant'],
+    uncounted: ['glucose_syrup', 'humectant'],
     markers: ['sugar', 'salt', 'vegetable_oil', 'honey', 'isolated_fibre', 'emulsifier', 'flavour'],
     classes: ['humectant', 'emulsifier'],
   },
@@ -495,7 +495,7 @@ export const cases: ParseCase[] = [
     label: 'modified starch declared by name',
     input: 'Water, Modified Maize Starch, Salt',
     markers: ['salt'],
-    proposed: ['modified_starch'],
+    uncounted: ['modified_starch'],
   },
   {
     label: 'minimum percentage',
@@ -531,7 +531,7 @@ export const cases: ParseCase[] = [
     label: 'folic acid is a vitamin, not a food acid',
     input: 'Wheat Flour, Folic Acid, Thiamin',
     markers: [],
-    proposed: [],
+    uncounted: [],
   },
   // ── Unparsed ───────────────────────────────────────────────────────────────
   { label: 'null', input: null, reason: 'empty' },
@@ -587,7 +587,7 @@ export const cases: ParseCase[] = [
       'Wheat Flour, Water, Yeast, Salt, Vinegar, Vegetable Oil (Canola), Soy Flour, Emulsifiers (481, 472e, 471), Preservative (282), Vitamins (Thiamin, Folic Acid)',
     additives: ['481:number', '472e:number', '471:number', '282:number'],
     markers: ['salt', 'vegetable_oil', 'emulsifier', 'preservative'],
-    proposed: ['vinegar'],
+    uncounted: ['vinegar'],
     children: { Vitamins: ['Thiamin', 'Folic Acid'] },
   },
   {
@@ -595,15 +595,15 @@ export const cases: ParseCase[] = [
     input: 'Milk Solids, Sugar, Cocoa Butter, Cocoa Mass, Emulsifiers (Soy Lecithin, 476), Flavour',
     additives: ['322:name', '476:number'],
     markers: ['sugar', 'emulsifier', 'flavour'],
-    proposed: [],
+    uncounted: [],
     unresolved: [],
   },
   {
-    label: 'review: canned tomatoes (proposed acid marker only)',
+    label: 'review: canned tomatoes (not-adopted acid marker only)',
     input: 'Tomatoes (98%), Acidity Regulator (Citric Acid)',
     percents: { Tomatoes: 98 },
     markers: [],
-    proposed: ['acidity_regulator'],
+    uncounted: ['acidity_regulator'],
   },
   {
     label: 'review: acids are never accepted markers',
@@ -611,7 +611,7 @@ export const cases: ParseCase[] = [
       'Ascorbic Acid, Acetic Acid, Lactic Acid (270), Sorbic Acid, Omega-3 Fatty Acids (DHA), Folic Acid',
     additives: ['300:name', '260:name', '270:both', '200:name'],
     markers: [],
-    proposed: ['acidity_regulator'],
+    uncounted: ['acidity_regulator'],
     unresolved: [],
   },
   {
@@ -654,7 +654,7 @@ export const cases: ParseCase[] = [
       '450:number',
       '500:number',
     ],
-    proposed: ['raising_agent'],
+    uncounted: ['raising_agent'],
   },
   {
     label: 'review: oat bar with statements',

@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "rulesVersion": "2026-12-01.4",
+  "rulesVersion": "2026-12-01.5",
   "retailers": {
     "coles": {
       "product": {
@@ -285,7 +285,7 @@
               "selector": "[data-testid=\"product-pricing\"]",
               "post": ["number"],
               "verified": true,
-              "note": "Unit price or line total is unconfirmed (every captured line had quantity 1), so priceIs is unset"
+              "note": "The line total: a quantity-4 line showed $10.00 for a $3.30 item on a 2-for promotion, and the lines summed to the header total (#21)"
             }
           ],
           "packSize": [
@@ -312,7 +312,8 @@
             "verified": true,
             "note": "Top of the drawer body, inside the modal (outside it would be outside the focus trap)"
           }
-        ]
+        ],
+        "priceIs": "line"
       }
     },
     "woolworths": {
@@ -563,16 +564,30 @@
           {
             "source": "dom",
             "selector": "wow-cart-item",
-            "verified": false
+            "verified": true,
+            "note": "Each line in the side cart; lines in a promotion are wrapped in shared-cart-item-offer-group, which this skips (#21)"
           }
         ],
         "fields": {
+          "sku": [
+            {
+              "source": "dom",
+              "selector": "a.cart-item-name",
+              "read": {
+                "attr": "href"
+              },
+              "post": ["number"],
+              "verified": true,
+              "note": "href is \"/shop/productdetails/<stockcode>/<slug>\"; the stockcode is the first number"
+            }
+          ],
           "name": [
             {
               "source": "dom",
-              "selector": ".cart-item-name",
+              "selector": "a.cart-item-name",
               "post": ["trim"],
-              "verified": false
+              "verified": true,
+              "note": "Display name with the size at the end (\"Allen's Retro Party Mix Lollies 190g\")"
             }
           ],
           "quantity": [
@@ -580,26 +595,38 @@
               "source": "dom",
               "selector": "input.cartControls-quantityInput",
               "read": {
-                "attr": "value"
+                "kind": "property",
+                "name": "value"
               },
               "post": ["number"],
-              "verified": false
+              "verified": true,
+              "note": "A number input whose value is a DOM property (no value attribute)"
             }
           ],
           "price": [
             {
               "source": "dom",
-              "selector": ".cart-item-price",
+              "selector": "shared-price .price",
               "post": ["number"],
-              "verified": false
+              "verified": true,
+              "note": "The line total. textContent is \"$7.50\" (dollars, an sr-only \".\", cents); the \"Was $15.00\" text is a sibling outside .price"
             }
           ]
         },
+        "priceIs": "line",
         "cartRoot": [
           {
-            "selector": "wow-side-cart-container",
-            "verified": false,
-            "note": "Placeholder: the side cart was not captured (needs a logged-in session)"
+            "selector": "wow-side-cart-panel",
+            "verified": true,
+            "note": "The side cart's panel, mounted only while the drawer is open (/shop/cart redirects to /)"
+          }
+        ],
+        "cartSummaryAnchor": [
+          {
+            "selector": "wow-side-cart-panel wow-cart-products",
+            "position": "before",
+            "verified": true,
+            "note": "Above the product list, inside the drawer's modal dialog (its focus trap)"
           }
         ]
       }

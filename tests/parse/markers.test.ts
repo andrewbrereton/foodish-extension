@@ -31,9 +31,9 @@ const index = buildMarkerIndex({
 
 describe('matchMarkers (#39)', () => {
   it('reports a proposed number match and an accepted text match on the same token', () => {
-    expect(matchMarkers('Gadget', '999', index).map((m) => [m.id, m.proposed])).toEqual([
-      ['proposed_by_number', true],
-      ['accepted_by_text', false],
+    expect(matchMarkers('Gadget', '999', index).map((m) => [m.id, m.status])).toEqual([
+      ['proposed_by_number', 'proposed'],
+      ['accepted_by_text', 'accepted'],
     ]);
   });
 
@@ -46,12 +46,19 @@ describe('matchMarkers (#39)', () => {
     expect(matchMarkers('Oats', '100', index)).toEqual([]);
   });
 
-  it('the parser keeps the accepted marker and also lists the proposed one', () => {
+  it('the parser keeps the accepted marker and also lists the uncounted one', () => {
     // Real data: 1422 is an accepted thickener marker by number, and "Modified Starch"
-    // is the proposed modified_starch marker by text.
-    expect(matchMarkers('Modified Starch', '1422').map((m) => [m.id, m.proposed])).toEqual([
-      ['thickener', false],
-      ['modified_starch', true],
+    // is the not-adopted modified_starch marker by text (#31).
+    expect(matchMarkers('Modified Starch', '1422').map((m) => [m.id, m.status])).toEqual([
+      ['thickener', 'accepted'],
+      ['modified_starch', 'not_adopted'],
     ]);
+  });
+
+  it('a decided not-marker with a group is an ordinary ingredient of that group (#31)', () => {
+    expect(matchMarkers('Golden Syrup').map((m) => [m.id, m.group, m.status])).toEqual([
+      ['golden_syrup', 2, 'accepted'],
+    ]);
+    expect(matchMarkers('Beef Gelatine').map((m) => [m.id, m.group])).toEqual([['gelatine', 2]]);
   });
 });

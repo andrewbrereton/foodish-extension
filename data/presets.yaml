@@ -32,9 +32,10 @@ presets:
     # every synthetic dye there (the 12 in FSANZ Schedule 16 S16—4, plus 123 and
     # 127, which Schedule 15 permits only in some foods). Not included: synthetic
     # or nature-identical carotenoids (160e is in additives.yaml; 160f and 161g
-    # are not), caramels (150a to 150d) and mineral colours (171, 172). Whether a
-    # separate preset or this one should cover synthetic carotenoids is open for
-    # Andrew.
+    # are not), caramels (150a to 150d) and mineral colours (171, 172).
+    # Decided (#61, December 2026, provisional pending the named reviewer, #25):
+    # this preset stays "Synthetic dyes" and leaves out synthetic carotenoids.
+    # There is no separate carotenoid preset for now.
     # Azo: 102 tartrazine, 110 sunset yellow FCF, 122 azorubine, 123 amaranth,
     # 124 ponceau 4R, 129 allura red AC, 151 brilliant black BN, 155 brown HT.
     # Other synthetic: 104 quinoline yellow, 127 erythrosine, 132 indigotine,

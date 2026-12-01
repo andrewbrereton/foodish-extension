@@ -9,6 +9,11 @@
 // ingredient markers never do ("Peanut Butter" is not butter). An accepted
 // `not_markers` term blocks both. A resolved INS number matches a marker's `ins`
 // list too; both the number match and the text match are reported.
+//
+// Status (#31): only accepted markers count. `proposed` (awaiting a decision) and
+// `not_adopted` (decided against, kept for reference) are matched so the parser
+// can report them, but never set a NOVA group. A `not_markers` entry with a
+// `nova_group` (golden syrup, gelatine) is an ordinary ingredient of that group.
 
 import type { z } from 'zod';
 import markersData from '@/data/nova-markers.yaml';
@@ -17,11 +22,13 @@ import type { NovaMarkersFileSchema } from '@/src/score/nova-markers-schema';
 
 type MarkersFile = z.infer<typeof NovaMarkersFileSchema>;
 
+/** `accepted` when the YAML has no `status`. Only accepted markers count (#31). */
+export type MarkerStatus = 'accepted' | 'proposed' | 'not_adopted';
+
 export interface MarkerRef {
   id: string;
   group: 2 | 3 | 4;
-  /** `status: proposed` in the YAML: shown for information, not a marker yet (#31). */
-  proposed: boolean;
+  status: MarkerStatus;
   kind: 'additive_class' | 'ingredient';
 }
 
@@ -45,7 +52,7 @@ export function buildMarkerIndex(file: MarkersFile): {
       const ref: MarkerRef = {
         id: m.id,
         group: m.nova_group,
-        proposed: m.status === 'proposed',
+        status: m.status ?? 'accepted',
         kind: m.kind,
       };
       for (const t of m.terms) {
@@ -55,10 +62,15 @@ export function buildMarkerIndex(file: MarkersFile): {
       for (const n of m.ins ?? []) if (!ins.has(n)) ins.set(n, ref);
     }
   }
-  // Accepted not-markers override marker terms: they exist to stop false matches.
-  // Proposed ones (#31) don't block anything yet.
+  // Decided not-markers override marker terms: they exist to stop false matches.
+  // Proposed ones (#31) don't block anything yet. One with a `nova_group` is an
+  // ordinary ingredient of that group (golden syrup is used like sugar).
   for (const m of file.not_markers) {
-    if (m.status !== 'proposed') for (const t of m.terms) terms.set(normaliseName(t), null);
+    if (m.status === 'proposed') continue;
+    const ref: TermRef = m.nova_group
+      ? { id: m.id, group: m.nova_group, status: 'accepted', kind: 'ingredient' }
+      : null;
+    for (const t of m.terms) terms.set(normaliseName(t), ref);
   }
   return { terms, ins };
 }
@@ -69,7 +81,7 @@ const index = buildMarkerIndex(markersData as MarkersFile);
 
 /**
  * Every NOVA marker a token indicates: the one its INS number names, then the one its
- * text names, without duplicates. Both are returned so a proposed marker matched by
+ * text names, without duplicates. Both are returned so an uncounted marker matched by
  * number can't hide an accepted marker matched by text (or the reverse).
  */
 export function matchMarkers(text: string, ins?: string, idx: MarkerIndex = index): MarkerRef[] {

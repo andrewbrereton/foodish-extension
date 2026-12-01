@@ -50,13 +50,26 @@
 #              riboflavin, a vitamin; 170 calcium carbonate, a mineral salt;
 #              450 diphosphates, a raising agent) are left out on purpose.
 #   sources    keys into `sources` below
-#   status     optional. `proposed`: a Foodish judgement awaiting the
-#              maintainer's decision to accept or drop. Absent means accepted.
+#   status     optional. Absent means accepted. On a marker:
+#                proposed:    a Foodish judgement awaiting a decision
+#                not_adopted: decided against (#31); never counted as a marker,
+#                             kept for reference
+#              On a `not_markers` entry:
+#                proposed:     awaiting a decision; blocks nothing yet
+#                not_a_marker: decided (#31): an ordinary ingredient, never a
+#                              marker (same as absent)
+#              Decisions on #31 (December 2026) are provisional, pending the
+#              named nutrition reviewer (#25). The rule used: a marker the
+#              NOVA authors' identification lists (monteiro2019_phn,
+#              monteiro2019_fao) do not name is not adopted, so Foodish does
+#              not call a product ultra-processed on its own judgement.
+#   nova_group (not_markers only) optional. The group the term counts as when
+#              it is an ordinary ingredient, e.g. golden syrup as sugar (2).
 #   note       optional plain-English context
 
 version: 1
 status: draft
-updated: "2026-11-30"
+updated: "2026-12-01"
 reviewed_by: null
 
 sources:
@@ -497,32 +510,36 @@ nova4_additive_classes:
     nova_group: 4
     kind: additive_class
     basis: extension
-    status: proposed
+    status: not_adopted
     terms:
       - humectant
       - humectants
-    sources: [fsanz_s7]
+    sources: [fsanz_s7, monteiro2018_phn]
     note: >-
-      Not named in the NOVA papers' list of marker classes. Included because
-      humectants keep formulated products soft and moist, a cosmetic function
-      in the sense of monteiro2019_fao p. 9. Open Food Facts also treats this
-      class as a NOVA 4 marker. Pending review.
+      Not adopted (#31, provisional). monteiro2018_phn lists humectants among
+      additive classes found only in ultra-processed products, but the NOVA
+      authors' later identification lists (monteiro2019_phn,
+      monteiro2019_fao pp. 9-10) leave them out. Foodish follows the 2019
+      lists, so a humectant alone does not make a product NOVA 4. As an
+      additive class it still gives NOVA 3.
 
   - id: firming_agent
     label: Firming agent
     nova_group: 4
     kind: additive_class
     basis: extension
-    status: proposed
+    status: not_adopted
     terms:
       - firming agent
       - firming agents
-    sources: [fsanz_s7]
+    sources: [fsanz_s7, monteiro2018_phn]
     note: >-
-      Not named in the NOVA papers. Open Food Facts treats it as a NOVA 4
-      marker. Calcium chloride (509) is used as a firming agent in canned
-      vegetables, which NOVA places in group 3. Review before enabling: this
-      marker may over-classify canned vegetables and tofu.
+      Not adopted (#31, provisional). monteiro2018_phn lists firming agents
+      among additive classes found only in ultra-processed products, but the
+      2019 identification lists (monteiro2019_phn, monteiro2019_fao) leave
+      them out. Calcium chloride (509) firms canned vegetables, which
+      monteiro2019_fao Table 1 places in group 3, and tofu is set with
+      firming agents. As an additive class it still gives NOVA 3.
 
 # ---------------------------------------------------------------------------
 # NOVA 4: food substances of no or rare culinary use. Any one of these on the
@@ -649,7 +666,7 @@ nova4_ingredients:
     nova_group: 4
     kind: ingredient
     basis: extension
-    status: proposed
+    status: not_adopted
     terms:
       - textured vegetable protein
       - textured soy protein
@@ -657,8 +674,10 @@ nova4_ingredients:
       - tvp
     sources: [monteiro2019_fao]
     note: >-
-      Made by extruding protein concentrates. monteiro2019_fao (p. 8) names
-      extrusion as an ultra-processing technique. Pending review.
+      Not adopted (#31, provisional): not named in the NOVA authors' lists of
+      food substances. It is made by extruding protein concentrates, and
+      monteiro2019_fao (p. 8) names extrusion as an ultra-processing
+      technique, but labels don't show processes. Counted as NOVA 3 at most.
 
   - id: mechanically_separated_meat
     label: Mechanically separated meat
@@ -704,7 +723,7 @@ nova4_ingredients:
     nova_group: 4
     kind: ingredient
     basis: extension
-    status: proposed
+    status: not_adopted
     terms:
       - glucose syrup
       - glucose syrup solids
@@ -715,10 +734,13 @@ nova4_ingredients:
       - tapioca syrup
     sources: [monteiro2019_fao]
     note: >-
-      Not named on its own in the NOVA lists, which give "varieties of
-      sugars" such as dextrose, maltodextrin and high-fructose corn syrup
-      (monteiro2019_fao p. 9). Glucose syrup is a starch hydrolysate of the
-      same kind. Open Food Facts also treats it as a marker. Pending review.
+      Not adopted (#31, provisional). The NOVA lists of "varieties of sugars"
+      (monteiro2019_fao pp. 9-10, monteiro2019_phn, monteiro2018_phn) name
+      fructose, high-fructose corn syrup, fruit juice concentrates, invert
+      sugar, maltodextrin, dextrose and lactose, but not glucose syrup.
+      Glucose syrup is a starch hydrolysate of the same kind, so a reviewer
+      may accept it; until then it gives NOVA 3 at most. Corn syrup with
+      added fructose is covered by `fructose`.
 
   - id: fructose
     label: Fructose or high-fructose corn syrup
@@ -771,7 +793,7 @@ nova4_ingredients:
     nova_group: 4
     kind: ingredient
     basis: extension
-    status: proposed
+    status: not_adopted
     terms:
       - modified starch
       - modified corn starch
@@ -782,10 +804,11 @@ nova4_ingredients:
       - modified wheat starch
     sources: [fsanz_s7, monteiro2019_fao]
     note: >-
-      Not named in the NOVA lists as an ingredient, but modified starches are
-      chemically modified fractions (monteiro2019_fao p. 8) used as
-      thickeners. Schedule 7 allows "modified starch" as the class name, so
-      it is listed here as well as under `thickener`.
+      Not adopted (#31, provisional): not named in the NOVA lists as an
+      ingredient. Modified starches are chemically modified fractions
+      (monteiro2019_fao p. 8) used as thickeners, so one declared by number
+      ("Thickener (1442)", "Modified Starch (1422)") still counts through
+      `thickener`. Printed without a number it gives NOVA 3 at most.
 
   - id: hydrogenated_oil
     label: Hydrogenated oil or fat
@@ -853,16 +876,18 @@ nova4_ingredients:
     nova_group: 4
     kind: ingredient
     basis: extension
-    status: proposed
+    status: not_adopted
     terms:
       - yeast extract
       - autolysed yeast
       - autolysed yeast extract
     sources: [monteiro2019_fao]
     note: >-
-      monteiro2019_fao (p. 9) lists "meat, yeast and other extracts" among
-      ultra-processed products. Yeast extract is used for its savoury taste,
-      like a flavour enhancer. Pending review.
+      Not adopted (#31, provisional). monteiro2019_fao (p. 9) names "meat,
+      yeast and other extracts" among ultra-processed products, but yeast
+      extract is not in the lists of ingredients that identify one
+      (monteiro2019_fao p. 10, monteiro2019_phn). As an ingredient it gives
+      NOVA 3 at most.
 
 # ---------------------------------------------------------------------------
 # NOVA 2: processed culinary ingredients. A product that is only one of these
@@ -973,7 +998,7 @@ nova2_culinary_ingredients:
     nova_group: 2
     kind: ingredient
     basis: extension
-    status: proposed
+    status: not_adopted
     terms:
       - vinegar
       - white vinegar
@@ -984,8 +1009,9 @@ nova2_culinary_ingredients:
       - rice vinegar
     sources: [monteiro2019_fao]
     note: >-
-      Not named in Table 1 of monteiro2019_fao. Treated as a culinary
-      ingredient by Foodish and by Open Food Facts. Pending review.
+      Not adopted (#31, provisional): not named in Table 1 of
+      monteiro2019_fao, so a product of vinegar alone is not called NOVA 2.
+      It is never a NOVA 4 marker; with other foods it gives NOVA 3 at most.
 
 # ---------------------------------------------------------------------------
 # NOVA 3 hints: additives that "prolong product duration, protect original
@@ -1025,23 +1051,25 @@ nova3_hints:
     nova_group: 3
     kind: additive_class
     basis: extension
-    status: proposed
+    status: not_adopted
     terms: [acidity regulator, acidity regulators, food acid, acid]
     sources: [fsanz_s7]
     note: >-
-      Not named in the NOVA papers. Commonly used in canned and bottled
-      foods for preservation. Not a NOVA 4 marker. Pending review.
+      Not adopted (#31, provisional): not named in the NOVA papers. Not a
+      NOVA 4 marker. As an additive class it still gives NOVA 3, as any
+      additive does (docs/methodology.md, rule 4).
 
   - id: raising_agent
     label: Raising agent
     nova_group: 3
     kind: additive_class
     basis: extension
-    status: proposed
+    status: not_adopted
     terms: [raising agent, raising agents, baking powder, bicarbonate of soda, baking soda]
     sources: [fsanz_s7]
     note: >-
-      Used in home baking. Not a NOVA 4 marker. Pending review.
+      Not adopted (#31, provisional): not named in the NOVA papers. Used in
+      home baking. Not a NOVA 4 marker; gives NOVA 3, as any additive does.
 
   - id: curing_salt
     label: Curing agent (nitrite or nitrate)
@@ -1091,23 +1119,30 @@ not_markers:
 
   - id: golden_syrup
     basis: extension
-    status: proposed
+    status: not_a_marker
+    nova_group: 2
     label: Golden syrup
     terms: [golden syrup]
-    sources: []
+    sources: [monteiro2019_fao]
     note: >-
-      A Foodish decision, pending review: a long-standing Australian home
-      baking ingredient, treated like sugar (NOVA 2) rather than invert sugar.
+      Decided (#31, provisional): an ordinary ingredient, not a marker. A
+      long-standing Australian home baking ingredient made from cane sugar,
+      counted like sugar and molasses (NOVA 2, monteiro2019_fao Table 1)
+      rather than as invert sugar.
 
   - id: gelatine
     basis: extension
-    status: proposed
+    status: not_a_marker
+    nova_group: 2
     label: Gelatine
     terms: [gelatine, gelatin, beef gelatine]
-    sources: []
+    sources: [monteiro2019_fao]
     note: >-
-      A Foodish decision, pending review: used in home cooking. Hydrolysed
-      collagen and collagen peptides are NOVA 4 (see `hydrolysed_protein`).
+      Decided (#31, provisional): an ordinary ingredient, not a marker. It is
+      extracted from animal foods and used in home cooking, which fits the
+      group 2 definition in monteiro2019_fao Table 1, so it counts as NOVA 2.
+      Hydrolysed collagen and collagen peptides are NOVA 4 (see
+      `hydrolysed_protein`).
 
   - id: allergen_statements
     label: Allergen and advisory statements

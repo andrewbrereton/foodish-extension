@@ -1,15 +1,15 @@
 // @vitest-environment happy-dom
 /**
- * The real Coles trolley drawer fixture (tests/fixtures/coles/cart/trolley-drawer/). It runs
- * in happy-dom rather than linkedom (fixtures.test.ts) because the quantity is a select's
- * `value` DOM property, which linkedom doesn't implement for a select with no `selected`
- * option.
+ * The real cart fixtures: the Coles trolley drawer (tests/fixtures/coles/cart/trolley-drawer/)
+ * and the Woolworths side cart (tests/fixtures/woolworths/cart/side-cart/). They run in
+ * happy-dom rather than linkedom (fixtures.test.ts) because the quantity is a DOM property (a
+ * select's or a number input's `value`), which isn't in the serialised HTML: each test sets it
+ * from expected.json, as the live page holds it.
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
-  activeRules,
   applyItemRules,
   cartPriceIs,
   cartRootSelectors,
@@ -17,10 +17,11 @@ import {
 } from '../../src/extract/rules';
 
 const DIR = join(__dirname, '../fixtures/coles/cart/trolley-drawer');
+const WOW_DIR = join(__dirname, '../fixtures/woolworths/cart/side-cart');
 
-function load(): Document {
+function parse(dir: string): Document {
   return new DOMParser().parseFromString(
-    readFileSync(join(DIR, 'page.html'), 'utf8'),
+    readFileSync(join(dir, 'page.html'), 'utf8'),
     'text/html',
   ) as Document;
 }
@@ -39,6 +40,16 @@ const expected = (
   JSON.parse(readFileSync(join(DIR, 'expected.json'), 'utf8')) as { items: ExpectedLine[] }
 ).items;
 
+/** The Coles drawer with each select's chosen value set, as the live page holds it. */
+function load(): Document {
+  const doc = parse(DIR);
+  for (const e of expected) {
+    const select = doc.querySelector<HTMLSelectElement>(`select[name="${e.sku}-quantity-utils"]`);
+    if (select) select.value = String(e.quantity);
+  }
+  return doc;
+}
+
 describe('Coles trolley drawer fixture', () => {
   it('reads every line with the bundled rules', () => {
     const doc = load();
@@ -54,7 +65,7 @@ describe('Coles trolley drawer fixture', () => {
               name: e.name,
               packSize: e.packSize,
               quantity: e.quantity,
-              // Every captured line has quantity 1, so the DOM price equals both.
+              // The DOM price is the line total (the quantity-14 line shows it).
               price: e.lineTotal,
             }
           : // Unavailable lines have no quantity picker and no price.
@@ -64,7 +75,7 @@ describe('Coles trolley drawer fixture', () => {
   });
 
   it('reads quantity from the select value property, not the screen-reader label', () => {
-    const doc = load();
+    const doc = parse(DIR);
     const select = doc.querySelector<HTMLSelectElement>('select[name="1499340-quantity-utils"]');
     if (!select) throw new Error('fixture changed');
     // The sr-only label's first number is the pack size (120): the trap the rule avoids.
@@ -91,19 +102,76 @@ describe('Coles trolley drawer fixture', () => {
     expect(anchor?.position).toBe('first');
   });
 
-  it('leaves the price kind unconfirmed until a quantity ≥ 2 line is captured', () => {
-    expect(cartPriceIs('coles')).toBeNull();
-    expect(cartPriceIs('woolworths')).toBeNull();
+  it('treats the Coles DOM price as the line total', () => {
+    expect(cartPriceIs('coles')).toBe('line');
+    const kiwi = expected.find((e) => e.sku === '6979376');
+    expect(kiwi?.quantity).toBeGreaterThanOrEqual(2);
+    expect(kiwi?.lineTotal).toBeCloseTo((kiwi?.unitPrice ?? 0) * (kiwi?.quantity ?? 0), 2);
+  });
+});
+
+interface WowExpectedLine {
+  sku: string;
+  name: string;
+  quantity: number;
+  lineTotal: number;
+  unitPrice: number;
+}
+
+const wowExpected = (
+  JSON.parse(readFileSync(join(WOW_DIR, 'expected.json'), 'utf8')) as { items: WowExpectedLine[] }
+).items;
+
+/** The Woolworths side cart with each quantity input's value set, as the live page holds it. */
+function loadWow(): Document {
+  const doc = parse(WOW_DIR);
+  const inputs = doc.querySelectorAll<HTMLInputElement>(
+    'wow-cart-item input.cartControls-quantityInput',
+  );
+  wowExpected.forEach((e, i) => {
+    const input = inputs[i];
+    if (!input) throw new Error('fixture changed');
+    input.value = String(e.quantity);
+  });
+  return doc;
+}
+
+describe('Woolworths side cart fixture', () => {
+  it('reads every line with the bundled rules', () => {
+    const doc = loadWow();
+    const root = doc.querySelector(cartRootSelectors('woolworths')[0] as string);
+    expect(root?.tagName.toLowerCase()).toBe('wow-side-cart-panel');
+    const { items, failures } = applyItemRules(root as Element, 'woolworths', 'cart');
+    expect(failures).toEqual([]);
+    expect(items.map((i) => i.fields)).toEqual(
+      wowExpected.map((e) => ({
+        sku: e.sku,
+        name: e.name,
+        quantity: e.quantity,
+        price: e.lineTotal,
+      })),
+    );
   });
 
-  it('keeps the Woolworths cart rules as unverified placeholders', () => {
-    const cart = activeRules().rules.retailers.woolworths?.cart;
-    const all = [
-      ...(cart?.items ?? []),
-      ...Object.values(cart?.fields ?? {}).flat(),
-      ...(cart?.cartRoot ?? []),
-    ];
-    expect(all.length).toBeGreaterThan(0);
-    for (const rule of all) expect(rule?.verified).toBe(false);
+  it('reads the quantity from the input value property, which has no attribute', () => {
+    const doc = parse(WOW_DIR);
+    const input = doc.querySelector<HTMLInputElement>('input.cartControls-quantityInput');
+    expect(input?.hasAttribute('value')).toBe(false);
+    if (input) input.value = '5';
+    expect(applyItemRules(doc, 'woolworths', 'cart').items[0]?.fields.quantity).toBe(5);
+  });
+
+  it('treats the price as the line total', () => {
+    expect(cartPriceIs('woolworths')).toBe('line');
+    for (const e of wowExpected) expect(e.lineTotal).toBeCloseTo(e.unitPrice * e.quantity, 2);
+  });
+
+  it('docks the summary above the product list, inside the drawer dialog', () => {
+    const doc = loadWow();
+    const root = doc.querySelector('wow-side-cart-panel');
+    const anchor = findCartSummaryAnchor(doc, 'woolworths', root);
+    expect(anchor?.element.tagName.toLowerCase()).toBe('wow-cart-products');
+    expect(anchor?.position).toBe('before');
+    expect(anchor?.element.closest('[role="dialog"][aria-modal="true"]')).not.toBeNull();
   });
 });

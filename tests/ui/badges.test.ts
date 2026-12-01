@@ -105,7 +105,7 @@ describe('badge model', () => {
       'NOVA 4 · No flagged additives',
     ],
     ['amber', 'Water, Sugar, Thickeners (412, 415), Salt.', 'NOVA 4 · 2 additives at level 2'],
-    ['red', 'Milk, Sugar, Thickener (407), Flavour.', 'NOVA 4 · 1 additive at level 3'],
+    ['red', 'Milk, Sugar, Thickener (466), Flavour.', 'NOVA 4 · 1 additive at level 3'],
     ['green', 'Milk, Calcium Carbonate.', 'NOVA 3 · No flagged additives'],
     ['grey', null, 'Ingredients unknown'],
   ] as const)('%s: %s', (state, raw, line) => {
@@ -148,7 +148,7 @@ describe('badge model', () => {
   it('uses the same label as the product panel colour chip', () => {
     for (const raw of [
       'Water, Sugar, Thickeners (412, 415), Salt.',
-      'Milk, Sugar, Thickener (407), Flavour.',
+      'Milk, Sugar, Thickener (466), Flavour.',
       'Rolled Oats (100%).',
       // Not yet assessed (#70): an INS number with no entry, a mineral salt and an "-ic acid" name.
       'Water, Colour (153).',
@@ -167,7 +167,7 @@ describe('badge rendering', () => {
   const models = {
     green: badgeModel(rec('coles:1', 'Rolled Oats (100%).'), settings),
     amber: badgeModel(rec('coles:1', 'Wheat Flour, Emulsifier (Soy Lecithin).'), settings),
-    red: badgeModel(rec('coles:1', 'Milk, Thickener (407).'), settings),
+    red: badgeModel(rec('coles:1', 'Milk, Thickener (466).'), settings),
     grey: badgeModel(rec('coles:1', null), settings),
     missing: badgeModel(null, settings),
   };

@@ -36,7 +36,7 @@ export interface IngredientToken {
   percent?: number;
   children?: IngredientToken[];
   additive?: AdditiveRef;
-  /** An accepted NOVA marker. Proposed markers are reported in `proposedMarkers` only. */
+  /** An accepted NOVA marker. Other matches are reported in `uncountedMarkers` only. */
   novaMarker?: { id: string; group: 2 | 3 | 4 };
   /** The FSANZ functional class when the token names one ("Emulsifiers" → emulsifier). */
   classLabel?: FunctionalClass;
@@ -54,9 +54,11 @@ export interface IngredientToken {
   unresolvedAdditive?: true;
 }
 
-export interface ProposedMarker {
+export interface UncountedMarker {
   id: string;
   group: 2 | 3 | 4;
+  /** `proposed`: awaiting a decision. `not_adopted`: decided against (#31). */
+  status: 'proposed' | 'not_adopted';
   /** The token text that matched. */
   text: string;
 }
@@ -74,8 +76,11 @@ export interface ParsedIngredients {
    * Feeds the "missing from additives.yaml" report. In label order, de-duplicated.
    */
   unresolvedAdditiveLike: string[];
-  /** Matches on `status: proposed` markers (#31): for display only, not for scoring. */
-  proposedMarkers: ProposedMarker[];
+  /**
+   * Matches on markers with `status: proposed` or `not_adopted` (#31): for display
+   * only, never a marker. The classifier does not count them as group 1 foods either.
+   */
+  uncountedMarkers: UncountedMarker[];
   /**
    * Sentences that are not ingredients: a leading preamble removed before parsing
    * (data/preambles.yaml, e.g. "Made in Australia from …"), then other sentences after
@@ -226,7 +231,7 @@ export function parseIngredients(raw: string | null | undefined): IngredientsPar
     contains: [],
     mayContain: [],
     unresolvedAdditiveLike: [],
-    proposedMarkers: [],
+    uncountedMarkers: [],
     notes,
   };
   const builder = new Builder(out);
@@ -360,7 +365,7 @@ const isCodeItem = (item: RawItem) =>
 
 class Builder {
   private readonly unresolved = new Set<string>();
-  private readonly proposed = new Set<string>();
+  private readonly uncounted = new Set<string>();
 
   constructor(private readonly out: ParsedIngredients) {}
 
@@ -412,10 +417,10 @@ class Builder {
     const named = ins && !token.text.includes(ins) ? `${token.text} (${ins})` : token.text;
     if (reportable) this.report(parent ? `${parent.text} (${named})` : named);
 
-    // A proposed marker is reported without hiding an accepted one on the same token.
+    // An uncounted marker is reported without hiding an accepted one on the same token.
     for (const marker of matchMarkers(head, token.additive?.ins)) {
-      if (marker.proposed) this.propose(marker.id, marker.group, token.text);
-      else token.novaMarker ??= { id: marker.id, group: marker.group };
+      if (marker.status === 'accepted') token.novaMarker ??= { id: marker.id, group: marker.group };
+      else this.noteUncounted(marker.id, marker.group, marker.status, token.text);
     }
 
     if (isFortificant(head, false)) token.fortificant = true;
@@ -486,10 +491,15 @@ class Builder {
     this.out.unresolvedAdditiveLike.push(text);
   }
 
-  private propose(id: string, group: 2 | 3 | 4, text: string) {
+  private noteUncounted(
+    id: string,
+    group: 2 | 3 | 4,
+    status: UncountedMarker['status'],
+    text: string,
+  ) {
     const key = `${id}\u0000${text.toLowerCase()}`;
-    if (this.proposed.has(key)) return;
-    this.proposed.add(key);
-    this.out.proposedMarkers.push({ id, group, text });
+    if (this.uncounted.has(key)) return;
+    this.uncounted.add(key);
+    this.out.uncountedMarkers.push({ id, group, status, text });
   }
 }

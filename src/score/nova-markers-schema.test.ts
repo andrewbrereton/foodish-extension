@@ -23,6 +23,8 @@ describe('data/nova-markers.yaml', () => {
     ['an unknown key', { group: 4 }],
     ['a duplicate id', { id: 'antioxidant' }],
     ['a proposed nova_listed marker', { basis: 'nova_listed', status: 'proposed' }],
+    ['a not-adopted nova_listed marker', { basis: 'nova_listed', status: 'not_adopted' }],
+    ['a not-marker status on a marker', { basis: 'extension', status: 'not_a_marker' }],
     ['a bad INS number', { ins: ['E621'] }],
   ])('rejects %s', (_label, patch) => {
     expect(NovaMarkersFileSchema.safeParse(withMarker(patch)).success).toBe(false);
