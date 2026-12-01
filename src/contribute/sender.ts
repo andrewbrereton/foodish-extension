@@ -10,8 +10,11 @@
  *                                                          version)
  *   not in the snapshot                                  → Contribution
  *
- * Only while contribution is on, and only once there is a manifest (the daily salt). The
- * same (listing, hash) is sent at most once per saltDay. A 429 pauses all sends until its
+ * Only while contribution is on, and only once there is a manifest (the daily salt) whose
+ * saltDay is today in AEST (issue #76). A stale manifest sends nothing and queues nothing; it
+ * asks the background for a sync instead (from 03:00 AEST, when the new salt is published, and
+ * at most once per SYNC_REQUEST_INTERVAL_MS). The same (listing, hash) is sent at most once
+ * per saltDay. A 429 pauses all sends until its
  * Retry-After; any other failure is dropped (the next page view tries again). The request
  * carries the contract payload and nothing else: no cookies, no referrer, no URL.
  */
@@ -25,6 +28,7 @@ import {
   type SnapshotRecord,
   serializeContribution,
 } from '@/src/contract';
+import { aestDay } from '@/src/store/background';
 import type { SaltSource } from './token';
 
 export const CONTRIBUTE_ENDPOINT = 'https://api.foodish.fyi/v1/contribute';
@@ -38,6 +42,15 @@ export const DEFAULT_PAUSE_MS = 15 * 60 * 1000;
 export const MAX_PAUSE_MS = 24 * 60 * 60 * 1000;
 /** Most (listing, hash) pairs remembered per day; the oldest are forgotten first. */
 export const MAX_SENT_PER_DAY = 5000;
+/** AEST hour from which the day's manifest (and salt) is expected to be published. */
+export const SALT_ROTATION_HOUR_AEST = 3;
+/** Least time between two sync requests made because the manifest's saltDay is stale. */
+export const SYNC_REQUEST_INTERVAL_MS = 60 * 60 * 1000;
+
+/** Hour of the day (0 to 23) in AEST (UTC+10, no DST), the same clock as Manifest.saltDay. */
+export function aestHour(ms: number): number {
+  return new Date(ms + 10 * 60 * 60 * 1000).getUTCHours();
+}
 
 export type Decision =
   | { kind: 'none' }
@@ -64,6 +77,9 @@ export interface SenderState {
   /** Epoch ms before which nothing is sent, or null. */
   getPausedUntil(): Promise<number | null>;
   setPausedUntil(ms: number | null): Promise<void>;
+  /** Epoch ms of the last sync requested because of a stale saltDay, or null. */
+  getSyncRequestedAt(): Promise<number | null>;
+  setSyncRequestedAt(ms: number): Promise<void>;
 }
 
 export interface SenderDeps {
@@ -75,12 +91,15 @@ export interface SenderDeps {
   state: SenderState;
   fetch: typeof fetch;
   extVersion: string;
+  /** Ask the background to sync (subject to its daily attempt limit). Fire and forget. */
+  requestSync?: () => void;
   now?: () => number;
 }
 
 export type Outcome =
   | 'disabled'
   | 'no-manifest'
+  | 'stale-manifest'
   | 'paused'
   | 'unchanged'
   | 'duplicate'
@@ -143,10 +162,26 @@ export function createSender(deps: SenderDeps) {
     }
   }
 
+  /** Before the day's manifest is due nothing is requested; after it, at most hourly. */
+  async function maybeRequestSync(): Promise<void> {
+    if (!deps.requestSync || aestHour(now()) < SALT_ROTATION_HOUR_AEST) return;
+    const last = await deps.state.getSyncRequestedAt();
+    // A request in the future (the clock went back) doesn't block.
+    if (last !== null && last <= now() && now() - last < SYNC_REQUEST_INTERVAL_MS) return;
+    await deps.state.setSyncRequestedAt(now());
+    deps.requestSync();
+  }
+
   async function run(product: ExtractedProduct, rulesVersion: string): Promise<Outcome> {
     if (!(await deps.isEnabled())) return 'disabled';
     const salt = await deps.getSalt();
     if (!salt) return 'no-manifest';
+    // A token from yesterday's salt would let one install count on two AEST days (and link
+    // its contributions across them), so send nothing until the manifest is today's.
+    if (salt.saltDay !== aestDay(new Date(now()))) {
+      await maybeRequestSync();
+      return 'stale-manifest';
+    }
     // Forget an earlier saltDay's log as soon as the day changes, not only on the next send.
     const log = await deps.state.getSent();
     if (log && log.saltDay !== salt.saltDay)

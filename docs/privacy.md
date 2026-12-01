@@ -94,6 +94,7 @@ Each contribution and confirmation carries a **contributor token** instead. The 
 
 - On any one day, your contributions share a token. This lets Foodish count how many *different* contributors agree on a product version, so that one install counts only once.
 - Tokens from different days cannot be linked to each other, or to you, without the install ID, which Foodish never receives.
+- Each daily salt belongs to one calendar day in Australian Eastern Standard Time (AEST, UTC+10 all year). The extension uses a salt only on its own day: after midnight AEST it sends nothing until it has synced the new day's manifest (published from 03:00 AEST). Contributions are skipped in that gap, not saved for later. So each token is used on one day only.
 
 You can make a new install ID at any time with **Reset contributor ID** in the extension's settings. Tokens after a reset cannot be linked to tokens before it.
 

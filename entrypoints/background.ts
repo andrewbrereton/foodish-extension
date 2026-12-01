@@ -7,6 +7,7 @@ export default defineBackground(() => {
   console.info('[foodish] background started', { id: browser.runtime.id });
   setupOnboarding();
   setupFailureTelemetry();
-  setupSnapshotSync();
-  setupContribution();
+  const sync = setupSnapshotSync();
+  // A manifest from an earlier AEST day blocks contributions until a sync brings today's.
+  setupContribution({ requestSync: () => void sync.run() });
 });

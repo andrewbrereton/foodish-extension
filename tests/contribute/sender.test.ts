@@ -11,6 +11,7 @@ import {
 import {
   PAUSED_STORAGE_KEY,
   SENT_STORAGE_KEY,
+  SYNC_REQUESTED_STORAGE_KEY,
   setupContribution,
   storageState,
 } from '../../src/contribute/background';
@@ -27,6 +28,7 @@ import {
   type SenderDeps,
   type SenderState,
   type SentLog,
+  SYNC_REQUEST_INTERVAL_MS,
 } from '../../src/contribute/sender';
 import { setContributeEnabled } from '../../src/contribute/settings';
 import { openFoodishDb, setMeta } from '../../src/store/db';
@@ -58,10 +60,15 @@ function product(overrides: Partial<ExtractedProduct> = {}): ExtractedProduct {
   };
 }
 
-function memoryState(): SenderState & { sent: SentLog | null; paused: number | null } {
+function memoryState(): SenderState & {
+  sent: SentLog | null;
+  paused: number | null;
+  syncRequestedAt: number | null;
+} {
   const s = {
     sent: null as SentLog | null,
     paused: null as number | null,
+    syncRequestedAt: null as number | null,
     getSent: async () => s.sent,
     setSent: async (log: SentLog) => {
       s.sent = log;
@@ -70,13 +77,18 @@ function memoryState(): SenderState & { sent: SentLog | null; paused: number | n
     setPausedUntil: async (ms: number | null) => {
       s.paused = ms;
     },
+    getSyncRequestedAt: async () => s.syncRequestedAt,
+    setSyncRequestedAt: async (ms: number) => {
+      s.syncRequestedAt = ms;
+    },
   };
   return s;
 }
 
-function setup(over: Partial<SenderDeps> & { record?: SnapshotRecord | null } = {}) {
+function setup(over: Partial<SenderDeps> & { record?: SnapshotRecord | null; at?: string } = {}) {
   const state = memoryState();
-  let clock = Date.parse('2026-12-01T00:00:00Z');
+  // 10:00 AEST on SALT's day unless `at` says otherwise.
+  let clock = Date.parse(over.at ?? '2026-12-01T00:00:00Z');
   const fetchMock = vi.fn(
     over.fetch ??
       (async (_u: RequestInfo | URL, _i?: RequestInit) => new Response(null, { status: 204 })),
@@ -98,6 +110,9 @@ function setup(over: Partial<SenderDeps> & { record?: SnapshotRecord | null } = 
     fetchMock,
     tick: (ms: number) => {
       clock += ms;
+    },
+    setClock: (iso: string) => {
+      clock = Date.parse(iso);
     },
     call: (i = 0) => {
       const [url, init] = fetchMock.mock.calls[i] as [string, RequestInit];
@@ -268,6 +283,98 @@ describe('createSender: gates', () => {
   });
 });
 
+describe('createSender: saltDay must be today (AEST)', () => {
+  // SALT.saltDay is 2026-12-01. AEST is UTC+10 all year (Australia/Brisbane), so 03:00 AEST
+  // on 2 Dec is 2026-12-01T17:00Z, even while Sydney is on daylight time (UTC+11).
+  const stale = (at: string) => {
+    const requestSync = vi.fn();
+    const t = setup({ at, requestSync });
+    return { ...t, requestSync };
+  };
+
+  it('sends while the saltDay is today, including just before AEST midnight', async () => {
+    for (const at of ['2026-11-30T14:00:00Z', '2026-12-01T13:59:59Z']) {
+      const t = stale(at);
+      expect(await t.sender.offer(product(), RULES)).toBe('sent');
+      expect(t.requestSync).not.toHaveBeenCalled();
+    }
+  });
+
+  it('after AEST midnight and before 03:00: skips silently, without asking for a sync', async () => {
+    for (const at of ['2026-12-01T14:00:00Z', '2026-12-01T16:59:59Z']) {
+      const t = stale(at);
+      expect(await t.sender.offer(product(), RULES)).toBe('stale-manifest');
+      expect(t.fetchMock).not.toHaveBeenCalled();
+      expect(t.requestSync).not.toHaveBeenCalled();
+      expect(t.state.sent).toBeNull(); // nothing queued or remembered
+      expect(t.state.syncRequestedAt).toBeNull();
+    }
+  });
+
+  it('from 03:00 AEST: skips and asks for a sync, at most once an hour', async () => {
+    const t = stale('2026-12-01T17:00:00Z');
+    expect(await t.sender.offer(product(), RULES)).toBe('stale-manifest');
+    expect(t.requestSync).toHaveBeenCalledTimes(1);
+    t.tick(SYNC_REQUEST_INTERVAL_MS - 1);
+    expect(await t.sender.offer(product({ retailerSku: '9' }), RULES)).toBe('stale-manifest');
+    expect(t.requestSync).toHaveBeenCalledTimes(1);
+    t.tick(1);
+    expect(await t.sender.offer(product(), RULES)).toBe('stale-manifest');
+    expect(t.requestSync).toHaveBeenCalledTimes(2);
+    expect(t.fetchMock).not.toHaveBeenCalled();
+    expect(t.state.sent).toBeNull();
+  });
+
+  it('a request time in the future (clock went back) does not block a sync request', async () => {
+    const t = stale('2026-12-01T18:00:00Z');
+    t.state.syncRequestedAt = Date.parse('2026-12-01T18:30:00Z');
+    expect(await t.sender.offer(product(), RULES)).toBe('stale-manifest');
+    expect(t.requestSync).toHaveBeenCalledTimes(1);
+  });
+
+  it('once the sync brings the new saltDay, sends again', async () => {
+    let salt = SALT;
+    const t = setup({ at: '2026-12-01T17:30:00Z', getSalt: async () => salt });
+    expect(await t.sender.offer(product(), RULES)).toBe('stale-manifest');
+    salt = SALT2;
+    expect(await t.sender.offer(product(), RULES)).toBe('sent');
+    expect(t.fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('a manifest from a later day (device clock behind) is not used either', async () => {
+    const t = stale('2026-11-30T10:00:00Z'); // 20:00 AEST on 30 Nov
+    expect(await t.sender.offer(product(), RULES)).toBe('stale-manifest');
+    expect(t.fetchMock).not.toHaveBeenCalled();
+    expect(t.requestSync).toHaveBeenCalledTimes(1);
+  });
+
+  // The day boundary is AEST (UTC+10) all year, as Manifest.saltDay is, not Sydney's local
+  // time: Sydney is on AEDT (UTC+11) from 4 Oct 2026 and was until 5 Apr 2026.
+  it.each([
+    // 23:30 AEST 1 Dec = 00:30 AEDT 2 Dec in Sydney: still 1 Dec's salt.
+    ['2026-12-01T13:30:00Z', '2026-12-01', 'sent', false],
+    // 02:30 AEST 2 Dec = 03:30 AEDT: stale, but the new salt isn't due until 03:00 AEST.
+    ['2026-12-01T16:30:00Z', '2026-12-01', 'stale-manifest', false],
+    ['2026-12-01T17:00:00Z', '2026-12-01', 'stale-manifest', true],
+    // Daylight time starts 02:00 AEST 4 Oct (16:00Z): the boundary doesn't move.
+    ['2026-10-03T13:59:59Z', '2026-10-03', 'sent', false],
+    ['2026-10-03T16:30:00Z', '2026-10-04', 'sent', false],
+    // Daylight time ends 03:00 AEDT 5 Apr (16:00Z on 4 Apr).
+    ['2026-04-04T15:30:00Z', '2026-04-04', 'stale-manifest', false],
+    ['2026-04-04T15:30:00Z', '2026-04-05', 'sent', false],
+    ['2026-04-04T17:00:00Z', '2026-04-04', 'stale-manifest', true],
+  ] as const)(
+    'at %s with saltDay %s → %s (sync requested: %s)',
+    async (at, saltDay, outcome, sync) => {
+      const requestSync = vi.fn();
+      const t = setup({ at, requestSync, getSalt: async () => ({ ...SALT, saltDay }) });
+      expect(await t.sender.offer(product(), RULES)).toBe(outcome);
+      expect(t.fetchMock).toHaveBeenCalledTimes(outcome === 'sent' ? 1 : 0);
+      expect(requestSync).toHaveBeenCalledTimes(sync ? 1 : 0);
+    },
+  );
+});
+
 describe('createSender: local dedupe', () => {
   it('sends the same listing and hash at most once per saltDay', async () => {
     let salt = SALT;
@@ -285,6 +392,7 @@ describe('createSender: local dedupe', () => {
 
     // Next saltDay: sent again, and the previous day's entries are pruned.
     salt = SALT2;
+    t.setClock('2026-12-02T00:00:00Z');
     expect(await t.sender.offer(product(), RULES)).toBe('sent');
     expect(t.state.sent).toEqual({
       saltDay: SALT2.saltDay,
@@ -358,6 +466,12 @@ describe('setupContribution (extension wiring)', () => {
     expect(all[PAUSED_STORAGE_KEY.replace(/^local:/, '')]).toBe(5);
     await storageState.setPausedUntil(null);
     expect(await storageState.getPausedUntil()).toBeNull();
+    await storageState.setSyncRequestedAt(7);
+    expect(
+      (await fakeBrowser.storage.local.get(null))[
+        SYNC_REQUESTED_STORAGE_KEY.replace(/^local:/, '')
+      ],
+    ).toBe(7);
   });
 
   it('handles a content-script offer end to end, and nothing when contribution is off', async () => {
@@ -367,6 +481,7 @@ describe('setupContribution (extension wiring)', () => {
     const sender = setupContribution({
       fetch: fetchMock as unknown as typeof fetch,
       extVersion: '1.2.3',
+      now: () => Date.parse('2026-12-01T00:00:00Z'),
     });
     const offer = vi.spyOn(sender, 'offer');
 
