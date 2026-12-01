@@ -52,11 +52,15 @@ presets:
   - id: sulphites
     name: Sulphites
     description: Sulphur dioxide and the sulphite preservatives (INS 220 to 228).
+    # Each has an entry in additives.yaml except 226 (calcium sulphite) and 227
+    # (calcium bisulphite), which FSANZ does not permit (not in Schedule 8) but
+    # imported products may list. Kept so the preset matches them by number.
     codes: ["220", "221", "222", "223", "224", "225", "226", "227", "228"]
 
   - id: benzoates
     name: Benzoates
     description: Benzoic acid and the benzoate preservatives (INS 210 to 213).
+    # Each has an entry in additives.yaml.
     codes: ["210", "211", "212", "213"]
 
   - id: intense-sweeteners

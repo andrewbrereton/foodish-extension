@@ -1972,6 +1972,1933 @@ additives:
     reviewed_at: null
     updated_at: "2026-12-01"
 
+  - ins: "200"
+    names:
+      - Sorbic acid
+    aliases:
+      - E200
+      - Hexadienoic acid
+      - 2,4-Hexadienoic acid
+    class:
+      - preservative
+    source: >-
+      Made by chemical synthesis. It occurs naturally in small amounts in rowan
+      berries.
+    function: >-
+      Slows the growth of moulds and yeasts, for example in cheese, dips, sauces,
+      baked goods and drinks.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set maximum levels in Schedule 15 (as
+          "sorbic acid and sodium, potassium and calcium sorbates"), for example
+          3,000 mg/kg in cheese and 1,200 mg/kg in breads and bakery products.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA set a temporary group ADI of 3 mg/kg body
+          weight a day for sorbic acid and potassium sorbate in 2015, and raised it to
+          11 mg/kg a day in 2019 after a new reproductive toxicity study.
+        url: https://doi.org/10.2903/j.efsa.2019.5625
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS) at good manufacturing practice (21 CFR
+          182.3089).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3089
+    evidence_level: 2
+    summary: >-
+      In a French cohort of about 105,000 adults, sorbic acid was counted only as part
+      of total sorbates, which was associated with higher cancer incidence and
+      hypertension. Few participants ate it, so it was not analysed on its own; the
+      associations were mostly driven by potassium sorbate (202). No study outside the
+      NutriNet-Santé cohort has replicated these findings. EFSA found no adverse effects
+      in rats up to very high doses and set a group ADI.
+    citations:
+      - title: >-
+          Intake of food additive preservatives and incidence of cancer: results from
+          the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: BMJ 392:e084917
+        doi: 10.1136/bmj-2025-084917
+        type: cohort
+      - title: >-
+          Preservative food additives, hypertension, and cardiovascular diseases: the
+          NutriNet-Santé study
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: European Heart Journal 47(39):5788-5804
+        doi: 10.1093/eurheartj/ehag308
+        type: cohort
+      - title: >-
+          Scientific Opinion on the re-evaluation of sorbic acid (E 200), potassium
+          sorbate (E 202) and calcium sorbate (E 203) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2015
+        journal: EFSA Journal 13(6):4144
+        doi: 10.2903/j.efsa.2015.4144
+        type: regulatory
+      - title: >-
+          Opinion on the follow-up of the re-evaluation of sorbic acid (E200) and
+          potassium sorbate (E202) as food additives
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2019
+        journal: EFSA Journal 17(3):5625
+        doi: 10.2903/j.efsa.2019.5625
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "201"
+    names:
+      - Sodium sorbate
+    aliases:
+      - E201
+    class:
+      - preservative
+    source: The sodium salt of sorbic acid, made by chemical synthesis.
+    function: Slows the growth of moulds and yeasts.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set maximum levels in Schedule 15, in
+          the group "sorbic acid and sodium, potassium and calcium sorbates".
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: not_permitted
+        note: >-
+          Not on the EU list of authorised food additives (Regulation (EC) No
+          1333/2008, Annex II). EFSA's 2015 sorbate re-evaluation noted positive
+          genotoxicity data on sodium sorbate.
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS) at good manufacturing practice (21 CFR
+          182.3795).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3795
+    evidence_level: 1
+    summary: >-
+      Sodium sorbate has not been studied in people, and cohort findings for potassium
+      sorbate (202) are not read across: EFSA's group ADI covers only sorbic acid and
+      potassium sorbate, and its 2015 re-evaluation noted positive genotoxicity tests on
+      sodium sorbate in laboratory studies. The level rests on those laboratory
+      findings. Sodium sorbate is not authorised in the EU. It is permitted in
+      Australia.
+    citations:
+      - title: >-
+          Intake of food additive preservatives and incidence of cancer: results from
+          the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: BMJ 392:e084917
+        doi: 10.1136/bmj-2025-084917
+        type: cohort
+      - title: >-
+          Scientific Opinion on the re-evaluation of sorbic acid (E 200), potassium
+          sorbate (E 202) and calcium sorbate (E 203) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2015
+        journal: EFSA Journal 13(6):4144
+        doi: 10.2903/j.efsa.2015.4144
+        type: regulatory
+      - title: "21 CFR 182.3795: Sodium sorbate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3795
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "202"
+    names:
+      - Potassium sorbate
+    aliases:
+      - E202
+    class:
+      - preservative
+    source: The potassium salt of sorbic acid, made by chemical synthesis.
+    function: >-
+      Slows the growth of moulds and yeasts, for example in margarine, cheese, dips,
+      sauces, baked goods, wine and soft drinks.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set maximum levels in Schedule 15 (as
+          "sorbic acid and sodium, potassium and calcium sorbates"), for example
+          3,000 mg/kg in cheese and 400 mg/kg in water-based flavoured drinks.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA set a temporary group ADI of 3 mg/kg body
+          weight a day for sorbic acid and potassium sorbate in 2015, and raised it to
+          11 mg/kg a day in 2019 after a new reproductive toxicity study.
+        url: https://doi.org/10.2903/j.efsa.2019.5625
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS) at good manufacturing practice (21 CFR
+          182.3640).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3640
+    evidence_level: 2
+    summary: >-
+      In a French cohort of about 105,000 adults followed for around 8 years, higher
+      potassium sorbate intake was associated with higher overall and breast cancer
+      incidence, hypertension and type 2 diabetes. These are observational findings and
+      do not show cause and effect. No study outside the NutriNet-Santé cohort has
+      replicated these findings. EFSA found no adverse effects in rats up to very high
+      doses and in 2019 set a group ADI of 11 mg/kg body weight a day.
+    citations:
+      - title: >-
+          Intake of food additive preservatives and incidence of cancer: results from
+          the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: BMJ 392:e084917
+        doi: 10.1136/bmj-2025-084917
+        type: cohort
+      - title: >-
+          Associations between preservative food additives and type 2 diabetes
+          incidence in the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: Nature Communications 16:11199
+        doi: 10.1038/s41467-025-67360-w
+        type: cohort
+      - title: >-
+          Preservative food additives, hypertension, and cardiovascular diseases: the
+          NutriNet-Santé study
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: European Heart Journal 47(39):5788-5804
+        doi: 10.1093/eurheartj/ehag308
+        type: cohort
+      - title: >-
+          Opinion on the follow-up of the re-evaluation of sorbic acid (E200) and
+          potassium sorbate (E202) as food additives
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2019
+        journal: EFSA Journal 17(3):5625
+        doi: 10.2903/j.efsa.2019.5625
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "203"
+    names:
+      - Calcium sorbate
+    aliases:
+      - E203
+    class:
+      - preservative
+    source: The calcium salt of sorbic acid, made by chemical synthesis.
+    function: Slows the growth of moulds and yeasts.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set maximum levels in Schedule 15, in
+          the group "sorbic acid and sodium, potassium and calcium sorbates".
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: not_permitted
+        note: >-
+          Removed from the EU list from 12 August 2018 (Commission Regulation (EU)
+          2018/98), because EFSA lacked genotoxicity data and no business operator
+          offered to provide them.
+        date: "2018-08-12"
+        url: https://www.legislation.gov.uk/eur/2018/98/introduction
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS) at good manufacturing practice (21 CFR
+          182.3225).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3225
+    evidence_level: 2
+    summary: >-
+      In a French cohort of about 105,000 adults, calcium sorbate was counted only as
+      part of total sorbates, which was associated with higher cancer incidence and
+      hypertension. It was not analysed on its own; the associations were mostly driven
+      by potassium sorbate (202). No study outside the NutriNet-Santé cohort has
+      replicated these findings. The EU removed calcium sorbate in 2018 because
+      genotoxicity data were missing, not because harm was shown.
+    citations:
+      - title: >-
+          Intake of food additive preservatives and incidence of cancer: results from
+          the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: BMJ 392:e084917
+        doi: 10.1136/bmj-2025-084917
+        type: cohort
+      - title: >-
+          Scientific Opinion on the re-evaluation of sorbic acid (E 200), potassium
+          sorbate (E 202) and calcium sorbate (E 203) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2015
+        journal: EFSA Journal 13(6):4144
+        doi: 10.2903/j.efsa.2015.4144
+        type: regulatory
+      - title: >-
+          Commission Regulation (EU) 2018/98 amending Annexes II and III to Regulation
+          (EC) No 1333/2008 as regards calcium sorbate (E 203)
+        authors: European Commission
+        year: 2018
+        url: https://www.legislation.gov.uk/eur/2018/98/introduction
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "210"
+    names:
+      - Benzoic acid
+    aliases:
+      - E210
+    class:
+      - preservative
+    source: >-
+      Made by chemical synthesis. It also occurs naturally in foods such as
+      cranberries, plums, cinnamon and cloves.
+    function: >-
+      Slows the growth of moulds, yeasts and some bacteria in acidic foods and
+      drinks, such as soft drinks, cordials and sauces.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set maximum levels in Schedule 15 (as
+          "benzoic acid and sodium, potassium and calcium benzoates"), for example
+          400 mg/kg in water-based flavoured drinks and 1,000 mg/kg in sauces.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA's 2016 re-evaluation set a group ADI of
+          5 mg/kg body weight a day (as benzoic acid) and found toddlers and children
+          who often drink flavoured drinks could exceed it.
+        url: https://doi.org/10.2903/j.efsa.2016.4433
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS); current use gives up to 0.1% in food
+          (21 CFR 184.1021).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1021
+    evidence_level: 2
+    summary: >-
+      Evidence is from a trial of sodium benzoate (211); benzoic acid delivers the same
+      benzoate ion, and EFSA sets one group ADI for the benzoates. In that UK trial,
+      sodium benzoate was given with colour mixtures that slightly raised hyperactivity
+      scores, so its own effect is unknown; EFSA judged the evidence limited. In drinks
+      with vitamin C, benzoates can form traces of benzene; FSANZ found the risk very
+      low. Reactions in people with chronic urticaria are rare.
+    citations:
+      - title: >-
+          Food additives and hyperactive behaviour in 3-year-old and 8/9-year-old
+          children in the community: a randomised, double-blinded,
+          placebo-controlled trial
+        authors: McCann D, Barrett A, Cooper A, et al.
+        year: 2007
+        journal: Lancet 370(9598):1560-1567
+        doi: 10.1016/S0140-6736(07)61306-3
+        type: trial
+      - title: >-
+          Scientific Opinion on the re-evaluation of benzoic acid (E 210), sodium
+          benzoate (E 211), potassium benzoate (E 212) and calcium benzoate (E 213) as
+          food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2016
+        journal: EFSA Journal 14(3):4433
+        doi: 10.2903/j.efsa.2016.4433
+        type: regulatory
+      - title: Benzene in flavoured beverages
+        authors: Food Standards Australia New Zealand
+        year: 2026
+        url: https://www.foodstandards.gov.au/consumer/chemicals/benzene
+        type: regulatory
+      - title: >-
+          Prevalence of sensitivity to food and drug additives in patients with
+          chronic idiopathic urticaria
+        authors: Rajan JP, Simon RA, Bosso JV
+        year: 2014
+        journal: "Journal of Allergy and Clinical Immunology: In Practice 2(2):168-171"
+        doi: 10.1016/j.jaip.2013.10.002
+        type: trial
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "211"
+    names:
+      - Sodium benzoate
+    aliases:
+      - E211
+    class:
+      - preservative
+    source: The sodium salt of benzoic acid, made by chemical synthesis.
+    function: >-
+      Slows the growth of moulds, yeasts and some bacteria in acidic foods and
+      drinks, such as soft drinks, cordials, sauces and pickles.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set maximum levels in Schedule 15 (as
+          "benzoic acid and sodium, potassium and calcium benzoates"), for example
+          400 mg/kg in water-based flavoured drinks and 1,000 mg/kg in sauces.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA's 2016 re-evaluation set a group ADI of
+          5 mg/kg body weight a day (as benzoic acid) and found toddlers and children
+          who often drink flavoured drinks could exceed it.
+        url: https://doi.org/10.2903/j.efsa.2016.4433
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS); current use gives up to 0.1% in food
+          (21 CFR 184.1733).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1733
+    evidence_level: 2
+    summary: >-
+      In a UK randomised double-blind trial of 297 children, sodium benzoate was in
+      both colour mixtures tested. The mixtures slightly raised hyperactivity
+      scores in some age groups. Mixtures were tested, so sodium benzoate's own
+      effect is not known; EFSA judged the evidence limited. In drinks with vitamin
+      C, benzoates can form traces of benzene; FSANZ found the risk very low.
+      Reactions in people with chronic urticaria are rare.
+    citations:
+      - title: >-
+          Food additives and hyperactive behaviour in 3-year-old and 8/9-year-old
+          children in the community: a randomised, double-blinded,
+          placebo-controlled trial
+        authors: McCann D, Barrett A, Cooper A, et al.
+        year: 2007
+        journal: Lancet 370(9598):1560-1567
+        doi: 10.1016/S0140-6736(07)61306-3
+        type: trial
+      - title: >-
+          Assessment of the results of the study by McCann et al. (2007) on the
+          effect of some colours and sodium benzoate on children's behaviour
+        authors: EFSA Panel on Food Additives, Flavourings, Processing Aids and Food Contact Materials (AFC)
+        year: 2008
+        journal: EFSA Journal 6(3):660
+        doi: 10.2903/j.efsa.2008.660
+        type: regulatory
+      - title: >-
+          Scientific Opinion on the re-evaluation of benzoic acid (E 210), sodium
+          benzoate (E 211), potassium benzoate (E 212) and calcium benzoate (E 213) as
+          food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2016
+        journal: EFSA Journal 14(3):4433
+        doi: 10.2903/j.efsa.2016.4433
+        type: regulatory
+      - title: Benzene in flavoured beverages
+        authors: Food Standards Australia New Zealand
+        year: 2026
+        url: https://www.foodstandards.gov.au/consumer/chemicals/benzene
+        type: regulatory
+      - title: >-
+          Prevalence of sensitivity to food and drug additives in patients with
+          chronic idiopathic urticaria
+        authors: Rajan JP, Simon RA, Bosso JV
+        year: 2014
+        journal: "Journal of Allergy and Clinical Immunology: In Practice 2(2):168-171"
+        doi: 10.1016/j.jaip.2013.10.002
+        type: trial
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "212"
+    names:
+      - Potassium benzoate
+    aliases:
+      - E212
+    class:
+      - preservative
+    source: The potassium salt of benzoic acid, made by chemical synthesis.
+    function: >-
+      Slows the growth of moulds, yeasts and some bacteria in acidic foods and
+      drinks, such as soft drinks and cordials.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set maximum levels in Schedule 15 (as
+          "benzoic acid and sodium, potassium and calcium benzoates"), for example
+          400 mg/kg in water-based flavoured drinks and 1,000 mg/kg in sauces.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA's 2016 re-evaluation set a group ADI of
+          5 mg/kg body weight a day (as benzoic acid) and found toddlers and children
+          who often drink flavoured drinks could exceed it.
+        url: https://doi.org/10.2903/j.efsa.2016.4433
+      fda:
+        status: unknown
+        note: >-
+          Not listed by name in 21 CFR parts 172, 182 or 184 (benzoic acid and
+          sodium benzoate are). Its US status was not determined.
+    evidence_level: 2
+    summary: >-
+      Evidence is from a trial of sodium benzoate (211); the potassium salt delivers the
+      same benzoate ion, and EFSA sets one group ADI for the benzoates. In that UK
+      trial, sodium benzoate was given with colour mixtures that slightly raised
+      hyperactivity scores, so its own effect is unknown; EFSA judged the evidence
+      limited. In drinks with vitamin C, benzoates can form traces of benzene; FSANZ
+      found the risk very low.
+    citations:
+      - title: >-
+          Food additives and hyperactive behaviour in 3-year-old and 8/9-year-old
+          children in the community: a randomised, double-blinded,
+          placebo-controlled trial
+        authors: McCann D, Barrett A, Cooper A, et al.
+        year: 2007
+        journal: Lancet 370(9598):1560-1567
+        doi: 10.1016/S0140-6736(07)61306-3
+        type: trial
+      - title: >-
+          Scientific Opinion on the re-evaluation of benzoic acid (E 210), sodium
+          benzoate (E 211), potassium benzoate (E 212) and calcium benzoate (E 213) as
+          food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2016
+        journal: EFSA Journal 14(3):4433
+        doi: 10.2903/j.efsa.2016.4433
+        type: regulatory
+      - title: Benzene in flavoured beverages
+        authors: Food Standards Australia New Zealand
+        year: 2026
+        url: https://www.foodstandards.gov.au/consumer/chemicals/benzene
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "213"
+    names:
+      - Calcium benzoate
+    aliases:
+      - E213
+    class:
+      - preservative
+    source: The calcium salt of benzoic acid, made by chemical synthesis.
+    function: Slows the growth of moulds, yeasts and some bacteria in acidic foods.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set maximum levels in Schedule 15, in
+          the group "benzoic acid and sodium, potassium and calcium benzoates".
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA's 2016 re-evaluation included it in the
+          group ADI of 5 mg/kg body weight a day (as benzoic acid) by read-across from
+          the sodium and potassium salts.
+        url: https://doi.org/10.2903/j.efsa.2016.4433
+      fda:
+        status: unknown
+        note: >-
+          Not listed by name in 21 CFR parts 172, 182 or 184 (benzoic acid and
+          sodium benzoate are). Its US status was not determined.
+    evidence_level: 2
+    summary: >-
+      Evidence is from a trial of sodium benzoate (211); the calcium salt delivers the
+      same benzoate ion, and EFSA sets one group ADI for the benzoates. In that UK
+      trial, sodium benzoate was given with colour mixtures that slightly raised
+      hyperactivity scores, so its own effect is unknown; EFSA judged the evidence
+      limited. In drinks with vitamin C, benzoates can form traces of benzene; FSANZ
+      found the risk very low.
+    citations:
+      - title: >-
+          Food additives and hyperactive behaviour in 3-year-old and 8/9-year-old
+          children in the community: a randomised, double-blinded,
+          placebo-controlled trial
+        authors: McCann D, Barrett A, Cooper A, et al.
+        year: 2007
+        journal: Lancet 370(9598):1560-1567
+        doi: 10.1016/S0140-6736(07)61306-3
+        type: trial
+      - title: >-
+          Scientific Opinion on the re-evaluation of benzoic acid (E 210), sodium
+          benzoate (E 211), potassium benzoate (E 212) and calcium benzoate (E 213) as
+          food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2016
+        journal: EFSA Journal 14(3):4433
+        doi: 10.2903/j.efsa.2016.4433
+        type: regulatory
+      - title: Benzene in flavoured beverages
+        authors: Food Standards Australia New Zealand
+        year: 2026
+        url: https://www.foodstandards.gov.au/consumer/chemicals/benzene
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "220"
+    names:
+      - Sulphur dioxide
+    aliases:
+      - E220
+      - Sulfur dioxide
+    class:
+      - preservative
+      - antioxidant
+    source: A gas made by burning sulphur or from sulphide ores.
+    function: >-
+      Slows the growth of microbes and stops browning, for example in wine, dried
+      fruit and cordials.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set maximum levels in Schedule 15 (as
+          "sulphur dioxide and sodium and potassium sulphites"), for example 500 mg/kg
+          in sausages. Added sulphites at 10 mg/kg or more must be declared on the
+          label.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. In 2022 EFSA withdrew the temporary group ADI
+          for sulphur dioxide and sulphites, because the toxicity data were
+          inadequate, and found a safety concern at estimated intakes.
+        url: https://doi.org/10.2903/j.efsa.2022.7594
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS), but not in meats, in foods that are a
+          source of vitamin B1, or on fruit and vegetables to be served or sold raw
+          (21 CFR 182.3862).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3862
+    evidence_level: 1
+    summary: >-
+      In a French cohort of about 105,000 adults, sulphur dioxide analysed on its own
+      was not associated with cancer, type 2 diabetes or hypertension. Total sulphites,
+      which include it, were associated with cancer and hypertension, driven by
+      potassium metabisulphite (224); this was not replicated outside NutriNet-Santé.
+      The level rests on EFSA's 2022 safety concern for high consumers, based on nerve
+      effects in animals. Some people, many with asthma, react to sulphites; FSANZ
+      requires them to be declared.
+    citations:
+      - title: >-
+          Intake of food additive preservatives and incidence of cancer: results from
+          the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: BMJ 392:e084917
+        doi: 10.1136/bmj-2025-084917
+        type: cohort
+      - title: >-
+          Preservative food additives, hypertension, and cardiovascular diseases: the
+          NutriNet-Santé study
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: European Heart Journal 47(39):5788-5804
+        doi: 10.1093/eurheartj/ehag308
+        type: cohort
+      - title: >-
+          Associations between preservative food additives and type 2 diabetes
+          incidence in the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: Nature Communications 16:11199
+        doi: 10.1038/s41467-025-67360-w
+        type: cohort
+      - title: >-
+          Follow-up of the re-evaluation of sulfur dioxide (E 220), sodium sulfite
+          (E 221), sodium bisulfite (E 222), sodium metabisulfite (E 223), potassium
+          metabisulfite (E 224), calcium sulfite (E 226), calcium bisulfite (E 227)
+          and potassium bisulfite (E 228)
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2022
+        journal: EFSA Journal 20(11):7594
+        doi: 10.2903/j.efsa.2022.7594
+        type: regulatory
+      - title: Clinical effects of sulphite additives
+        authors: Vally H, Misso NLA, Madan V
+        year: 2009
+        journal: Clinical & Experimental Allergy 39(11):1643-1651
+        doi: 10.1111/j.1365-2222.2009.03362.x
+        type: review
+      - title: Sulphites
+        authors: Food Standards Australia New Zealand
+        year: 2026
+        url: https://www.foodstandards.gov.au/consumer/additives/sulphite
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "221"
+    names:
+      - Sodium sulphite
+    aliases:
+      - E221
+      - Sodium sulfite
+    class:
+      - preservative
+      - antioxidant
+    source: A salt made from sulphur dioxide and sodium hydroxide or carbonate.
+    function: Slows the growth of microbes and stops browning.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set maximum levels in Schedule 15 (as
+          "sulphur dioxide and sodium and potassium sulphites"), for example 500 mg/kg
+          in sausages. Added sulphites at 10 mg/kg or more must be declared on the
+          label.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. In 2022 EFSA withdrew the temporary group ADI
+          for sulphur dioxide and sulphites, because the toxicity data were
+          inadequate, and found a safety concern at estimated intakes.
+        url: https://doi.org/10.2903/j.efsa.2022.7594
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS), but not in meats, in foods that are a
+          source of vitamin B1, or on fruit and vegetables to be served or sold raw
+          (21 CFR 182.3798).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3798
+    evidence_level: 2
+    summary: >-
+      Sulphites release the same sulphite in food and the body. In a French cohort of
+      about 105,000 adults, sodium sulphite was counted only as part of total sulphites,
+      which was associated with higher cancer incidence and hypertension; it was not
+      analysed on its own. No study outside the NutriNet-Santé cohort has replicated
+      these findings. EFSA withdrew its ADI in 2022, citing a safety concern based on
+      nerve effects in animals. Some people, many with asthma, react to sulphites.
+    citations:
+      - title: >-
+          Intake of food additive preservatives and incidence of cancer: results from
+          the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: BMJ 392:e084917
+        doi: 10.1136/bmj-2025-084917
+        type: cohort
+      - title: >-
+          Preservative food additives, hypertension, and cardiovascular diseases: the
+          NutriNet-Santé study
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: European Heart Journal 47(39):5788-5804
+        doi: 10.1093/eurheartj/ehag308
+        type: cohort
+      - title: >-
+          Follow-up of the re-evaluation of sulfur dioxide (E 220), sodium sulfite
+          (E 221), sodium bisulfite (E 222), sodium metabisulfite (E 223), potassium
+          metabisulfite (E 224), calcium sulfite (E 226), calcium bisulfite (E 227)
+          and potassium bisulfite (E 228)
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2022
+        journal: EFSA Journal 20(11):7594
+        doi: 10.2903/j.efsa.2022.7594
+        type: regulatory
+      - title: Clinical effects of sulphite additives
+        authors: Vally H, Misso NLA, Madan V
+        year: 2009
+        journal: Clinical & Experimental Allergy 39(11):1643-1651
+        doi: 10.1111/j.1365-2222.2009.03362.x
+        type: review
+      - title: Sulphites
+        authors: Food Standards Australia New Zealand
+        year: 2026
+        url: https://www.foodstandards.gov.au/consumer/additives/sulphite
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "222"
+    names:
+      - Sodium bisulphite
+    aliases:
+      - E222
+      - Sodium bisulfite
+      - Sodium hydrogen sulphite
+      - Sodium hydrogen sulfite
+    class:
+      - preservative
+      - antioxidant
+    source: A salt made from sulphur dioxide and sodium hydroxide or carbonate.
+    function: Slows the growth of microbes and stops browning.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set maximum levels in Schedule 15 (as
+          "sulphur dioxide and sodium and potassium sulphites"), for example 500 mg/kg
+          in sausages. Added sulphites at 10 mg/kg or more must be declared on the
+          label.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. In 2022 EFSA withdrew the temporary group ADI
+          for sulphur dioxide and sulphites, because the toxicity data were
+          inadequate, and found a safety concern at estimated intakes.
+        url: https://doi.org/10.2903/j.efsa.2022.7594
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS), but not in meats, in foods that
+          are a source of vitamin B1, or on fruit and vegetables to be served or
+          sold raw (21 CFR 182.3739).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3739
+    evidence_level: 2
+    summary: >-
+      Sulphites release the same sulphite in food and the body. In a French cohort of
+      about 105,000 adults, sodium bisulphite was counted only as part of total
+      sulphites, which was associated with higher cancer incidence and hypertension; it
+      was not analysed on its own. No study outside the NutriNet-Santé cohort has
+      replicated these findings. EFSA withdrew its ADI in 2022, citing a safety concern
+      based on nerve effects in animals. Some people, many with asthma, react to
+      sulphites.
+    citations:
+      - title: >-
+          Intake of food additive preservatives and incidence of cancer: results from
+          the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: BMJ 392:e084917
+        doi: 10.1136/bmj-2025-084917
+        type: cohort
+      - title: >-
+          Preservative food additives, hypertension, and cardiovascular diseases: the
+          NutriNet-Santé study
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: European Heart Journal 47(39):5788-5804
+        doi: 10.1093/eurheartj/ehag308
+        type: cohort
+      - title: >-
+          Follow-up of the re-evaluation of sulfur dioxide (E 220), sodium sulfite
+          (E 221), sodium bisulfite (E 222), sodium metabisulfite (E 223), potassium
+          metabisulfite (E 224), calcium sulfite (E 226), calcium bisulfite (E 227)
+          and potassium bisulfite (E 228)
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2022
+        journal: EFSA Journal 20(11):7594
+        doi: 10.2903/j.efsa.2022.7594
+        type: regulatory
+      - title: Clinical effects of sulphite additives
+        authors: Vally H, Misso NLA, Madan V
+        year: 2009
+        journal: Clinical & Experimental Allergy 39(11):1643-1651
+        doi: 10.1111/j.1365-2222.2009.03362.x
+        type: review
+      - title: Sulphites
+        authors: Food Standards Australia New Zealand
+        year: 2026
+        url: https://www.foodstandards.gov.au/consumer/additives/sulphite
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "223"
+    names:
+      - Sodium metabisulphite
+    aliases:
+      - E223
+      - Sodium metabisulfite
+      - Sodium disulphite
+      - Sodium disulfite
+      - Sodium pyrosulphite
+    class:
+      - preservative
+      - antioxidant
+    source: A salt made from sulphur dioxide and sodium hydroxide or carbonate.
+    function: Slows the growth of microbes and stops browning.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set maximum levels in Schedule 15 (as
+          "sulphur dioxide and sodium and potassium sulphites"), for example 500 mg/kg
+          in sausages. Added sulphites at 10 mg/kg or more must be declared on the
+          label.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. In 2022 EFSA withdrew the temporary group ADI
+          for sulphur dioxide and sulphites, because the toxicity data were
+          inadequate, and found a safety concern at estimated intakes.
+        url: https://doi.org/10.2903/j.efsa.2022.7594
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS), but not in meats, in foods that
+          are a source of vitamin B1, or on fruit and vegetables to be served or
+          sold raw (21 CFR 182.3766).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3766
+    evidence_level: 2
+    summary: >-
+      Sulphites release the same sulphite in food and the body. In a French cohort of
+      about 105,000 adults, sodium metabisulphite was counted only as part of total
+      sulphites, which was associated with higher cancer incidence and hypertension; it
+      was not analysed on its own. No study outside the NutriNet-Santé cohort has
+      replicated these findings. EFSA withdrew its ADI in 2022, citing a safety concern
+      based on nerve effects in animals. Some people, many with asthma, react to
+      sulphites.
+    citations:
+      - title: >-
+          Intake of food additive preservatives and incidence of cancer: results from
+          the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: BMJ 392:e084917
+        doi: 10.1136/bmj-2025-084917
+        type: cohort
+      - title: >-
+          Preservative food additives, hypertension, and cardiovascular diseases: the
+          NutriNet-Santé study
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: European Heart Journal 47(39):5788-5804
+        doi: 10.1093/eurheartj/ehag308
+        type: cohort
+      - title: >-
+          Follow-up of the re-evaluation of sulfur dioxide (E 220), sodium sulfite
+          (E 221), sodium bisulfite (E 222), sodium metabisulfite (E 223), potassium
+          metabisulfite (E 224), calcium sulfite (E 226), calcium bisulfite (E 227)
+          and potassium bisulfite (E 228)
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2022
+        journal: EFSA Journal 20(11):7594
+        doi: 10.2903/j.efsa.2022.7594
+        type: regulatory
+      - title: Clinical effects of sulphite additives
+        authors: Vally H, Misso NLA, Madan V
+        year: 2009
+        journal: Clinical & Experimental Allergy 39(11):1643-1651
+        doi: 10.1111/j.1365-2222.2009.03362.x
+        type: review
+      - title: Sulphites
+        authors: Food Standards Australia New Zealand
+        year: 2026
+        url: https://www.foodstandards.gov.au/consumer/additives/sulphite
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "224"
+    names:
+      - Potassium metabisulphite
+    aliases:
+      - E224
+      - Potassium metabisulfite
+      - Potassium disulphite
+      - Potassium disulfite
+      - Potassium pyrosulphite
+    class:
+      - preservative
+      - antioxidant
+    source: A salt made from sulphur dioxide and potassium hydroxide or carbonate.
+    function: Slows the growth of microbes and stops browning.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set maximum levels in Schedule 15 (as
+          "sulphur dioxide and sodium and potassium sulphites"), for example 500 mg/kg
+          in sausages. Added sulphites at 10 mg/kg or more must be declared on the
+          label.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. In 2022 EFSA withdrew the temporary group ADI
+          for sulphur dioxide and sulphites, because the toxicity data were
+          inadequate, and found a safety concern at estimated intakes.
+        url: https://doi.org/10.2903/j.efsa.2022.7594
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS), but not in meats, in foods that
+          are a source of vitamin B1, or on fruit and vegetables to be served or
+          sold raw (21 CFR 182.3637).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3637
+    evidence_level: 2
+    summary: >-
+      In a French cohort of about 105,000 adults, higher potassium metabisulphite intake
+      was associated with higher overall and breast cancer incidence, hypertension and
+      type 2 diabetes. These are observational findings. No study outside the
+      NutriNet-Santé cohort has replicated these findings. EFSA withdrew its ADI for
+      sulphites in 2022, citing a safety concern for high consumers based on nerve
+      effects in animals. Some people, many with asthma, react to sulphites; FSANZ
+      requires them to be declared.
+    citations:
+      - title: >-
+          Intake of food additive preservatives and incidence of cancer: results from
+          the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: BMJ 392:e084917
+        doi: 10.1136/bmj-2025-084917
+        type: cohort
+      - title: >-
+          Preservative food additives, hypertension, and cardiovascular diseases: the
+          NutriNet-Santé study
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: European Heart Journal 47(39):5788-5804
+        doi: 10.1093/eurheartj/ehag308
+        type: cohort
+      - title: >-
+          Associations between preservative food additives and type 2 diabetes
+          incidence in the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: Nature Communications 16:11199
+        doi: 10.1038/s41467-025-67360-w
+        type: cohort
+      - title: >-
+          Follow-up of the re-evaluation of sulfur dioxide (E 220), sodium sulfite
+          (E 221), sodium bisulfite (E 222), sodium metabisulfite (E 223), potassium
+          metabisulfite (E 224), calcium sulfite (E 226), calcium bisulfite (E 227)
+          and potassium bisulfite (E 228)
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2022
+        journal: EFSA Journal 20(11):7594
+        doi: 10.2903/j.efsa.2022.7594
+        type: regulatory
+      - title: Clinical effects of sulphite additives
+        authors: Vally H, Misso NLA, Madan V
+        year: 2009
+        journal: Clinical & Experimental Allergy 39(11):1643-1651
+        doi: 10.1111/j.1365-2222.2009.03362.x
+        type: review
+      - title: Sulphites
+        authors: Food Standards Australia New Zealand
+        year: 2026
+        url: https://www.foodstandards.gov.au/consumer/additives/sulphite
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "225"
+    names:
+      - Potassium sulphite
+    aliases:
+      - E225
+      - Potassium sulfite
+    class:
+      - preservative
+      - antioxidant
+    source: A salt made from sulphur dioxide and potassium hydroxide or carbonate.
+    function: Slows the growth of microbes and stops browning.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set maximum levels in Schedule 15 (as
+          "sulphur dioxide and sodium and potassium sulphites"), for example 500 mg/kg
+          in sausages. Added sulphites at 10 mg/kg or more must be declared on the
+          label.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: not_permitted
+        note: >-
+          Not on the EU list of authorised food additives (Regulation (EC) No
+          1333/2008, Annex II), which lists the other sulphites.
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: unknown
+        note: >-
+          Not listed by name in 21 CFR part 182, which lists the other sulphites
+          used in food. Its US status was not determined.
+    evidence_level: 2
+    summary: >-
+      Evidence is from studies of other sulphites; potassium sulphite delivers the same
+      sulphite ion, and JECFA sets one group ADI for the sulphites. A French cohort
+      counted it as part of total sulphites, which was associated with higher cancer
+      incidence and hypertension, but almost no participants ate it. No study outside
+      the NutriNet-Santé cohort has replicated these findings. EFSA found a safety
+      concern for sulphites in 2022. Some people, many with asthma, react to sulphites.
+    citations:
+      - title: >-
+          Intake of food additive preservatives and incidence of cancer: results from
+          the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: BMJ 392:e084917
+        doi: 10.1136/bmj-2025-084917
+        type: cohort
+      - title: >-
+          Preservative food additives, hypertension, and cardiovascular diseases: the
+          NutriNet-Santé study
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: European Heart Journal 47(39):5788-5804
+        doi: 10.1093/eurheartj/ehag308
+        type: cohort
+      - title: "JECFA database: Potassium sulfite (group ADI for sulfur dioxide and sulfites)"
+        authors: Joint FAO/WHO Expert Committee on Food Additives (JECFA)
+        year: 1998
+        url: https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2483
+        type: regulatory
+      - title: >-
+          Follow-up of the re-evaluation of sulfur dioxide (E 220), sodium sulfite
+          (E 221), sodium bisulfite (E 222), sodium metabisulfite (E 223), potassium
+          metabisulfite (E 224), calcium sulfite (E 226), calcium bisulfite (E 227)
+          and potassium bisulfite (E 228)
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2022
+        journal: EFSA Journal 20(11):7594
+        doi: 10.2903/j.efsa.2022.7594
+        type: regulatory
+      - title: Clinical effects of sulphite additives
+        authors: Vally H, Misso NLA, Madan V
+        year: 2009
+        journal: Clinical & Experimental Allergy 39(11):1643-1651
+        doi: 10.1111/j.1365-2222.2009.03362.x
+        type: review
+      - title: Sulphites
+        authors: Food Standards Australia New Zealand
+        year: 2026
+        url: https://www.foodstandards.gov.au/consumer/additives/sulphite
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "228"
+    names:
+      - Potassium bisulphite
+    aliases:
+      - E228
+      - Potassium bisulfite
+      - Potassium hydrogen sulphite
+      - Potassium hydrogen sulfite
+    class:
+      - preservative
+      - antioxidant
+    source: A salt made from sulphur dioxide and potassium hydroxide or carbonate.
+    function: Slows the growth of microbes and stops browning.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set maximum levels in Schedule 15 (as
+          "sulphur dioxide and sodium and potassium sulphites"), for example 500 mg/kg
+          in sausages. Added sulphites at 10 mg/kg or more must be declared on the
+          label.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. In 2022 EFSA withdrew the temporary group ADI
+          for sulphur dioxide and sulphites, because the toxicity data were
+          inadequate, and found a safety concern at estimated intakes.
+        url: https://doi.org/10.2903/j.efsa.2022.7594
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS), but not in meats, in foods that
+          are a source of vitamin B1, or on fruit and vegetables to be served or
+          sold raw (21 CFR 182.3616).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3616
+    evidence_level: 2
+    summary: >-
+      Sulphites release the same sulphite in food and the body. In a French cohort of
+      about 105,000 adults, potassium bisulphite was counted only as part of total
+      sulphites, which was associated with higher cancer incidence and hypertension; it
+      was not analysed on its own. No study outside the NutriNet-Santé cohort has
+      replicated these findings. EFSA withdrew its ADI in 2022, citing a safety concern
+      based on nerve effects in animals. Some people, many with asthma, react to
+      sulphites.
+    citations:
+      - title: >-
+          Intake of food additive preservatives and incidence of cancer: results from
+          the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: BMJ 392:e084917
+        doi: 10.1136/bmj-2025-084917
+        type: cohort
+      - title: >-
+          Preservative food additives, hypertension, and cardiovascular diseases: the
+          NutriNet-Santé study
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: European Heart Journal 47(39):5788-5804
+        doi: 10.1093/eurheartj/ehag308
+        type: cohort
+      - title: >-
+          Follow-up of the re-evaluation of sulfur dioxide (E 220), sodium sulfite
+          (E 221), sodium bisulfite (E 222), sodium metabisulfite (E 223), potassium
+          metabisulfite (E 224), calcium sulfite (E 226), calcium bisulfite (E 227)
+          and potassium bisulfite (E 228)
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2022
+        journal: EFSA Journal 20(11):7594
+        doi: 10.2903/j.efsa.2022.7594
+        type: regulatory
+      - title: Clinical effects of sulphite additives
+        authors: Vally H, Misso NLA, Madan V
+        year: 2009
+        journal: Clinical & Experimental Allergy 39(11):1643-1651
+        doi: 10.1111/j.1365-2222.2009.03362.x
+        type: review
+      - title: Sulphites
+        authors: Food Standards Australia New Zealand
+        year: 2026
+        url: https://www.foodstandards.gov.au/consumer/additives/sulphite
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "234"
+    names:
+      - Nisin
+    aliases:
+      - E234
+    class:
+      - preservative
+    source: >-
+      An antimicrobial peptide made by fermentation with the lactic acid bacterium
+      Lactococcus lactis.
+    function: >-
+      Slows the growth of some bacteria, for example in cheese, cream, crumpets and
+      processed meats.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods in Schedule 15, for example at GMP in cheese
+          and up to 12.5 mg/kg in processed meats.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. In 2017 EFSA set an ADI of 1 mg nisin A/kg body
+          weight a day and found estimated intakes were below it.
+        url: https://doi.org/10.2903/j.efsa.2017.5063
+      fda:
+        status: permitted
+        note: >-
+          Nisin preparation is generally recognised as safe (GRAS) (21 CFR 184.1538).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1538
+    evidence_level: 0
+    summary: >-
+      Nisin is an antimicrobial peptide made by fermentation. No human trials or
+      cohort studies showing adverse effects were found. In 2017 EFSA reviewed a new
+      90-day rat study, found no adverse effects at the highest dose tested, set an
+      ADI of 1 mg/kg body weight a day and found estimated intakes were below it.
+    citations:
+      - title: >-
+          Safety of nisin (E 234) as a food additive in the light of new
+          toxicological data and the proposed extension of use
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(12):5063
+        doi: 10.2903/j.efsa.2017.5063
+        type: regulatory
+      - title: "21 CFR 184.1538: Nisin preparation"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1538
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "235"
+    names:
+      - Natamycin
+    aliases:
+      - E235
+      - Pimaricin
+    class:
+      - preservative
+    source: >-
+      An antifungal substance made by fermentation with the bacterium Streptomyces
+      natalensis.
+    function: >-
+      Stops mould growing on the surface of cheese and on the casings of some
+      sausages.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only on cheese surfaces (15 mg/kg) and on the surface of
+          fermented, uncooked processed meat products (1.2 mg/dm²), in Schedule 15.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: restricted
+        note: >-
+          Authorised only for surface treatment of some cheeses and dried, cured
+          sausages. EFSA (2009) found the data too limited to set an ADI, but no
+          safety concern from that use.
+        url: https://doi.org/10.2903/j.efsa.2009.1412
+      fda:
+        status: permitted
+        note: >-
+          Permitted as a mould inhibitor in cheese under conditions in 21 CFR
+          172.155.
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-B/section-172.155
+    evidence_level: 0
+    summary: >-
+      Natamycin is an antifungal used on the surface of cheese and some sausages.
+      Very little is absorbed from the gut. No human trials or cohort studies
+      showing adverse effects from its use in food were found. EFSA (2009) judged
+      the data too limited to set an ADI, but concluded that surface use is not a
+      safety concern and found no concern about antimicrobial resistance.
+    citations:
+      - title: Scientific Opinion on the use of natamycin (E 235) as a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2009
+        journal: EFSA Journal 7(12):1412
+        doi: 10.2903/j.efsa.2009.1412
+        type: regulatory
+      - title: "21 CFR 172.155: Natamycin (pimaricin)"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-B/section-172.155
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "249"
+    names:
+      - Potassium nitrite
+    aliases:
+      - E249
+    class:
+      - preservative
+    source: A salt made from nitrous gases and potassium hydroxide or carbonate.
+    function: >-
+      Cures meat: it slows the growth of bacteria, including Clostridium botulinum,
+      and keeps cured meat pink.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in cured, dried and processed meats, up to 125 mg/kg (as
+          "nitrites (potassium and sodium salts)"), in Schedule 15.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed meat products. EFSA's 2017 re-evaluation set an ADI of
+          0.07 mg nitrite ion/kg body weight a day; additive intake exceeded it only
+          slightly, in children at the highest percentile.
+        url: https://doi.org/10.2903/j.efsa.2017.4786
+      fda:
+        status: permitted
+        note: >-
+          Permitted under prior sanctions issued by the US Department of Agriculture
+          for curing red meat and poultry (21 CFR 181.34).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-181/subpart-B/section-181.34
+    iarc:
+      group: 2A
+      note: >-
+        "Ingested nitrate or nitrite under conditions that result in endogenous
+        nitrosation" is probably carcinogenic to humans (IARC Monographs volume 94,
+        2010). Human evidence for nitrite in food was limited (stomach cancer).
+        Processed meat is classified separately as Group 1 (volume 114), and that
+        finding is not attributed to nitrite alone.
+      url: https://publications.iarc.who.int/112
+    evidence_level: 2
+    summary: >-
+      In a French cohort of about 100,000 adults, potassium nitrite was counted only as
+      part of total nitrites, which was associated with hypertension; few participants
+      ate it and the association was driven by sodium nitrite (250). No study outside
+      the NutriNet-Santé cohort has replicated these findings. IARC classifies processed
+      meat as a cause of bowel cancer, but that cannot be attributed to nitrite alone.
+      Nitrite can form N-nitroso compounds in the stomach, which IARC rates as a
+      probable cancer hazard.
+    citations:
+      - title: >-
+          Preservative food additives, hypertension, and cardiovascular diseases: the
+          NutriNet-Santé study
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: European Heart Journal 47(39):5788-5804
+        doi: 10.1093/eurheartj/ehag308
+        type: cohort
+      - title: Re-evaluation of potassium nitrite (E 249) and sodium nitrite (E 250) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(6):4786
+        doi: 10.2903/j.efsa.2017.4786
+        type: regulatory
+      - title: Ingested Nitrate and Nitrite, and Cyanobacterial Peptide Toxins (IARC Monographs volume 94)
+        authors: IARC Working Group on the Evaluation of Carcinogenic Risks to Humans
+        year: 2010
+        url: https://publications.iarc.who.int/112
+        type: regulatory
+      - title: Carcinogenicity of consumption of red and processed meat
+        authors: Bouvard V, Loomis D, Guyton KZ, et al.
+        year: 2015
+        journal: Lancet Oncology 16(16):1599-1600
+        doi: 10.1016/S1470-2045(15)00444-1
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "250"
+    names:
+      - Sodium nitrite
+    aliases:
+      - E250
+    class:
+      - preservative
+    source: A salt made from nitrous gases and sodium hydroxide or carbonate.
+    function: >-
+      Cures meat such as ham, bacon, salami and frankfurts: it slows the growth of
+      bacteria, including Clostridium botulinum, and keeps cured meat pink.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in cured, dried and processed meats, up to 125 mg/kg (as
+          "nitrites (potassium and sodium salts)"), in Schedule 15.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed meat products. EFSA's 2017 re-evaluation set an ADI of
+          0.07 mg nitrite ion/kg body weight a day; additive intake exceeded it only
+          slightly, in children at the highest percentile.
+        url: https://doi.org/10.2903/j.efsa.2017.4786
+      fda:
+        status: permitted
+        note: >-
+          Permitted in some cured fish and home meat-curing preparations (21 CFR
+          172.175); its use in curing meat and poultry is sanctioned by the US
+          Department of Agriculture (21 CFR 181.34).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-B/section-172.175
+    iarc:
+      group: 2A
+      note: >-
+        "Ingested nitrate or nitrite under conditions that result in endogenous
+        nitrosation" is probably carcinogenic to humans (IARC Monographs volume 94,
+        2010). Human evidence for nitrite in food was limited (stomach cancer).
+        Processed meat is classified separately as Group 1 (volume 114), and that
+        finding is not attributed to nitrite alone.
+      url: https://publications.iarc.who.int/112
+    evidence_level: 2
+    summary: >-
+      In a French cohort of about 100,000 adults, higher sodium nitrite intake from
+      additives was associated with type 2 diabetes, hypertension and prostate cancer.
+      Nitrite from vegetables and water was not associated with cancer or hypertension.
+      No study outside the NutriNet-Santé cohort has replicated these findings. IARC
+      classifies processed meat as a cause of bowel cancer, but that cannot be
+      attributed to nitrite alone. Nitrite can form N-nitroso compounds in the stomach,
+      which IARC rates as a probable cancer hazard.
+    citations:
+      - title: >-
+          Nitrites and nitrates from food additives and natural sources and cancer
+          risk: results from the NutriNet-Santé cohort
+        authors: Chazelas E, Pierre F, Druesne-Pecollo N, et al.
+        year: 2022
+        journal: International Journal of Epidemiology 51(4):1106-1119
+        doi: 10.1093/ije/dyac046
+        type: cohort
+      - title: >-
+          Dietary exposure to nitrites and nitrates in association with type 2
+          diabetes risk: results from the NutriNet-Santé population-based cohort study
+        authors: Srour B, Chazelas E, Druesne-Pecollo N, et al.
+        year: 2023
+        journal: PLOS Medicine 20(1):e1004149
+        doi: 10.1371/journal.pmed.1004149
+        type: cohort
+      - title: >-
+          Nitrites, nitrates, and cardiovascular outcomes: are we living "la vie en
+          rose" with pink processed meats?
+        authors: Srour B, Chazelas E, Fezeu LK, et al.
+        year: 2022
+        journal: Journal of the American Heart Association 11(24):e027627
+        doi: 10.1161/JAHA.122.027627
+        type: cohort
+      - title: >-
+          Intake of food additive preservatives and incidence of cancer: results from
+          the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: BMJ 392:e084917
+        doi: 10.1136/bmj-2025-084917
+        type: cohort
+      - title: Re-evaluation of potassium nitrite (E 249) and sodium nitrite (E 250) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(6):4786
+        doi: 10.2903/j.efsa.2017.4786
+        type: regulatory
+      - title: Ingested Nitrate and Nitrite, and Cyanobacterial Peptide Toxins (IARC Monographs volume 94)
+        authors: IARC Working Group on the Evaluation of Carcinogenic Risks to Humans
+        year: 2010
+        url: https://publications.iarc.who.int/112
+        type: regulatory
+      - title: Carcinogenicity of consumption of red and processed meat
+        authors: Bouvard V, Loomis D, Guyton KZ, et al.
+        year: 2015
+        journal: Lancet Oncology 16(16):1599-1600
+        doi: 10.1016/S1470-2045(15)00444-1
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "251"
+    names:
+      - Sodium nitrate
+    aliases:
+      - E251
+      - Chile saltpetre
+    class:
+      - preservative
+    source: A mineral salt, mined or made by chemical synthesis.
+    function: >-
+      Acts as a slow source of nitrite in some cured meats and cheeses, slowing the
+      growth of bacteria.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in cheese (50 mg/kg) and in slow-dried cured meat and
+          fermented uncooked processed meat (500 mg/kg), as "nitrates (potassium and
+          sodium salts)" in Schedule 15.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA's 2017 re-evaluation kept the ADI of 3.7
+          mg/kg body weight a day. Additives supply under 5% of dietary nitrate; most
+          comes from vegetables.
+        url: https://doi.org/10.2903/j.efsa.2017.4787
+      fda:
+        status: permitted
+        note: >-
+          Permitted in some smoked, cured fish and home meat-curing preparations (21
+          CFR 172.170); its use in curing meat and poultry is sanctioned by the US
+          Department of Agriculture (21 CFR 181.33).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-B/section-172.170
+    iarc:
+      group: 2A
+      note: >-
+        "Ingested nitrate or nitrite under conditions that result in endogenous
+        nitrosation" is probably carcinogenic to humans (IARC Monographs volume 94,
+        2010). Human evidence for nitrate in food was inadequate. Processed meat is
+        classified separately as Group 1 (volume 114), and that finding is not
+        attributed to nitrate alone.
+      url: https://publications.iarc.who.int/112
+    evidence_level: 2
+    summary: >-
+      In a French cohort of about 100,000 adults, sodium nitrate was counted only as
+      part of total nitrate additives, which was associated with higher breast cancer
+      incidence; few participants ate it and the association was driven by potassium
+      nitrate (252). Nitrate from vegetables and water was not associated. No study
+      outside the NutriNet-Santé cohort has replicated these findings. Additives supply
+      under 5% of dietary nitrate. Nitrate can be converted to nitrite in the body.
+    citations:
+      - title: >-
+          Nitrites and nitrates from food additives and natural sources and cancer
+          risk: results from the NutriNet-Santé cohort
+        authors: Chazelas E, Pierre F, Druesne-Pecollo N, et al.
+        year: 2022
+        journal: International Journal of Epidemiology 51(4):1106-1119
+        doi: 10.1093/ije/dyac046
+        type: cohort
+      - title: >-
+          Intake of food additive preservatives and incidence of cancer: results from
+          the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: BMJ 392:e084917
+        doi: 10.1136/bmj-2025-084917
+        type: cohort
+      - title: Re-evaluation of sodium nitrate (E 251) and potassium nitrate (E 252) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(6):4787
+        doi: 10.2903/j.efsa.2017.4787
+        type: regulatory
+      - title: Ingested Nitrate and Nitrite, and Cyanobacterial Peptide Toxins (IARC Monographs volume 94)
+        authors: IARC Working Group on the Evaluation of Carcinogenic Risks to Humans
+        year: 2010
+        url: https://publications.iarc.who.int/112
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "252"
+    names:
+      - Potassium nitrate
+    aliases:
+      - E252
+      - Saltpetre
+      - Saltpeter
+    class:
+      - preservative
+    source: A mineral salt, mined or made by chemical synthesis.
+    function: >-
+      Acts as a slow source of nitrite in some cured meats and cheeses, slowing the
+      growth of bacteria.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in cheese (50 mg/kg) and in slow-dried cured meat and
+          fermented uncooked processed meat (500 mg/kg), as "nitrates (potassium and
+          sodium salts)" in Schedule 15.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA's 2017 re-evaluation kept the ADI of 3.7
+          mg/kg body weight a day. Additives supply under 5% of dietary nitrate; most
+          comes from vegetables.
+        url: https://doi.org/10.2903/j.efsa.2017.4787
+      fda:
+        status: permitted
+        note: >-
+          Permitted for curing cod roe (21 CFR 172.160); its use in curing meat and
+          poultry is sanctioned by the US Department of Agriculture (21 CFR 181.33).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-181/subpart-B/section-181.33
+    iarc:
+      group: 2A
+      note: >-
+        "Ingested nitrate or nitrite under conditions that result in endogenous
+        nitrosation" is probably carcinogenic to humans (IARC Monographs volume 94,
+        2010). Human evidence for nitrate in food was inadequate. Processed meat is
+        classified separately as Group 1 (volume 114), and that finding is not
+        attributed to nitrate alone.
+      url: https://publications.iarc.who.int/112
+    evidence_level: 2
+    summary: >-
+      In a French cohort of about 100,000 adults, higher potassium nitrate intake from
+      additives was associated with higher breast cancer incidence and, in a later
+      analysis, overall cancer. Nitrate from vegetables and water was not associated. No
+      study outside the NutriNet-Santé cohort has replicated these findings. Additives
+      supply under 5% of dietary nitrate. Nitrate can be converted to nitrite in the
+      body, which IARC links to a probable cancer hazard.
+    citations:
+      - title: >-
+          Nitrites and nitrates from food additives and natural sources and cancer
+          risk: results from the NutriNet-Santé cohort
+        authors: Chazelas E, Pierre F, Druesne-Pecollo N, et al.
+        year: 2022
+        journal: International Journal of Epidemiology 51(4):1106-1119
+        doi: 10.1093/ije/dyac046
+        type: cohort
+      - title: >-
+          Intake of food additive preservatives and incidence of cancer: results from
+          the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: BMJ 392:e084917
+        doi: 10.1136/bmj-2025-084917
+        type: cohort
+      - title: Re-evaluation of sodium nitrate (E 251) and potassium nitrate (E 252) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(6):4787
+        doi: 10.2903/j.efsa.2017.4787
+        type: regulatory
+      - title: Ingested Nitrate and Nitrite, and Cyanobacterial Peptide Toxins (IARC Monographs volume 94)
+        authors: IARC Working Group on the Evaluation of Carcinogenic Risks to Humans
+        year: 2010
+        url: https://publications.iarc.who.int/112
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "280"
+    names:
+      - Propionic acid
+    aliases:
+      - E280
+      - Propanoic acid
+    class:
+      - preservative
+    source: >-
+      Made by chemical synthesis or bacterial fermentation. It also forms naturally
+      in some cheeses and in the gut.
+    function: Slows the growth of moulds, for example in bread and baked goods.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set maximum levels in Schedule 15 (as
+          "propionic acid and sodium and potassium and calcium propionates"), for
+          example 4,000 mg/kg in breads and bakery products.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA's 2014 re-evaluation could not set an ADI
+          from the available data, but found no safety concern at authorised uses
+          and levels.
+        url: https://doi.org/10.2903/j.efsa.2014.3779
+      fda:
+        status: permitted
+        note: Generally recognised as safe (GRAS) (21 CFR 184.1081).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1081
+    evidence_level: 2
+    summary: >-
+      In a French cohort of about 108,000 adults, propionic acid was counted only as
+      part of total propionates, which was associated with type 2 diabetes. Very few
+      participants ate it, and the association was driven by calcium propionate (282).
+      No study outside the NutriNet-Santé cohort has replicated these findings.
+      Propionate is also made naturally in the gut. EFSA could not set an ADI in 2014
+      but found no safety concern at permitted levels.
+    citations:
+      - title: >-
+          Associations between preservative food additives and type 2 diabetes
+          incidence in the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: Nature Communications 16:11199
+        doi: 10.1038/s41467-025-67360-w
+        type: cohort
+      - title: >-
+          Scientific Opinion on the re-evaluation of propionic acid (E 280), sodium
+          propionate (E 281), calcium propionate (E 282) and potassium propionate
+          (E 283) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2014
+        journal: EFSA Journal 12(7):3779
+        doi: 10.2903/j.efsa.2014.3779
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "281"
+    names:
+      - Sodium propionate
+    aliases:
+      - E281
+      - Sodium propanoate
+    class:
+      - preservative
+    source: The sodium salt of propionic acid.
+    function: Slows the growth of moulds, for example in bread and baked goods.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set maximum levels in Schedule 15 (as
+          "propionic acid and sodium and potassium and calcium propionates"), for
+          example 4,000 mg/kg in breads and bakery products.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA's 2014 re-evaluation could not set an ADI
+          from the available data, but found no safety concern at authorised uses
+          and levels.
+        url: https://doi.org/10.2903/j.efsa.2014.3779
+      fda:
+        status: permitted
+        note: Generally recognised as safe (GRAS) (21 CFR 184.1784).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1784
+    evidence_level: 2
+    summary: >-
+      In a French cohort of about 108,000 adults, sodium propionate was counted only as
+      part of total propionates, which was associated with type 2 diabetes. Very few
+      participants ate it, and the association was driven by calcium propionate (282).
+      No study outside the NutriNet-Santé cohort has replicated these findings.
+      Propionate is also made naturally in the gut. EFSA could not set an ADI in 2014
+      but found no safety concern at permitted levels.
+    citations:
+      - title: >-
+          Associations between preservative food additives and type 2 diabetes
+          incidence in the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: Nature Communications 16:11199
+        doi: 10.1038/s41467-025-67360-w
+        type: cohort
+      - title: >-
+          Scientific Opinion on the re-evaluation of propionic acid (E 280), sodium
+          propionate (E 281), calcium propionate (E 282) and potassium propionate
+          (E 283) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2014
+        journal: EFSA Journal 12(7):3779
+        doi: 10.2903/j.efsa.2014.3779
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "282"
+    names:
+      - Calcium propionate
+    aliases:
+      - E282
+      - Calcium propanoate
+    class:
+      - preservative
+    source: The calcium salt of propionic acid.
+    function: >-
+      Slows the growth of moulds, for example in bread, crumpets and other baked
+      goods.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set maximum levels in Schedule 15 (as
+          "propionic acid and sodium and potassium and calcium propionates"), for
+          example 4,000 mg/kg in breads and bakery products.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA's 2014 re-evaluation could not set an ADI
+          from the available data, but found no safety concern at authorised uses
+          and levels.
+        url: https://doi.org/10.2903/j.efsa.2014.3779
+      fda:
+        status: permitted
+        note: Generally recognised as safe (GRAS) (21 CFR 184.1221).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1221
+    evidence_level: 2
+    summary: >-
+      In a French cohort, higher calcium propionate intake was associated with type 2
+      diabetes but not cancer; this has not been replicated outside NutriNet-Santé. In a
+      small randomised trial, one propionate meal briefly raised glucagon and insulin in
+      healthy adults. In a 2002 Australian trial, 27 children whose behaviour had
+      improved on an additive-free diet showed no overall difference on propionate
+      bread, though more worsened than improved.
+    citations:
+      - title: >-
+          Associations between preservative food additives and type 2 diabetes
+          incidence in the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: Nature Communications 16:11199
+        doi: 10.1038/s41467-025-67360-w
+        type: cohort
+      - title: >-
+          Intake of food additive preservatives and incidence of cancer: results from
+          the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: BMJ 392:e084917
+        doi: 10.1136/bmj-2025-084917
+        type: cohort
+      - title: >-
+          The short-chain fatty acid propionate increases glucagon and FABP4
+          production, impairing insulin action in mice and humans
+        authors: Tirosh A, Calay ES, Tuncman G, et al.
+        year: 2019
+        journal: Science Translational Medicine 11(489):eaav0120
+        doi: 10.1126/scitranslmed.aav0120
+        type: trial
+      - title: Controlled trial of cumulative behavioural effects of a common bread preservative
+        authors: Dengate S, Ruben A
+        year: 2002
+        journal: Journal of Paediatrics and Child Health 38(4):373-376
+        doi: 10.1046/j.1440-1754.2002.00009.x
+        type: trial
+      - title: >-
+          Scientific Opinion on the re-evaluation of propionic acid (E 280), sodium
+          propionate (E 281), calcium propionate (E 282) and potassium propionate
+          (E 283) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2014
+        journal: EFSA Journal 12(7):3779
+        doi: 10.2903/j.efsa.2014.3779
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "283"
+    names:
+      - Potassium propionate
+    aliases:
+      - E283
+      - Potassium propanoate
+    class:
+      - preservative
+    source: The potassium salt of propionic acid.
+    function: Slows the growth of moulds, for example in bread and baked goods.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set maximum levels in Schedule 15 (as
+          "propionic acid and sodium and potassium and calcium propionates"), for
+          example 4,000 mg/kg in breads and bakery products.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA's 2014 re-evaluation could not set an ADI
+          from the available data, but found no safety concern at authorised uses
+          and levels.
+        url: https://doi.org/10.2903/j.efsa.2014.3779
+      fda:
+        status: unknown
+        note: >-
+          Not listed by name in 21 CFR part 184 (propionic acid and its sodium and
+          calcium salts are). Its US status was not determined.
+    evidence_level: 2
+    summary: >-
+      Evidence is from studies of calcium propionate (282); the potassium salt delivers
+      the same propionate ion, and EFSA assessed all four propionates as one group. A
+      French cohort of about 108,000 adults associated calcium propionate with type 2
+      diabetes; potassium propionate itself was not studied. No study outside the
+      NutriNet-Santé cohort has replicated these findings. Propionate is also made
+      naturally in the gut. EFSA found no safety concern at permitted levels.
+    citations:
+      - title: >-
+          Associations between preservative food additives and type 2 diabetes
+          incidence in the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: Nature Communications 16:11199
+        doi: 10.1038/s41467-025-67360-w
+        type: cohort
+      - title: >-
+          Scientific Opinion on the re-evaluation of propionic acid (E 280), sodium
+          propionate (E 281), calcium propionate (E 282) and potassium propionate
+          (E 283) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2014
+        journal: EFSA Journal 12(7):3779
+        doi: 10.2903/j.efsa.2014.3779
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
   - ins: "296"
     names:
       - Malic acid

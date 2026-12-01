@@ -81,12 +81,15 @@ Each additive Foodish recognises has an entry in [`data/additives.yaml`](../data
 
 The level describes the type of evidence, not the size of any risk. Levels are set per additive. Being a NOVA 4 marker does not raise an additive's evidence level, and an additive's evidence level does not change the product's NOVA group.
 
-Four rules decide which evidence counts towards a level:
+Five rules decide which evidence counts towards a level:
 
 - **Attribution.** A level reflects evidence about that additive. A controlled trial of a mixture, where each additive's own effect can't be separated, supports at most level 2 for each additive in it. Level 3 needs a controlled trial of the additive on its own that shows an adverse effect. For example, the Southampton trial gave children mixtures of colours with sodium benzoate, so it supports at most level 2 for each of those colours.
 - **Dose and population.** Evidence from doses far above those used in food, or from a specific high-risk group, does not set the level for the additive's use in food. The summary gives it as context. For example, high-dose beta-carotene supplements raised lung cancer rates in smokers, but carotenes used as a food colour are not rated on that basis.
 - **Allergy and intolerance.** Reactions that affect only a small number of sensitive people are not on the ladder and do not raise the level. The summary states them.
 - **Disputed studies.** A study that a regulator judged unreliable, and that no other study supports, does not set the level. The summary may mention it, and may say when a regulator could not complete its assessment.
+- **Read-across.** A level reflects evidence about that additive or a chemically equivalent form that delivers the same active species at food-use doses. For example, the sodium, potassium and calcium salts of one acid may be read across when the active species is the anion and a regulator (EFSA or JECFA) assesses them as one group with a group ADI. The summary states the read-across, for example: "Evidence is from studies of calcium propionate; the potassium salt delivers the same propionate ion." Where the regulators do not group the forms, or one has found that a form's toxicology differs, read-across does not set the level. For example, sodium sorbate (201) is not read across from potassium sorbate, because EFSA's group ADI leaves it out and EFSA noted positive genotoxicity data on it.
+
+An additive that a cohort counted only in a group total (for example "total sorbates") and did not analyse on its own takes the level of the group finding, and its summary says it was counted "as part of total sorbates". Where the additive was analysed on its own, its own result sets the level, not the group's.
 
 Emulsifiers illustrate the difference between the levels:
 

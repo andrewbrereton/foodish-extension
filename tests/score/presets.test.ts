@@ -41,6 +41,22 @@ describe('data/presets.yaml', () => {
     expect(byId('emulsifiers')).toEqual(emulsifiers);
   });
 
+  it('lists every sulphite and benzoate in the evidence data', () => {
+    // Match preservatives by name, not number, so a new sulphite or benzoate entry
+    // outside the expected range fails here rather than being missed by the preset.
+    // (Sulphite caramels, 150b and 150d, are colours, not sulphite preservatives.)
+    const named = (re: RegExp) =>
+      additives
+        .filter((a) => a.class.includes('preservative') && a.names.some((n) => re.test(n)))
+        .map((a) => a.ins);
+    const sulphites = named(/sulph|sulfur|sulfit/i);
+    const benzoates = named(/benzo/i);
+    expect(sulphites).toEqual(['220', '221', '222', '223', '224', '225', '228']);
+    expect(benzoates).toEqual(['210', '211', '212', '213']);
+    expect(byId('sulphites')).toEqual(expect.arrayContaining(sulphites));
+    expect(byId('benzoates')).toEqual(expect.arrayContaining(benzoates));
+  });
+
   it('rejects malformed presets', () => {
     const bad = (preset: object) => PresetsFileSchema.safeParse({ presets: [preset] }).success;
     const ok = { id: 'x', name: 'X', description: 'X.' };
