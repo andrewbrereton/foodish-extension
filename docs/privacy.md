@@ -1,6 +1,6 @@
 # Foodish privacy policy
 
-Status: draft, 30 November 2026. Not yet in force.
+Status: draft, 1 December 2026. Not yet in force.
 Applies to: the Foodish browser extension for Chrome and Firefox, and the Foodish servers it talks to (`data.foodish.fyi` and `api.foodish.fyi`).
 
 Foodish reads the Coles and Woolworths product pages you open and describes the products on your device. This policy explains exactly what leaves your device, why, and what happens to it.
@@ -11,6 +11,7 @@ Foodish reads the Coles and Woolworths product pages you open and describes the 
 - If product contribution is on (it is on by default, and the welcome screen lets you turn it off), Foodish sends **product facts** from pages you open: ingredients, allergens, nutrition and similar. It sends them only when the product is new to Foodish or differs from Foodish's copy. Each contribution carries a token that changes every day.
 - With your consent, Foodish sends **counts of fields it failed to read**, such as "ingredients could not be read on 3 Woolworths product pages". These counts contain no product, page or user details. On Firefox you choose this when you install; on Chrome it is on by default, shown on the welcome screen, and can be turned off.
 - Once a day the extension **downloads** the product dataset. Like any download, this reveals your IP address to the server.
+- Foodish does not store IP addresses. With each contribution and confirmation, the server keeps a **network value**: a number from 0 to 65,535 derived from part of the IP address and a salt that changes daily. It is used only to stop one network posing as many contributors, and it cannot be linked back to a network once that day's salt is deleted (see [Network values](#network-values)).
 - Foodish has no accounts, no ads, no analytics or tracking scripts, and does not sell or share data.
 
 ## What is sent, and when
@@ -51,6 +52,8 @@ When a product version in the dataset is waiting for confirmation and you open t
 A confirmation contains exactly: `contractVersion`, `token`, `versionId` (which pending version it refers to), `contentHash` and `verdict` (`match` or `differ`).
 
 Confirmations go to `https://api.foodish.fyi/v1/confirm`, also without cookies or a page address.
+
+For each confirmation, the server stores a record: which version it refers to, the verdict, the day, a SHA-256 hash of the token, and a network value. A contribution is recorded the same way, as a confirmation of the version it contains. The extension does not send the network value; the server derives it from the connection. See [Network values](#network-values).
 
 ### 3. Extraction-failure counts (with your consent)
 
@@ -101,8 +104,20 @@ Foodish's servers run on Cloudflare (Workers, R2 storage, D1 database, Queues an
 Your browser's connection to those servers necessarily reveals your IP address and browser details, such as the user agent, to Cloudflare. Foodish:
 
 - does not store or log IP addresses or user agents. Request logging (Workers Logs) is turned off;
-- uses the IP address only in transit, to limit how many requests one address can make, and then discards it;
-- does not use IP addresses to locate you or to link contributions.
+- uses the IP address in transit to limit how many requests one address can make, and to derive the network value described below. The IP address itself is then discarded;
+- does not use IP addresses to locate you, or to link contributions or confirmations across days.
+
+### Network values
+
+A change is published only when independent contributors agree. Contributor tokens are made on the device, so one person could make many. To stop one network from posing as many contributors, the server keeps a network value with each confirmation record (contributions included):
+
+1. It takes the network part of the IP address: the first three numbers of an IPv4 address (the /24 prefix, for example `203.0.113`) or the first 48 bits of an IPv6 address (the /48 prefix). The rest of the address is not used.
+2. It computes SHA-256 of a random value (a salt) joined to that prefix. The server creates a new salt for each day (Australian Eastern Standard Time). The salt is never published or sent to the extension.
+3. It keeps only the first 16 bits of the result: a number from 0 to 65,535. Many different networks share each number.
+
+Confirmation records with the same network value on the same day count as one contributor, and the number of records one network value can add per day is limited. The value is not used for anything else.
+
+While a day's salt exists, someone with access to it could check whether a particular network prefix gives a particular value. The salt is deleted after its day ends. From then on, that day's values cannot be linked back to a network, or to values from other days. Raw IP addresses and prefixes are never stored. Network values are deleted with their confirmation records, after 30 days.
 
 Cloudflare processes request data under its own privacy policy (<https://www.cloudflare.com/privacypolicy/>) and may handle it outside Australia.
 
@@ -111,9 +126,10 @@ Cloudflare processes request data under its own privacy policy (<https://www.clo
 | Data | Kept |
 | --- | --- |
 | Product facts (contributions) | As long as Foodish runs. They become part of the public product dataset and change history. They contain nothing about the contributor. |
-| Contributor tokens (stored with confirmations) | Deleted after 30 days |
+| Confirmation records (a hash of the contributor token, the network value, the day and the verdict) | Deleted after 30 days |
+| The server's daily salt for network values | Deleted after its day ends (AEST) |
 | Extraction-failure counts | Stored as aggregate counts in Cloudflare Workers Analytics Engine, which deletes them after three months |
-| IP addresses | Not stored by Foodish |
+| IP addresses | Not stored by Foodish (only the network value above) |
 
 ## What is stored on your device
 
@@ -132,7 +148,7 @@ This storage belongs to the extension. Websites, including Coles and Woolworths,
 - Turning **contribution** off stops contributions and confirmations immediately.
 - Declining or withdrawing consent for **error counts** stops them and discards any not yet sent.
 
-Foodish cannot find or delete your past contributions on request, because nothing links them to you. Contributor tokens are deleted after 30 days in any case.
+Foodish cannot find or delete your past contributions on request, because nothing links them to you. Confirmation records, with their token hashes and network values, are deleted after 30 days in any case.
 
 ## Personal information and the Privacy Act
 
@@ -142,7 +158,7 @@ Foodish is designed not to collect personal information as defined in the *Priva
 - It has no accounts and receives no names, email addresses, contact details or retailer logins.
 - The install ID stays on your device. The token Foodish receives changes daily and cannot be linked across days, or to a person, without that ID.
 - Failure counts are aggregated and carry no identifier at all.
-- IP addresses pass through Cloudflare in transit but are not stored or logged by Foodish.
+- IP addresses pass through Cloudflare in transit but are not stored or logged by Foodish. The network value kept with each confirmation record is shared by many networks, and once that day's salt is deleted it cannot be linked back to any network.
 
 Foodish follows the Australian Privacy Principles in spirit: it collects only what the extension needs (APP 3), tells you what it collects here and in the extension (APP 5), does not use or disclose data for any other purpose (APP 6), does not use it for direct marketing (APP 7), discloses that Cloudflare may process data overseas (APP 8), lets you take part without identifying yourself (APP 2), and keeps data secure and deletes what it no longer needs (APP 11).
 
