@@ -89,7 +89,7 @@ https://*.coles.com.au/* and https://*.woolworths.com.au/*: the content script r
 Chrome question "Are you using remote code?": **No, I am not using remote code.**
 
 ```text
-All JavaScript ships in the package. The extension downloads only JSON data from https://data.foodish.fyi: a product dataset, daily deltas and extract-rules.json (CSS selectors and data paths for reading the retailer pages). Each file is checked against a SHA-256 checksum from the manifest and validated against a fixed schema (zod). Nothing downloaded is executed or interpreted as code: there is no eval, new Function, remote script or expression language.
+All JavaScript ships in the package. The extension downloads only JSON data from https://data.foodish.fyi: a product dataset, daily deltas and extract-rules.json (CSS selectors and data paths for reading the retailer pages). Each file is checked against a SHA-256 checksum from the manifest and validated against a fixed schema (zod). Nothing downloaded is executed or interpreted as code: Foodish never builds code from strings or remote data, and there is no remote script or expression language. (Store validators may flag a `Function("")` call inside the zod library, which only detects whether eval is permitted, and Preact's `dangerouslySetInnerHTML` code path, which Foodish never uses.)
 ```
 
 The same statement goes in the AMO "Notes to reviewer" (below). AGENTS.md non-negotiable 3 keeps it true.
