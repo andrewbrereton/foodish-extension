@@ -1,7 +1,7 @@
 # Foodish methodology
 
-Status: draft, 30 November 2026
-Reviewed by: pending
+Status: draft, 1 December 2026
+Reviewed by: pending. The interpretation choices on this page are provisional until a named nutrition reviewer checks them before launch; see [Provisional decisions](#provisional-decisions-dec-2026).
 
 Licence: [CC BY-SA 4.0](../data/LICENSE). Copyright Foodish contributors.
 
@@ -45,8 +45,8 @@ Foodish reads the ingredient list as printed on the retailer's product page. It 
 3. **Any NOVA 4 marker present.** If the list contains at least one NOVA 4 marker, the product is **NOVA 4**. This follows the NOVA authors' practical rule: one characteristic ingredient or additive class is enough [1, 2]. Markers are of two kinds:
    - *Additive classes*: flavour, flavour enhancer, colour, emulsifier, emulsifying salt, sweetener, thickener (including vegetable gum and modified starch), gelling agent, glazing agent, bulking agent, antifoaming agent, foaming agent, carbonating agent.
    - *Food substances of no or rare culinary use*: protein isolates and concentrates, casein, whey, isolated gluten, lactose, hydrolysed proteins, mechanically separated meat, maltodextrin, dextrose, fructose and high-fructose corn syrup, invert sugar, fruit juice concentrate, hydrogenated or interesterified oils, and isolated soluble or insoluble fibre (such as inulin or chicory root fibre).
-4. **Group 1 foods with group 2 ingredients, or with additives.** If there is no NOVA 4 marker, and the list combines group 1 foods with group 2 ingredients (salt, sugar, oil, butter) or with additives that preserve the food (preservatives, antioxidants), the product is **NOVA 3**. Foodish reads this rule conservatively: any other additive that is not a NOVA 4 marker (for example, "Food Acid (330)", "Malic Acid", "Mineral Salt") also gives **NOVA 3**, and so does an ingredient that matches a marker still under review (see below). So a fruit bar of dates, apples and malic acid is NOVA 3, not NOVA 1. The same applies to an additive Foodish has **not yet assessed**: a code number with no entry in the evidence file, or a chemical name that is not in it yet, such as "Calcium Carbonate" or "Fumaric Acid" (a mineral salt name, or a name ending in "-ic acid"). It is listed as "not yet assessed" and makes the product at least **NOVA 3**; it is never counted as a group 1 food.
-5. **Group 2 only.** A product made only of group 2 ingredients (such as olive oil, iodised salt, or table salt with an anticaking agent) is **NOVA 2**. An anticaking agent does not change this, because the NOVA authors list "table salt with added drying agents" in group 2 [2]. Any other additive gives NOVA 3 (rule 4).
+4. **Group 1 foods with group 2 ingredients, or with additives.** If there is no NOVA 4 marker, and the list combines group 1 foods with group 2 ingredients (salt, sugar, oil, butter) or with additives that preserve the food (preservatives, antioxidants), the product is **NOVA 3**. Foodish reads this rule conservatively: any other additive that is not a NOVA 4 marker (for example, "Food Acid (330)", "Malic Acid", "Mineral Salt") also gives **NOVA 3**, and so does an ingredient that matches a marker Foodish has not adopted (see below). So a fruit bar of dates, apples and malic acid is NOVA 3, not NOVA 1. The same applies to an additive Foodish has **not yet assessed**: a code number with no entry in the evidence file, or a chemical name that is not in it yet, such as "Calcium Carbonate" or "Fumaric Acid" (a mineral salt name, or a name ending in "-ic acid"). It is listed as "not yet assessed" and makes the product at least **NOVA 3**; it is never counted as a group 1 food.
+5. **Group 2 only.** A product made only of group 2 ingredients (such as olive oil, iodised salt, golden syrup, or table salt with an anticaking agent) is **NOVA 2**. An anticaking agent does not change this, because the NOVA authors list "table salt with added drying agents" in group 2 [2]. Any other additive gives NOVA 3 (rule 4).
 6. **Group 1 only.** A product made only of group 1 foods (such as mixed frozen vegetables, or rolled oats) is **NOVA 1**. Foodish treats any ingredient that is not a marker, a group 2 ingredient, an additive (assessed or not) or a fortificant (see below) as a group 1 food.
 
 Before these rules are applied, a sentence at the start of the text that is not an ingredient, such as "Made in Australia from at least 90% Australian ingredients." or "Product of Thailand.", is set aside as a note. Only sentences at the very start are removed, and only when they begin with one of the phrases in [`data/preambles.yaml`](../data/preambles.yaml). If the whole text is such a sentence, the product is unknown.
@@ -62,7 +62,9 @@ Vitamins and minerals added to fortify a food, such as thiamin and folic acid in
 
 The full list of markers, with Australian label spellings and a source for each, is in [`data/nova-markers.yaml`](../data/nova-markers.yaml). Australian labels name additives by class, often followed by a code number or name, such as "Thickener (1442)" or "Emulsifier (soy lecithin)" [7, 8]. Foodish matches the class name, and for some additives the code number.
 
-Some markers in the file are marked `basis: extension`. These are Foodish judgements that go beyond the lists in the NOVA papers, such as humectant, glucose syrup and modified starch. Each one says why it is included. While a decision to keep or drop one is pending, it is also marked `status: proposed`. A proposed marker never makes a product NOVA 4 or NOVA 2, but an ingredient that matches one is not counted as a group 1 food either, so it gives NOVA 3 at most (rule 4).
+Foodish counts only the markers that the NOVA authors name in their lists for identifying ultra-processed foods [1, 2]. It does not call a product ultra-processed on its own judgement. Some entries in the file are marked `basis: extension`: candidates beyond those lists, such as humectant, firming agent, glucose syrup, modified starch (printed without a code number), textured vegetable protein and yeast extract. These are marked `status: not_adopted` and are kept in the file for reference only. A not-adopted marker never makes a product NOVA 4 or NOVA 2, but an ingredient that matches one is not counted as a group 1 food either, so it gives NOVA 3 at most (rule 4). For example, "Rolled Oats, Glucose Syrup" is NOVA 3. The same applies to an entry still marked `status: proposed`, while a decision on it is pending.
+
+Golden syrup and gelatine are ordinary ingredients, not markers. Both count as group 2 culinary ingredients: golden syrup like sugar, and gelatine as a substance extracted from animal foods and used in home cooking. So "Golden Syrup" on its own is NOVA 2, and "Rolled Oats, Golden Syrup" is NOVA 3.
 
 ### Why processing is reported
 
@@ -74,26 +76,28 @@ Each additive Foodish recognises has an entry in [`data/additives.yaml`](../data
 
 | Level | Meaning |
 | --- | --- |
-| 3 | Controlled human trials show an adverse effect. |
+| 3 | Controlled human trials show an adverse effect. This needs a controlled human trial of the additive on its own (not a mixture) that reports an adverse clinical outcome or symptom, not only a change in a biomarker, and that is not contradicted by a larger, placebo-controlled trial of similar or higher dose. |
 | 2 | Prospective human cohort studies show associations with an adverse outcome. |
 | 1 | Animal or laboratory evidence only. |
 | 0 | No concerns found in the reviewed literature. |
 
+A biomarker is a measurement such as blood glucose, insulin sensitivity, hormone levels, gut permeability, inflammatory markers or the make-up of gut bacteria. A change in one can matter, but on its own it is not an adverse effect for level 3. A trial that meets the rest of the bar but reports only biomarker changes supports at most level 2 if cohort evidence exists, and level 1 otherwise. When a trial meets the bar but a larger placebo-controlled trial at a similar or higher dose found no effect, the level stays at 2 (for example aspartame, 951).
+
 The level describes the type of evidence, not the size of any risk. Levels are set per additive. Being a NOVA 4 marker does not raise an additive's evidence level, and an additive's evidence level does not change the product's NOVA group.
 
-Five rules decide which evidence counts towards a level:
+Five rules decide which evidence counts towards a level. They are provisional (see [Provisional decisions](#provisional-decisions-dec-2026)).
 
 - **Attribution.** A level reflects evidence about that additive. A controlled trial of a mixture, where each additive's own effect can't be separated, supports at most level 2 for each additive in it. Level 3 needs a controlled trial of the additive on its own that shows an adverse effect. For example, the Southampton trial gave children mixtures of colours with sodium benzoate, so it supports at most level 2 for each of those colours.
 - **Dose and population.** Evidence from doses far above those used in food, or from a specific high-risk group, does not set the level for the additive's use in food. The summary gives it as context. For example, high-dose beta-carotene supplements raised lung cancer rates in smokers, but carotenes used as a food colour are not rated on that basis.
 - **Allergy and intolerance.** Reactions that affect only a small number of sensitive people are not on the ladder and do not raise the level. The summary states them.
 - **Disputed studies.** A study that a regulator judged unreliable, and that no other study supports, does not set the level. The summary may mention it, and may say when a regulator could not complete its assessment.
-- **Read-across.** A level reflects evidence about that additive or a chemically equivalent form that delivers the same active species at food-use doses. For example, the sodium, potassium and calcium salts of one acid may be read across when the active species is the anion and a regulator (EFSA or JECFA) assesses them as one group with a group ADI. The summary states the read-across, for example: "Evidence is from studies of calcium propionate; the potassium salt delivers the same propionate ion." Where the regulators do not group the forms, or one has found that a form's toxicology differs, read-across does not set the level. For example, sodium sorbate (201) is not read across from potassium sorbate, because EFSA's group ADI leaves it out and EFSA noted positive genotoxicity data on it.
+- **Read-across.** A level reflects evidence about that additive or a chemically equivalent form that delivers the same active species at food-use doses. For example, the sodium, potassium and calcium salts of one acid may be read across when the active species is the anion and a regulator (EFSA or JECFA) assesses them as one group with a group ADI. The summary states the read-across, for example: "Evidence is from studies of calcium propionate; the potassium salt delivers the same propionate ion." A grouping by either EFSA or JECFA (the Joint FAO/WHO Expert Committee on Food Additives) is enough. Where neither groups the forms, or either has found that a form's toxicology differs, read-across does not set the level. For example, sodium sorbate (201) is not read across from potassium sorbate, because EFSA's group ADI leaves it out and EFSA noted positive genotoxicity data on it.
 
-An additive that a cohort counted only in a group total (for example "total sorbates") and did not analyse on its own takes the level of the group finding, and its summary says it was counted "as part of total sorbates". Where the additive was analysed on its own, its own result sets the level, not the group's.
+An additive that a cohort counted only in a group total (for example "total sorbates") and did not analyse on its own takes the level of the group finding, and its summary says it was counted "as part of total sorbates". Where the additive was analysed on its own, its own result sets the level, not the group's. For example, sulphur dioxide (220) showed no association when analysed on its own, so it is not given the level of the total-sulphites finding.
 
 Emulsifiers illustrate the difference between the levels:
 
-- A randomised controlled feeding trial gave healthy adults either an emulsifier-free diet or the same diet with 15 g a day of carboxymethylcellulose (CMC, 466) for 11 days. The CMC group had modestly more abdominal discomfort after meals, lower gut microbiota diversity, and lower faecal short-chain fatty acids [5]. The trial was small: 16 participants in total.
+- A randomised controlled feeding trial gave healthy adults either an emulsifier-free diet or the same diet with 15 g a day of carboxymethylcellulose (CMC, 466) for 11 days. The CMC group reported modestly more abdominal pain after meals, a symptom, and also had lower gut microbiota diversity and lower faecal short-chain fatty acids, which are biomarkers [5]. The symptom finding is what meets the level-3 bar. The trial was small, 16 participants in total, and the authors note the dose likely exceeds most people's intake.
 - In the French NutriNet-Santé cohort, higher intakes of some emulsifiers were associated with higher risk of cardiovascular disease (celluloses, including CMC, and mono- and diglycerides of fatty acids, 471 and 472) [6a], cancer (mono- and diglycerides of fatty acids, 471, and carrageenans, 407) [6b] and type 2 diabetes (carrageenans, guar gum, xanthan gum and others) [6c]. These are observational studies.
 
 Where each emulsifier sits on the ladder is set in `additives.yaml` and reviewed there, not on this page.
@@ -158,7 +162,7 @@ Product data comes from what contributors' browsers read on retailer pages, whil
 
 - **Labels are not processes.** NOVA is about processing, but Foodish only sees the ingredient list. Processes such as extrusion or pre-frying are not visible on a label [1].
 - **Marker lists are not exhaustive.** A product with no listed marker may still be ultra-processed. A product can also contain a marker for a reason the NOVA authors did not consider.
-- **Some markers are judgement calls.** Items marked `basis: extension` in the marker file go beyond the NOVA papers and are pending review. Examples: firming agent (used in canned vegetables), golden syrup (treated as sugar). Reconstituted juice made only from concentrate and water is a further edge case.
+- **Some products may be under-called.** Foodish counts only the markers in the NOVA authors' identification lists. Candidates beyond them, such as glucose syrup, humectant or yeast extract, are not counted, so a product whose only sign of ultra-processing is one of these is shown as NOVA 3. Golden syrup and gelatine are counted as group 2 ingredients, which is a Foodish judgement. Reconstituted juice made only from concentrate and water is a further edge case.
 - **Class names hide the additive.** "Emulsifier" without a number or name cannot be given an evidence level. Foodish shows it as "not specified" rather than guessing.
 - **Compound ingredients.** Standard 1.2.4 does not always require the ingredients of a compound ingredient to be listed. Markers inside an undeclared compound ingredient cannot be seen.
 - **Retailer pages can be wrong or out of date.** Products are reformulated. Always check the pack.
@@ -170,25 +174,41 @@ Product data comes from what contributors' browsers read on retailer pages, whil
 
 ## Worked example
 
-**Product:** Snack HQ "Natural" fruit bar (Coles or Woolworths listing, as read from the product page).
+**Product:** a fruit and protein bar with "Natural" in its name. The ingredient list is as read from a Woolworths product page on 30 November 2026, not from the pack, and the product may since have changed:
+
+> Dark Chocolate 33% (Cocoa Solids 60%, Sugar, Emulsifiers (Soy Lecithin), Natural Flavour, Milk Solids), Dates 19%, Hydrolysed Collagen, Chicory Root Fibre, Soy Protein Crisps 9% (Soy Protein Isolate, Tapioca Starch, Salt), Almonds 5%, Raspberries 1.5%, Natural Flavour, Lemon Powder 0.2%, Acidity Regulator (Malic Acid).
 
 **Markers found in the ingredient list:**
 
 | Ingredient as printed | Marker | Type |
 | --- | --- | --- |
-| Soy protein isolate | `protein_isolate` | Food substance of no or rare culinary use |
-| Hydrolysed collagen | `hydrolysed_protein` | Food substance of no or rare culinary use |
-| Chicory root fibre | `isolated_fibre` | Food substance of no or rare culinary use |
-| Natural flavour | `flavour` | Additive class |
-| Emulsifier | `emulsifier` | Additive class |
+| Emulsifiers | `emulsifier` | Additive class |
+| Natural Flavour | `flavour` | Additive class |
+| Hydrolysed Collagen | `hydrolysed_protein` | Food substance of no or rare culinary use |
+| Chicory Root Fibre | `isolated_fibre` | Food substance of no or rare culinary use |
+| Soy Protein Isolate | `protein_isolate` | Food substance of no or rare culinary use |
 
-**Processing:** NOVA 4. One marker would be enough; this product has five. The word "Natural" on the pack does not change the group, because NOVA is based on ingredients and processing, not on marketing terms. A flavour counts as a marker whether it is described as natural or artificial [2].
+**Processing:** NOVA 4. One marker would be enough; this product has five. The word "Natural" in the name does not change the group, because NOVA is based on ingredients and processing, not on marketing terms. A flavour counts as a marker whether it is described as natural or artificial [2].
 
-**Additive evidence:** The emulsifier is not named or numbered on the label, so Foodish shows "Emulsifier (not specified)" with no evidence level. No other additive was identified.
+**Additive evidence:** Lecithin (322, from soy) and malic acid (296) are identified. Both are at evidence level 0.
 
-**Colour:** Amber, with the label "NOVA 4". It is amber because of the NOVA group, not because of any additive.
+**Colour:** Amber, with the label "No flagged additives" and the reason "NOVA 4 (ultra-processed)". It is amber because of the NOVA group, not because of any additive.
 
 **Nutrition:** Shown separately from the pack's nutrition information panel.
+
+## Provisional decisions (Dec 2026)
+
+These choices were made in December 2026 by the maintainer, who is not a nutrition specialist. The guiding principle was caution: never overstate evidence, and be slow to call a food ultra-processed. All of them are **provisional**. A named nutrition reviewer will check them before launch, and they may change.
+
+- **Rules A to E** (attribution, dose and population, allergy and intolerance, disputed studies, read-across) are confirmed as written above.
+- **Level-3 bar:** a controlled human trial of the additive on its own (not a mixture) that reports an adverse clinical outcome or symptom, not only a change in a biomarker, and that is not contradicted by a larger, placebo-controlled trial of similar or higher dose.
+- **Own result outranks group total:** when an additive was analysed on its own, its own result sets the level, not its group's.
+- **Read-across:** a group ADI from either EFSA or JECFA qualifies.
+- **Level-3 entries re-checked against the bar:** tartrazine (102) and carboxymethylcellulose (466) stay at level 3; carrageenan (407) moves to level 2, because its only symptom trial studied people with ulcerative colitis (a specific high-risk group, under the dose and population rule) and stopped early with 12 people analysed. Aspartame (951) stays at level 2, because a larger placebo-controlled trial found no effect.
+- **NOVA markers:** only markers in the NOVA authors' identification lists are counted. Candidates beyond them are not adopted (kept in the file for reference). Golden syrup and gelatine are ordinary group 2 ingredients.
+- **Watch-list preset:** "Synthetic dyes" stays as it is and does not include synthetic carotenoids.
+
+Every entry in `additives.yaml` still has `reviewed_by: null` until that review.
 
 ## References
 

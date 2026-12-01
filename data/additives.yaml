@@ -4237,15 +4237,14 @@ additives:
           Approved as a food additive for use as an emulsifier, stabiliser or thickener
           under good manufacturing practice (21 CFR 172.620).
         url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-G/section-172.620
-    evidence_level: 3
+    evidence_level: 2
     summary: >-
-      Carrageenan is a carbohydrate extracted from red seaweeds. Two small randomised
-      trials reported adverse effects. In 12 people with ulcerative colitis in
-      remission, 3 of 5 given carrageenan relapsed and none of 7 given placebo; the
-      trial stopped early and has been criticised. In 20 healthy men, carrageenan
-      increased gut permeability; insulin sensitivity, the main outcome, did not change
-      overall but fell in those who were overweight. A French cohort linked higher
-      intake with breast cancer and type 2 diabetes.
+      Carrageenan is a carbohydrate extracted from red seaweeds. A French cohort
+      linked higher intake with breast cancer and type 2 diabetes. Two small trials
+      do not meet the level-3 bar. In 12 people with ulcerative colitis, a bowel
+      disease, 3 of 5 given carrageenan relapsed and none of 7 given placebo; the
+      trial stopped early. In 20 healthy men it raised gut permeability, a
+      biomarker; insulin sensitivity, the main outcome, did not change overall.
     citations:
       - title: >-
           A randomized trial of the effects of the no-carrageenan diet on ulcerative
@@ -4310,7 +4309,7 @@ additives:
         type: regulatory
     reviewed_by: null
     reviewed_at: null
-    updated_at: "2026-11-30"
+    updated_at: "2026-12-01"
 
   - ins: "407a"
     names:
@@ -5507,11 +5506,12 @@ additives:
     evidence_level: 3
     summary: >-
       In a double-blind controlled-feeding trial, 7 healthy adults ate 15 g of
-      carboxymethylcellulose a day for 11 days. Compared with 9 controls, they had
-      modestly more abdominal discomfort after meals, less diverse gut bacteria and
-      lower faecal short-chain fatty acids. In a French cohort of about 95,000
-      adults, higher intake was associated with a slightly higher risk of
-      cardiovascular disease. Earlier mouse studies prompted this research.
+      carboxymethylcellulose a day for 11 days, a dose the authors say likely exceeds
+      most people's intake. Compared with 9 controls, they reported modestly more
+      abdominal pain after meals (a symptom), and had less diverse gut bacteria and
+      lower faecal short-chain fatty acids. Bloating did not differ. In a French
+      cohort of about 95,000 adults, higher intake was associated with a slightly
+      higher risk of cardiovascular disease.
     citations:
       - title: >-
           Randomized Controlled-Feeding Study of Dietary Emulsifier
@@ -5548,7 +5548,7 @@ additives:
         type: regulatory
     reviewed_by: null
     reviewed_at: null
-    updated_at: "2026-11-30"
+    updated_at: "2026-12-01"
 
   - ins: "471"
     names:
