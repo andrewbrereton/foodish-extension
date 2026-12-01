@@ -11,18 +11,28 @@ import { getContributorToken } from './token';
 export const SENT_STORAGE_KEY = 'local:foodish:contribute:sent';
 /** storage.local: epoch ms until which a 429 paused sending. */
 export const PAUSED_STORAGE_KEY = 'local:foodish:contribute:pausedUntil';
+/** storage.local: epoch ms of the last sync requested because the saltDay was stale. */
+export const SYNC_REQUESTED_STORAGE_KEY = 'local:foodish:contribute:syncRequestedAt';
 
 const sentItem = storage.defineItem<SentLog | null>(SENT_STORAGE_KEY, { fallback: null });
 const pausedItem = storage.defineItem<number | null>(PAUSED_STORAGE_KEY, { fallback: null });
+const syncRequestedItem = storage.defineItem<number | null>(SYNC_REQUESTED_STORAGE_KEY, {
+  fallback: null,
+});
 
 export const storageState: SenderState = {
   getSent: () => sentItem.getValue(),
   setSent: (log) => sentItem.setValue(log),
   getPausedUntil: () => pausedItem.getValue(),
   setPausedUntil: (ms) => (ms === null ? pausedItem.removeValue() : pausedItem.setValue(ms)),
+  getSyncRequestedAt: () => syncRequestedItem.getValue(),
+  setSyncRequestedAt: (ms) => syncRequestedItem.setValue(ms),
 };
 
-/** Background: accept product offers from our content scripts and send what's needed. */
+/**
+ * Background: accept product offers from our content scripts and send what's needed. Pass
+ * `requestSync` (the snapshot sync runner) so a stale manifest triggers a sync.
+ */
 export function setupContribution(overrides: Partial<SenderDeps> = {}) {
   let dbPromise: Promise<Db> | null = null;
   const getDb = () => {
