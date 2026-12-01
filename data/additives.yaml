@@ -1838,6 +1838,61 @@ additives:
     reviewed_at: null
     updated_at: "2026-12-01"
 
+  - ins: "170"
+    names:
+      - Calcium carbonates
+    aliases:
+      - "E170"
+      - Calcium carbonate
+    class:
+      - colour
+      - acidity regulator
+      - anticaking agent
+      - firming agent
+      - mineral salt
+    source: "Ground limestone or chalk, or precipitated from lime."
+    function: >-
+      Adds calcium, controls acidity, stops powders clumping and whitens foods.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2011 re-evaluation agreed with the group ADI 'not specified' for
+          carbonates and found intake of calcium from all sources below the upper level.
+        url: https://doi.org/10.2903/j.efsa.2011.2318
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1191).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1191
+    evidence_level: 0
+    summary: >-
+      Calcium carbonate is ground limestone or chalk, used to add calcium and control
+      acidity. No studies showing adverse effects at the levels used in food were found.
+      EFSA's 2011 re-evaluation found the few effects reported were with high calcium
+      intakes, as with other calcium salts, and that intake of calcium from all sources
+      was below the upper level.
+    citations:
+      - title: >-
+          Scientific Opinion on re-evaluation of calcium carbonate (E 170) as a food
+          additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2011
+        journal: "EFSA Journal 9(7):2318"
+        doi: 10.2903/j.efsa.2011.2318
+        type: regulatory
+      - title: "21 CFR 184.1191: Calcium carbonate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1191
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
   - ins: "171"
     names:
       - Titanium dioxide
@@ -3636,6 +3691,251 @@ additives:
     reviewed_at: null
     updated_at: "2026-12-01"
 
+  - ins: "260"
+    names:
+      - Acetic acid
+    aliases:
+      - "E260"
+      - "Acetic acid, glacial"
+      - Glacial acetic acid
+    class:
+      - food acid
+      - acidity regulator
+      - preservative
+    source: Made by fermentation (it is the acid in vinegar) or by chemical synthesis.
+    function: >-
+      Adds sourness and controls acidity, for example in sauces, pickles and dressings.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2020 re-evaluation of acetic acid found no safety concern at reported
+          uses and use levels.
+        url: https://doi.org/10.2903/j.efsa.2020.6032
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1005).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1005
+    evidence_level: 0
+    summary: >-
+      Acetic acid is the acid in vinegar. No studies showing adverse effects at the
+      levels used in food were found in the reviewed literature. EFSA's 2020
+      re-evaluation found no safety concern at reported uses and use levels.
+    citations:
+      - title: >-
+          Re-evaluation of acetic acid, lactic acid, citric acid, tartaric acid, mono-
+          and diacetyltartaric acid, mixed acetic and tartaric acid esters of mono- and
+          diglycerides of fatty acids (E 472a-f) as food additives
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2020
+        journal: "EFSA Journal 18(3):6032"
+        doi: 10.2903/j.efsa.2020.6032
+        type: regulatory
+      - title: "21 CFR 184.1005: Acetic acid"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1005
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "261"
+    names:
+      - Potassium acetates
+    aliases:
+      - "E261"
+      - Potassium acetate
+      - Potassium diacetate
+    class:
+      - preservative
+      - acidity regulator
+    source: The potassium salts of acetic acid.
+    function: Controls acidity and helps preserve foods.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Listed in Schedule 16 (S16—2) as potassium acetate or potassium diacetate, an
+          additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: unknown
+        note: No listing in 21 CFR was found.
+    evidence_level: 0
+    summary: >-
+      Potassium acetates are the potassium salts of acetic acid, the acid in vinegar. No
+      studies showing adverse effects at the levels used in food were found in the
+      reviewed literature. No EFSA re-evaluation of the acetate salts was found.
+    citations:
+      - title: >-
+          Australia New Zealand Food Standards Code, Schedule 16: Types of substances
+          that may be used as food additives
+        authors: Food Standards Australia New Zealand
+        year: 2025
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "262"
+    names:
+      - Sodium acetates
+    aliases:
+      - "E262"
+      - Sodium acetate
+      - Sodium diacetate
+      - E262(i)
+      - E262(ii)
+    class:
+      - preservative
+      - acidity regulator
+    source: The sodium salts of acetic acid.
+    function: >-
+      Controls acidity and slows mould and bacterial growth, for example in bread,
+      processed meats and flavoured chips (salt and vinegar flavour).
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: >-
+          Sodium acetate and sodium diacetate are affirmed as generally recognised as
+          safe (GRAS) (21 CFR 184.1721 and 184.1754).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1721
+    evidence_level: 0
+    summary: >-
+      Sodium acetates are the sodium salts of acetic acid, the acid in vinegar, and add
+      sodium. No studies showing adverse effects at the levels used in food were found
+      in the reviewed literature. No EFSA re-evaluation of the acetate salts was found.
+    citations:
+      - title: "21 CFR 184.1721: Sodium acetate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1721
+        type: regulatory
+      - title: "21 CFR 184.1754: Sodium diacetate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1754
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "263"
+    names:
+      - Calcium acetate
+    aliases:
+      - "E263"
+    class:
+      - preservative
+      - acidity regulator
+      - firming agent
+    source: The calcium salt of acetic acid.
+    function: "Controls acidity, firms textures and helps preserve foods."
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1185).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1185
+    evidence_level: 0
+    summary: >-
+      Calcium acetate is the calcium salt of acetic acid, the acid in vinegar. No
+      studies showing adverse effects at the levels used in food were found in the
+      reviewed literature. No EFSA re-evaluation of the acetate salts was found.
+    citations:
+      - title: "21 CFR 184.1185: Calcium acetate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1185
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "270"
+    names:
+      - Lactic acid
+    aliases:
+      - "E270"
+      - L-lactic acid
+      - DL-lactic acid
+    class:
+      - food acid
+      - acidity regulator
+    source: >-
+      Made by bacterial fermentation of sugars such as glucose; it also forms naturally
+      in fermented foods such as yoghurt.
+    function: >-
+      Adds sourness and controls acidity, for example in sauces, confectionery, dairy
+      products and drinks.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2020 re-evaluation of lactic acid found no safety concern at reported
+          uses and use levels.
+        url: https://doi.org/10.2903/j.efsa.2020.6032
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1061).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1061
+    evidence_level: 0
+    summary: >-
+      Lactic acid forms naturally in fermented foods such as yoghurt and is made
+      commercially by fermentation. No studies showing adverse effects at the levels
+      used in food were found in the reviewed literature. EFSA's 2020 re-evaluation
+      found no safety concern at reported uses and use levels.
+    citations:
+      - title: >-
+          Re-evaluation of acetic acid, lactic acid, citric acid, tartaric acid, mono-
+          and diacetyltartaric acid, mixed acetic and tartaric acid esters of mono- and
+          diglycerides of fatty acids (E 472a-f) as food additives
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2020
+        journal: "EFSA Journal 18(3):6032"
+        doi: 10.2903/j.efsa.2020.6032
+        type: regulatory
+      - title: "21 CFR 184.1061: Lactic acid"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1061
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
   - ins: "280"
     names:
       - Propionic acid
@@ -3899,6 +4199,45 @@ additives:
     reviewed_at: null
     updated_at: "2026-12-01"
 
+  - ins: "290"
+    names:
+      - Carbon dioxide
+    aliases:
+      - "E290"
+    class:
+      - packaging gas
+      - propellant
+    source: A gas recovered from fermentation or industrial processes and purified.
+    function: Makes drinks fizzy and replaces air in packs to keep foods fresh.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1240).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1240
+    evidence_level: 0
+    summary: >-
+      Carbon dioxide is the gas that makes drinks fizzy and is also used to replace air
+      in food packs. No studies showing adverse effects from its use in food were found
+      in the reviewed literature.
+    citations:
+      - title: "21 CFR 184.1240: Carbon dioxide"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1240
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
   - ins: "296"
     names:
       - Malic acid
@@ -3953,6 +4292,661 @@ additives:
     reviewed_by: null
     reviewed_at: null
     updated_at: "2026-11-30"
+
+  - ins: "297"
+    names:
+      - Fumaric acid
+    aliases:
+      - "E297"
+    class:
+      - food acid
+      - acidity regulator
+    source: >-
+      Occurs naturally in plants and in the body; made commercially by fermentation or
+      from maleic acid.
+    function: >-
+      Adds sourness and controls acidity, for example in drink powders, desserts and
+      confectionery.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: >-
+          Permitted as a food additive in accordance with good manufacturing practice
+          (21 CFR 172.350).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-D/section-172.350
+    evidence_level: 0
+    summary: >-
+      Fumaric acid occurs naturally in plants and is formed in the body. No studies
+      showing adverse effects at the levels used in food were found in the reviewed
+      literature. No EFSA re-evaluation of fumaric acid was found.
+    citations:
+      - title: "21 CFR 172.350: Fumaric acid and salts of fumaric acid"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-D/section-172.350
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "300"
+    names:
+      - Ascorbic acid
+    aliases:
+      - "E300"
+      - L-ascorbic acid
+    class:
+      - antioxidant
+      - flour treatment agent
+      - acidity regulator
+    source: "Vitamin C, made synthetically from glucose."
+    function: "Stops foods browning and fats going rancid, and strengthens bread dough."
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2015 re-evaluation of ascorbic acid and its sodium and calcium salts
+          found no safety concern at reported uses and no need for a numerical ADI.
+        url: https://doi.org/10.2903/j.efsa.2015.4087
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS) when used in accordance with good
+          manufacturing practice (21 CFR 182.3013).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3013
+    evidence_level: 0
+    summary: >-
+      Ascorbic acid is vitamin C. No studies showing adverse effects at the levels used
+      in food were found in the reviewed literature. EFSA's 2015 re-evaluation found no
+      adverse effects in animal studies, no safety concern at reported uses and no need
+      for a numerical ADI.
+    citations:
+      - title: >-
+          Scientific Opinion on the re-evaluation of ascorbic acid (E 300), sodium
+          ascorbate (E 301) and calcium ascorbate (E 302) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2015
+        journal: "EFSA Journal 13(5):4087"
+        doi: 10.2903/j.efsa.2015.4087
+        type: regulatory
+      - title: "21 CFR 182.3013: Ascorbic acid"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3013
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "301"
+    names:
+      - Sodium ascorbate
+    aliases:
+      - "E301"
+    class:
+      - antioxidant
+    source: The sodium salt of ascorbic acid (vitamin C).
+    function: >-
+      Stops foods browning and, in cured meats, speeds curing and limits nitrosamine
+      formation.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2015 re-evaluation of ascorbic acid and its sodium and calcium salts
+          found no safety concern at reported uses and no need for a numerical ADI.
+        url: https://doi.org/10.2903/j.efsa.2015.4087
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS) when used in accordance with good
+          manufacturing practice (21 CFR 182.3731).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3731
+    evidence_level: 0
+    summary: >-
+      Sodium ascorbate is the sodium salt of vitamin C, often used in ham and bacon. No
+      studies showing adverse effects at the levels used in food were found in the
+      reviewed literature. EFSA's 2015 re-evaluation found no adverse effects in animal
+      studies, no safety concern at reported uses and no need for a numerical ADI.
+    citations:
+      - title: >-
+          Scientific Opinion on the re-evaluation of ascorbic acid (E 300), sodium
+          ascorbate (E 301) and calcium ascorbate (E 302) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2015
+        journal: "EFSA Journal 13(5):4087"
+        doi: 10.2903/j.efsa.2015.4087
+        type: regulatory
+      - title: "21 CFR 182.3731: Sodium ascorbate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3731
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "302"
+    names:
+      - Calcium ascorbate
+    aliases:
+      - "E302"
+    class:
+      - antioxidant
+    source: The calcium salt of ascorbic acid (vitamin C).
+    function: "Stops foods, such as cut fruit, browning."
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2015 re-evaluation of ascorbic acid and its sodium and calcium salts
+          found no safety concern at reported uses and no need for a numerical ADI.
+        url: https://doi.org/10.2903/j.efsa.2015.4087
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS) when used in accordance with good
+          manufacturing practice (21 CFR 182.3189).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3189
+    evidence_level: 0
+    summary: >-
+      Calcium ascorbate is the calcium salt of vitamin C. No studies showing adverse
+      effects at the levels used in food were found in the reviewed literature. EFSA's
+      2015 re-evaluation found no safety concern at reported uses and no need for a
+      numerical ADI.
+    citations:
+      - title: >-
+          Scientific Opinion on the re-evaluation of ascorbic acid (E 300), sodium
+          ascorbate (E 301) and calcium ascorbate (E 302) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2015
+        journal: "EFSA Journal 13(5):4087"
+        doi: 10.2903/j.efsa.2015.4087
+        type: regulatory
+      - title: "21 CFR 182.3189: Calcium ascorbate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3189
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "304"
+    names:
+      - Ascorbyl palmitate
+    aliases:
+      - "E304"
+      - E304(i)
+      - Ascorbyl stearate
+    class:
+      - antioxidant
+    source: >-
+      Made by combining ascorbic acid (vitamin C) with palmitic acid, a fatty acid, so
+      that it dissolves in fat.
+    function: Stops fats and oils going rancid.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Not in Schedule 16. Schedule 15 permits it in listed foods, including edible
+          oils and oil emulsions at GMP.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2015 re-evaluation found data too limited to set an ADI, but no safety
+          concern at reported uses.
+        url: https://doi.org/10.2903/j.efsa.2015.4289
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS) when used in accordance with good
+          manufacturing practice (21 CFR 182.3149).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3149
+    evidence_level: 0
+    summary: >-
+      Ascorbyl palmitate is a fat-soluble form of vitamin C that breaks down in the gut
+      to vitamin C and palmitic acid. No studies showing adverse effects at the levels
+      used in food were found. EFSA's 2015 re-evaluation found data too limited to set
+      an ADI, but no safety concern at reported uses.
+    citations:
+      - title: >-
+          Scientific Opinion on the re-evaluation of ascorbyl palmitate (E 304(i)) and
+          ascorbyl stearate (E 304(ii)) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2015
+        journal: "EFSA Journal 13(11):4289"
+        doi: 10.2903/j.efsa.2015.4289
+        type: regulatory
+      - title: "21 CFR 182.3149: Ascorbyl palmitate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3149
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "307"
+    names:
+      - Alpha-tocopherol
+    aliases:
+      - "E307"
+      - dl-alpha-tocopherol
+      - d-alpha-tocopherol
+      - "Tocopherol, d-alpha-, concentrate"
+      - Vitamin E (alpha-tocopherol)
+    class:
+      - antioxidant
+    source: >-
+      A form of vitamin E, made synthetically or concentrated from vegetable oils.
+    function: Stops fats and oils going rancid.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Not in Schedule 16. Schedule 15 permits it in listed foods, including edible
+          oils and oil emulsions at GMP.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2015 re-evaluation of tocopherols (E 306-309) found no safety concern
+          at the levels used in food; data were too limited to set an ADI.
+        url: https://doi.org/10.2903/j.efsa.2015.4247
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS) when used in accordance with good
+          manufacturing practice (21 CFR 182.3890). The listing is for tocopherols.
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3890
+    evidence_level: 0
+    summary: >-
+      Alpha-tocopherol is a form of vitamin E. No studies showing adverse effects at the
+      levels used in food were found. In a large trial, high-dose vitamin E supplements
+      (400 IU a day) slightly raised prostate cancer risk; that dose is far above
+      additive use and does not set the level. EFSA's 2015 re-evaluation found no safety
+      concern at the levels used in food.
+    citations:
+      - title: >-
+          Vitamin E and the risk of prostate cancer: the Selenium and Vitamin E Cancer
+          Prevention Trial (SELECT)
+        authors: "Klein EA, Thompson IM, Tangen CM, et al."
+        year: 2011
+        journal: "JAMA 306(14):1549-1556"
+        doi: 10.1001/jama.2011.1437
+        type: trial
+      - title: >-
+          Scientific Opinion on the re-evaluation of tocopherol-rich extract (E 306),
+          α-tocopherol (E 307), γ-tocopherol (E 308) and δ-tocopherol (E 309) as food
+          additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2015
+        journal: "EFSA Journal 13(9):4247"
+        doi: 10.2903/j.efsa.2015.4247
+        type: regulatory
+      - title: "21 CFR 182.3890: Tocopherols"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3890
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "307b"
+    names:
+      - Mixed tocopherols concentrate
+    aliases:
+      - E307b
+      - "Tocopherols concentrate, mixed"
+      - Mixed tocopherols
+      - Tocopherols
+      - "E306"
+      - Tocopherol-rich extract
+    class:
+      - antioxidant
+    source: >-
+      A concentrate of the vitamin E family (alpha, beta, gamma and delta tocopherols)
+      extracted from vegetable oils.
+    function: >-
+      Stops fats and oils going rancid, for example in oils, spreads, snacks and
+      cereals.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Not in Schedule 16. Schedule 15 permits it in listed foods, including edible
+          oils and oil emulsions at GMP.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2015 re-evaluation of tocopherols (E 306-309) found no safety concern
+          at the levels used in food; data were too limited to set an ADI.
+        url: https://doi.org/10.2903/j.efsa.2015.4247
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS) when used in accordance with good
+          manufacturing practice (21 CFR 182.3890). The listing is for tocopherols.
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3890
+    evidence_level: 0
+    summary: >-
+      Mixed tocopherols are a vitamin E concentrate from vegetable oils. No studies
+      showing adverse effects at the levels used in food were found. Trials of high-dose
+      vitamin E supplements are far above additive use and do not set the level. EFSA's
+      2015 re-evaluation found no safety concern at the levels used in food, though data
+      on the non-alpha forms were limited.
+    citations:
+      - title: >-
+          Scientific Opinion on the re-evaluation of tocopherol-rich extract (E 306),
+          α-tocopherol (E 307), γ-tocopherol (E 308) and δ-tocopherol (E 309) as food
+          additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2015
+        journal: "EFSA Journal 13(9):4247"
+        doi: 10.2903/j.efsa.2015.4247
+        type: regulatory
+      - title: "21 CFR 182.3890: Tocopherols"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3890
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "310"
+    names:
+      - Propyl gallate
+    aliases:
+      - "E310"
+    class:
+      - antioxidant
+    source: A synthetic ester of gallic acid and propyl alcohol.
+    function: Stops fats and oils going rancid.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Not in Schedule 16. Schedule 15 permits it only in listed foods to a maximum
+          level, for example 100 mg/kg in edible oils.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2014 re-evaluation set an ADI of 0.5 mg/kg body weight a day. Exposure
+          estimates for high consumers exceeded it, but given their conservatism EFSA
+          found no safety concern at current uses.
+        url: https://doi.org/10.2903/j.efsa.2014.3642
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1660).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1660
+    evidence_level: 0
+    summary: >-
+      Propyl gallate is a synthetic antioxidant for fats and oils. No human studies
+      showing adverse effects at food levels were found. EFSA's 2014 re-evaluation noted
+      uncertainties in the cancer studies, set an ADI with an extra safety margin, and
+      found no safety concern at current uses although conservative intake estimates
+      exceeded it for high consumers.
+    citations:
+      - title: >-
+          Scientific Opinion on the re-evaluation of propyl gallate (E 310) as a food
+          additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2014
+        journal: "EFSA Journal 12(4):3642"
+        doi: 10.2903/j.efsa.2014.3642
+        type: regulatory
+      - title: "21 CFR 184.1660: Propyl gallate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1660
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "319"
+    names:
+      - Tertiary butylhydroquinone
+    aliases:
+      - "E319"
+      - TBHQ
+      - tert-Butylhydroquinone
+      - Tert-butyl hydroquinone
+    class:
+      - antioxidant
+    source: A synthetic antioxidant made from hydroquinone.
+    function: Stops frying oils and fats going rancid.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Not in Schedule 16. Schedule 15 permits it only in listed foods to a maximum
+          level, for example 200 mg/kg in edible oils.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised with an ADI of 0.7 mg/kg body weight a day. EFSA's 2016 refined
+          exposure assessment found intake did not exceed it.
+        url: https://doi.org/10.2903/j.efsa.2016.4363
+      fda:
+        status: permitted
+        note: >-
+          Permitted as an antioxidant up to 0.02% of the fat or oil content (21 CFR
+          172.185).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-B/section-172.185
+    evidence_level: 1
+    summary: >-
+      TBHQ is a synthetic antioxidant used in frying oils. No human studies showing
+      adverse effects were found. In laboratory studies it damaged DNA in human cell
+      lines and reduced activation of human T cells, at concentrations whose relevance
+      to food intake is unknown. EFSA confirmed an ADI of 0.7 mg/kg body weight a day,
+      and its 2016 refined assessment found intake did not exceed it.
+    citations:
+      - title: >-
+          Cytotoxicity and DNA damage properties of tert-butylhydroquinone (TBHQ) food
+          additive
+        authors: "Eskandani M, Hamishehkar H, Ezzati Nazhad Dolatabadi J"
+        year: 2014
+        journal: "Food Chemistry 153:315-320"
+        doi: 10.1016/j.foodchem.2013.12.087
+        type: in-vitro
+      - title: >-
+          The Nrf2 activator, tBHQ, differentially affects early events following
+          stimulation of Jurkat cells
+        authors: "Zagorski JW, Turley AE, Dover HE, et al."
+        year: 2013
+        journal: "Toxicological Sciences 136(1):63-71"
+        doi: 10.1093/toxsci/kft172
+        type: in-vitro
+      - title: >-
+          Statement on the refined exposure assessment of tertiary-butyl hydroquinone (E
+          319)
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2016
+        journal: "EFSA Journal 14(1):4363"
+        doi: 10.2903/j.efsa.2016.4363
+        type: regulatory
+      - title: "21 CFR 172.185: TBHQ"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-B/section-172.185
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "320"
+    names:
+      - Butylated hydroxyanisole
+    aliases:
+      - "E320"
+      - BHA
+    class:
+      - antioxidant
+    source: A synthetic antioxidant made from petrochemicals.
+    function: Stops fats and oils going rancid.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Not in Schedule 16. Schedule 15 permits it only in listed foods to a maximum
+          level, for example 200 mg/kg in edible oils.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2011 re-evaluation raised the ADI to 1.0 mg/kg body weight a day, based
+          on effects in rat pups, and considered forestomach tumours in rodents may no
+          longer be relevant to humans.
+        url: https://doi.org/10.2903/j.efsa.2011.2392
+      fda:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set limits, alone or with BHT (21 CFR
+          172.110).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-B/section-172.110
+    iarc:
+      group: "2B"
+      note: >-
+        Possibly carcinogenic to humans (IARC Monographs volume 40, 1986; Supplement 7,
+        1987), based on sufficient evidence in experimental animals; no human data were
+        available.
+      url: https://publications.iarc.who.int/139
+    evidence_level: 1
+    summary: >-
+      BHA is a synthetic antioxidant for fats. No human studies were found. Fed at 1-2%
+      of the diet for two years, it caused forestomach tumours in rats; IARC classes it
+      as possibly carcinogenic on that basis. Humans have no forestomach, and EFSA's
+      2011 re-evaluation considered these tumours may not be relevant to humans, setting
+      its ADI on other effects in rat pups.
+    citations:
+      - title: >-
+          Dose response in butylated hydroxyanisole induction of forestomach
+          carcinogenesis in F344 rats
+        authors: "Ito N, Fukushima S, Tamano S, Hirose M, Hagiwara A"
+        year: 1986
+        journal: "Journal of the National Cancer Institute 77(6):1261-1265"
+        doi: 10.1093/jnci/77.6.1261
+        type: animal
+      - title: >-
+          Scientific Opinion on the re-evaluation of butylated hydroxyanisole - BHA (E
+          320) as a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2011
+        journal: "EFSA Journal 9(10):2392"
+        doi: 10.2903/j.efsa.2011.2392
+        type: regulatory
+      - title: >-
+          IARC Monographs volume 40: Some naturally occurring and synthetic food
+          components, furocoumarins and ultraviolet radiation
+        authors: International Agency for Research on Cancer
+        year: 1986
+        url: https://publications.iarc.who.int/58
+        type: regulatory
+      - title: "21 CFR 172.110: BHA"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-B/section-172.110
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "321"
+    names:
+      - Butylated hydroxytoluene
+    aliases:
+      - "E321"
+      - BHT
+    class:
+      - antioxidant
+    source: A synthetic antioxidant made from petrochemicals.
+    function: "Stops fats and oils going rancid, including in chewing gum and nuts."
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Not in Schedule 16. Schedule 15 permits it only in listed foods to a maximum
+          level, for example 100 mg/kg in edible oils.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2012 re-evaluation set an ADI of 0.25 mg/kg body weight a day and noted
+          that some children in two countries could exceed it.
+        url: https://doi.org/10.2903/j.efsa.2012.2588
+      fda:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set limits, alone or with BHA (21 CFR
+          172.115).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-B/section-172.115
+    iarc:
+      group: "3"
+      note: >-
+        Not classifiable as to its carcinogenicity to humans (IARC Monographs volume 40,
+        1986; Supplement 7, 1987); evidence in animals was limited.
+      url: https://publications.iarc.who.int/139
+    evidence_level: 1
+    summary: >-
+      BHT is a synthetic antioxidant for fats. No human studies were found. In rats
+      exposed before birth and for life, liver tumours increased in males at higher
+      doses. EFSA's 2012 re-evaluation judged any cancer effect to have a threshold, set
+      an ADI of 0.25 mg/kg body weight a day from rat reproduction studies, and noted
+      some children could exceed it.
+    citations:
+      - title: >-
+          Carcinogenicity study on butylated hydroxytoluene (BHT) in Wistar rats exposed
+          in utero
+        authors: "Olsen P, Meyer O, Bille N, Würtzen G"
+        year: 1986
+        journal: "Food and Chemical Toxicology 24(1):1-12"
+        doi: 10.1016/0278-6915(86)90256-5
+        type: animal
+      - title: >-
+          Scientific Opinion on the re-evaluation of butylated hydroxytoluene BHT (E
+          321) as a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2012
+        journal: "EFSA Journal 10(3):2588"
+        doi: 10.2903/j.efsa.2012.2588
+        type: regulatory
+      - title: "21 CFR 172.115: BHT"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-B/section-172.115
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
 
   - ins: "322"
     names:
@@ -4023,6 +5017,1034 @@ additives:
     reviewed_by: null
     reviewed_at: null
     updated_at: "2026-11-30"
+
+  - ins: "325"
+    names:
+      - Sodium lactate
+    aliases:
+      - "E325"
+    class:
+      - acidity regulator
+      - humectant
+      - mineral salt
+    source: >-
+      The sodium salt of lactic acid, made from lactic acid produced by fermentation.
+    function: >-
+      Controls acidity and helps keep foods moist; in processed meats it also slows
+      bacterial growth.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1768).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1768
+    evidence_level: 0
+    summary: >-
+      Sodium lactate is the sodium salt of lactic acid, which forms naturally in
+      fermented foods. It adds sodium. No studies showing adverse effects at the levels
+      used in food were found in the reviewed literature. No EFSA re-evaluation of the
+      lactate salts was found.
+    citations:
+      - title: "21 CFR 184.1768: Sodium lactate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1768
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "326"
+    names:
+      - Potassium lactate
+    aliases:
+      - "E326"
+    class:
+      - acidity regulator
+      - humectant
+      - mineral salt
+    source: >-
+      The potassium salt of lactic acid, made from lactic acid produced by fermentation.
+    function: >-
+      Controls acidity and helps keep foods moist; in processed meats it also slows
+      bacterial growth.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1639).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1639
+    evidence_level: 0
+    summary: >-
+      Potassium lactate is the potassium salt of lactic acid, which forms naturally in
+      fermented foods. No studies showing adverse effects at the levels used in food
+      were found in the reviewed literature. No EFSA re-evaluation of the lactate salts
+      was found.
+    citations:
+      - title: "21 CFR 184.1639: Potassium lactate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1639
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "327"
+    names:
+      - Calcium lactate
+    aliases:
+      - "E327"
+    class:
+      - acidity regulator
+      - firming agent
+      - mineral salt
+    source: >-
+      The calcium salt of lactic acid, made from lactic acid produced by fermentation.
+    function: Controls acidity and firms fruit and vegetables; also used to add calcium.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1207).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1207
+    evidence_level: 0
+    summary: >-
+      Calcium lactate is the calcium salt of lactic acid, which forms naturally in
+      fermented foods. No studies showing adverse effects at the levels used in food
+      were found in the reviewed literature. No EFSA re-evaluation of the lactate salts
+      was found.
+    citations:
+      - title: "21 CFR 184.1207: Calcium lactate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1207
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "330"
+    names:
+      - Citric acid
+    aliases:
+      - "E330"
+    class:
+      - food acid
+      - acidity regulator
+      - sequestrant
+    source: >-
+      Occurs naturally in citrus fruit. The additive is made by fermenting sugars with
+      the mould Aspergillus niger.
+    function: >-
+      Adds sourness, controls acidity and helps stop fats going rancid, for example in
+      soft drinks, confectionery, sauces and canned foods.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2020 re-evaluation of citric acid found no safety concern at reported
+          uses and use levels.
+        url: https://doi.org/10.2903/j.efsa.2020.6032
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1033).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1033
+    evidence_level: 0
+    summary: >-
+      Citric acid occurs naturally in citrus fruit. No studies of citric acid on its own
+      showing adverse effects were found. In a French cohort, a mixture of additives
+      common in soft drinks, including citric acid, was associated with type 2 diabetes;
+      the mixture's members could not be separated, so this does not set the level.
+      EFSA's 2020 re-evaluation found no safety concern at reported uses.
+    citations:
+      - title: >-
+          Food additive mixtures and type 2 diabetes incidence: Results from the
+          NutriNet-Santé prospective cohort
+        authors: "Payen de la Garanderie M, Hasenbohler A, Dechamp N, et al."
+        year: 2025
+        journal: "PLOS Medicine 22(4):e1004570"
+        doi: 10.1371/journal.pmed.1004570
+        type: cohort
+      - title: >-
+          Re-evaluation of acetic acid, lactic acid, citric acid, tartaric acid, mono-
+          and diacetyltartaric acid, mixed acetic and tartaric acid esters of mono- and
+          diglycerides of fatty acids (E 472a-f) as food additives
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2020
+        journal: "EFSA Journal 18(3):6032"
+        doi: 10.2903/j.efsa.2020.6032
+        type: regulatory
+      - title: "21 CFR 184.1033: Citric acid"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1033
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "331"
+    names:
+      - Sodium citrates
+    aliases:
+      - "E331"
+      - Sodium citrate
+      - Trisodium citrate
+      - Monosodium citrate
+      - Disodium citrate
+      - Sodium dihydrogen citrate
+    class:
+      - acidity regulator
+      - emulsifying salt
+      - sequestrant
+      - mineral salt
+    source: The sodium salts of citric acid.
+    function: >-
+      Controls acidity and adds a salty-sour taste, for example in soft drinks,
+      processed cheese and confectionery.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1751).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1751
+    evidence_level: 2
+    summary: >-
+      Sodium citrates are the sodium salts of citric acid. In a French cohort of about
+      104,000 adults, higher intake of sodium citrate, analysed on its own, was
+      associated with a slightly higher risk of type 2 diabetes. This is an
+      observational finding that no other cohort has tested. No controlled human trials
+      showing adverse effects were found.
+    citations:
+      - title: >-
+          Food additive emulsifiers and the risk of type 2 diabetes: analysis of data
+          from the NutriNet-Santé prospective cohort study
+        authors: "Salame C, Javaux G, Sellem L, et al."
+        year: 2024
+        journal: "Lancet Diabetes & Endocrinology 12(5):339-349"
+        doi: 10.1016/S2213-8587(24)00086-X
+        type: cohort
+      - title: >-
+          Food additive mixtures and type 2 diabetes incidence: Results from the
+          NutriNet-Santé prospective cohort
+        authors: "Payen de la Garanderie M, Hasenbohler A, Dechamp N, et al."
+        year: 2025
+        journal: "PLOS Medicine 22(4):e1004570"
+        doi: 10.1371/journal.pmed.1004570
+        type: cohort
+      - title: "21 CFR 184.1751: Sodium citrate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1751
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "332"
+    names:
+      - Potassium citrates
+    aliases:
+      - "E332"
+      - Potassium citrate
+      - Tripotassium citrate
+      - Monopotassium citrate
+      - Potassium dihydrogen citrate
+    class:
+      - acidity regulator
+      - sequestrant
+      - mineral salt
+    source: The potassium salts of citric acid.
+    function: "Controls acidity, for example in soft drinks, jellies and confectionery."
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1625).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1625
+    evidence_level: 0
+    summary: >-
+      Potassium citrates are the potassium salts of citric acid. No studies showing
+      adverse effects at the levels used in food were found in the reviewed literature.
+      The diabetes finding for sodium citrate (331) is not read across, because no
+      regulator has grouped the citrate salts with a numerical ADI and the cause of that
+      finding is unknown.
+    citations:
+      - title: "21 CFR 184.1625: Potassium citrate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1625
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "333"
+    names:
+      - Calcium citrates
+    aliases:
+      - "E333"
+      - Calcium citrate
+      - Tricalcium citrate
+    class:
+      - acidity regulator
+      - firming agent
+      - sequestrant
+      - mineral salt
+    source: The calcium salts of citric acid.
+    function: Controls acidity and firms textures; also used to add calcium.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Listed in Schedule 16 (S16—2) as calcium citrate, an additive permitted at
+          GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1195).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1195
+    evidence_level: 0
+    summary: >-
+      Calcium citrates are the calcium salts of citric acid and are also used as a
+      calcium source. No studies showing adverse effects at the levels used in food were
+      found in the reviewed literature. The diabetes finding for sodium citrate (331) is
+      not read across.
+    citations:
+      - title: "21 CFR 184.1195: Calcium citrate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1195
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "334"
+    names:
+      - Tartaric acid
+    aliases:
+      - "E334"
+      - L-tartaric acid
+      - L(+)-tartaric acid
+    class:
+      - food acid
+      - acidity regulator
+      - sequestrant
+    source: Occurs naturally in grapes; made mainly from by-products of winemaking.
+    function: >-
+      Adds sourness and controls acidity, for example in confectionery, jams and drinks.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2020 re-evaluation set a group ADI for l(+)-tartaric acid and tartrates
+          (E 334-337, E 354) of 240 mg/kg body weight a day, as tartaric acid, which
+          estimated intakes did not exceed.
+        url: https://doi.org/10.2903/j.efsa.2020.6030
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1099).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1099
+    evidence_level: 0
+    summary: >-
+      Tartaric acid occurs naturally in grapes and is mostly made from winemaking
+      by-products. No studies showing adverse effects at the levels used in food were
+      found in the reviewed literature. EFSA's 2020 re-evaluation found no toxic effects
+      in animal studies, set a group ADI for tartaric acid and tartrates, and found that
+      estimated intakes did not exceed it.
+    citations:
+      - title: >-
+          Re-evaluation of l(+)-tartaric acid (E 334), sodium tartrates (E 335),
+          potassium tartrates (E 336), potassium sodium tartrate (E 337) and calcium
+          tartrate (E 354) as food additives
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2020
+        journal: "EFSA Journal 18(3):6030"
+        doi: 10.2903/j.efsa.2020.6030
+        type: regulatory
+      - title: "21 CFR 184.1099: Tartaric acid"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1099
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "335"
+    names:
+      - Sodium tartrates
+    aliases:
+      - "E335"
+      - Sodium tartrate
+      - Monosodium tartrate
+      - Disodium tartrate
+    class:
+      - acidity regulator
+      - sequestrant
+      - emulsifying salt
+    source: The sodium salts of tartaric acid.
+    function: Controls acidity and binds metal ions.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Listed in Schedule 16 (S16—2) as sodium tartrate, an additive permitted at
+          GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2020 re-evaluation set a group ADI for l(+)-tartaric acid and tartrates
+          (E 334-337, E 354) of 240 mg/kg body weight a day, as tartaric acid, which
+          estimated intakes did not exceed.
+        url: https://doi.org/10.2903/j.efsa.2020.6030
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1801).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1801
+    evidence_level: 0
+    summary: >-
+      Sodium tartrates are the sodium salts of tartaric acid. No studies showing adverse
+      effects at the levels used in food were found in the reviewed literature. EFSA's
+      2020 re-evaluation found no toxic effects in animal studies, set a group ADI for
+      tartaric acid and tartrates, and found that estimated intakes did not exceed it.
+    citations:
+      - title: >-
+          Re-evaluation of l(+)-tartaric acid (E 334), sodium tartrates (E 335),
+          potassium tartrates (E 336), potassium sodium tartrate (E 337) and calcium
+          tartrate (E 354) as food additives
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2020
+        journal: "EFSA Journal 18(3):6030"
+        doi: 10.2903/j.efsa.2020.6030
+        type: regulatory
+      - title: "21 CFR 184.1801: Sodium tartrate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1801
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "336"
+    names:
+      - Potassium tartrates
+    aliases:
+      - "E336"
+      - Potassium tartrate
+      - Potassium acid tartrate
+      - Potassium bitartrate
+      - Monopotassium tartrate
+      - Dipotassium tartrate
+      - Cream of tartar
+    class:
+      - acidity regulator
+      - raising agent
+      - sequestrant
+    source: >-
+      The potassium salts of tartaric acid; cream of tartar is a by-product of
+      winemaking.
+    function: >-
+      Acts as the acid in baking powder and controls acidity, for example in cakes,
+      icing and confectionery.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2020 re-evaluation set a group ADI for l(+)-tartaric acid and tartrates
+          (E 334-337, E 354) of 240 mg/kg body weight a day, as tartaric acid, which
+          estimated intakes did not exceed.
+        url: https://doi.org/10.2903/j.efsa.2020.6030
+      fda:
+        status: permitted
+        note: >-
+          Potassium acid tartrate (cream of tartar) is affirmed as generally recognised
+          as safe (GRAS) (21 CFR 184.1077).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1077
+    evidence_level: 0
+    summary: >-
+      Potassium tartrates include cream of tartar, a by-product of winemaking used in
+      baking powder. No studies showing adverse effects at the levels used in food were
+      found in the reviewed literature. EFSA's 2020 re-evaluation found no toxic effects
+      in animal studies, set a group ADI for tartaric acid and tartrates, and found that
+      estimated intakes did not exceed it.
+    citations:
+      - title: >-
+          Re-evaluation of l(+)-tartaric acid (E 334), sodium tartrates (E 335),
+          potassium tartrates (E 336), potassium sodium tartrate (E 337) and calcium
+          tartrate (E 354) as food additives
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2020
+        journal: "EFSA Journal 18(3):6030"
+        doi: 10.2903/j.efsa.2020.6030
+        type: regulatory
+      - title: "21 CFR 184.1077: Potassium acid tartrate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1077
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "338"
+    names:
+      - Phosphoric acid
+    aliases:
+      - "E338"
+      - Orthophosphoric acid
+    class:
+      - food acid
+      - acidity regulator
+      - sequestrant
+    source: "Made from mined phosphate rock, then purified."
+    function: >-
+      Adds sharp sourness, mainly in cola drinks; also controls acidity in processed
+      cheese.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Not in Schedule 16. Schedule 15 permits it only in listed foods, including
+          cola-type drinks and cheese at GMP and infant formula products for pH
+          adjustment.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2019 re-evaluation set a group ADI for phosphates of 40 mg/kg body
+          weight a day, as phosphorus, and noted that estimated intake from all sources
+          exceeded it for many children.
+        url: https://doi.org/10.2903/j.efsa.2019.5674
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS) when used in accordance with good
+          manufacturing practice (21 CFR 182.1073).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-B/section-182.1073
+    evidence_level: 0
+    summary: >-
+      Phosphoric acid gives cola its sharpness. Studies linking colas with lower bone
+      density, blood phosphate with heart disease, and total phosphorus intake with
+      mortality did not measure this additive. A soft-drink additive mixture including
+      it was associated with type 2 diabetes in one cohort; its share could not be
+      separated. EFSA's 2019 re-evaluation set a group limit for phosphates from all
+      sources and found many children's total intake exceeded it.
+    citations:
+      - title: >-
+          Food additive mixtures and type 2 diabetes incidence: Results from the
+          NutriNet-Santé prospective cohort
+        authors: "Payen de la Garanderie M, Hasenbohler A, Dechamp N, et al."
+        year: 2025
+        journal: "PLOS Medicine 22(4):e1004570"
+        doi: 10.1371/journal.pmed.1004570
+        type: cohort
+      - title: >-
+          Colas, but not other carbonated beverages, are associated with low bone
+          mineral density in older women: the Framingham Osteoporosis Study
+        authors: "Tucker KL, Morita K, Qiao N, et al."
+        year: 2006
+        journal: "American Journal of Clinical Nutrition 84(4):936-942"
+        doi: 10.1093/ajcn/84.4.936
+        type: cohort
+      - title: >-
+          Relations of serum phosphorus and calcium levels to the incidence of
+          cardiovascular disease in the community
+        authors: "Dhingra R, Sullivan LM, Fox CS, et al."
+        year: 2007
+        journal: "Archives of Internal Medicine 167(9):879-885"
+        doi: 10.1001/archinte.167.9.879
+        type: cohort
+      - title: >-
+          High dietary phosphorus intake is associated with all-cause mortality: results
+          from NHANES III
+        authors: "Chang AR, Lazo M, Appel LJ, Gutiérrez OM, Grams ME"
+        year: 2014
+        journal: "American Journal of Clinical Nutrition 99(2):320-327"
+        doi: 10.3945/ajcn.113.073148
+        type: cohort
+      - title: >-
+          Re-evaluation of phosphoric acid-phosphates - di-, tri- and polyphosphates (E
+          338-341, E 343, E 450-452) as food additives and the safety of proposed
+          extension of use
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2019
+        journal: "EFSA Journal 17(6):5674"
+        doi: 10.2903/j.efsa.2019.5674
+        type: regulatory
+      - title: "21 CFR 182.1073: Phosphoric acid"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-B/section-182.1073
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "339"
+    names:
+      - Sodium phosphates
+    aliases:
+      - "E339"
+      - Sodium phosphate
+      - Monosodium phosphate
+      - Disodium phosphate
+      - Trisodium phosphate
+      - Sodium dihydrogen phosphate
+      - Disodium hydrogen phosphate
+    class:
+      - mineral salt
+      - acidity regulator
+      - emulsifying salt
+      - sequestrant
+      - humectant
+    source: Phosphate salts made from purified phosphoric acid.
+    function: >-
+      Controls acidity, keeps processed meats moist and helps processed cheese melt
+      smoothly.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2019 re-evaluation set a group ADI for phosphates of 40 mg/kg body
+          weight a day, as phosphorus, and noted that estimated intake from all sources
+          exceeded it for many children.
+        url: https://doi.org/10.2903/j.efsa.2019.5674
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS) when used in accordance with good
+          manufacturing practice (21 CFR 182.1778). The listing covers mono-, di- and
+          tribasic sodium phosphate.
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-B/section-182.1778
+    evidence_level: 2
+    summary: >-
+      Sodium phosphates are phosphate salts used in processed meats and cheese. In a
+      French cohort of about 95,000 adults, higher intake of trisodium phosphate,
+      analysed on its own, was associated with coronary heart disease; the association
+      did not remain significant after correction for multiple testing, and no other
+      cohort has tested it. Studies of blood phosphate did not measure additives. EFSA's
+      2019 re-evaluation set a group limit for phosphates from all sources.
+    citations:
+      - title: >-
+          Food additive emulsifiers and risk of cardiovascular disease in the
+          NutriNet-Santé cohort: prospective cohort study
+        authors: "Sellem L, Srour B, Javaux G, et al."
+        year: 2023
+        journal: "BMJ 382:e076058"
+        doi: 10.1136/bmj-2023-076058
+        type: cohort
+      - title: >-
+          Relations of serum phosphorus and calcium levels to the incidence of
+          cardiovascular disease in the community
+        authors: "Dhingra R, Sullivan LM, Fox CS, et al."
+        year: 2007
+        journal: "Archives of Internal Medicine 167(9):879-885"
+        doi: 10.1001/archinte.167.9.879
+        type: cohort
+      - title: >-
+          Re-evaluation of phosphoric acid-phosphates - di-, tri- and polyphosphates (E
+          338-341, E 343, E 450-452) as food additives and the safety of proposed
+          extension of use
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2019
+        journal: "EFSA Journal 17(6):5674"
+        doi: 10.2903/j.efsa.2019.5674
+        type: regulatory
+      - title: "21 CFR 182.1778: Sodium phosphate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-B/section-182.1778
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "340"
+    names:
+      - Potassium phosphates
+    aliases:
+      - "E340"
+      - Potassium phosphate
+      - Monopotassium phosphate
+      - Dipotassium phosphate
+      - Tripotassium phosphate
+      - Potassium dihydrogen phosphate
+      - Dipotassium hydrogen phosphate
+    class:
+      - mineral salt
+      - acidity regulator
+      - emulsifying salt
+      - sequestrant
+      - stabiliser
+    source: Phosphate salts made from purified phosphoric acid.
+    function: >-
+      Controls acidity and stabilises texture, for example in plant-based milks,
+      creamers and processed cheese.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2019 re-evaluation set a group ADI for phosphates of 40 mg/kg body
+          weight a day, as phosphorus, and noted that estimated intake from all sources
+          exceeded it for many children.
+        url: https://doi.org/10.2903/j.efsa.2019.5674
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS) when used in accordance with good
+          manufacturing practice (21 CFR 182.6285). This listing is for dipotassium
+          phosphate as a sequestrant.
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-G/section-182.6285
+    evidence_level: 2
+    summary: >-
+      Potassium phosphates are phosphate salts used in creamers, plant-based milks and
+      processed cheese. In a French cohort of about 104,000 adults, higher intake of
+      tripotassium phosphate, analysed on its own, was associated with a higher risk of
+      type 2 diabetes. This is an observational finding that no other cohort has tested.
+      EFSA's 2019 re-evaluation set a group limit for phosphates from all sources and
+      found many children's total intake exceeded it.
+    citations:
+      - title: >-
+          Food additive emulsifiers and the risk of type 2 diabetes: analysis of data
+          from the NutriNet-Santé prospective cohort study
+        authors: "Salame C, Javaux G, Sellem L, et al."
+        year: 2024
+        journal: "Lancet Diabetes & Endocrinology 12(5):339-349"
+        doi: 10.1016/S2213-8587(24)00086-X
+        type: cohort
+      - title: >-
+          Food additive emulsifiers and cancer risk: Results from the French prospective
+          NutriNet-Santé cohort
+        authors: "Sellem L, Srour B, Javaux G, et al."
+        year: 2024
+        journal: "PLOS Medicine 21(2):e1004338"
+        doi: 10.1371/journal.pmed.1004338
+        type: cohort
+      - title: >-
+          Re-evaluation of phosphoric acid-phosphates - di-, tri- and polyphosphates (E
+          338-341, E 343, E 450-452) as food additives and the safety of proposed
+          extension of use
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2019
+        journal: "EFSA Journal 17(6):5674"
+        doi: 10.2903/j.efsa.2019.5674
+        type: regulatory
+      - title: "21 CFR 182.6285: Dipotassium phosphate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-G/section-182.6285
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "341"
+    names:
+      - Calcium phosphates
+    aliases:
+      - "E341"
+      - Calcium phosphate
+      - Monocalcium phosphate
+      - Dicalcium phosphate
+      - Tricalcium phosphate
+      - Calcium dihydrogen phosphate
+      - Calcium hydrogen phosphate
+    class:
+      - mineral salt
+      - acidity regulator
+      - raising agent
+      - anticaking agent
+      - firming agent
+    source: Calcium phosphate salts made from purified phosphoric acid and lime.
+    function: >-
+      Acts as the acid in raising agents, stops powders clumping, and adds calcium.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2019 re-evaluation set a group ADI for phosphates of 40 mg/kg body
+          weight a day, as phosphorus, and noted that estimated intake from all sources
+          exceeded it for many children.
+        url: https://doi.org/10.2903/j.efsa.2019.5674
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS) when used in accordance with good
+          manufacturing practice (21 CFR 182.1217). The listing covers mono-, di- and
+          tribasic calcium phosphate.
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-B/section-182.1217
+    evidence_level: 0
+    summary: >-
+      Calcium phosphates are used in raising agents and powders and as a calcium source.
+      Tricalcium phosphate was among the additives studied in French cohort analyses of
+      emulsifiers, and no association with cardiovascular disease, cancer or type 2
+      diabetes was reported. Studies of blood phosphate did not measure additives.
+      EFSA's 2019 re-evaluation set a group limit for phosphates from all sources and
+      found many children's total intake exceeded it.
+    citations:
+      - title: >-
+          Food additive emulsifiers and risk of cardiovascular disease in the
+          NutriNet-Santé cohort: prospective cohort study
+        authors: "Sellem L, Srour B, Javaux G, et al."
+        year: 2023
+        journal: "BMJ 382:e076058"
+        doi: 10.1136/bmj-2023-076058
+        type: cohort
+      - title: >-
+          Food additive emulsifiers and cancer risk: Results from the French prospective
+          NutriNet-Santé cohort
+        authors: "Sellem L, Srour B, Javaux G, et al."
+        year: 2024
+        journal: "PLOS Medicine 21(2):e1004338"
+        doi: 10.1371/journal.pmed.1004338
+        type: cohort
+      - title: >-
+          Food additive emulsifiers and the risk of type 2 diabetes: analysis of data
+          from the NutriNet-Santé prospective cohort study
+        authors: "Salame C, Javaux G, Sellem L, et al."
+        year: 2024
+        journal: "Lancet Diabetes & Endocrinology 12(5):339-349"
+        doi: 10.1016/S2213-8587(24)00086-X
+        type: cohort
+      - title: >-
+          Re-evaluation of phosphoric acid-phosphates - di-, tri- and polyphosphates (E
+          338-341, E 343, E 450-452) as food additives and the safety of proposed
+          extension of use
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2019
+        journal: "EFSA Journal 17(6):5674"
+        doi: 10.2903/j.efsa.2019.5674
+        type: regulatory
+      - title: "21 CFR 182.1217: Calcium phosphate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-B/section-182.1217
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "343"
+    names:
+      - Magnesium phosphates
+    aliases:
+      - "E343"
+      - Magnesium phosphate
+      - Monomagnesium phosphate
+      - Dimagnesium phosphate
+      - Trimagnesium phosphate
+      - Magnesium hydrogen phosphate
+    class:
+      - mineral salt
+      - acidity regulator
+      - anticaking agent
+    source: Magnesium phosphate salts made from purified phosphoric acid.
+    function: Controls acidity and stops powders clumping; also adds magnesium.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2019 re-evaluation set a group ADI for phosphates of 40 mg/kg body
+          weight a day, as phosphorus, and noted that estimated intake from all sources
+          exceeded it for many children.
+        url: https://doi.org/10.2903/j.efsa.2019.5674
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1434).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1434
+    evidence_level: 0
+    summary: >-
+      Magnesium phosphates are rarely used phosphate salts. In French cohort analyses of
+      emulsifiers, they were counted only as part of total phosphates, for which no
+      association was reported with cardiovascular disease, cancer or type 2 diabetes.
+      No other studies showing adverse effects were found. EFSA's 2019 re-evaluation set
+      a group limit for phosphates from all sources and found many children's total
+      intake exceeded it.
+    citations:
+      - title: >-
+          Food additive emulsifiers and risk of cardiovascular disease in the
+          NutriNet-Santé cohort: prospective cohort study
+        authors: "Sellem L, Srour B, Javaux G, et al."
+        year: 2023
+        journal: "BMJ 382:e076058"
+        doi: 10.1136/bmj-2023-076058
+        type: cohort
+      - title: >-
+          Re-evaluation of phosphoric acid-phosphates - di-, tri- and polyphosphates (E
+          338-341, E 343, E 450-452) as food additives and the safety of proposed
+          extension of use
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2019
+        journal: "EFSA Journal 17(6):5674"
+        doi: 10.2903/j.efsa.2019.5674
+        type: regulatory
+      - title: "21 CFR 184.1434: Magnesium phosphate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1434
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "355"
+    names:
+      - Adipic acid
+    aliases:
+      - "E355"
+    class:
+      - food acid
+      - acidity regulator
+    source: "Made industrially, mainly by oxidising cyclohexane."
+    function: >-
+      Adds sourness and controls acidity, for example in jelly and drink powders.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1009).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1009
+    evidence_level: 0
+    summary: >-
+      Adipic acid is a synthetic food acid used in jelly and drink powders. No studies
+      showing adverse effects at the levels used in food were found in the reviewed
+      literature. No EFSA re-evaluation of adipic acid was found.
+    citations:
+      - title: "21 CFR 184.1009: Adipic acid"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1009
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "380"
+    names:
+      - Ammonium citrates
+    aliases:
+      - "E380"
+      - Ammonium citrate
+      - Triammonium citrate
+      - Diammonium citrate
+    class:
+      - acidity regulator
+    source: The ammonium salts of citric acid.
+    function: Controls acidity.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1140).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1140
+    evidence_level: 0
+    summary: >-
+      Ammonium citrates are the ammonium salts of citric acid and are rarely used. No
+      studies showing adverse effects at the levels used in food were found in the
+      reviewed literature.
+    citations:
+      - title: "21 CFR 184.1140: Ammonium citrate, dibasic"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1140
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
 
   - ins: "400"
     names:
@@ -5211,6 +7233,94 @@ additives:
     reviewed_at: null
     updated_at: "2026-11-30"
 
+  - ins: "451"
+    names:
+      - Triphosphates
+    aliases:
+      - "E451"
+      - Sodium tripolyphosphate
+      - Pentasodium triphosphate
+      - Pentapotassium triphosphate
+      - Potassium tripolyphosphate
+      - STPP
+    class:
+      - mineral salt
+      - emulsifying salt
+      - sequestrant
+      - humectant
+      - acidity regulator
+    source: Phosphate salts made from purified phosphoric acid.
+    function: >-
+      Holds water in processed meats and seafood and stabilises processed cheese.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2019 re-evaluation set a group ADI for phosphates of 40 mg/kg body
+          weight a day, as phosphorus, and noted that estimated intake from all sources
+          exceeded it for many children.
+        url: https://doi.org/10.2903/j.efsa.2019.5674
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS) when used in accordance with good
+          manufacturing practice (21 CFR 182.1810).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-B/section-182.1810
+    evidence_level: 0
+    summary: >-
+      Triphosphates hold water in processed meats and seafood. They were among the
+      additives studied in French cohort analyses of emulsifiers, and no association
+      with cardiovascular disease, cancer or type 2 diabetes was reported. Studies of
+      blood phosphate did not measure additives. EFSA's 2019 re-evaluation set a group
+      limit for phosphates from all sources and found many children's total intake
+      exceeded it.
+    citations:
+      - title: >-
+          Food additive emulsifiers and risk of cardiovascular disease in the
+          NutriNet-Santé cohort: prospective cohort study
+        authors: "Sellem L, Srour B, Javaux G, et al."
+        year: 2023
+        journal: "BMJ 382:e076058"
+        doi: 10.1136/bmj-2023-076058
+        type: cohort
+      - title: >-
+          Food additive emulsifiers and cancer risk: Results from the French prospective
+          NutriNet-Santé cohort
+        authors: "Sellem L, Srour B, Javaux G, et al."
+        year: 2024
+        journal: "PLOS Medicine 21(2):e1004338"
+        doi: 10.1371/journal.pmed.1004338
+        type: cohort
+      - title: >-
+          Food additive emulsifiers and the risk of type 2 diabetes: analysis of data
+          from the NutriNet-Santé prospective cohort study
+        authors: "Salame C, Javaux G, Sellem L, et al."
+        year: 2024
+        journal: "Lancet Diabetes & Endocrinology 12(5):339-349"
+        doi: 10.1016/S2213-8587(24)00086-X
+        type: cohort
+      - title: >-
+          Re-evaluation of phosphoric acid-phosphates - di-, tri- and polyphosphates (E
+          338-341, E 343, E 450-452) as food additives and the safety of proposed
+          extension of use
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2019
+        journal: "EFSA Journal 17(6):5674"
+        doi: 10.2903/j.efsa.2019.5674
+        type: regulatory
+      - title: "21 CFR 182.1810: Sodium tripolyphosphate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-B/section-182.1810
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
   - ins: "452"
     names:
       - Polyphosphates
@@ -5898,6 +8008,892 @@ additives:
     reviewed_at: null
     updated_at: "2026-11-30"
 
+  - ins: "500"
+    names:
+      - Sodium carbonates
+    aliases:
+      - "E500"
+      - Sodium bicarbonate
+      - Sodium hydrogen carbonate
+      - Sodium carbonate
+      - Sodium sesquicarbonate
+    class:
+      - raising agent
+      - acidity regulator
+      - anticaking agent
+    source: Made from salt and limestone (Solvay process) or from mined trona.
+    function: "Releases carbon dioxide to make baked goods rise, and controls acidity."
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: >-
+          Sodium bicarbonate and sodium carbonate are affirmed as generally recognised
+          as safe (GRAS) (21 CFR 184.1736 and 184.1742).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1736
+    evidence_level: 0
+    summary: >-
+      Sodium carbonates include bicarbonate of soda, the usual raising agent in baking,
+      and add sodium. One French cohort reported an association between sodium
+      bicarbonate and breast cancer before menopause in a subgroup analysis, one of many
+      comparisons; no association with overall cancer was reported and it has not been
+      replicated. No other studies showing adverse effects at food levels were found.
+    citations:
+      - title: >-
+          Food additive emulsifiers and cancer risk: Results from the French prospective
+          NutriNet-Santé cohort
+        authors: "Sellem L, Srour B, Javaux G, et al."
+        year: 2024
+        journal: "PLOS Medicine 21(2):e1004338"
+        doi: 10.1371/journal.pmed.1004338
+        type: cohort
+      - title: "21 CFR 184.1736: Sodium bicarbonate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1736
+        type: regulatory
+      - title: "21 CFR 184.1742: Sodium carbonate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1742
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "501"
+    names:
+      - Potassium carbonates
+    aliases:
+      - "E501"
+      - Potassium carbonate
+      - Potassium bicarbonate
+      - Potassium hydrogen carbonate
+    class:
+      - raising agent
+      - acidity regulator
+    source: Made from potassium hydroxide and carbon dioxide.
+    function: >-
+      Acts as a raising agent and controls acidity, for example in noodles, cocoa and
+      baked goods.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: >-
+          Potassium carbonate and potassium bicarbonate are affirmed as generally
+          recognised as safe (GRAS) (21 CFR 184.1619 and 184.1613).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1619
+    evidence_level: 0
+    summary: >-
+      Potassium carbonates are alkaline salts used in noodles, cocoa and baking. No
+      studies showing adverse effects at the levels used in food were found in the
+      reviewed literature.
+    citations:
+      - title: "21 CFR 184.1619: Potassium carbonate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1619
+        type: regulatory
+      - title: "21 CFR 184.1613: Potassium bicarbonate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1613
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "503"
+    names:
+      - Ammonium carbonates
+    aliases:
+      - "E503"
+      - Ammonium carbonate
+      - Ammonium bicarbonate
+      - Ammonium hydrogen carbonate
+    class:
+      - raising agent
+      - acidity regulator
+    source: Made by reacting ammonia with carbon dioxide.
+    function: >-
+      Acts as a raising agent in flat baked goods such as biscuits and crackers; it
+      breaks down to gases during baking.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: >-
+          Ammonium bicarbonate and ammonium carbonate are affirmed as generally
+          recognised as safe (GRAS) (21 CFR 184.1135 and 184.1137).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1135
+    evidence_level: 0
+    summary: >-
+      Ammonium carbonates are raising agents for biscuits and crackers that break down
+      to ammonia, carbon dioxide and water during baking. No studies showing adverse
+      effects at the levels used in food were found in the reviewed literature.
+    citations:
+      - title: "21 CFR 184.1135: Ammonium bicarbonate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1135
+        type: regulatory
+      - title: "21 CFR 184.1137: Ammonium carbonate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1137
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "504"
+    names:
+      - Magnesium carbonates
+    aliases:
+      - "E504"
+      - Magnesium carbonate
+      - Magnesium hydroxide carbonate
+    class:
+      - anticaking agent
+      - acidity regulator
+      - mineral salt
+    source: Made from magnesium-containing minerals or by precipitation.
+    function: Stops salt and powders clumping and controls acidity.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1425).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1425
+    evidence_level: 0
+    summary: >-
+      Magnesium carbonates are mineral salts used to stop salt and powders clumping. No
+      studies showing adverse effects at the levels used in food were found in the
+      reviewed literature.
+    citations:
+      - title: "21 CFR 184.1425: Magnesium carbonate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1425
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "507"
+    names:
+      - Hydrochloric acid
+    aliases:
+      - "E507"
+    class:
+      - acidity regulator
+    source: >-
+      Made industrially, for example from salt and sulphuric acid or as a by-product of
+      chemical manufacture.
+    function: >-
+      Adjusts acidity during processing, for example in making glucose syrups and
+      hydrolysed proteins.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2019 re-evaluation of chlorides (E 507-509, E 511) found no safety
+          concern at reported uses.
+        url: https://doi.org/10.2903/j.efsa.2019.5751
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS) when used in accordance with good
+          manufacturing practice (21 CFR 182.1057).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-B/section-182.1057
+    evidence_level: 0
+    summary: >-
+      Hydrochloric acid is used to adjust acidity during food processing and is
+      neutralised in the final food. No studies showing adverse effects from its use in
+      food were found in the reviewed literature. EFSA's 2019 re-evaluation of chlorides
+      found no safety concern at reported uses.
+    citations:
+      - title: >-
+          Re-evaluation of hydrochloric acid (E 507), potassium chloride (E 508),
+          calcium chloride (E 509) and magnesium chloride (E 511) as food additives
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2019
+        journal: "EFSA Journal 17(7):5751"
+        doi: 10.2903/j.efsa.2019.5751
+        type: regulatory
+      - title: "21 CFR 182.1057: Hydrochloric acid"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-B/section-182.1057
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "508"
+    names:
+      - Potassium chloride
+    aliases:
+      - "E508"
+    class:
+      - mineral salt
+      - gelling agent
+      - flavour enhancer
+    source: Mined or recovered from brines.
+    function: "Replaces part of the salt in reduced-sodium foods, and helps gels set."
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2019 re-evaluation of chlorides (E 507-509, E 511) found no safety
+          concern at reported uses.
+        url: https://doi.org/10.2903/j.efsa.2019.5751
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1622).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1622
+    evidence_level: 0
+    summary: >-
+      Potassium chloride is a mineral salt often used to replace part of the salt in
+      reduced-sodium foods. No studies showing adverse effects at the levels used in
+      food were found in the reviewed literature. EFSA's 2019 re-evaluation of chlorides
+      found no safety concern at reported uses.
+    citations:
+      - title: >-
+          Re-evaluation of hydrochloric acid (E 507), potassium chloride (E 508),
+          calcium chloride (E 509) and magnesium chloride (E 511) as food additives
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2019
+        journal: "EFSA Journal 17(7):5751"
+        doi: 10.2903/j.efsa.2019.5751
+        type: regulatory
+      - title: "21 CFR 184.1622: Potassium chloride"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1622
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "509"
+    names:
+      - Calcium chloride
+    aliases:
+      - "E509"
+    class:
+      - firming agent
+      - mineral salt
+    source: Recovered from brines or made as a by-product of the Solvay process.
+    function: >-
+      Firms canned vegetables and fruit, helps milk set in cheesemaking and sets tofu.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2019 re-evaluation of chlorides (E 507-509, E 511) found no safety
+          concern at reported uses.
+        url: https://doi.org/10.2903/j.efsa.2019.5751
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1193).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1193
+    evidence_level: 0
+    summary: >-
+      Calcium chloride is a mineral salt used to firm canned vegetables and in cheese
+      and tofu making. No studies showing adverse effects at the levels used in food
+      were found in the reviewed literature. EFSA's 2019 re-evaluation of chlorides
+      found no safety concern at reported uses.
+    citations:
+      - title: >-
+          Re-evaluation of hydrochloric acid (E 507), potassium chloride (E 508),
+          calcium chloride (E 509) and magnesium chloride (E 511) as food additives
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2019
+        journal: "EFSA Journal 17(7):5751"
+        doi: 10.2903/j.efsa.2019.5751
+        type: regulatory
+      - title: "21 CFR 184.1193: Calcium chloride"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1193
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "511"
+    names:
+      - Magnesium chloride
+    aliases:
+      - "E511"
+      - Nigari
+    class:
+      - firming agent
+      - mineral salt
+    source: Recovered from seawater or brines.
+    function: Sets tofu and firms foods.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2019 re-evaluation of chlorides (E 507-509, E 511) found no safety
+          concern at reported uses.
+        url: https://doi.org/10.2903/j.efsa.2019.5751
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1426).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1426
+    evidence_level: 0
+    summary: >-
+      Magnesium chloride is a mineral salt from seawater, traditionally used to set
+      tofu. No studies showing adverse effects at the levels used in food were found in
+      the reviewed literature. EFSA's 2019 re-evaluation of chlorides found no safety
+      concern at reported uses.
+    citations:
+      - title: >-
+          Re-evaluation of hydrochloric acid (E 507), potassium chloride (E 508),
+          calcium chloride (E 509) and magnesium chloride (E 511) as food additives
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2019
+        journal: "EFSA Journal 17(7):5751"
+        doi: 10.2903/j.efsa.2019.5751
+        type: regulatory
+      - title: "21 CFR 184.1426: Magnesium chloride"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1426
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "516"
+    names:
+      - Calcium sulphate
+    aliases:
+      - "E516"
+      - Calcium sulfate
+      - Gypsum
+    class:
+      - firming agent
+      - mineral salt
+      - flour treatment agent
+    source: Mined as gypsum or made as a by-product of chemical manufacture.
+    function: "Sets tofu, firms canned vegetables and conditions dough."
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1230).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1230
+    evidence_level: 0
+    summary: >-
+      Calcium sulphate is a mineral salt used to set tofu and in bread making. No
+      studies showing adverse effects at the levels used in food were found in the
+      reviewed literature.
+    citations:
+      - title: "21 CFR 184.1230: Calcium sulfate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1230
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "526"
+    names:
+      - Calcium hydroxide
+    aliases:
+      - "E526"
+      - Slaked lime
+    class:
+      - acidity regulator
+      - firming agent
+    source: Made by adding water to calcium oxide (lime).
+    function: >-
+      Controls acidity and firms foods; used to treat corn for tortillas and corn chips.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1205).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1205
+    evidence_level: 0
+    summary: >-
+      Calcium hydroxide (slaked lime) is used to treat corn for tortillas and to control
+      acidity. No studies showing adverse effects at the levels used in food were found
+      in the reviewed literature.
+    citations:
+      - title: "21 CFR 184.1205: Calcium hydroxide"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1205
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "529"
+    names:
+      - Calcium oxide
+    aliases:
+      - "E529"
+      - Quicklime
+    class:
+      - acidity regulator
+      - flour treatment agent
+    source: Made by heating limestone.
+    function: Controls acidity and treats flour.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1210).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1210
+    evidence_level: 0
+    summary: >-
+      Calcium oxide (quicklime) is made by heating limestone and is rarely used in food.
+      No studies showing adverse effects at the levels used in food were found in the
+      reviewed literature.
+    citations:
+      - title: "21 CFR 184.1210: Calcium oxide"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1210
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "551"
+    names:
+      - Silicon dioxide
+    aliases:
+      - "E551"
+      - Silicon dioxide (amorphous)
+      - Silica
+      - Amorphous silica
+      - Synthetic amorphous silica
+    class:
+      - anticaking agent
+    source: >-
+      Synthetic amorphous silica, made from sodium silicate or by burning silicon
+      tetrachloride. It contains particles in the nanometre size range.
+    function: >-
+      Stops powders such as salt, spices, drink powders and seasonings clumping.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2018 re-evaluation could not confirm the ADI 'not specified' because of
+          data gaps, including on nanoparticles. Its 2024 follow-up, using new data and
+          nano-specific methods, found no safety concern at reported uses, while noting
+          uncertainty about nanosize aggregates.
+        url: https://doi.org/10.2903/j.efsa.2024.8880
+      fda:
+        status: permitted
+        note: >-
+          Permitted as an anticaking agent at up to 2% of the food (21 CFR 172.480).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-E/section-172.480
+    evidence_level: 1
+    summary: >-
+      Silicon dioxide is a synthetic silica that stops powders clumping and contains
+      nanoscale particles. No human studies showing adverse effects were found. In rats
+      given high doses for 84 days, silica built up in the spleen and liver fibrosis
+      increased, significantly only for a nanostructured test silica. EFSA's 2018
+      re-evaluation could not confirm safety because of data gaps; its 2024 follow-up
+      found no safety concern at reported uses, with remaining uncertainty about
+      nanoparticles.
+    citations:
+      - title: >-
+          Sub-chronic toxicity study in rats orally exposed to nanostructured silica
+        authors: "van der Zande M, Vandebriel RJ, Groot MJ, et al."
+        year: 2014
+        journal: "Particle and Fibre Toxicology 11:8"
+        doi: 10.1186/1743-8977-11-8
+        type: animal
+      - title: Re-evaluation of silicon dioxide (E 551) as a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2018
+        journal: "EFSA Journal 16(1):5088"
+        doi: 10.2903/j.efsa.2018.5088
+        type: regulatory
+      - title: >-
+          Re-evaluation of silicon dioxide (E 551) as a food additive in foods for
+          infants below 16 weeks of age and follow-up of its re-evaluation as a food
+          additive for uses in foods for all population groups
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2024
+        journal: "EFSA Journal 22(10):8880"
+        doi: 10.2903/j.efsa.2024.8880
+        type: regulatory
+      - title: "21 CFR 172.480: Silicon dioxide"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-E/section-172.480
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "552"
+    names:
+      - Calcium silicate
+    aliases:
+      - "E552"
+    class:
+      - anticaking agent
+    source: Made from lime and silica.
+    function: "Stops salt, baking powder and other powders clumping."
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2018 re-evaluation could not assess its safety because reliable
+          long-term toxicity data were lacking.
+        url: https://doi.org/10.2903/j.efsa.2018.5375
+      fda:
+        status: restricted
+        note: >-
+          Generally recognised as safe (GRAS) at up to 2% in table salt and 5% in baking
+          powder (21 CFR 182.2227).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-C/section-182.2227
+    evidence_level: 0
+    summary: >-
+      Calcium silicate stops salt and powders clumping. No studies showing adverse
+      effects at the levels used in food were found. EFSA's 2018 re-evaluation could not
+      assess its safety because reliable long-term toxicity data were lacking; it noted
+      silicon building up in the kidney and liver of rats.
+    citations:
+      - title: >-
+          Re-evaluation of calcium silicate (E 552), magnesium silicate (E 553a(i)),
+          magnesium trisilicate (E 553a(ii)) and talc (E 553b) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2018
+        journal: "EFSA Journal 16(8):5375"
+        doi: 10.2903/j.efsa.2018.5375
+        type: regulatory
+      - title: "21 CFR 182.2227: Calcium silicate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-C/section-182.2227
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "554"
+    names:
+      - Sodium aluminosilicate
+    aliases:
+      - "E554"
+      - Sodium aluminium silicate
+      - Sodium silicoaluminate
+    class:
+      - anticaking agent
+    source: A synthetic silicate of sodium and aluminium.
+    function: Stops salt and powders clumping.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2020 re-evaluation could not assess its safety because data were very
+          limited, and calculated that aluminium from its use in food supplements could
+          exceed the tolerable weekly intake.
+        url: https://doi.org/10.2903/j.efsa.2020.6152
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS) at up to 2% of the food (21 CFR 182.2727).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-C/section-182.2727
+    evidence_level: 0
+    summary: >-
+      Sodium aluminosilicate is an aluminium-containing anticaking agent. No studies
+      showing adverse effects at the levels used in food were found. EFSA's 2020
+      re-evaluation could not assess its safety because data were very limited, and
+      found that aluminium from its use in food supplements could exceed EFSA's
+      tolerable weekly intake for aluminium from all sources.
+    citations:
+      - title: >-
+          Re-evaluation of sodium aluminium silicate (E 554) and potassium aluminium
+          silicate (E 555) as food additives
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2020
+        journal: "EFSA Journal 18(6):6152"
+        doi: 10.2903/j.efsa.2020.6152
+        type: regulatory
+      - title: "21 CFR 182.2727: Sodium aluminosilicate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-C/section-182.2727
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "570"
+    names:
+      - Stearic acid
+    aliases:
+      - "E570"
+      - Fatty acids
+    class:
+      - glazing agent
+      - anticaking agent
+      - emulsifier
+    source: A fatty acid obtained from vegetable or animal fats.
+    function: Coats and glazes confectionery and tablets and stops powders clumping.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2017 re-evaluation of fatty acids (E 570) found no safety concern at
+          reported uses and use levels.
+        url: https://doi.org/10.2903/j.efsa.2017.4785
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1090).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1090
+    evidence_level: 0
+    summary: >-
+      Stearic acid is a fatty acid found in ordinary dietary fats. No studies showing
+      adverse effects at the levels used as an additive were found. EFSA's 2017
+      re-evaluation of fatty acids found no safety concern at reported uses; the
+      additive made up about 1% of saturated fat intake.
+    citations:
+      - title: Re-evaluation of fatty acids (E 570) as a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: "EFSA Journal 15(5):4785"
+        doi: 10.2903/j.efsa.2017.4785
+        type: regulatory
+      - title: "21 CFR 184.1090: Stearic acid"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1090
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "575"
+    names:
+      - Glucono delta-lactone
+    aliases:
+      - "E575"
+      - Glucono-delta-lactone
+      - Gluconolactone
+      - GDL
+      - Glucono-δ-lactone
+    class:
+      - acidity regulator
+      - raising agent
+    source: >-
+      Made from gluconic acid, which is produced by oxidising glucose, often by
+      fermentation.
+    function: >-
+      Slowly releases acid; used in raising agents, to set tofu and to cure processed
+      meats.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1318).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1318
+    evidence_level: 0
+    summary: >-
+      Glucono delta-lactone slowly turns into gluconic acid in water and is used in
+      raising agents, tofu and processed meats. No studies showing adverse effects at
+      the levels used in food were found in the reviewed literature.
+    citations:
+      - title: "21 CFR 184.1318: Glucono delta-lactone"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1318
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "578"
+    names:
+      - Calcium gluconate
+    aliases:
+      - "E578"
+    class:
+      - acidity regulator
+      - firming agent
+      - mineral salt
+    source: The calcium salt of gluconic acid.
+    function: Controls acidity and firms foods; also adds calcium.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1199).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1199
+    evidence_level: 0
+    summary: >-
+      Calcium gluconate is the calcium salt of gluconic acid and is also used as a
+      calcium supplement. No studies showing adverse effects at the levels used in food
+      were found in the reviewed literature.
+    citations:
+      - title: "21 CFR 184.1199: Calcium gluconate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1199
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "579"
+    names:
+      - Ferrous gluconate
+    aliases:
+      - "E579"
+      - Iron gluconate
+    class:
+      - colour fixative
+      - mineral salt
+    source: The iron(II) salt of gluconic acid.
+    function: Keeps black olives evenly dark; also adds iron.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1308).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1308
+    evidence_level: 0
+    summary: >-
+      Ferrous gluconate is an iron salt used to keep the colour of black olives and as
+      an iron source. No studies showing adverse effects at the levels used in food were
+      found in the reviewed literature.
+    citations:
+      - title: "21 CFR 184.1308: Ferrous gluconate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1308
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
   - ins: "620"
     names:
       - Glutamic acid
@@ -6456,6 +9452,155 @@ additives:
         authors: Joint FAO/WHO Expert Committee on Food Additives (JECFA)
         year: 1974
         url: https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4140
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "901"
+    names:
+      - Beeswax
+    aliases:
+      - "E901"
+      - "Beeswax, white"
+      - "Beeswax, yellow"
+      - White beeswax
+      - Yellow beeswax
+    class:
+      - glazing agent
+    source: "Wax from honeybee combs, purified (yellow) or bleached (white)."
+    function: >-
+      Coats confectionery, fruit and some cheeses to give a shine and stop sticking.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Listed in Schedule 16 (S16—2) as beeswax, white and yellow, an additive
+          permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1973).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1973
+    evidence_level: 0
+    summary: >-
+      Beeswax is wax from honeybee combs used as a glazing agent. No studies showing
+      adverse effects at the levels used in food were found in the reviewed literature.
+    citations:
+      - title: "21 CFR 184.1973: Beeswax (yellow and white)"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1973
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "903"
+    names:
+      - Carnauba wax
+    aliases:
+      - "E903"
+    class:
+      - glazing agent
+    source: Wax from the leaves of the Brazilian carnauba palm.
+    function: >-
+      Gives confectionery, chocolate-coated products and fruit a shine and stops
+      sticking.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2012 re-evaluation found long-term data lacking and set no ADI, but
+          found sufficient safety margins and no safety concern at authorised uses.
+        url: https://doi.org/10.2903/j.efsa.2012.2880
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1978).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1978
+    evidence_level: 0
+    summary: >-
+      Carnauba wax is a palm-leaf wax used to glaze confectionery. No studies of
+      carnauba wax on its own showing adverse effects were found. It was one of 14
+      additives in a soft-drink and confectionery mixture associated with type 2
+      diabetes in one cohort; its share could not be separated. EFSA's 2012
+      re-evaluation found no safety concern at authorised uses.
+    citations:
+      - title: >-
+          Food additive mixtures and type 2 diabetes incidence: Results from the
+          NutriNet-Santé prospective cohort
+        authors: "Payen de la Garanderie M, Hasenbohler A, Dechamp N, et al."
+        year: 2025
+        journal: "PLOS Medicine 22(4):e1004570"
+        doi: 10.1371/journal.pmed.1004570
+        type: cohort
+      - title: >-
+          Scientific Opinion on the re-evaluation of carnauba wax (E 903) as a food
+          additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2012
+        journal: "EFSA Journal 10(10):2880"
+        doi: 10.2903/j.efsa.2012.2880
+        type: regulatory
+      - title: "21 CFR 184.1978: Carnauba wax"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1978
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "904"
+    names:
+      - Shellac
+    aliases:
+      - "E904"
+      - "Confectioner's glaze"
+    class:
+      - glazing agent
+    source: "A resin secreted by the lac insect, purified and usually bleached."
+    function: "Glazes confectionery, coated nuts and fruit."
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2024 re-evaluation set an ADI of 4 mg/kg body weight a day for wax-free
+          shellac (temporary for chemically bleached shellac) and judged a small
+          exceedance at high intakes not to indicate a safety concern.
+        url: https://doi.org/10.2903/j.efsa.2024.8897
+      fda:
+        status: unknown
+        note: No listing in 21 CFR was found.
+    evidence_level: 0
+    summary: >-
+      Shellac is an insect resin used to glaze confectionery and fruit. No studies
+      showing adverse effects at the levels used in food were found. EFSA's 2024
+      re-evaluation set an ADI, temporary for chemically bleached shellac until data on
+      chlorinated impurities are available, and found that a small exceedance at high
+      intakes did not indicate a safety concern.
+    citations:
+      - title: >-
+          Re-evaluation of shellac (E 904) as a food additive and a new application on
+          the extension of use of shellac (E 904) in dietary foods for special medical
+          purposes
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2024
+        journal: "EFSA Journal 22(8):8897"
+        doi: 10.2903/j.efsa.2024.8897
         type: regulatory
     reviewed_by: null
     reviewed_at: null
@@ -7626,6 +10771,105 @@ additives:
     reviewed_at: null
     updated_at: "2026-12-01"
 
+  - ins: "1105"
+    names:
+      - Lysozyme
+    aliases:
+      - "E1105"
+      - Egg lysozyme
+    class:
+      - preservative
+    source: "An enzyme extracted from hen's egg white."
+    function: "Slows bacterial growth, for example in some cheeses and wines."
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: unknown
+        note: No listing in 21 CFR was found.
+    evidence_level: 0
+    summary: >-
+      Lysozyme is an enzyme from egg white. No studies showing adverse effects at food
+      levels were found. It is an egg protein: EFSA's allergy panel found that
+      sensitisation to it is common among people allergic to egg and that residues in
+      treated wine may trigger allergic reactions in them. This affects sensitive
+      people, so it is stated here rather than setting the level.
+    citations:
+      - title: >-
+          Scientific Opinion related to a notification from the Oenological Products and
+          Practices International Association (OENOPPIA) on lysozyme from hen's egg to
+          be used in the manufacture of wine as an anti-microbial stabilizer/additive
+        authors: "EFSA Panel on Dietetic Products, Nutrition and Allergies (NDA)"
+        year: 2011
+        journal: "EFSA Journal 9(10):2386"
+        doi: 10.2903/j.efsa.2011.2386
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "1200"
+    names:
+      - Polydextrose
+    aliases:
+      - "E1200"
+      - Polydextroses
+    class:
+      - bulking agent
+      - humectant
+      - stabiliser
+      - thickener
+    source: >-
+      Made by heating glucose with sorbitol and citric or phosphoric acid to form a
+      branched polymer.
+    function: >-
+      Adds bulk with fewer kilojoules than sugar, for example in reduced-sugar foods and
+      fibre-enriched products.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Listed in Schedule 16 (S16—2) as polydextroses, an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2021 re-evaluation found no need for a numerical ADI and no safety
+          concern at reported uses.
+        url: https://doi.org/10.2903/j.efsa.2021.6363
+      fda:
+        status: permitted
+        note: Permitted as a food additive under listed conditions (21 CFR 172.841).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.841
+    evidence_level: 0
+    summary: >-
+      Polydextrose is a synthetic glucose polymer that is partly fermented in the large
+      intestine, used to add bulk and fibre. No studies showing adverse effects at the
+      levels used in food were found. EFSA's 2021 re-evaluation found no adverse effects
+      in long-term animal studies at high doses and no safety concern at reported uses.
+    citations:
+      - title: Re-evaluation of polydextrose (E 1200) as a food additive
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2021
+        journal: "EFSA Journal 19(1):6363"
+        doi: 10.2903/j.efsa.2021.6363
+        type: regulatory
+      - title: "21 CFR 172.841: Polydextrose"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172/subpart-I/section-172.841
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
   - ins: "1404"
     names:
       - Oxidised starch
@@ -8067,3 +11311,133 @@ additives:
     reviewed_by: null
     reviewed_at: null
     updated_at: "2026-11-30"
+
+  - ins: "1505"
+    names:
+      - Triethyl citrate
+    aliases:
+      - "E1505"
+    class:
+      - foaming agent
+      - sequestrant
+    source: Made by reacting citric acid with ethanol.
+    function: Helps egg whites whip and carries flavourings.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Not in Schedule 16. Schedule 15 permits it only in listed foods, including
+          flavourings at GMP and liquid egg products up to a maximum level.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1911).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1911
+    evidence_level: 0
+    summary: >-
+      Triethyl citrate is made from citric acid and ethanol and is used in liquid egg
+      whites and flavourings. No studies showing adverse effects at the levels used in
+      food were found in the reviewed literature.
+    citations:
+      - title: "21 CFR 184.1911: Triethyl citrate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1911
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "1518"
+    names:
+      - Triacetin
+    aliases:
+      - "E1518"
+      - Glyceryl triacetate
+      - Glycerol triacetate
+    class:
+      - humectant
+    source: Made by reacting glycerol with acetic acid.
+    function: Carries flavourings and keeps foods moist.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          On the EU list of authorised food additives (Regulation (EC) No 1333/2008).
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1901).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1901
+    evidence_level: 0
+    summary: >-
+      Triacetin is made from glycerol and acetic acid and is mainly used to carry
+      flavourings. No studies showing adverse effects at the levels used in food were
+      found in the reviewed literature.
+    citations:
+      - title: "21 CFR 184.1901: Triacetin"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1901
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "1520"
+    names:
+      - Propylene glycol
+    aliases:
+      - "E1520"
+      - "Propane-1,2-diol"
+      - "1,2-Propanediol"
+    class:
+      - humectant
+    source: A synthetic alcohol made from propylene.
+    function: Carries flavourings and colours and keeps foods moist.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Listed in Schedule 16 (S16—2) as an additive permitted at GMP.
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          EFSA's 2018 re-evaluation kept the ADI of 25 mg/kg body weight a day and found
+          intakes did not exceed it.
+        url: https://doi.org/10.2903/j.efsa.2018.5235
+      fda:
+        status: permitted
+        note: Affirmed as generally recognised as safe (GRAS) (21 CFR 184.1666).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1666
+    evidence_level: 0
+    summary: >-
+      Propylene glycol is a synthetic solvent used mainly to carry flavourings and
+      colours. No studies showing adverse effects at the levels used in food were found.
+      EFSA's 2018 re-evaluation noted effects on red blood cells only in dogs at a very
+      high dose, kept the ADI of 25 mg/kg body weight a day, and found intakes did not
+      exceed it.
+    citations:
+      - title: "Re-evaluation of propane-1,2-diol (E 1520) as a food additive"
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2018
+        journal: "EFSA Journal 16(4):5235"
+        doi: 10.2903/j.efsa.2018.5235
+        type: regulatory
+      - title: "21 CFR 184.1666: Propylene glycol"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1666
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"

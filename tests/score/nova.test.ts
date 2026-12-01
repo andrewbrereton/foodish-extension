@@ -167,7 +167,7 @@ describe('classifyNova: fortificants and preambles (#39)', () => {
       'ferrous gluconate outside a minerals list is counted, not set aside (579 in olives)',
       'Olives, Ferrous Gluconate',
       3,
-      ['unassessed:Ferrous Gluconate'],
+      ['processed:Ferrous Gluconate'],
     ],
     [
       'a vitamins heading with an unknown item is counted as before',
@@ -247,13 +247,13 @@ describe('data/fresh-categories.yaml', () => {
 
 describe('classifyNova: additives not yet assessed (#68)', () => {
   it.each<[string, string, 1 | 2 | 3 | 4, string[]]>([
-    ['a mineral salt name', 'Milk, Calcium Carbonate', 3, ['unassessed:Calcium Carbonate']],
-    ['an "-ic acid" name', 'Apples, Fumaric Acid', 3, ['unassessed:Fumaric Acid']],
+    ['a mineral salt name', 'Milk, Magnesium Sulphate', 3, ['unassessed:Magnesium Sulphate']],
+    ['an "-ic acid" name', 'Apples, Succinic Acid', 3, ['unassessed:Succinic Acid']],
     [
       'beside a group 2 ingredient: not the anticaking exception',
-      'Salt, Calcium Carbonate',
+      'Salt, Magnesium Sulphate',
       3,
-      ['unassessed:Calcium Carbonate', 'culinary:Salt'],
+      ['unassessed:Magnesium Sulphate', 'culinary:Salt'],
     ],
     ['a NOVA 4 marker still wins', 'Milk, Calcium Carbonate, Flavour', 4, ['marker:Flavour']],
     [
@@ -276,9 +276,9 @@ describe('classifyNova: additives not yet assessed (#68)', () => {
   });
 
   it('lists the unresolved name in unresolvedAdditiveLike', () => {
-    const parsed = parseIngredients('Olives, Water, Ferrous Gluconate');
+    const parsed = parseIngredients('Olives, Water, Magnesium Sulphate');
     expect(parsed.status === 'parsed' && parsed.unresolvedAdditiveLike).toEqual([
-      'Ferrous Gluconate',
+      'Magnesium Sulphate',
     ]);
   });
 });

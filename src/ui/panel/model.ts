@@ -47,8 +47,8 @@ export interface PanelModel {
   watchlistUnchecked: boolean;
   /**
    * Additives not yet assessed, in label order, de-duplicated: an INS number with no evidence
-   * entry, or a name that looks like an additive but has no entry ("Calcium Carbonate",
-   * "Fumaric Acid"; `unresolvedAdditive`, #68). They don't affect the colour
+   * entry, or a name that looks like an additive but has no entry ("Magnesium Sulphate",
+   * "Succinic Acid"; `unresolvedAdditive`, #68). They don't affect the colour
    * (docs/methodology.md), so the panel says they are not yet assessed.
    */
   unassessed: UnassessedAdditive[];
@@ -57,7 +57,7 @@ export interface PanelModel {
   hsr: number | null;
 }
 
-/** An additive not yet assessed. `ins` is null for one named only ("Calcium Carbonate"). */
+/** An additive not yet assessed. `ins` is null for one named only ("Magnesium Sulphate"). */
 export interface UnassessedAdditive {
   name: string;
   ins: string | null;

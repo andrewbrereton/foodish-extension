@@ -152,8 +152,8 @@ describe('badge model', () => {
       'Rolled Oats (100%).',
       // Not yet assessed (#70): an INS number with no entry, a mineral salt and an "-ic acid" name.
       'Water, Colour (153).',
-      'Milk, Calcium Carbonate.',
-      'Apples, Fumaric Acid.',
+      'Milk, Magnesium Sulphate.',
+      'Apples, Succinic Acid.',
     ]) {
       const r = rec('coles:1', raw);
       const panel = buildPanelModel({ ingredients: raw }, r, settings);
