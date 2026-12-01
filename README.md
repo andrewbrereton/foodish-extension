@@ -91,6 +91,8 @@ Privacy questions: [privacy@foodish.fyi](mailto:privacy@foodish.fyi).
 
 Foodish is free, with no ads, affiliate links, brand partnerships or sponsored placements, ever. It is funded by donations.
 
+Donate: https://ko-fi.com/S8R32BNJS6
+
 ## Licence
 
 - Extension code: [GPL-3.0](LICENSE)
