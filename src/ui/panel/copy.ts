@@ -8,6 +8,10 @@ import type { DataStatus } from './model';
 
 export const FOOTER = 'Always check the pack. Products change.';
 
+/** How evidence entries are made (docs/methodology.md, "How entries are compiled"). Honest, never implies review. */
+export const SOURCES_NOTE =
+  'Compiled from public sources. Not reviewed by a nutrition professional.';
+
 export function novaWords(nova: Pick<NovaResult, 'group'>): string {
   switch (nova.group) {
     case 1:

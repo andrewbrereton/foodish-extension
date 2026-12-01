@@ -83,7 +83,9 @@ See [AGENTS.md](AGENTS.md) for the repo layout, conventions and the rules that k
 
 ## Contributing
 
-Corrections to the evidence data are very welcome. Open an issue with the additive, the claim, and a citation (a peer-reviewed paper or a regulator's opinion). Code pull requests may not be accepted while v1 takes shape.
+Evidence entries are compiled from regulators' documents and peer-reviewed studies, cited on each entry. They have not been reviewed by a nutrition professional (see [How entries are compiled](docs/methodology.md#how-entries-are-compiled)). Corrections are very welcome: [open an evidence correction](https://github.com/andrewbrereton/foodish-extension/issues/new?template=evidence-correction.yml) with the additive number, the claim, and a citation (a peer-reviewed paper or a regulator's opinion). Qualified dietitians and researchers who would like to review entries are also welcome to open an issue. Code pull requests may not be accepted while v1 takes shape.
+
+Privacy questions: [privacy@foodish.fyi](mailto:privacy@foodish.fyi).
 
 ## Funding
 
