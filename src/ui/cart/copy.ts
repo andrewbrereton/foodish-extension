@@ -27,6 +27,10 @@ export function headline(share: number | null): string {
     : `${formatShare(share)} of this shop’s energy comes from ultra-processed food (NOVA 4).`;
 }
 
+/** Stands in for the spend and driver shares when too few items have known data. */
+export const NOT_ENOUGH_FOR_SHARES =
+  'Spend share and largest NOVA 4 contributions are shown once at least half the items have known data.';
+
 export const UNKNOWN_WORDS: Record<UnknownReason, string> = {
   'not-in-snapshot': 'not yet in Foodish',
   'data-unavailable': 'Foodish data unavailable',

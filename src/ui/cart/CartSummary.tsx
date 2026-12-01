@@ -12,6 +12,7 @@ import {
   formatMoney,
   formatShare,
   headline,
+  NOT_ENOUGH_FOR_SHARES,
   PRIVACY_NOTE,
   plural,
   UNKNOWN_WORDS,
@@ -60,7 +61,9 @@ export function CartSummary({ model, floating = false }: CartSummaryProps) {
         {open ? 'Hide details' : 'Show details'}
       </button>
       <div id={BODY_ID} class="body" hidden={!open}>
-        {m.spend?.upfShare != null && (
+        {/* Below MIN_KNOWN_LINE_SHARE the spend and driver shares are hidden too (#21). */}
+        {!m.enoughData && <p class="muted">{NOT_ENOUGH_FOR_SHARES}</p>}
+        {m.enoughData && m.spend?.upfShare != null && (
           <p>{`${formatShare(m.spend.upfShare)} of spend on items with known data is on NOVA 4 products.`}</p>
         )}
 
@@ -79,7 +82,7 @@ export function CartSummary({ model, floating = false }: CartSummaryProps) {
           </p>
         )}
 
-        {m.drivers.length > 0 && (
+        {m.enoughData && m.drivers.length > 0 && (
           <>
             <h3>Largest NOVA 4 energy contributions</h3>
             <ol class="drivers">
