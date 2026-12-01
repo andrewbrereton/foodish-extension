@@ -20,9 +20,10 @@ export function plural(n: number, one: string, many: string): string {
   return `${n} ${n === 1 ? one : many}`;
 }
 
+/** `share` is null when it can't be shown: no known energy, or too few lines with known data. */
 export function headline(share: number | null): string {
   return share === null
-    ? 'Not enough product data yet to work out how much of this shop’s energy comes from ultra-processed food.'
+    ? 'Not enough data for this shop yet to say how much of its energy comes from ultra-processed food.'
     : `${formatShare(share)} of this shop’s energy comes from ultra-processed food (NOVA 4).`;
 }
 

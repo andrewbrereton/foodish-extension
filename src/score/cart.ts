@@ -69,6 +69,12 @@ export interface CartMetrics {
   lineCount: number;
   /** Lines with known data, counted in the percentages. */
   knownCount: number;
+  /**
+   * Whether enough lines have known data for the headline to show a percentage: at least
+   * MIN_KNOWN_LINE_SHARE of the lines. Below that the share is still computed, but a precise
+   * figure over a minority of the shop would mislead.
+   */
+  enoughData: boolean;
   energy: {
     upfKj: number;
     knownKj: number;
@@ -96,6 +102,9 @@ export interface CartMetrics {
 }
 
 export const MAX_DRIVERS = 5;
+
+/** The headline needs at least this share of the lines to have known data. */
+export const MIN_KNOWN_LINE_SHARE = 0.5;
 
 /** A pack size in 100 g or 100 mL units; null for "each" (a count, not an amount). */
 export function hundreds(q: Quantity | null): number | null {
@@ -207,6 +216,7 @@ export function cartMetrics(lines: readonly CartLine[], priceIs: PriceIs | null)
   return {
     lineCount: lines.length,
     knownCount: known.size,
+    enoughData: lines.length > 0 && known.size >= MIN_KNOWN_LINE_SHARE * lines.length,
     energy: { upfKj, knownKj, share: ratio(upfKj, knownKj) },
     spend,
     nutrients: {

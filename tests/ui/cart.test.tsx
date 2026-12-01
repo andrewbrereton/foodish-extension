@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { render } from 'preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { fakeBrowser } from 'wxt/testing/fake-browser';
 import bundled from '../../data/extract-rules.json';
 import type { SnapshotRecord } from '../../src/contract';
 import type { PageSnapshot } from '../../src/extract';
@@ -157,7 +158,7 @@ describe('createCartSummary (Coles trolley drawer)', () => {
     dispose = cart.dispose;
     cart.update(HOME);
     await cart.flush();
-    expect(summaryText()).toContain('Not enough product data yet');
+    expect(summaryText()).toContain('Not enough data for this shop yet');
     expect(summaryText().match(/Foodish data unavailable/g)).toHaveLength(3);
   });
 
@@ -202,15 +203,29 @@ describe('createCartSummary (Coles trolley drawer)', () => {
     const fetchSpy = vi.fn(() => Promise.reject(new Error('network')));
     vi.stubGlobal('fetch', fetchSpy);
     const xhrOpen = vi.spyOn(XMLHttpRequest.prototype, 'open');
+    const xhrSend = vi.spyOn(XMLHttpRequest.prototype, 'send');
+    const storageSpies = [
+      vi.spyOn(Storage.prototype, 'setItem'),
+      vi.spyOn(fakeBrowser.storage.local, 'set'),
+      vi.spyOn(fakeBrowser.storage.session, 'set'),
+      vi.spyOn(fakeBrowser.storage.sync, 'set'),
+      ...(globalThis.indexedDB ? [vi.spyOn(globalThis.indexedDB, 'open')] : []),
+    ];
     const beacon = vi.fn(() => true);
     Object.defineProperty(navigator, 'sendBeacon', { value: beacon, configurable: true });
     try {
-      const { cart } = setup();
+      // The real settings path (wxt storage over fakeBrowser), so a write there would show.
+      const cart = createCartSummary('coles', {
+        doc: document,
+        lookupMany: vi.fn(lookupMany),
+        debounceMs: 5,
+      });
       dispose = cart.dispose;
       cart.update(HOME);
       document.body.append(...drawerNodes());
       await vi.waitFor(() => expect(summaryHost()).not.toBeNull());
       const select = document.querySelector<HTMLSelectElement>('select');
+      expect(select).not.toBeNull();
       if (select) {
         select.value = '2';
         select.dispatchEvent(new Event('change', { bubbles: true }));
@@ -218,9 +233,13 @@ describe('createCartSummary (Coles trolley drawer)', () => {
       await cart.flush();
       expect(fetchSpy).not.toHaveBeenCalled();
       expect(xhrOpen).not.toHaveBeenCalled();
+      expect(xhrSend).not.toHaveBeenCalled();
       expect(beacon).not.toHaveBeenCalled();
+      // Nor is the cart persisted anywhere.
+      for (const spy of storageSpies) expect(spy).not.toHaveBeenCalled();
     } finally {
       vi.unstubAllGlobals();
+      delete (navigator as { sendBeacon?: unknown }).sendBeacon;
     }
   });
 });
@@ -291,6 +310,18 @@ describe('CartSummary', () => {
     const toggle = el.querySelector('button.toggle') as HTMLButtonElement;
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
     expect(el.querySelector('#foodish-cart-body')?.hasAttribute('hidden')).toBe(true);
+  });
+
+  it('shows no percentage when fewer than half the lines have known data', () => {
+    // Only the recipe base is known (1 of 3 lines), and it is NOVA 4: no "100%" headline.
+    const sparse = new Map(Object.entries(RECORDS).filter(([sku]) => sku === '8078500'));
+    const el = shown(buildCartSummary(items, sparse, withDefaults({ watchlist: [] }), null));
+    expect(el.querySelector('.headline')?.textContent).toBe(
+      'Not enough data for this shop yet to say how much of its energy comes from ultra-processed food.',
+    );
+    expect(el.textContent).toContain('1 of 3 items has known data.');
+    expect(el.textContent).not.toMatch(/\d+% of this shop/);
+    expect(el.querySelector('section')?.getAttribute('data-share')).toBe('unknown');
   });
 
   it('renders page text as text, never markup', () => {

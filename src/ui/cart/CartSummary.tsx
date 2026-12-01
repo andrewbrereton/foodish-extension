@@ -31,18 +31,22 @@ export function CartSummary({ model, floating = false }: CartSummaryProps) {
   const [open, setOpen] = useState(false);
   const { metrics: m, skippedCount } = model;
   const n = m.nutrients;
+  // No precise figure when most lines are unknown (MIN_KNOWN_LINE_SHARE).
+  const share = m.enoughData ? m.energy.share : null;
 
   return (
     <section
       class={`cart${floating ? ' floating' : ''}`}
       aria-label="Foodish trolley summary"
-      data-share={m.energy.share === null ? 'unknown' : String(Math.round(m.energy.share * 100))}
+      data-share={share === null ? 'unknown' : String(Math.round(share * 100))}
     >
       <style>{CART_CSS}</style>
       <p class="brand">Foodish</p>
-      <p class="headline">{headline(m.energy.share)}</p>
+      <p class="headline">{headline(share)}</p>
       <p class="basis">
-        {`Based on ${m.knownCount} of ${plural(m.lineCount, 'item', 'items')} with known data.`}
+        {share === null
+          ? `${m.knownCount} of ${plural(m.lineCount, 'item', 'items')} ${m.knownCount === 1 ? 'has' : 'have'} known data.`
+          : `Based on ${m.knownCount} of ${plural(m.lineCount, 'item', 'items')} with known data.`}
         {m.approximateCount > 0 &&
           ` ${plural(m.approximateCount, 'item uses', 'items use')} an approximate pack size.`}
       </p>

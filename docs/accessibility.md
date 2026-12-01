@@ -1,6 +1,6 @@
 # Accessibility
 
-Foodish aims for WCAG 2.2 AA on everything it draws: the product panel, the list-page tile badges, the toolbar popup and the onboarding screen. This page records what is checked, how, and what is known not to be covered yet. It was first written for issue #23 (December 2026). The cart summary (#21) was not merged then and is not covered yet.
+Foodish aims for WCAG 2.2 AA on everything it draws: the product panel, the list-page tile badges, the cart summary, the toolbar popup and the onboarding screen. This page records what is checked, how, and what is known not to be covered yet. It was first written for issue #23 (December 2026); the cart summary was added with #21.
 
 ## Automated checks (CI)
 
@@ -12,9 +12,10 @@ Foodish aims for WCAG 2.2 AA on everything it draws: the product panel, the list
   - the product panel inline on the synthetic Coles page, expanded, then with an additive card open;
   - the product panel as the floating tab (no anchor matched) on the synthetic Woolworths page, collapsed, then expanded;
   - tile badges on the synthetic Coles and Woolworths list pages, at rest and with the hover/focus line showing;
+  - the cart summary docked in the synthetic Coles trolley drawer, with details collapsed, then expanded;
   - the popup, at rest, then with additive search results and the "Reset contributor ID" confirmation showing;
   - the onboarding page.
-- **Shadow DOM:** the panel and each badge render in an **open** shadow root (WXT's `createShadowRootUi` default for the panel; `attachShadow({ mode: 'open' })` for badges). axe traverses open shadow roots, so no component has to be tested in isolation. The panel test asserts that axe checked colour contrast on elements inside the panel's shadow root, so a change to a closed root (which axe can't enter) fails the test instead of passing an empty scan. On retailer pages the scan is limited to Foodish's own hosts (`foodish-panel`, `foodish-badge`), because the synthetic page around them stands in for markup Foodish doesn't own.
+- **Shadow DOM:** the panel and each badge render in an **open** shadow root (WXT's `createShadowRootUi` default for the panel; `attachShadow({ mode: 'open' })` for badges). axe traverses open shadow roots, so no component has to be tested in isolation. The panel test asserts that axe checked colour contrast on elements inside the panel's shadow root, so a change to a closed root (which axe can't enter) fails the test instead of passing an empty scan. On retailer pages the scan is limited to Foodish's own hosts (`foodish-panel`, `foodish-badge`, `foodish-cart-summary`), because the synthetic page around them stands in for markup Foodish doesn't own.
 
 The same spec also checks, without axe:
 
@@ -48,4 +49,4 @@ Done by reading the code and running the extension in Chromium against the synth
 - **Live retailer pages are not scanned in CI.** The synthetic pages reproduce the tile and anchor structure, not the retailers' full styles. In particular, on a live tile the badge may end up inside the product link; a focusable badge inside a link is reachable by keyboard but some screen readers read it as part of the link's name.
 - **Font-size settings don't scale the panel or badges.** They use px sizes, because `rem` inside a shadow root resolves against the retailer's `<html>` font size, which a site can set to anything. Browser zoom (Ctrl/Cmd +) scales everything and is covered above; the browser's default font-size setting changes the popup and onboarding pages only where they use `rem` for spacing, not their base text size.
 - **Minor and moderate axe findings don't fail CI.** Only serious and critical do.
-- **Cart summary (#21)** is not covered. When it lands, add it to `tests/e2e/a11y.spec.ts` and to this page.
+- **Cart summary:** only axe and the keyboard check in `tests/e2e/smoke.spec.ts` (details open with Enter, `aria-expanded`) cover it; the manual checks above predate it.

@@ -133,6 +133,7 @@ For drinks, kJ per 100 mL and pack size in 100 mL units are used.
 - Pack sizes come from the cart line (on Coles, the size after the last "|" in the title), else from Foodish's product record. A size given as approximate ("approx. 170g") is used and the summary says how many items use one. A size given as a count ("16 Pack", "each") is unknown, because it isn't an amount.
 - Energy per 100 g and per 100 mL are treated alike: the pack size is read in 100 g or 100 mL units, whichever the pack states.
 - Lines without a quantity (Coles shows none for unavailable items) are not part of the shop and are not counted.
+- If fewer than half the lines have known data, the headline shows no percentage ("Not enough data for this shop yet"), because a precise figure over a minority of the shop would mislead. The details still list what is known and unknown.
 
 The summary also shows, from the same data:
 

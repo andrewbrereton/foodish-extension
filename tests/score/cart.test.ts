@@ -111,6 +111,19 @@ describe('energy share (headline)', () => {
     expect(m.knownCount).toBe(2);
   });
 
+  it.each<[string, CartLine[], boolean]>([
+    ['empty cart', [], false],
+    ['all known', [line('a'), line('b')], true],
+    ['exactly half known', [line('a'), line('b', { record: 'missing', nova: null })], true],
+    [
+      'fewer than half known',
+      [line('a'), line('b', { nova: null }), line('c', { record: 'missing', nova: null })],
+      false,
+    ],
+  ])('enough data for a headline figure: %s', (_name, lines, expected) => {
+    expect(cartMetrics(lines, null).enoughData).toBe(expected);
+  });
+
   it('counts approximate pack sizes among known lines only', () => {
     const m = cartMetrics(
       [
