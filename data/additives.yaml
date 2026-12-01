@@ -4720,6 +4720,128 @@ additives:
     reviewed_at: null
     updated_at: "2026-11-30"
 
+  - ins: "420"
+    names:
+      - Sorbitol
+    aliases:
+      - E420
+      - Sorbitol syrup
+      - E420(i)
+      - E420(ii)
+      - Glucitol
+    class:
+      - sweetener
+      - humectant
+    source: >-
+      A sugar alcohol (polyol) made by hydrogenating glucose or fructose syrups.
+    function: >-
+      Sweetens with fewer kilojoules than sugar and keeps foods moist, for example in
+      sugar-free confectionery, chewing gum and baked goods.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Permitted at GMP (Schedule 16). A food with 25 g/100 g or more must carry
+          a statement that excess consumption may have a laxative effect (Standard
+          1.2.3).
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: Authorised in listed foods. EFSA's re-evaluation is ongoing.
+        url: https://www.efsa.europa.eu/en/topics/topic/sweeteners
+      fda:
+        status: permitted
+        note: Generally recognised as safe (GRAS) (21 CFR 184.1835).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1835
+    evidence_level: 1
+    summary: >-
+      Sorbitol is a sugar alcohol that is only partly absorbed, so large amounts can
+      have a laxative effect; Australian labels must warn of this at 25 g/100 g or
+      more. Apart from that, no human trials or cohort studies showing adverse
+      effects were found. In a 2025 study in zebrafish, sorbitol made in the gut or
+      given in high concentrations caused fatty liver when gut bacteria that break it
+      down were missing. Animal findings may not apply to people.
+    citations:
+      - title: >-
+          Intestine-derived sorbitol drives steatotic liver disease in the absence of
+          gut bacteria
+        authors: Jackstadt MM, Fowle-Grider R, Song MG, et al.
+        year: 2025
+        journal: Science Signaling 18(910):eadt3549
+        doi: 10.1126/scisignal.adt3549
+        type: animal
+      - title: >-
+          Australia New Zealand Food Standards Code, Standard 1.2.3: Information
+          requirements – warning statements, advisory statements and declarations
+        authors: Food Standards Australia New Zealand
+        year: 2026
+        url: https://www.legislation.gov.au/F2015L00397/latest/text
+        type: regulatory
+      - title: "21 CFR 184.1835: Sorbitol"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1835
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "421"
+    names:
+      - Mannitol
+    aliases:
+      - E421
+    class:
+      - sweetener
+      - humectant
+    source: >-
+      A sugar alcohol (polyol) made by hydrogenating sugar syrups or by
+      fermentation.
+    function: >-
+      Sweetens and keeps foods from becoming sticky, for example in sugar-free
+      chewing gum and confectionery.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Permitted at GMP (Schedule 16). A food with 10 g/100 g or more must carry
+          a statement that excess consumption may have a laxative effect (Standard
+          1.2.3).
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: Authorised in listed foods. EFSA's re-evaluation is ongoing.
+        url: https://www.efsa.europa.eu/en/topics/topic/sweeteners
+      fda:
+        status: permitted
+        note: >-
+          Permitted on an interim basis, pending further study, in listed foods up to
+          set levels (21 CFR 180.25).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-180/subpart-B/section-180.25
+    evidence_level: 0
+    summary: >-
+      Mannitol is a sugar alcohol that is poorly absorbed, so large amounts can have
+      a laxative effect; Australian labels must warn of this at 10 g/100 g or more.
+      That is a dose effect covered by labelling, not a finding about normal use.
+      Apart from it, no human trials or cohort studies showing adverse effects were
+      found. EFSA has not yet completed its re-evaluation.
+    citations:
+      - title: >-
+          Australia New Zealand Food Standards Code, Standard 1.2.3: Information
+          requirements – warning statements, advisory statements and declarations
+        authors: Food Standards Australia New Zealand
+        year: 2026
+        url: https://www.legislation.gov.au/F2015L00397/latest/text
+        type: regulatory
+      - title: "21 CFR 180.25: Mannitol"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-180/subpart-B/section-180.25
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
   - ins: "422"
     names:
       - Glycerol
@@ -5775,6 +5897,1734 @@ additives:
     reviewed_by: null
     reviewed_at: null
     updated_at: "2026-11-30"
+
+  - ins: "620"
+    names:
+      - Glutamic acid
+    aliases:
+      - E620
+      - L-glutamic acid
+    class:
+      - flavour enhancer
+    source: >-
+      An amino acid found in most protein foods, made for food use by
+      fermentation.
+    function: Adds a savoury (umami) taste, for example in seasonings and stock.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Permitted at GMP (Schedule 16).
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA's 2017 re-evaluation set a group ADI of
+          30 mg/kg body weight a day, as glutamic acid, for E 620 to E 625, and noted
+          that intakes in some groups exceeded it.
+        url: https://doi.org/10.2903/j.efsa.2017.4910
+      fda:
+        status: permitted
+        note: >-
+          Generally recognised as safe (GRAS) as a salt substitute (21 CFR
+          182.1045).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-B/section-182.1045
+    evidence_level: 2
+    summary: >-
+      Evidence is read across from monosodium glutamate (621), which delivers the
+      same glutamate; EFSA assesses 620 to 625 as one group. In a French cohort of
+      about 109,000 adults, added glutamic acid was too rarely eaten to analyse, but
+      added MSG and the glutamic acid naturally in food were each associated with
+      ischaemic heart disease. The findings are observational and not replicated
+      outside NutriNet-Santé.
+    citations:
+      - title: >-
+          Food additive and naturally occurring glutamate and risk of cardiovascular
+          diseases in the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Garanderie MP, et al.
+        year: 2026
+        journal: American Journal of Clinical Nutrition 124(4):101462
+        doi: 10.1016/j.ajcnut.2026.101462
+        type: cohort
+      - title: >-
+          Re-evaluation of glutamic acid (E 620), sodium glutamate (E 621), potassium
+          glutamate (E 622), calcium glutamate (E 623), ammonium glutamate (E 624) and
+          magnesium glutamate (E 625) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(7):4910
+        doi: 10.2903/j.efsa.2017.4910
+        type: regulatory
+      - title: "21 CFR 182.1045: Glutamic acid"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-B/section-182.1045
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "621"
+    names:
+      - Monosodium glutamate
+    aliases:
+      - E621
+      - MSG
+      - Monosodium L-glutamate
+      - Sodium glutamate
+    class:
+      - flavour enhancer
+    source: The sodium salt of glutamic acid, made by fermentation.
+    function: >-
+      Adds a savoury (umami) taste, for example in chips, seasonings, instant noodles,
+      stock and sauces.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Permitted at GMP (Schedule 16).
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA's 2017 re-evaluation set a group ADI of
+          30 mg/kg body weight a day, as glutamic acid, for E 620 to E 625, and noted
+          that intakes in some groups exceeded both the ADI and doses linked to
+          adverse effects in people.
+        url: https://doi.org/10.2903/j.efsa.2017.4910
+      fda:
+        status: permitted
+        note: Generally recognised as safe (GRAS) (21 CFR 182.1).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-A/section-182.1
+    evidence_level: 2
+    summary: >-
+      In a French cohort of about 109,000 adults, higher intake of added MSG was
+      associated with ischaemic heart disease but not stroke; the analysis adjusted
+      for dietary sodium. Chinese cohorts linked MSG used in cooking to overweight and
+      rising blood pressure, which may partly reflect its sodium. These are
+      observational findings. In a blinded trial of people who said they reacted to
+      MSG, responses to 5 g without food were inconsistent on retesting.
+    citations:
+      - title: >-
+          Food additive and naturally occurring glutamate and risk of cardiovascular
+          diseases in the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Garanderie MP, et al.
+        year: 2026
+        journal: American Journal of Clinical Nutrition 124(4):101462
+        doi: 10.1016/j.ajcnut.2026.101462
+        type: cohort
+      - title: >-
+          Consumption of monosodium glutamate in relation to incidence of overweight
+          in Chinese adults: China Health and Nutrition Survey (CHNS)
+        authors: He K, Du S, Xun P, et al.
+        year: 2011
+        journal: American Journal of Clinical Nutrition 93(6):1328-1336
+        doi: 10.3945/ajcn.110.008870
+        type: cohort
+      - title: >-
+          Monosodium glutamate is related to a higher increase in blood pressure over
+          5 years: findings from the Jiangsu Nutrition Study of Chinese adults
+        authors: Shi Z, Yuan B, Taylor AW, et al.
+        year: 2011
+        journal: Journal of Hypertension 29(5):846-853
+        doi: 10.1097/HJH.0b013e328344da8e
+        type: cohort
+      - title: >-
+          Multicenter, double-blind, placebo-controlled, multiple-challenge
+          evaluation of reported reactions to monosodium glutamate
+        authors: Geha RS, Beiser A, Ren C, et al.
+        year: 2000
+        journal: Journal of Allergy and Clinical Immunology 106(5):973-980
+        doi: 10.1067/mai.2000.110794
+        type: trial
+      - title: >-
+          Headache and mechanical sensitization of human pericranial muscles after
+          repeated intake of monosodium glutamate (MSG)
+        authors: Shimada A, Cairns BE, Vad N, et al.
+        year: 2013
+        journal: Journal of Headache and Pain 14:2
+        doi: 10.1186/1129-2377-14-2
+        type: trial
+      - title: >-
+          Re-evaluation of glutamic acid (E 620), sodium glutamate (E 621), potassium
+          glutamate (E 622), calcium glutamate (E 623), ammonium glutamate (E 624) and
+          magnesium glutamate (E 625) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(7):4910
+        doi: 10.2903/j.efsa.2017.4910
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "622"
+    names:
+      - Monopotassium glutamate
+    aliases:
+      - E622
+      - Monopotassium L-glutamate
+      - Potassium glutamate
+    class:
+      - flavour enhancer
+    source: The potassium salt of glutamic acid.
+    function: >-
+      Adds a savoury (umami) taste without adding sodium, for example in
+      reduced-salt seasonings.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Permitted at GMP (Schedule 16).
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA's 2017 re-evaluation set a group ADI of
+          30 mg/kg body weight a day, as glutamic acid, for E 620 to E 625.
+        url: https://doi.org/10.2903/j.efsa.2017.4910
+      fda:
+        status: permitted
+        note: Generally recognised as safe (GRAS) (21 CFR 182.1516).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-B/section-182.1516
+    evidence_level: 2
+    summary: >-
+      Evidence is from studies of monosodium glutamate (621); this salt delivers the
+      same glutamate, and EFSA assesses 620 to 625 as one group. In a French cohort of
+      about 109,000 adults, added MSG was associated with ischaemic heart disease, and
+      Chinese cohorts linked MSG to overweight and rising blood pressure. These are
+      observational findings. Monopotassium glutamate itself was too rarely eaten in
+      the French cohort to study.
+    citations:
+      - title: >-
+          Food additive and naturally occurring glutamate and risk of cardiovascular
+          diseases in the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Garanderie MP, et al.
+        year: 2026
+        journal: American Journal of Clinical Nutrition 124(4):101462
+        doi: 10.1016/j.ajcnut.2026.101462
+        type: cohort
+      - title: >-
+          Consumption of monosodium glutamate in relation to incidence of overweight
+          in Chinese adults: China Health and Nutrition Survey (CHNS)
+        authors: He K, Du S, Xun P, et al.
+        year: 2011
+        journal: American Journal of Clinical Nutrition 93(6):1328-1336
+        doi: 10.3945/ajcn.110.008870
+        type: cohort
+      - title: >-
+          Re-evaluation of glutamic acid (E 620), sodium glutamate (E 621), potassium
+          glutamate (E 622), calcium glutamate (E 623), ammonium glutamate (E 624) and
+          magnesium glutamate (E 625) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(7):4910
+        doi: 10.2903/j.efsa.2017.4910
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "623"
+    names:
+      - Calcium diglutamate
+    aliases:
+      - E623
+      - Calcium glutamate
+      - Calcium di-L-glutamate
+    class:
+      - flavour enhancer
+    source: The calcium salt of glutamic acid.
+    function: Adds a savoury (umami) taste without adding sodium.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Permitted at GMP (Schedule 16).
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA's 2017 re-evaluation set a group ADI of
+          30 mg/kg body weight a day, as glutamic acid, for E 620 to E 625.
+        url: https://doi.org/10.2903/j.efsa.2017.4910
+      fda:
+        status: unknown
+        note: Not listed by name in 21 CFR parts 172, 182 or 184.
+    evidence_level: 2
+    summary: >-
+      Evidence is from studies of monosodium glutamate (621); this salt delivers the
+      same glutamate, and EFSA assesses 620 to 625 as one group. In a French cohort of
+      about 109,000 adults, added MSG was associated with ischaemic heart disease, and
+      Chinese cohorts linked MSG to overweight and rising blood pressure. These are
+      observational findings. Calcium diglutamate itself was too rarely eaten in the
+      French cohort to study.
+    citations:
+      - title: >-
+          Food additive and naturally occurring glutamate and risk of cardiovascular
+          diseases in the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Garanderie MP, et al.
+        year: 2026
+        journal: American Journal of Clinical Nutrition 124(4):101462
+        doi: 10.1016/j.ajcnut.2026.101462
+        type: cohort
+      - title: >-
+          Consumption of monosodium glutamate in relation to incidence of overweight
+          in Chinese adults: China Health and Nutrition Survey (CHNS)
+        authors: He K, Du S, Xun P, et al.
+        year: 2011
+        journal: American Journal of Clinical Nutrition 93(6):1328-1336
+        doi: 10.3945/ajcn.110.008870
+        type: cohort
+      - title: >-
+          Re-evaluation of glutamic acid (E 620), sodium glutamate (E 621), potassium
+          glutamate (E 622), calcium glutamate (E 623), ammonium glutamate (E 624) and
+          magnesium glutamate (E 625) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(7):4910
+        doi: 10.2903/j.efsa.2017.4910
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "624"
+    names:
+      - Monoammonium glutamate
+    aliases:
+      - E624
+      - Monoammonium L-glutamate
+      - Ammonium glutamate
+    class:
+      - flavour enhancer
+    source: The ammonium salt of glutamic acid.
+    function: Adds a savoury (umami) taste without adding sodium.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Permitted at GMP (Schedule 16).
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA's 2017 re-evaluation set a group ADI of
+          30 mg/kg body weight a day, as glutamic acid, for E 620 to E 625.
+        url: https://doi.org/10.2903/j.efsa.2017.4910
+      fda:
+        status: permitted
+        note: Generally recognised as safe (GRAS) (21 CFR 182.1500).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-B/section-182.1500
+    evidence_level: 2
+    summary: >-
+      Evidence is from studies of monosodium glutamate (621); this salt delivers the
+      same glutamate, and EFSA assesses 620 to 625 as one group. In a French cohort of
+      about 109,000 adults, added MSG was associated with ischaemic heart disease, and
+      Chinese cohorts linked MSG to overweight and rising blood pressure. These are
+      observational findings. Monoammonium glutamate itself was too rarely eaten in
+      the French cohort to study.
+    citations:
+      - title: >-
+          Food additive and naturally occurring glutamate and risk of cardiovascular
+          diseases in the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Garanderie MP, et al.
+        year: 2026
+        journal: American Journal of Clinical Nutrition 124(4):101462
+        doi: 10.1016/j.ajcnut.2026.101462
+        type: cohort
+      - title: >-
+          Consumption of monosodium glutamate in relation to incidence of overweight
+          in Chinese adults: China Health and Nutrition Survey (CHNS)
+        authors: He K, Du S, Xun P, et al.
+        year: 2011
+        journal: American Journal of Clinical Nutrition 93(6):1328-1336
+        doi: 10.3945/ajcn.110.008870
+        type: cohort
+      - title: >-
+          Re-evaluation of glutamic acid (E 620), sodium glutamate (E 621), potassium
+          glutamate (E 622), calcium glutamate (E 623), ammonium glutamate (E 624) and
+          magnesium glutamate (E 625) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(7):4910
+        doi: 10.2903/j.efsa.2017.4910
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "625"
+    names:
+      - Magnesium diglutamate
+    aliases:
+      - E625
+      - Magnesium glutamate
+      - Magnesium di-L-glutamate
+    class:
+      - flavour enhancer
+    source: The magnesium salt of glutamic acid.
+    function: Adds a savoury (umami) taste without adding sodium.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Permitted at GMP (Schedule 16).
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA's 2017 re-evaluation set a group ADI of
+          30 mg/kg body weight a day, as glutamic acid, for E 620 to E 625.
+        url: https://doi.org/10.2903/j.efsa.2017.4910
+      fda:
+        status: unknown
+        note: Not listed by name in 21 CFR parts 172, 182 or 184.
+    evidence_level: 2
+    summary: >-
+      Evidence is from studies of monosodium glutamate (621); this salt delivers the
+      same glutamate, and EFSA assesses 620 to 625 as one group. In a French cohort of
+      about 109,000 adults, added MSG was associated with ischaemic heart disease, and
+      Chinese cohorts linked MSG to overweight and rising blood pressure. These are
+      observational findings. Magnesium diglutamate itself was too rarely eaten in
+      the French cohort to study.
+    citations:
+      - title: >-
+          Food additive and naturally occurring glutamate and risk of cardiovascular
+          diseases in the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Garanderie MP, et al.
+        year: 2026
+        journal: American Journal of Clinical Nutrition 124(4):101462
+        doi: 10.1016/j.ajcnut.2026.101462
+        type: cohort
+      - title: >-
+          Consumption of monosodium glutamate in relation to incidence of overweight
+          in Chinese adults: China Health and Nutrition Survey (CHNS)
+        authors: He K, Du S, Xun P, et al.
+        year: 2011
+        journal: American Journal of Clinical Nutrition 93(6):1328-1336
+        doi: 10.3945/ajcn.110.008870
+        type: cohort
+      - title: >-
+          Re-evaluation of glutamic acid (E 620), sodium glutamate (E 621), potassium
+          glutamate (E 622), calcium glutamate (E 623), ammonium glutamate (E 624) and
+          magnesium glutamate (E 625) as food additives
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2017
+        journal: EFSA Journal 15(7):4910
+        doi: 10.2903/j.efsa.2017.4910
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "627"
+    names:
+      - Disodium guanylate
+    aliases:
+      - E627
+      - Disodium 5'-guanylate
+      - Sodium guanylate
+      - Disodium guanosine 5'-monophosphate
+    class:
+      - flavour enhancer
+    source: The sodium salt of guanylic acid, a nucleotide (a building block of RNA).
+    function: >-
+      Strengthens savoury taste, usually together with MSG, for example in chips,
+      seasonings and instant noodles.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Permitted at GMP (Schedule 16).
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in the EU (Regulation (EC) No 1333/2008). No EFSA re-evaluation
+          was found.
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: Permitted as a flavour enhancer at GMP (21 CFR 172.530).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-172/subpart-F/section-172.530
+    evidence_level: 0
+    summary: >-
+      Disodium guanylate is a nucleotide salt used with MSG to strengthen savoury
+      taste. No human trials or cohort studies showing adverse effects were found.
+      JECFA last evaluated it in 1993 and gave it an "ADI not specified", the
+      category it uses for substances of very low toxicity at expected intakes. EFSA
+      has not re-evaluated it.
+    citations:
+      - title: "JECFA database: Disodium 5'-guanylate"
+        authors: Joint FAO/WHO Expert Committee on Food Additives (JECFA)
+        year: 1993
+        url: https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/822
+        type: regulatory
+      - title: "21 CFR 172.530: Disodium guanylate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-172/subpart-F/section-172.530
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "631"
+    names:
+      - Disodium inosinate
+    aliases:
+      - E631
+      - Disodium 5'-inosinate
+      - Sodium inosinate
+      - Disodium inosine 5'-monophosphate
+    class:
+      - flavour enhancer
+    source: The sodium salt of inosinic acid, a nucleotide (a building block of RNA).
+    function: >-
+      Strengthens savoury taste, usually together with MSG, for example in chips,
+      seasonings and instant noodles.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Permitted at GMP (Schedule 16).
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in the EU (Regulation (EC) No 1333/2008). No EFSA re-evaluation
+          was found.
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: permitted
+        note: Permitted as a flavour enhancer (21 CFR 172.535).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-172/subpart-F/section-172.535
+    evidence_level: 0
+    summary: >-
+      Disodium inosinate is a nucleotide salt used with MSG to strengthen savoury
+      taste. No human trials or cohort studies showing adverse effects were found.
+      JECFA last evaluated it in 1993 and gave it an "ADI not specified", the
+      category it uses for substances of very low toxicity at expected intakes. EFSA
+      has not re-evaluated it.
+    citations:
+      - title: "JECFA database: Disodium 5'-inosinate"
+        authors: Joint FAO/WHO Expert Committee on Food Additives (JECFA)
+        year: 1993
+        url: https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2512
+        type: regulatory
+      - title: "21 CFR 172.535: Disodium inosinate"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-172/subpart-F/section-172.535
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "635"
+    names:
+      - Disodium 5'-ribonucleotides
+    aliases:
+      - E635
+      - Disodium ribonucleotides
+      - Sodium ribonucleotides
+      - Ribonucleotides
+    class:
+      - flavour enhancer
+    source: A mixture of disodium inosinate (631) and disodium guanylate (627).
+    function: >-
+      Strengthens savoury taste, usually together with MSG, for example in chips,
+      seasonings and instant noodles.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Permitted at GMP (Schedule 16).
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in the EU (Regulation (EC) No 1333/2008). No EFSA re-evaluation
+          was found.
+        url: https://eur-lex.europa.eu/eli/reg/2008/1333/oj
+      fda:
+        status: unknown
+        note: >-
+          Not listed by name in 21 CFR; its two components are listed (21 CFR 172.530
+          and 172.535).
+    evidence_level: 0
+    summary: >-
+      This is a mixture of disodium inosinate (631) and disodium guanylate (627),
+      used with MSG to strengthen savoury taste. No human trials or cohort studies
+      showing adverse effects were found. JECFA evaluated it in 1974 and gave it an
+      "ADI not specified", the category it uses for substances of very low toxicity
+      at expected intakes. EFSA has not re-evaluated it.
+    citations:
+      - title: "JECFA database: Disodium 5'-ribonucleotides"
+        authors: Joint FAO/WHO Expert Committee on Food Additives (JECFA)
+        year: 1974
+        url: https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4140
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "950"
+    names:
+      - Acesulphame potassium
+    aliases:
+      - E950
+      - Acesulfame potassium
+      - Acesulphame K
+      - Acesulfame K
+      - Ace K
+    class:
+      - intense sweetener
+    source: A synthetic compound, the potassium salt of an oxathiazinone dioxide.
+    function: >-
+      Sweetens without adding kilojoules, often blended with other sweeteners, for
+      example in diet soft drinks, flavoured milk and yoghurt.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set maximum levels in Schedule 15, for
+          example 3,000 mg/kg in jams and other fruit and vegetable spreads.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA's 2025 re-evaluation raised the ADI from 9
+          to 15 mg/kg body weight a day and found estimated intakes below it.
+        url: https://doi.org/10.2903/j.efsa.2025.9317
+      fda:
+        status: permitted
+        note: >-
+          Permitted as a general-purpose sweetener and flavour enhancer, except in meat
+          and poultry (21 CFR 172.800).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-172/subpart-I/section-172.800
+    evidence_level: 2
+    summary: >-
+      In a French cohort of about 103,000 adults, higher acesulphame potassium
+      intake was associated with cancer, coronary heart disease and type 2 diabetes.
+      These are observational findings, not replicated outside NutriNet-Santé, and
+      the authors could not rule out that people already at risk chose sweeteners.
+      EFSA's 2025 re-evaluation raised the ADI to 15 mg/kg body weight a day. WHO
+      conditionally recommends against using non-sugar sweeteners to control weight.
+    citations:
+      - title: >-
+          Artificial sweeteners and cancer risk: results from the NutriNet-Santé
+          population-based cohort study
+        authors: Debras C, Chazelas E, Srour B, et al.
+        year: 2022
+        journal: PLOS Medicine 19(3):e1003950
+        doi: 10.1371/journal.pmed.1003950
+        type: cohort
+      - title: >-
+          Artificial sweeteners and risk of cardiovascular diseases: results from the
+          prospective NutriNet-Santé cohort
+        authors: Debras C, Chazelas E, Sellem L, et al.
+        year: 2022
+        journal: BMJ 378:e071204
+        doi: 10.1136/bmj-2022-071204
+        type: cohort
+      - title: >-
+          Artificial sweeteners and risk of type 2 diabetes in the prospective
+          NutriNet-Santé cohort
+        authors: Debras C, Deschasaux-Tanguy M, Chazelas E, et al.
+        year: 2023
+        journal: Diabetes Care 46(9):1681-1690
+        doi: 10.2337/dc23-0206
+        type: cohort
+      - title: Re-evaluation of acesulfame K (E 950) as food additive
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2025
+        journal: EFSA Journal 23(4):9317
+        doi: 10.2903/j.efsa.2025.9317
+        type: regulatory
+      - title: "Use of non-sugar sweeteners: WHO guideline"
+        authors: World Health Organization
+        year: 2023
+        url: https://www.who.int/publications/i/item/9789240073616
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "951"
+    names:
+      - Aspartame
+    aliases:
+      - E951
+    class:
+      - intense sweetener
+    source: >-
+      Made from two amino acids, aspartic acid and phenylalanine (as its methyl
+      ester).
+    function: >-
+      Sweetens without adding significant kilojoules, for example in diet soft drinks,
+      table-top sweeteners and sugar-free chewing gum.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Permitted at GMP (Schedule 16), only as a flavour enhancer or to replace the
+          sweetness of sugars (section 1.3.1—5). Labels must state that the food
+          contains phenylalanine (Schedule 9).
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA set an ADI of 40 mg/kg body weight a day in
+          its 2013 re-evaluation and confirmed it in 2026. The ADI does not apply to
+          people with phenylketonuria.
+        url: https://doi.org/10.2903/j.efsa.2013.3496
+      fda:
+        status: permitted
+        note: >-
+          Permitted as a sweetener and flavour enhancer, with a label statement for
+          people with phenylketonuria (21 CFR 172.804).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-172/subpart-I/section-172.804
+    iarc:
+      group: 2B
+      note: >-
+        Possibly carcinogenic to humans (IARC Monographs volume 134, 2023), based on
+        limited evidence in humans for liver cancer. JECFA reviewed the evidence the
+        same year and kept the ADI of 40 mg/kg body weight a day.
+      url: https://publications.iarc.who.int/627
+    evidence_level: 2
+    summary: >-
+      In a French cohort of about 103,000 adults, aspartame intake was associated with
+      cancer, cerebrovascular disease and type 2 diabetes; this is observational. In a
+      blinded trial, 28 adults reported more irritability and depression on a high-
+      than a low-aspartame diet, but a placebo-controlled trial of 48 adults at up to
+      45 mg/kg a day found no effects. IARC classed aspartame as possibly carcinogenic
+      (2B) on limited evidence; JECFA kept its ADI. It contains phenylalanine.
+    citations:
+      - title: >-
+          Artificial sweeteners and cancer risk: results from the NutriNet-Santé
+          population-based cohort study
+        authors: Debras C, Chazelas E, Srour B, et al.
+        year: 2022
+        journal: PLOS Medicine 19(3):e1003950
+        doi: 10.1371/journal.pmed.1003950
+        type: cohort
+      - title: >-
+          Artificial sweeteners and risk of cardiovascular diseases: results from the
+          prospective NutriNet-Santé cohort
+        authors: Debras C, Chazelas E, Sellem L, et al.
+        year: 2022
+        journal: BMJ 378:e071204
+        doi: 10.1136/bmj-2022-071204
+        type: cohort
+      - title: >-
+          Artificial sweeteners and risk of type 2 diabetes in the prospective
+          NutriNet-Santé cohort
+        authors: Debras C, Deschasaux-Tanguy M, Chazelas E, et al.
+        year: 2023
+        journal: Diabetes Care 46(9):1681-1690
+        doi: 10.2337/dc23-0206
+        type: cohort
+      - title: Neurobehavioral effects of aspartame consumption
+        authors: Lindseth GN, Coolahan SE, Petros TV, Lindseth PD
+        year: 2014
+        journal: Research in Nursing & Health 37(3):185-193
+        doi: 10.1002/nur.21595
+        type: trial
+      - title: >-
+          Aspartame: neuropsychologic and neurophysiologic evaluation of acute and
+          chronic effects
+        authors: Spiers PA, Sabounjian L, Reiner A, et al.
+        year: 1998
+        journal: American Journal of Clinical Nutrition 68(3):531-537
+        doi: 10.1093/ajcn/68.3.531
+        type: trial
+      - title: Scientific Opinion on the re-evaluation of aspartame (E 951) as a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2013
+        journal: EFSA Journal 11(12):3496
+        doi: 10.2903/j.efsa.2013.3496
+        type: regulatory
+      - title: Re-evaluation of salt of aspartame-acesulfame (E 962) as food additive
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2026
+        journal: EFSA Journal 24(9):10259
+        doi: 10.2903/j.efsa.2026.10259
+        type: regulatory
+      - title: "JECFA database: Aspartame"
+        authors: Joint FAO/WHO Expert Committee on Food Additives (JECFA)
+        year: 2023
+        url: https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/62
+        type: regulatory
+      - title: Carcinogenicity of aspartame, methyleugenol, and isoeugenol
+        authors: Riboli E, Beland FA, Lachenmeier DW, et al.
+        year: 2023
+        journal: Lancet Oncology 24(8):848-850
+        doi: 10.1016/S1470-2045(23)00341-8
+        type: regulatory
+      - title: "Use of non-sugar sweeteners: WHO guideline"
+        authors: World Health Organization
+        year: 2023
+        url: https://www.who.int/publications/i/item/9789240073616
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "952"
+    names:
+      - Cyclamates
+    aliases:
+      - E952
+      - Cyclamate
+      - Sodium cyclamate
+      - Calcium cyclamate
+      - Cyclamic acid
+    class:
+      - intense sweetener
+    source: Cyclamic acid and its sodium and calcium salts, made by chemical synthesis.
+    function: >-
+      Sweetens without adding kilojoules, for example in table-top sweeteners and
+      some diet drinks.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set maximum levels in Schedule 15, for
+          example 1,000 mg/kg in jams and other fruit and vegetable spreads.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: Authorised in listed foods. EFSA's re-evaluation is ongoing.
+        url: https://www.efsa.europa.eu/en/topics/topic/sweeteners
+      fda:
+        status: not_permitted
+        note: >-
+          Food containing any added or detectable cyclamate is deemed adulterated (21
+          CFR 189.135).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-189/subpart-C/section-189.135
+    evidence_level: 2
+    summary: >-
+      In a French cohort of about 103,000 adults, cyclamates were counted only as
+      part of total artificial sweeteners, which was associated with cancer,
+      cardiovascular disease and type 2 diabetes; they were not analysed on their
+      own. Cyclamates and five other sweeteners together made up about 3% of that
+      total, which was mostly aspartame, acesulphame potassium and sucralose. The
+      findings are observational and not replicated outside NutriNet-Santé. The US
+      prohibits cyclamates in food.
+    citations:
+      - title: >-
+          Artificial sweeteners and cancer risk: results from the NutriNet-Santé
+          population-based cohort study
+        authors: Debras C, Chazelas E, Srour B, et al.
+        year: 2022
+        journal: PLOS Medicine 19(3):e1003950
+        doi: 10.1371/journal.pmed.1003950
+        type: cohort
+      - title: >-
+          Artificial sweeteners and risk of cardiovascular diseases: results from the
+          prospective NutriNet-Santé cohort
+        authors: Debras C, Chazelas E, Sellem L, et al.
+        year: 2022
+        journal: BMJ 378:e071204
+        doi: 10.1136/bmj-2022-071204
+        type: cohort
+      - title: >-
+          Artificial sweeteners and risk of type 2 diabetes in the prospective
+          NutriNet-Santé cohort
+        authors: Debras C, Deschasaux-Tanguy M, Chazelas E, et al.
+        year: 2023
+        journal: Diabetes Care 46(9):1681-1690
+        doi: 10.2337/dc23-0206
+        type: cohort
+      - title: "21 CFR 189.135: Cyclamate and its derivatives"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-189/subpart-C/section-189.135
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "953"
+    names:
+      - Isomalt
+    aliases:
+      - E953
+    class:
+      - sweetener
+      - bulking agent
+    source: A sugar alcohol (polyol) made from sucrose by enzymatic conversion and hydrogenation.
+    function: >-
+      Sweetens and adds bulk with fewer kilojoules than sugar, for example in
+      sugar-free hard lollies and chocolate.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Permitted at GMP (Schedule 16). A food with 25 g/100 g or more must carry
+          a statement that excess consumption may have a laxative effect (Standard
+          1.2.3).
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: Authorised in listed foods. EFSA's re-evaluation is ongoing.
+        url: https://www.efsa.europa.eu/en/topics/topic/sweeteners
+      fda:
+        status: unknown
+        note: >-
+          Not listed by name in 21 CFR parts 172, 180, 182 or 184, nor among the sugar
+          alcohols on FDA's sweetener page.
+    evidence_level: 0
+    summary: >-
+      Isomalt is a sugar alcohol that is poorly absorbed, so large amounts can have a
+      laxative effect; Australian labels must warn of this at 25 g/100 g or more.
+      That is a dose effect covered by labelling, not a finding about normal use.
+      Apart from it, no human trials or cohort studies showing adverse effects were
+      found. EFSA has not yet completed its re-evaluation.
+    citations:
+      - title: >-
+          Australia New Zealand Food Standards Code, Standard 1.2.3: Information
+          requirements – warning statements, advisory statements and declarations
+        authors: Food Standards Australia New Zealand
+        year: 2026
+        url: https://www.legislation.gov.au/F2015L00397/latest/text
+        type: regulatory
+      - title: Sweeteners
+        authors: European Food Safety Authority
+        year: 2026
+        url: https://www.efsa.europa.eu/en/topics/topic/sweeteners
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "954"
+    names:
+      - Saccharin
+    aliases:
+      - E954
+      - Saccharins
+      - Saccharine
+      - Sodium saccharin
+      - Calcium saccharin
+      - Potassium saccharin
+    class:
+      - intense sweetener
+    source: Saccharin and its sodium, potassium and calcium salts, made by chemical synthesis.
+    function: >-
+      Sweetens without adding kilojoules, for example in table-top sweeteners and
+      some diet drinks.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set maximum levels in Schedule 15, for
+          example 1,500 mg/kg in jams and other fruit and vegetable spreads.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA's 2024 re-evaluation raised the ADI to 9
+          mg/kg body weight a day, but identified a genotoxicity concern for
+          impurities from one manufacturing process (Maumee).
+        url: https://doi.org/10.2903/j.efsa.2024.9044
+      fda:
+        status: restricted
+        note: >-
+          Permitted on an interim basis for special dietary purposes or listed
+          technological uses (21 CFR 180.37).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-180/subpart-B/section-180.37
+    evidence_level: 2
+    summary: >-
+      In a French cohort of about 103,000 adults, saccharin was counted only as part
+      of total artificial sweeteners, which was associated with cancer, cardiovascular
+      disease and type 2 diabetes; it was not analysed on its own. In a two-week
+      randomised trial of 120 healthy adults in six groups, saccharin below the ADI
+      changed gut bacteria and impaired glucose tolerance on average, with large
+      differences between people. That is a metabolic marker, not a health outcome.
+    citations:
+      - title: >-
+          Artificial sweeteners and cancer risk: results from the NutriNet-Santé
+          population-based cohort study
+        authors: Debras C, Chazelas E, Srour B, et al.
+        year: 2022
+        journal: PLOS Medicine 19(3):e1003950
+        doi: 10.1371/journal.pmed.1003950
+        type: cohort
+      - title: >-
+          Artificial sweeteners and risk of cardiovascular diseases: results from the
+          prospective NutriNet-Santé cohort
+        authors: Debras C, Chazelas E, Sellem L, et al.
+        year: 2022
+        journal: BMJ 378:e071204
+        doi: 10.1136/bmj-2022-071204
+        type: cohort
+      - title: >-
+          Artificial sweeteners and risk of type 2 diabetes in the prospective
+          NutriNet-Santé cohort
+        authors: Debras C, Deschasaux-Tanguy M, Chazelas E, et al.
+        year: 2023
+        journal: Diabetes Care 46(9):1681-1690
+        doi: 10.2337/dc23-0206
+        type: cohort
+      - title: >-
+          Personalized microbiome-driven effects of non-nutritive sweeteners on human
+          glucose tolerance
+        authors: Suez J, Cohen Y, Valdés-Mas R, et al.
+        year: 2022
+        journal: Cell 185(18):3307-3328.e19
+        doi: 10.1016/j.cell.2022.07.016
+        type: trial
+      - title: >-
+          Re-evaluation of saccharin and its sodium, potassium and calcium salts
+          (E 954) as food additives
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2024
+        journal: EFSA Journal 22(11):9044
+        doi: 10.2903/j.efsa.2024.9044
+        type: regulatory
+      - title: "Use of non-sugar sweeteners: WHO guideline"
+        authors: World Health Organization
+        year: 2023
+        url: https://www.who.int/publications/i/item/9789240073616
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "955"
+    names:
+      - Sucralose
+    aliases:
+      - E955
+    class:
+      - intense sweetener
+    source: Made from sucrose by replacing three of its hydroxyl groups with chlorine.
+    function: >-
+      Sweetens without adding kilojoules, for example in diet soft drinks, flavoured
+      water, protein powders and table-top sweeteners.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Permitted at GMP (Schedule 16), only as a flavour enhancer or to replace the
+          sweetness of sugars (section 1.3.1—5).
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA's 2026 re-evaluation kept the ADI of 15
+          mg/kg body weight a day, but could not conclude on its use in baked goods
+          because chlorinated compounds might form on heating.
+        url: https://doi.org/10.2903/j.efsa.2026.9854
+      fda:
+        status: permitted
+        note: Permitted as a general-purpose sweetener (21 CFR 172.831).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-172/subpart-I/section-172.831
+    evidence_level: 2
+    summary: >-
+      In a French cohort of about 103,000 adults, higher sucralose intake was
+      associated with coronary heart disease and type 2 diabetes, but not cancer;
+      this is observational and not replicated outside NutriNet-Santé. In two
+      two-week randomised trials, sucralose impaired glucose tolerance or insulin
+      sensitivity in healthy adults: changes in metabolic markers, not health
+      outcomes. Reviewing 30 such studies in 2026, EFSA found no consistent effect on
+      blood glucose.
+    citations:
+      - title: >-
+          Artificial sweeteners and risk of cardiovascular diseases: results from the
+          prospective NutriNet-Santé cohort
+        authors: Debras C, Chazelas E, Sellem L, et al.
+        year: 2022
+        journal: BMJ 378:e071204
+        doi: 10.1136/bmj-2022-071204
+        type: cohort
+      - title: >-
+          Artificial sweeteners and risk of type 2 diabetes in the prospective
+          NutriNet-Santé cohort
+        authors: Debras C, Deschasaux-Tanguy M, Chazelas E, et al.
+        year: 2023
+        journal: Diabetes Care 46(9):1681-1690
+        doi: 10.2337/dc23-0206
+        type: cohort
+      - title: >-
+          Artificial sweeteners and cancer risk: results from the NutriNet-Santé
+          population-based cohort study
+        authors: Debras C, Chazelas E, Srour B, et al.
+        year: 2022
+        journal: PLOS Medicine 19(3):e1003950
+        doi: 10.1371/journal.pmed.1003950
+        type: cohort
+      - title: >-
+          Personalized microbiome-driven effects of non-nutritive sweeteners on human
+          glucose tolerance
+        authors: Suez J, Cohen Y, Valdés-Mas R, et al.
+        year: 2022
+        journal: Cell 185(18):3307-3328.e19
+        doi: 10.1016/j.cell.2022.07.016
+        type: trial
+      - title: >-
+          Sucralose decreases insulin sensitivity in healthy subjects: a randomized
+          controlled trial
+        authors: Romo-Romo A, Aguilar-Salinas CA, Brito-Córdova GX, et al.
+        year: 2018
+        journal: American Journal of Clinical Nutrition 108(3):485-491
+        doi: 10.1093/ajcn/nqy152
+        type: trial
+      - title: >-
+          Re-evaluation of sucralose (E 955) as a food additive and evaluation of a new
+          application on extension of use of sucralose (E 955) in fine bakery wares
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2026
+        journal: EFSA Journal 24(2):9854
+        doi: 10.2903/j.efsa.2026.9854
+        type: regulatory
+      - title: "Use of non-sugar sweeteners: WHO guideline"
+        authors: World Health Organization
+        year: 2023
+        url: https://www.who.int/publications/i/item/9789240073616
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "956"
+    names:
+      - Alitame
+    aliases:
+      - E956
+    class:
+      - intense sweetener
+    source: >-
+      A synthetic sweetener made from the amino acids aspartic acid and alanine.
+    function: Sweetens without adding kilojoules.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set maximum levels in Schedule 15, for
+          example 300 mg/kg in jams and other fruit and vegetable spreads.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: not_permitted
+        note: Not among the sweeteners authorised in the EU.
+        url: https://www.efsa.europa.eu/en/topics/topic/sweeteners
+      fda:
+        status: unknown
+        note: >-
+          Not listed in 21 CFR, and not among the six sweeteners FDA lists as approved
+          food additives.
+        url: https://www.fda.gov/food/food-additives-petitions/aspartame-and-other-sweeteners-food
+    evidence_level: 0
+    summary: >-
+      Alitame is a synthetic sweetener made from two amino acids. No human trials or
+      cohort studies showing adverse effects were found. JECFA set an ADI of 1 mg/kg
+      body weight a day in 1996 and kept it in 2002. It is permitted in Australia
+      and New Zealand but not authorised in the EU or listed in the US, and little
+      recent research on it was found.
+    citations:
+      - title: "JECFA database: Alitame"
+        authors: Joint FAO/WHO Expert Committee on Food Additives (JECFA)
+        year: 2002
+        url: https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1160
+        type: regulatory
+      - title: Sweeteners
+        authors: European Food Safety Authority
+        year: 2026
+        url: https://www.efsa.europa.eu/en/topics/topic/sweeteners
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "957"
+    names:
+      - Thaumatin
+    aliases:
+      - E957
+    class:
+      - intense sweetener
+      - flavour enhancer
+    source: >-
+      A sweet protein extracted from the fruit of the West African plant
+      Thaumatococcus daniellii.
+    function: >-
+      Sweetens and rounds out flavours in small amounts, for example in chewing gum
+      and flavoured drinks.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: Permitted at GMP (Schedule 16).
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA's 2021 re-evaluation found no need for a
+          numerical ADI and no safety concern at permitted levels.
+        url: https://doi.org/10.2903/j.efsa.2021.6884
+      fda:
+        status: permitted
+        note: >-
+          FDA has not questioned GRAS notices for thaumatin under the intended
+          conditions of use.
+        url: https://www.fda.gov/food/food-additives-petitions/aspartame-and-other-sweeteners-food
+    evidence_level: 2
+    summary: >-
+      Thaumatin is a plant protein that is digested like other proteins. In a French
+      cohort of about 103,000 adults, it was counted only as part of total artificial
+      sweeteners, which was associated with cancer, cardiovascular disease and type
+      2 diabetes; it was not analysed on its own, and six sweeteners including it
+      made up about 3% of the total. EFSA's 2021 re-evaluation found no safety
+      concern but could not conclude on allergy when eaten.
+    citations:
+      - title: >-
+          Artificial sweeteners and cancer risk: results from the NutriNet-Santé
+          population-based cohort study
+        authors: Debras C, Chazelas E, Srour B, et al.
+        year: 2022
+        journal: PLOS Medicine 19(3):e1003950
+        doi: 10.1371/journal.pmed.1003950
+        type: cohort
+      - title: >-
+          Artificial sweeteners and risk of cardiovascular diseases: results from the
+          prospective NutriNet-Santé cohort
+        authors: Debras C, Chazelas E, Sellem L, et al.
+        year: 2022
+        journal: BMJ 378:e071204
+        doi: 10.1136/bmj-2022-071204
+        type: cohort
+      - title: >-
+          Artificial sweeteners and risk of type 2 diabetes in the prospective
+          NutriNet-Santé cohort
+        authors: Debras C, Deschasaux-Tanguy M, Chazelas E, et al.
+        year: 2023
+        journal: Diabetes Care 46(9):1681-1690
+        doi: 10.2337/dc23-0206
+        type: cohort
+      - title: Re-evaluation of thaumatin (E 957) as food additive
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2021
+        journal: EFSA Journal 19(11):6884
+        doi: 10.2903/j.efsa.2021.6884
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "960"
+    names:
+      - Steviol glycosides
+    aliases:
+      - E960
+      - E960a
+      - E960c
+      - E960d
+      - Stevia extract
+      - Stevia leaf extract
+      - Stevioside
+      - Rebaudioside A
+      - Rebaudioside M
+    class:
+      - intense sweetener
+    source: >-
+      Sweet compounds extracted from the leaves of the stevia plant (Stevia
+      rebaudiana), or made from them by enzymes or fermentation.
+    function: >-
+      Sweetens without adding kilojoules, for example in soft drinks, flavoured milk,
+      yoghurt and table-top sweeteners.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set maximum levels in Schedule 15, for
+          example 115 mg/kg in flavoured liquid milk.
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods, now numbered E 960a, E 960c and E 960d by
+          production method. EFSA set an ADI of 4 mg/kg body weight a day, as steviol
+          equivalents, in 2010.
+        url: https://doi.org/10.2903/j.efsa.2010.1537
+      fda:
+        status: permitted
+        note: >-
+          FDA has not questioned GRAS notices for high-purity (at least 95%) steviol
+          glycosides. Stevia leaf and crude extracts are not considered GRAS.
+        url: https://www.fda.gov/food/food-additives-petitions/aspartame-and-other-sweeteners-food
+    evidence_level: 2
+    summary: >-
+      In a French cohort of about 103,000 adults, steviol glycosides were counted only
+      as part of total artificial sweeteners, which was associated with cancer,
+      cardiovascular disease and type 2 diabetes; they were not analysed on their own,
+      and six sweeteners including them made up about 3% of the total. In a two-week
+      randomised trial of 120 adults in six groups, stevia changed gut bacteria but
+      did not significantly change glucose tolerance.
+    citations:
+      - title: >-
+          Artificial sweeteners and cancer risk: results from the NutriNet-Santé
+          population-based cohort study
+        authors: Debras C, Chazelas E, Srour B, et al.
+        year: 2022
+        journal: PLOS Medicine 19(3):e1003950
+        doi: 10.1371/journal.pmed.1003950
+        type: cohort
+      - title: >-
+          Artificial sweeteners and risk of cardiovascular diseases: results from the
+          prospective NutriNet-Santé cohort
+        authors: Debras C, Chazelas E, Sellem L, et al.
+        year: 2022
+        journal: BMJ 378:e071204
+        doi: 10.1136/bmj-2022-071204
+        type: cohort
+      - title: >-
+          Artificial sweeteners and risk of type 2 diabetes in the prospective
+          NutriNet-Santé cohort
+        authors: Debras C, Deschasaux-Tanguy M, Chazelas E, et al.
+        year: 2023
+        journal: Diabetes Care 46(9):1681-1690
+        doi: 10.2337/dc23-0206
+        type: cohort
+      - title: >-
+          Personalized microbiome-driven effects of non-nutritive sweeteners on human
+          glucose tolerance
+        authors: Suez J, Cohen Y, Valdés-Mas R, et al.
+        year: 2022
+        journal: Cell 185(18):3307-3328.e19
+        doi: 10.1016/j.cell.2022.07.016
+        type: trial
+      - title: >-
+          Scientific Opinion on the safety of steviol glycosides for the proposed uses
+          as a food additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2010
+        journal: EFSA Journal 8(4):1537
+        doi: 10.2903/j.efsa.2010.1537
+        type: regulatory
+      - title: "Use of non-sugar sweeteners: WHO guideline"
+        authors: World Health Organization
+        year: 2023
+        url: https://www.who.int/publications/i/item/9789240073616
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "961"
+    names:
+      - Neotame
+    aliases:
+      - E961
+    class:
+      - intense sweetener
+      - flavour enhancer
+    source: A synthetic sweetener made from aspartame and a dimethylbutyl group.
+    function: >-
+      Sweetens in very small amounts and enhances flavour, for example in drinks and
+      chewing gum.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Permitted at GMP (Schedule 16), only as a flavour enhancer or to replace the
+          sweetness of sugars (section 1.3.1—5).
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA's 2025 re-evaluation raised the ADI from 2
+          to 10 mg/kg body weight a day and found estimated intakes below it.
+        url: https://doi.org/10.2903/j.efsa.2025.9480
+      fda:
+        status: permitted
+        note: Permitted as a sweetener and flavour enhancer (21 CFR 172.829).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-172/subpart-I/section-172.829
+    evidence_level: 1
+    summary: >-
+      No human trials or cohort studies of neotame were found. In a 2024 laboratory
+      study, neotame killed cultured human gut-lining cells, weakened the barrier
+      they form, and made model gut bacteria more likely to stick to and invade
+      them. Cell studies may not reflect what happens in people. EFSA's 2025
+      re-evaluation found no adverse effects at the highest doses tested in animals.
+    citations:
+      - title: >-
+          The artificial sweetener neotame negatively regulates the intestinal
+          epithelium directly through T1R3-signaling and indirectly through pathogenic
+          changes to model gut bacteria
+        authors: Shil A, Ladeira Faria LM, Walker CA, Chichger H
+        year: 2024
+        journal: Frontiers in Nutrition 11:1366409
+        doi: 10.3389/fnut.2024.1366409
+        type: in-vitro
+      - title: Re-evaluation of neotame (E 961) as food additive
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2025
+        journal: EFSA Journal 23(7):9480
+        doi: 10.2903/j.efsa.2025.9480
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "962"
+    names:
+      - Aspartame-acesulphame salt
+    aliases:
+      - E962
+      - Aspartame-acesulfame salt
+      - Salt of aspartame-acesulfame
+    class:
+      - intense sweetener
+    source: A salt made from aspartame (951) and acesulphame (950).
+    function: Sweetens without adding kilojoules, for example in drinks and chewing gum.
+    regulatory:
+      fsanz:
+        status: restricted
+        note: >-
+          Permitted only in listed foods up to set maximum levels in Schedule 15, for
+          example 6,800 mg/kg in jams and other fruit and vegetable spreads. Labels
+          must state that the food contains phenylalanine (Schedule 9).
+        url: https://www.legislation.gov.au/F2015L00439/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA's 2026 re-evaluation assessed it through
+          aspartame and acesulfame K, and found no safety concern at reported uses.
+        url: https://doi.org/10.2903/j.efsa.2026.10259
+      fda:
+        status: unknown
+        note: >-
+          Not listed by name in 21 CFR; its components aspartame and acesulfame
+          potassium are listed.
+    evidence_level: 2
+    summary: >-
+      This salt splits into aspartame and acesulphame in the body, and EFSA assessed
+      it through those two sweeteners. In a French cohort of about 103,000 adults, it
+      was counted only as part of total artificial sweeteners, which was associated
+      with cancer, cardiovascular disease and type 2 diabetes; aspartame and
+      acesulphame potassium were each associated on their own. The findings are
+      observational and not replicated outside NutriNet-Santé. It contains
+      phenylalanine.
+    citations:
+      - title: >-
+          Artificial sweeteners and cancer risk: results from the NutriNet-Santé
+          population-based cohort study
+        authors: Debras C, Chazelas E, Srour B, et al.
+        year: 2022
+        journal: PLOS Medicine 19(3):e1003950
+        doi: 10.1371/journal.pmed.1003950
+        type: cohort
+      - title: >-
+          Artificial sweeteners and risk of cardiovascular diseases: results from the
+          prospective NutriNet-Santé cohort
+        authors: Debras C, Chazelas E, Sellem L, et al.
+        year: 2022
+        journal: BMJ 378:e071204
+        doi: 10.1136/bmj-2022-071204
+        type: cohort
+      - title: >-
+          Artificial sweeteners and risk of type 2 diabetes in the prospective
+          NutriNet-Santé cohort
+        authors: Debras C, Deschasaux-Tanguy M, Chazelas E, et al.
+        year: 2023
+        journal: Diabetes Care 46(9):1681-1690
+        doi: 10.2337/dc23-0206
+        type: cohort
+      - title: Re-evaluation of salt of aspartame-acesulfame (E 962) as food additive
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2026
+        journal: EFSA Journal 24(9):10259
+        doi: 10.2903/j.efsa.2026.10259
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "965"
+    names:
+      - Maltitol
+    aliases:
+      - E965
+      - Maltitol syrup
+      - Hydrogenated glucose syrup
+      - E965(i)
+      - E965(ii)
+    class:
+      - sweetener
+      - humectant
+    source: A sugar alcohol (polyol) made by hydrogenating maltose from starch.
+    function: >-
+      Sweetens with fewer kilojoules than sugar, for example in sugar-free chocolate,
+      confectionery and baked goods.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Permitted at GMP (Schedule 16). A food with 10 g/100 g or more must carry
+          a statement that excess consumption may have a laxative effect (Standard
+          1.2.3).
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: Authorised in listed foods. EFSA's re-evaluation is ongoing.
+        url: https://www.efsa.europa.eu/en/topics/topic/sweeteners
+      fda:
+        status: permitted
+        note: FDA lists maltitol among the sugar alcohols it permits as sugar substitutes.
+        url: https://www.fda.gov/food/food-additives-petitions/aspartame-and-other-sweeteners-food
+    evidence_level: 0
+    summary: >-
+      Maltitol is a sugar alcohol that is only partly absorbed, so large amounts can
+      have a laxative effect; Australian labels must warn of this at 10 g/100 g or
+      more. That is a dose effect covered by labelling, not a finding about normal
+      use. Apart from it, no human trials or cohort studies showing adverse effects
+      were found. EFSA has not yet completed its re-evaluation.
+    citations:
+      - title: >-
+          Australia New Zealand Food Standards Code, Standard 1.2.3: Information
+          requirements – warning statements, advisory statements and declarations
+        authors: Food Standards Australia New Zealand
+        year: 2026
+        url: https://www.legislation.gov.au/F2015L00397/latest/text
+        type: regulatory
+      - title: Aspartame and other sweeteners in food
+        authors: US Food and Drug Administration
+        year: 2025
+        url: https://www.fda.gov/food/food-additives-petitions/aspartame-and-other-sweeteners-food
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "966"
+    names:
+      - Lactitol
+    aliases:
+      - E966
+    class:
+      - sweetener
+      - humectant
+    source: A sugar alcohol (polyol) made by hydrogenating lactose from milk.
+    function: >-
+      Sweetens with fewer kilojoules than sugar, for example in sugar-free
+      confectionery and ice cream.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Permitted at GMP (Schedule 16). A food with 10 g/100 g or more must carry
+          a statement that excess consumption may have a laxative effect (Standard
+          1.2.3).
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: Authorised in listed foods. EFSA's re-evaluation is ongoing.
+        url: https://www.efsa.europa.eu/en/topics/topic/sweeteners
+      fda:
+        status: permitted
+        note: FDA lists lactitol among the sugar alcohols it permits as sugar substitutes.
+        url: https://www.fda.gov/food/food-additives-petitions/aspartame-and-other-sweeteners-food
+    evidence_level: 0
+    summary: >-
+      Lactitol is a sugar alcohol that is poorly absorbed, so large amounts can have a
+      laxative effect; Australian labels must warn of this at 10 g/100 g or more.
+      That is a dose effect covered by labelling, not a finding about normal use.
+      Apart from it, no human trials or cohort studies showing adverse effects were
+      found. EFSA has not yet completed its re-evaluation.
+    citations:
+      - title: >-
+          Australia New Zealand Food Standards Code, Standard 1.2.3: Information
+          requirements – warning statements, advisory statements and declarations
+        authors: Food Standards Australia New Zealand
+        year: 2026
+        url: https://www.legislation.gov.au/F2015L00397/latest/text
+        type: regulatory
+      - title: Aspartame and other sweeteners in food
+        authors: US Food and Drug Administration
+        year: 2025
+        url: https://www.fda.gov/food/food-additives-petitions/aspartame-and-other-sweeteners-food
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "967"
+    names:
+      - Xylitol
+    aliases:
+      - E967
+    class:
+      - sweetener
+      - humectant
+    source: >-
+      A sugar alcohol (polyol) made by hydrogenating xylose from plant fibre such as
+      birch wood or corn cobs.
+    function: >-
+      Sweetens with fewer kilojoules than sugar, for example in sugar-free chewing
+      gum, mints and confectionery.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Permitted at GMP (Schedule 16). A food with 10 g/100 g or more must carry
+          a statement that excess consumption may have a laxative effect (Standard
+          1.2.3).
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: Authorised in listed foods. EFSA's re-evaluation is ongoing.
+        url: https://www.efsa.europa.eu/en/topics/topic/sweeteners
+      fda:
+        status: permitted
+        note: Permitted in foods for special dietary uses (21 CFR 172.395).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-172/subpart-D/section-172.395
+    evidence_level: 1
+    summary: >-
+      No cohort study of xylitol intake was found. In a US cohort of 2,149 people
+      having heart checks, higher fasting blood xylitol, which includes xylitol the
+      body makes, was associated with heart attack, stroke or death over three years.
+      Xylitol made platelets more reactive in laboratory and mouse studies, and in 10
+      adults after a 30 g drink, with no control group: a marker, not a health
+      outcome. Large amounts can have a laxative effect.
+    citations:
+      - title: Xylitol is prothrombotic and associated with cardiovascular risk
+        authors: Witkowski M, Nemet I, Li XS, et al.
+        year: 2024
+        journal: European Heart Journal 45(27):2439-2452
+        doi: 10.1093/eurheartj/ehae244
+        type: cohort
+      - title: >-
+          Australia New Zealand Food Standards Code, Standard 1.2.3: Information
+          requirements – warning statements, advisory statements and declarations
+        authors: Food Standards Australia New Zealand
+        year: 2026
+        url: https://www.legislation.gov.au/F2015L00397/latest/text
+        type: regulatory
+      - title: "21 CFR 172.395: Xylitol"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-172/subpart-D/section-172.395
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "968"
+    names:
+      - Erythritol
+    aliases:
+      - E968
+    class:
+      - sweetener
+    source: A sugar alcohol (polyol) made by fermenting glucose with yeasts.
+    function: >-
+      Sweetens with almost no kilojoules, often with stevia or monk fruit, for
+      example in table-top sweeteners, sugar-free confectionery and baking mixes.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Permitted at GMP (Schedule 16). A food with 25 g/100 g or more must carry
+          a statement that excess consumption may have a laxative effect (Standard
+          1.2.3).
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA's 2023 re-evaluation set an ADI of 0.5 g/kg
+          body weight a day, based on diarrhoea in human studies, and found that
+          high consumers could exceed it.
+        url: https://doi.org/10.2903/j.efsa.2023.8430
+      fda:
+        status: permitted
+        note: >-
+          FDA permits it as a sugar substitute. Its 2023 review found the
+          observational studies did not establish that erythritol caused the
+          cardiovascular effects seen.
+        url: https://www.fda.gov/food/food-additives-petitions/aspartame-and-other-sweeteners-food
+    evidence_level: 1
+    summary: >-
+      No cohort study of erythritol intake was found. In US and European cohorts of
+      about 3,000 people having heart checks, higher fasting blood erythritol, which
+      includes erythritol the body makes, was associated with heart attack, stroke or
+      death over three years. Erythritol made platelets more reactive in laboratory
+      and mouse studies, and in 10 adults after 30 g but not glucose, in a study not
+      reported as randomised or blinded: a marker, not a health outcome. Large amounts
+      cause diarrhoea.
+    citations:
+      - title: The artificial sweetener erythritol and cardiovascular event risk
+        authors: Witkowski M, Nemet I, Alamri H, et al.
+        year: 2023
+        journal: Nature Medicine 29(3):710-718
+        doi: 10.1038/s41591-023-02223-9
+        type: cohort
+      - title: >-
+          Ingestion of the non-nutritive sweetener erythritol, but not glucose,
+          enhances platelet reactivity and thrombosis potential in healthy
+          volunteers—brief report
+        authors: Witkowski M, Wilcox J, Province V, et al.
+        year: 2024
+        journal: Arteriosclerosis, Thrombosis, and Vascular Biology 44(9):2136-2141
+        doi: 10.1161/ATVBAHA.124.321019
+        type: trial
+      - title: Re-evaluation of erythritol (E 968) as a food additive
+        authors: EFSA Panel on Food Additives and Flavourings (FAF)
+        year: 2023
+        journal: EFSA Journal 21(12):8430
+        doi: 10.2903/j.efsa.2023.8430
+        type: regulatory
+      - title: Aspartame and other sweeteners in food
+        authors: US Food and Drug Administration
+        year: 2025
+        url: https://www.fda.gov/food/food-additives-petitions/aspartame-and-other-sweeteners-food
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
+
+  - ins: "969"
+    names:
+      - Advantame
+    aliases:
+      - E969
+    class:
+      - intense sweetener
+    source: A synthetic sweetener chemically related to aspartame.
+    function: Sweetens in very small amounts without adding kilojoules.
+    regulatory:
+      fsanz:
+        status: permitted
+        note: >-
+          Permitted at GMP (Schedule 16). As an intense sweetener it may be used only
+          as a flavour enhancer or to replace the sweetness of sugars (section
+          1.3.1—5).
+        url: https://www.legislation.gov.au/F2015L00442/latest/text
+      efsa:
+        status: permitted
+        note: >-
+          Authorised in listed foods. EFSA set an ADI of 5 mg/kg body weight a day in
+          2013 and found estimated intakes below it.
+        url: https://doi.org/10.2903/j.efsa.2013.3301
+      fda:
+        status: permitted
+        note: Permitted as a sweetener and flavour enhancer (21 CFR 172.803).
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-172/subpart-I/section-172.803
+    evidence_level: 0
+    summary: >-
+      No human trials or cohort studies showing adverse effects were found. In 2013
+      EFSA found no concern for genotoxicity or cancer, and set an ADI of 5 mg/kg body
+      weight a day based on gut upsets in pregnant rabbits at high doses. Human
+      studies at up to 0.5 mg/kg a day found it well tolerated.
+    citations:
+      - title: >-
+          Scientific Opinion on the safety of advantame for the proposed uses as a food
+          additive
+        authors: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)
+        year: 2013
+        journal: EFSA Journal 11(7):3301
+        doi: 10.2903/j.efsa.2013.3301
+        type: regulatory
+      - title: "21 CFR 172.803: Advantame"
+        authors: US Food and Drug Administration
+        year: 2026
+        url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-172/subpart-I/section-172.803
+        type: regulatory
+    reviewed_by: null
+    reviewed_at: null
+    updated_at: "2026-12-01"
 
   - ins: "1404"
     names:

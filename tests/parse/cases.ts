@@ -201,10 +201,10 @@ export const cases: ParseCase[] = [
     label: 'class + name + number',
     input: 'Water, Thickener (Cellulose Gum (466)), Sweetener (Sucralose)',
     children: { Thickener: ['Cellulose Gum'], Sweetener: ['Sucralose'] },
-    additives: ['466:both'],
-    entries: ['466'],
+    additives: ['466:both', '955:name'],
+    entries: ['466', '955'],
     markers: ['thickener', 'sweetener'],
-    unresolved: ['Sweetener (Sucralose)'],
+    unresolved: [],
   },
   {
     label: 'class + name + number written inline',
@@ -443,7 +443,7 @@ export const cases: ParseCase[] = [
     input:
       'Whey Protein Isolate (Milk), Whey Protein Concentrate (Milk), Cocoa, Natural Flavours, Thickener (Xanthan Gum), Sweetener (Steviol Glycosides). Contains Milk.',
     markers: ['protein_isolate', 'protein_concentrate', 'flavour', 'thickener', 'sweetener'],
-    unresolved: ['Sweetener (Steviol Glycosides)'],
+    unresolved: [],
     contains: ['Milk'],
   },
   {
@@ -459,7 +459,7 @@ export const cases: ParseCase[] = [
     input:
       'Salt, Maltodextrin, Flavour Enhancers (621, 627, 631), Hydrolysed Vegetable Protein, Vegetable Fat, Sugar, Spices, Yeast Extract, Colour (Caramel III).',
     markers: ['salt', 'maltodextrin', 'flavour_enhancer', 'hydrolysed_protein', 'sugar', 'colour'],
-    unresolved: ['Flavour Enhancers (621)', 'Flavour Enhancers (627)', 'Flavour Enhancers (631)'],
+    unresolved: [],
   },
   {
     label: 'ice cream with several stabilisers',
