@@ -11,7 +11,6 @@ export default defineContentScript({
     document.documentElement.dataset.foodish = 'ready';
     const panel = createProductPanel(ctx, 'coles');
     const badges = createListBadges('coles');
-    // Woolworths waits on a cart capture (#21): its cart rules are unverified placeholders.
     const cart = createCartSummary('coles');
     ctx.onInvalidated(
       startPageWatcher('coles', (snapshot) => {

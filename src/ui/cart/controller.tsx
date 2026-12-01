@@ -1,12 +1,12 @@
 /**
  * Cart summary lifecycle for a content script.
  *
- * The Coles trolley is a drawer that exists only while it is open, on any page, and the URL
- * never changes. So on every page of the retailer one MutationObserver watches <body>, but
- * its callback only checks whether the cart root (the `cartRoot` rule) has appeared or gone;
+ * Both carts are drawers that exist only while open, on any page, and the URL never changes
+ * (the Coles trolley drawer; the Woolworths side cart, whose /shop/cart redirects to /). So
+ * on every page of the retailer one MutationObserver watches <body>, but its callback only checks whether the cart root (the `cartRoot` rule) has appeared or gone;
  * it does no work while the root it knows about is still in the page. Once the root is there,
  * a second observer scoped to it (plus a `change` listener, because choosing a quantity
- * changes a select's value property without any mutation) re-reads the lines. Both are
+ * changes a select's or input's value property without any mutation) re-reads the lines. Both are
  * debounced. On a cart route (/checkout) with no `cartRoot` match, lines found anywhere on the
  * page are read the same way (read-only: nothing on the page is changed except our host).
  *

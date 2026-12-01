@@ -1,11 +1,14 @@
 {
-  "_source": "coles.com.au trolley drawer, logged in (captured 2026-12-01)",
+  "_source": "coles.com.au trolley drawer, logged in (captured 2026-12-01; the quantity-14 line from a second capture that day)",
   "items": [
     {
       "sku": "3974092",
       "gtin": null,
       "name": "Sorbent 3 Ply Soft & Strong Toilet Paper | 16 Pack",
-      "packSize": { "value": 16, "unit": "each" },
+      "packSize": {
+        "value": 16,
+        "unit": "each"
+      },
       "quantity": 1,
       "unitPrice": 7.75,
       "lineTotal": null,
@@ -15,17 +18,36 @@
       "sku": "1499340",
       "gtin": null,
       "name": "Coles Baby Spinach | 120g",
-      "packSize": { "value": 120, "unit": "g" },
+      "packSize": {
+        "value": 120,
+        "unit": "g"
+      },
       "quantity": 1,
       "unitPrice": 3.3,
       "lineTotal": 3.3,
       "available": true
     },
     {
+      "sku": "6979376",
+      "gtin": null,
+      "name": "Coles Gold Kiwifruit | 1 Each",
+      "packSize": {
+        "value": 1,
+        "unit": "each"
+      },
+      "quantity": 14,
+      "unitPrice": 1.62,
+      "lineTotal": 22.68,
+      "available": true
+    },
+    {
       "sku": "8078500",
       "gtin": null,
       "name": "Masterfoods High Protein Korean BBQ Beef Recipe Base Pouch | 175g",
-      "packSize": { "value": 175, "unit": "g" },
+      "packSize": {
+        "value": 175,
+        "unit": "g"
+      },
       "quantity": 1,
       "unitPrice": 2,
       "lineTotal": 2,
@@ -35,7 +57,10 @@
       "sku": "294182",
       "gtin": null,
       "name": "Coles Simply Australian Raw Sugar | 1Kg",
-      "packSize": { "value": 1, "unit": "kg" },
+      "packSize": {
+        "value": 1,
+        "unit": "kg"
+      },
       "quantity": 1,
       "unitPrice": 1.8,
       "lineTotal": 1.8,
@@ -47,7 +72,7 @@
     "No GTIN in the drawer DOM or in the trolley API response (product has no gtin field).",
     "sku: trailing number of the title link href, or the leading number of a[data-testid=product_in_trolley__title]@id ('1499340-trolley-product-title') or select@name ('1499340-quantity-utils'); 'number' gets these two right.",
     "quantity: the select's chosen value is a DOM property, not an attribute; serialised HTML shows every option. The sr-only label 'Coles Baby Spinach | 120g quantity is 1 item' has the quantity as its LAST number ('number' returns 120 here).",
-    "unitPrice and lineTotal come from the API (unitPrice, itemTotal). The DOM shows one price, span[data-testid=product-pricing]; every captured line had quantity 1, so whether it is the unit price or the line total is unconfirmed (all lines summed to the $18.80 trolley total). Unavailable lines show no price and no quantity picker.",
+    "unitPrice and lineTotal come from the API (unitPrice, itemTotal) for the first capture. The DOM shows one price, span[data-testid=product-pricing], and it is the LINE TOTAL: in the second capture 6979376 at quantity 14 showed $22.68 ($2.52 saved; unitPrice here is 22.68 / 14 after the saving), 1499340 at quantity 4 showed $10.00, and the lines summed to the header total. Unavailable lines show no price and no quantity picker.",
     "packSize: the text after the last ' | ' in the title; the API has product.size ('120g', '1Kg', '16 Pack'). parsePackSize is anchored at the start of the string, so it can't read the full title.",
     "Sale lines carry a 'badge-label' such as '$1.00 saved'. API itemSaving is the saving per line."
   ]

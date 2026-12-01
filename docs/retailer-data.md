@@ -1,11 +1,11 @@
 # Where Coles and Woolworths keep product data
 
-Findings from live pages captured on 2026-11-30 (issue #2), logged out, in a real Chrome. The Coles trolley was captured logged in on 2026-12-01 (issue #21). Minimised fixtures are in `tests/fixtures/<retailer>/<page-type>/<name>/` (`page.html` plus `expected.json`). Paths below use the `data/extract-rules.json` vocabulary described in [extract-rules.md](extract-rules.md): `jsonld` paths into the schema.org Product, `script` paths into a script picked by id, and `dom` selectors.
+Findings from live pages captured on 2026-11-30 (issue #2), logged out, in a real Chrome. The Coles trolley and the Woolworths side cart were captured logged in on 2026-12-01 (issue #21). Minimised fixtures are in `tests/fixtures/<retailer>/<page-type>/<name>/` (`page.html` plus `expected.json`). Paths below use the `data/extract-rules.json` vocabulary described in [extract-rules.md](extract-rules.md): `jsonld` paths into the schema.org Product, `script` paths into a script picked by id, and `dom` selectors.
 
 Short version:
 
 - **Both sites are Next.js.** On a full page load, everything we need (where it exists) is in `<script id="__NEXT_DATA__">`. GTIN, SKU, name, brand and price are also in the ld+json Product.
-- **Neither site puts a GTIN on list tiles**, and the Coles trolley has none either. The Woolworths cart wasn't captured (logged out).
+- **Neither site puts a GTIN on list tiles**, and neither cart's DOM has one either.
 - **SPA navigation leaves `__NEXT_DATA__` stale.** After a client-side route change, the ld+json updates but `__NEXT_DATA__` still describes the first product loaded. Details below.
 - **Some fields can't be expressed in the current rules format** (gaps listed at the end). The current format reads three fields wrongly with no error: Woolworths nutrition, Coles list SKU and Coles cart quantity.
 
@@ -50,9 +50,30 @@ Samples:
   - price: `[class*="lead-price-value"]` + `number` (`"8.00"`).
   - Cup price: `[class*="cup-price"]` (`"$1.71 / 100G"`).
 
-### Cart (`/shop/cart`)
+### Cart (side drawer)
 
-Logged out with an empty cart, `/shop/cart` **redirects to `/`**. The cart is a side drawer (`wow-side-cart-container`, an Angular component). Not captured, so it needs a logged-in session with items.
+Captured logged in, with eight lines (17 items) in the cart, on 2026-12-01 (issue #21). Fixture: `tests/fixtures/woolworths/cart/side-cart/`.
+
+- **It's a drawer, not a page.** `/shop/cart` **redirects to `/`**, logged in or not. The header button `button[aria-label="View cart"]` opens the side cart, an Angular component inside the Next.js page: `wow-side-cart-container` > `div.drawer.is-open[role="dialog"][aria-modal="true"]` > `wow-side-cart-products-panel` > `wow-side-cart-panel`. The URL doesn't change.
+- **The lines are mounted only while it's open.** `wow-side-cart-container` and its empty `div.drawer` are always in the page, but `wow-side-cart-panel` and every `wow-cart-item` appear on open and go on close. So, as at Coles, the extension reads lines only while the drawer is open (the same `MutationObserver` code). `cartRoot` is `wow-side-cart-panel`.
+- **Not in `__NEXT_DATA__`** or any other script tag. The lines come from XHR only: the `TrolleyRequest` part of `GET /api/ui/v2/bootstrap` (`AvailableItems[]`, `UnavailableItems[]`, `RestrictedItems[]`, ...). Rules can't reach it; the DOM has everything needed except pack size.
+
+Lines are `wow-cart-item`, in document order, separated by `hr.separator`. Lines in a promotion ("Pick any at $4.00 each", "Buy 2 or more for $3.50 each") are wrapped in `shared-cart-item-offer-group` > `section.offer-group` > `div.cart-items-container`, so select lines by `wow-cart-item`, not by the group.
+
+| Field | DOM (inside `wow-cart-item`) | API line (`TrolleyRequest.AvailableItems[]`) | Notes |
+| --- | --- | --- | --- |
+| sku | `a.cart-item-name` `href` + `number` (`"/shop/productdetails/307682/allen-s-retro-party-mix-lollies"`) | `Stockcode` (number) | The stockcode is the first number. The image link has the same `href` |
+| gtin | — | — | Not in the DOM |
+| name | `a.cart-item-name` | `DisplayName`; `Name` is without the size | `"Allen's Retro Party Mix Lollies 190g"`: name + size, **no `\|`** separator |
+| quantity | `input.cartControls-quantityInput` `value` (a DOM **property**: the `type="number"` input has no `value` attribute) | `Quantity`, `QuantityInTrolley` | `aria-label="Quantity"`. Rule: `read: { "kind": "property", "name": "value" }` |
+| unit price | — (see price) | `ListPrice` (5) | The DOM shows the unit price only inside promotion text ("Pick any at $4.00 each") |
+| line total | `shared-price .price` + `number` | `SalePrice` (7.5 for quantity 3) | **Line total** (`priceIs: "line"`). Visible text is `"$7 . 50"` (dollars, an sr-only `"."`, cents); `textContent` is `"$7.50"`. A `"Was $15.00"` line total sits in the sibling `.price-offer-info`, outside `.price` |
+| packSize | tail of the name only (`"190g"`, `"4 pack"`, `"204g 10 pack"`); **no rule** | `PackageSize` (`"190g"`) | No separator, and some tails hold two sizes, so a rule would guess. The summary falls back to the snapshot record's pack size |
+| saving | `shared-badge` (`"SAVE $7.50"`) | — (`WasPrice` exists; not checked) | |
+
+Price check: `307682` at quantity 3 showed $7.50, "Was $15.00" ($2.50 each, was $5.00); `317455` at quantity 2 showed $8.00 under "Pick any at $4.00 each"; the eight lines summed to the header button's total and their quantities to its item count. The API's `SalePrice` matched the DOM line total.
+
+The API response also holds the store, delivery, Everyday Rewards and fee details. The fixture keeps none of those (or the drawer's footer, banners and ad slots). The `/shop/checkout` pages weren't viewed.
 
 ## Coles
 
@@ -112,7 +133,7 @@ Lines are in document order: "Unavailable items" first, then "Your items". Lines
 | name | `[data-testid="product_in_trolley__title"] h4` | `product.brand` + `product.name` | DOM text is `"Coles Baby Spinach \| 120g"` (brand + name + size, as in ld+json on product pages) |
 | quantity | select's chosen value (a DOM **property**, not an attribute) or the sr-only label `"<title> quantity is 1 item"` (**not expressible**, see below) | `quantity` | Unavailable lines have no quantity picker |
 | unit price | — (see price) | `unitPrice`; also `product.pricing.now` | |
-| line total | `span[data-testid="product-pricing"]` + `number` (`"$3.30"`, also `aria-label="Price $3.30"`) | `itemTotal` | Every captured line had quantity 1, so whether the DOM price is the unit price or the line total is **unconfirmed**. Unavailable lines show no price |
+| line total | `span[data-testid="product-pricing"]` + `number` (`"$3.30"`, also `aria-label="Price $3.30"`) | `itemTotal` | It's the **line total**: see the update below. Unavailable lines show no price |
 | packSize | text after the last `" \| "` in the title (**not expressible**, see below) | `product.size` (`"120g"`, `"1Kg"`, `"1 Each"`, `"16 Pack"`) | |
 | saving | `.badge-label` (`"$1.00 saved"`) | `itemSaving`; `product.pricing.was` | |
 | availability | `[data-testid="product_in_trolley__validation_desc"]` (`"Item is out of stock"`) | `product.availability` (false); the line is in `unavailableItems` | |
@@ -124,9 +145,11 @@ Running candidate rules over the fixture with `applyItemRules` (items `[data-tes
 - sku, name and price work.
 - **quantity reads the wrong number with no error.** `select` has no `value` attribute in the DOM, and its text is every option. The sr-only label has the quantity as its *last* number, but `number` takes the first, so "Coles Baby Spinach \| 120g quantity is 1 item" gives 120. It needs a DOM read of an element's `value` property (e.g. `read: "value"`) or a `lastNumber` post-processor (also needed for Coles list SKU).
 - **packSize fails** (`invalid`), because `parsePackSize` is anchored at the start of the string. It needs an "after last `|`" post-processor, or for `parsePackSize` to accept a trailing size.
-- Nothing in the drawer DOM gives the unit price separately from the line total. Until a line with quantity > 1 is checked, treat the DOM price as unconfirmed.
+- Nothing in the drawer DOM gives the unit price separately from the line total.
 
-**Update (#21):** quantity and packSize are now expressible: `read: { "kind": "property", "name": "value" }` reads the select's chosen value, and `titleSuffixPackSize` parses the text after the last `|` in the title. The bundled Coles cart rules use them and are verified against the fixture (`tests/extract/cart-fixture.test.ts`). The cart keys `cartRoot` (the drawer section) and `cartSummaryAnchor` (the drawer body) drive the cart summary. `priceIs` is left unset until a line with quantity ≥ 2 shows whether the DOM price is the unit price or the line total, so the summary hides its spend figures for now.
+**Update (#21):** quantity and packSize are now expressible: `read: { "kind": "property", "name": "value" }` reads the select's chosen value, and `titleSuffixPackSize` parses the text after the last `|` in the title. The bundled Coles cart rules use them and are verified against the fixture (`tests/extract/cart-fixture.test.ts`). The cart keys `cartRoot` (the drawer section) and `cartSummaryAnchor` (the drawer body) drive the cart summary. `priceIs` was left unset until a line with quantity ≥ 2 was seen.
+
+**Update (#21, second capture the same day): the DOM price is the line total** (`priceIs: "line"`). With quantities changed in the trolley, `6979376` (Coles Gold Kiwifruit \| 1 Each) at quantity 14 showed $22.68 ($2.52 saved), `1499340` (Baby Spinach, $3.30 at quantity 1 in the first capture) at quantity 4 showed $10.00 on a promotion, `8638456` at quantity 2 showed $6.00, and every line summed to the header button's total. The fixture gained the quantity-14 line; the chosen quantity isn't in the serialised HTML, so tests set each select's `value` from `expected.json`.
 
 The `/checkout` review page wasn't viewed.
 
@@ -150,7 +173,7 @@ Without that check, ingredients and nutrition from the previous product get atta
 
 - **List pages: no.** Neither site exposes a GTIN in tile DOM, and Coles' embedded search results don't include one. Lists can only be matched by retailer + SKU, using a snapshot captured from that product's page.
 - Woolworths' search **API** response does carry `Barcode`, but rules can't read XHR.
-- **Cart: Coles no** (neither the trolley drawer nor `/api/bff/trolley/store/<storeId>`). Woolworths unknown (not captured).
+- **Cart: no.** Coles has none in the trolley drawer or `/api/bff/trolley/store/<storeId>`; Woolworths has none in the side cart's DOM.
 
 ## What the rules format can't express
 
@@ -165,7 +188,7 @@ These came from running candidate rules over the fixtures with `applyRules` / `a
 5. **Coles per-serve nutrition.** Per-100 and per-serve are separate arrays. One path can't combine them, so `perServe` comes out null. It needs either a `[*]` across `breakdown[*].nutrients[*]` (two wildcards, not allowed) or a Coles-shaped nutrition post-processor.
 6. **`parsePackSize` rejects `"approx. 170g"` and `"Approx. 50g (2 pieces)"`.** It needs to tolerate an "approx." prefix and trailing text.
 7. **SPA staleness.** No rule can say "only if `__NEXT_DATA__` matches the current product". This needs a code-side guard (see above).
-8. **API responses** (Woolworths search, `/_next/data`, Coles GraphQL, Coles trolley `/api/bff/trolley/store/<storeId>`) can't be reached by rules. Page globals aren't needed on either site: everything used is in a script tag or the DOM.
+8. **API responses** (Woolworths search, `/_next/data`, Coles GraphQL, Coles trolley `/api/bff/trolley/store/<storeId>`, Woolworths cart `/api/ui/v2/bootstrap`) can't be reached by rules. Page globals aren't needed on either site: everything used is in a script tag or the DOM.
 9. **Coles cart quantity reads the wrong number with no error** (the pack size from the title). It needs a `value`-property DOM read or a `lastNumber` post-processor. See Trolley above.
 10. **Coles cart pack size** is the tail of the title (`"... \| 120g"`). It needs an "after last `|`" post-processor or a `parsePackSize` that finds a trailing size.
 11. **Cart lines exist only while the drawer is open.** The items/fields rules can express where lines are, but when to read them (drawer mounted, re-read on change) is code: a `MutationObserver`. `detectPage` can't help, because the drawer opens over any URL (and `/trolley`, which it maps to cart, is a 404).
@@ -173,5 +196,5 @@ These came from running candidate rules over the fixtures with `applyRules` / `a
 ## Not found or not captured
 
 - **Image-only ingredients:** no example found on either site. Coles 1840186 and Woolworths 571556 simply have none.
-- **Woolworths cart:** needs a logged-in session with items.
+- **Woolworths cart pack size:** only the tail of the display name; no rule (see Cart above).
 - **HSR at Coles:** absent from every sample.
