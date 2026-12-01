@@ -50,8 +50,15 @@ export const BADGE_CSS = `
   font-size: 12px; line-height: 1.4; font-weight: 500; text-align: left; white-space: normal;
   pointer-events: none;
 }
-:host([data-placement="inline"]) .tip { right: auto; left: 0; }
-:host([data-placement="bottom-right"]) .tip { top: auto; bottom: calc(100% + 4px); }
-.badge:hover .tip, .badge:focus .tip { display: block; }
-.badge.dismissed .tip { display: none; }
+/*
+ * With the Popover API the line is shown in the top layer (render.ts), so a tile or image
+ * wrapper with overflow: hidden can't clip it. Placed in viewport coordinates by script.
+ */
+.tip[popover] { position: fixed; inset: auto; top: 0; left: 0; right: auto; margin: 0; border: 0; }
+.tip[popover]:popover-open { display: block; }
+/* Fallback without popover support: shown in place by CSS. */
+:host([data-placement="inline"]) .tip:not([popover]) { right: auto; left: 0; }
+:host([data-placement="bottom-right"]) .tip:not([popover]) { top: auto; bottom: calc(100% + 4px); }
+.badge:hover .tip:not([popover]), .badge:focus .tip:not([popover]) { display: block; }
+.badge.dismissed .tip:not([popover]) { display: none; }
 `;

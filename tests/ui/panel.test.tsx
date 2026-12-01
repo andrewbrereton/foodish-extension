@@ -102,7 +102,7 @@ describe('unknown state', () => {
     expect(model.nova.group).toBeNull();
     expect(text('.nova')).toBe('Processing level unknown');
     expect($('.chip')?.dataset.colour).toBe('grey');
-    expect(text('.chip')).toBe('Unknown');
+    expect(text('.chip')).toBe('Ingredients unknown');
     expect($('.chip svg')).not.toBeNull(); // a shape, not colour alone
     expect(text('.status')).toBe('Not yet in Foodish');
     expect(container.textContent).toContain(
@@ -147,8 +147,19 @@ describe('header and content', () => {
     show(FIELDS);
     expect(text('.nova')).toBe('Ultra-processed (NOVA 4)');
     expect($('.chip')?.dataset.colour).toBe('amber');
-    expect(text('.chip')).toBe('NOVA 4');
+    expect(text('.chip')).toBe('No flagged additives');
     expect(text('.status')).toBe('Confirmed 3 Dec 2026');
+    expect($('.unassessed')).toBeNull();
+    expect($('.tag-unassessed')).toBeNull();
+  });
+
+  it('gives the colour chip the reason for the colour, not the NOVA group again', () => {
+    show({ ingredients: 'Water, Sugar, Thickeners (412, 415), Salt' });
+    expect(text('.nova')).toBe('Ultra-processed (NOVA 4)');
+    expect(text('.chip')).toBe('2 additives at level 2');
+    show({ ingredients: 'Sugar, Colour (171)' }, { watchlist: ['171'] });
+    expect($('.chip')?.dataset.colour).toBe('red');
+    expect(text('.chip')).toBe('On your watch-list');
   });
 
   it('highlights additives and UPF markers with text tags', () => {
@@ -225,8 +236,21 @@ describe('additive card', () => {
     show({ ingredients: 'Sugar, Colour (153)' });
     act(() => additiveButton('153').click());
     expect(text('.card h4')).toContain('INS 153');
+    expect($('.card')?.textContent).toContain('Not yet assessed.');
     expect($('.card')?.textContent).toContain('no evidence entry');
+    expect($('.card')?.textContent).toContain('does not affect the colour');
     expect($('.card a')).toBeNull();
+  });
+
+  it('marks additives not yet assessed in the list and the summary, not in the colour', () => {
+    // 153 has no evidence entry; 296 has one. Neither is flagged.
+    show({ ingredients: 'Water, Colour (153), Food Acid (296)' });
+    expect(text('.unassessed')).toBe('1 additive not yet assessed');
+    expect(text('.chip')).toBe('No flagged additives');
+    const tags = $$('.tag-unassessed');
+    expect(tags).toHaveLength(1);
+    expect(tags[0]?.textContent).toBe('Not yet assessed');
+    expect(tags[0]?.closest('button.additive')?.textContent).toMatch(/^153/);
   });
 });
 
