@@ -351,11 +351,14 @@ function gtinFromText(v: string): string | undefined {
  * (RFC 8259), so the published digits are gone. Every GTIN fits in a double exactly
  * (14 digits < 2^53), so String(v) is the number's raw text. Left-pad to 13 digits, then
  * 14, and keep the first that passes the check digit; otherwise drop it (unknown, not
- * guessed). Exported for tests.
+ * guessed). Fewer than 8 digits is never a GTIN (the shortest is GTIN-8), so it is
+ * dropped before padding: otherwise 17 would pad to "0000000000017", which passes the
+ * check digit. Exported for tests.
  */
 export function gtinFromNumber(v: unknown): string | undefined {
   if (!isNumber(v) || !Number.isSafeInteger(v) || v <= 0) return undefined;
   const digits = String(v);
+  if (digits.length < 8) return undefined;
   for (const length of [13, 14]) {
     if (digits.length > length) continue;
     const padded = digits.padStart(length, '0');

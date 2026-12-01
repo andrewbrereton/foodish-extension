@@ -198,7 +198,7 @@ describe('failure telemetry flush', () => {
   it(`caps a flush at ${MAX_REPORTS_PER_FLUSH} reports and drops the rest`, async () => {
     const { telemetry, store, fetchMock } = setup();
     // 2 retailers x 3 page types x 13 fields = 78 keys per rules version; use two versions.
-    for (const rulesVersion of ['r1', 'r2']) {
+    for (const rulesVersion of ['2026-11-01.1', '2026-11-01.2']) {
       for (const retailer of ['coles', 'woolworths'] as const) {
         for (const pageType of ['product', 'list', 'cart'] as const) {
           for (const field of FAILURE_FIELDS) {
@@ -210,7 +210,7 @@ describe('failure telemetry flush', () => {
               field,
               rulesVersion,
               extVersion: '1.2.3',
-              count: rulesVersion === 'r2' ? 5 : 1,
+              count: rulesVersion === '2026-11-01.2' ? 5 : 1,
             };
             counts[`${retailer}|${pageType}|${field}|${rulesVersion}|1.2.3`] = report;
             await store.save(counts);
@@ -224,7 +224,7 @@ describe('failure telemetry flush', () => {
     const body = sentBody(fetchMock) as FailureReport[];
     expect(body).toHaveLength(MAX_REPORTS_PER_FLUSH);
     // Highest counts are kept first.
-    expect(body.filter((r) => r.rulesVersion === 'r2')).toHaveLength(78);
+    expect(body.filter((r) => r.rulesVersion === '2026-11-01.2')).toHaveLength(78);
     expect(await store.load()).toEqual({});
   });
 });
@@ -261,7 +261,7 @@ describe('buildPayload', () => {
       retailer: 'coles',
       pageType: 'product',
       field: 'gtin',
-      rulesVersion: 'r1',
+      rulesVersion: '2026-11-01.1',
       extVersion: '1.0.0',
       count: 4,
     } as const;

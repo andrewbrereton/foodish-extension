@@ -10,6 +10,9 @@
 // - Unparsed, missing or image-only ingredient lists are unknown (null). The only
 //   exception: no ingredient text at all in a fresh category
 //   (data/fresh-categories.yaml) is NOVA 1 by category.
+// - An additive with no evidence entry, or a name that looks like one
+//   (`unresolvedAdditive`, #68), is "not yet assessed": an `unassessed` reason, and
+//   never a group 1 food, so the product is at least NOVA 3.
 
 import freshData from '@/data/fresh-categories.yaml';
 import type { ExtractedProduct } from '@/src/contract';
@@ -28,8 +31,17 @@ export interface NovaReason {
    * single_ingredient: one group 1 food (rule 2)
    * whole_foods:       only group 1 foods (rule 6)
    * category:          no ingredient list, fresh category (rule 2)
+   * unassessed:        an additive, or a name that looks like one, with no evidence
+   *                    entry yet ("not yet assessed"); counts as processed (rule 4)
    */
-  kind: 'marker' | 'processed' | 'culinary' | 'single_ingredient' | 'whole_foods' | 'category';
+  kind:
+    | 'marker'
+    | 'processed'
+    | 'culinary'
+    | 'single_ingredient'
+    | 'whole_foods'
+    | 'category'
+    | 'unassessed';
   /** The ingredient as printed, or the category name. */
   text: string;
   markerId?: string;
@@ -134,14 +146,20 @@ function visit(
     add(found.processed, { kind: 'processed', text: t.text, markerId: marker.id });
   } else if (marker?.group === 2) {
     add(found.culinary, { kind: 'culinary', text: t.text, markerId: marker.id });
-  } else if (t.additive || t.classLabel || proposed.has(t.text.toLowerCase())) {
+  } else if (
+    t.additive ||
+    t.classLabel ||
+    t.unresolvedAdditive ||
+    proposed.has(t.text.toLowerCase())
+  ) {
     if (covered) {
       visitChildren(t, false, true, proposed, found);
       return;
     }
     // An additive, a bare class name, or a marker still under review: not a group 1
     // food. It never adds a NOVA 4 marker; it only rules out groups 1 and 2.
-    add(found.processed, { kind: 'processed', text: t.text });
+    const unassessed = t.unresolvedAdditive || t.additive?.entry === null;
+    add(found.processed, { kind: unassessed ? 'unassessed' : 'processed', text: t.text });
   } else if (food && !hasCountedChildren(t)) {
     add(found.whole, { kind: 'whole_foods', text: t.text });
   }

@@ -12,7 +12,7 @@ The rules are **data only** (Chrome MV3 remote-code policy; AGENTS.md non-negoti
 ```jsonc
 {
   "formatVersion": 1,              // format this build understands; anything else is rejected
-  "rulesVersion": "2026-12-01.1",  // 1–64 chars; sent with contributions and failure reports
+  "rulesVersion": "2026-12-01.1",  // YYYY-MM-DD.N; sent with contributions and failure reports
   "minExtVersion": "1.4.0",        // optional; older builds keep their bundled rules (see Compatibility)
   "retailers": {
     "coles": {

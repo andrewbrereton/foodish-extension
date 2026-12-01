@@ -87,6 +87,9 @@ describe('findProduct', () => {
       ['a fraction', 9310645487670.5],
       ['zero', 0],
       ['negative', -9310645487670],
+      // Pad to a valid check digit, but fewer than 8 digits is never a GTIN (#68).
+      ['fewer than 8 digits (2)', 17],
+      ['fewer than 8 digits (7)', 1234565],
     ])('drops %s, and the next alternative gets a chance', (_, gtin) => {
       expect(findProduct(ld({ gtin, name: 'X' }), 'coles')).toEqual({ name: 'X' });
       expect(findProduct(ld({ gtin, gtin13: '9301234567897' }), 'coles')?.gtin).toBe(

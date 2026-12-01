@@ -56,7 +56,10 @@ export const POST_PROCESSORS = [
 ] as const;
 export type PostProcessor = (typeof POST_PROCESSORS)[number];
 
-/** Same constraint as RulesVersion in src/contract (duplicated to keep this file zod-only). */
+/**
+ * Lenient, like the manifest's rules.version: the stricter RulesVersion in src/contract
+ * applies to what is sent (`YYYY-MM-DD.N`; a test checks the bundled file against it).
+ */
 const RulesVersion = z.string().min(1).max(64);
 
 // ── Paths ────────────────────────────────────────────────────────────────────

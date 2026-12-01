@@ -42,8 +42,22 @@ export const ContributorToken = z.string().regex(/^[A-Za-z0-9_-]{16,128}$/);
 /** Browser extension version: 1 to 4 dot-separated integers. */
 export const ExtVersion = z.string().regex(/^\d{1,9}(\.\d{1,9}){0,3}$/);
 
-/** Version label of extract-rules.json. */
-export const RulesVersion = z.string().min(1).max(64);
+/**
+ * Version label of extract-rules.json, on payloads sent to the server: the date the rules
+ * were published and an optional same-day sequence number (`2026-12-01.3`, as the bundled
+ * rules use), or `unknown` when the extension can't tell which rules are in use. At most
+ * 32 characters.
+ */
+export const RulesVersion = z
+  .string()
+  .max(32)
+  .regex(
+    /^(?:\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])(?:\.\d{1,3})?|unknown)$/,
+    'rulesVersion must be YYYY-MM-DD or YYYY-MM-DD.N, or "unknown"',
+  );
+
+/** Version label in files the client reads (lenient, so a new format can't break old installs). */
+const InboundRulesVersion = z.string().min(1).max(64);
 
 /**
  * Listing key: `<retailer>:<retailerSku>`, e.g. `coles:1234567`. Parsed generically
@@ -224,7 +238,7 @@ export const Manifest = z.looseObject({
   /** The calendar day (Australia/Brisbane, UTC+10, no DST) that dailySalt belongs to. */
   saltDay: z.iso.date(),
   rules: z.looseObject({
-    version: RulesVersion,
+    version: InboundRulesVersion,
     url: HttpsUrl,
     sha256: Sha256Hex,
   }),

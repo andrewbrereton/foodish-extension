@@ -876,7 +876,7 @@ nova2_culinary_ingredients:
     nova_group: 2
     kind: ingredient
     basis: nova_listed
-    terms: [salt, sea salt, iodised salt, rock salt, table salt]
+    terms: [salt, sea salt, iodised salt, rock salt, table salt, sodium chloride]
     sources: [monteiro2019_fao]
 
   - id: sugar
