@@ -92,7 +92,10 @@ test('product panel renders on a Coles product page', async ({ page }) => {
 
   const toggle = panel.locator('button.toggle');
   await expect(toggle).toContainText('Ultra-processed (NOVA 4)');
-  await expect(panel.locator('.chip')).toHaveText('NOVA 4');
+  // The chip gives the colour's reason; the NOVA group is already in the words before it.
+  await expect(panel.locator('.chip')).toHaveText('No flagged additives');
+  // Every additive on this page has an evidence entry.
+  await expect(panel.locator('.unassessed')).toHaveCount(0);
   await expect(panel.locator('.status')).toHaveText(
     /^(Not yet in Foodish|Unconfirmed|Confirmed .+|Foodish data unavailable)$/,
   );
@@ -165,7 +168,10 @@ test('tile badges render on a Coles list page', async ({
   // coles:100002 is in the stubbed snapshot (NOVA 4 crackers); 9999991 is not.
   const known = tileBadge(page, tile, '100002');
   await expect(known).toHaveAttribute('data-state', 'amber');
-  await expect(known).toHaveAttribute('aria-label', 'Foodish, amber: NOVA 4');
+  await expect(known).toHaveAttribute(
+    'aria-label',
+    'Foodish, amber: NOVA 4 · No flagged additives',
+  );
   const missing = tileBadge(page, tile, '9999991');
   await expect(missing).toHaveAttribute('data-state', 'missing');
   await expect(missing).toHaveAttribute('aria-label', 'Foodish, not rated: Not yet in Foodish');
@@ -188,7 +194,11 @@ test('tile badges render on a Coles list page', async ({
   await known.focus();
   await expect(known).toBeFocused();
   await expect(known.locator('.tip')).toBeVisible();
-  await expect(known.locator('.tip')).toHaveText('NOVA 4');
+  await expect(known.locator('.tip')).toHaveText('NOVA 4 · No flagged additives');
+  // The line is in the top layer, so a clipping image wrapper can't hide it.
+  await expect(known.locator('.tip')).toHaveAttribute('popover', 'manual');
+  expect(await known.locator('.tip').evaluate((t) => t.matches(':popover-open'))).toBe(true);
+  await expect(known.locator('.tip')).toBeInViewport();
   await page.keyboard.press('Escape');
   await expect(known.locator('.tip')).toBeHidden();
 

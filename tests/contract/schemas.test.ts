@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import bundledRules from '../../data/extract-rules.json';
 import {
   CONTRACT_VERSION,
   Confirmation,
@@ -11,6 +12,7 @@ import {
   MAX_CONTRIBUTION_BYTES,
   Manifest,
   parseContributionBody,
+  RulesVersion,
   Snapshot,
   SnapshotRecord,
   serializeContribution,
@@ -166,6 +168,45 @@ describe('FailureReport', () => {
   it('rejects count 0', () => bad(FailureReport, { ...r, count: 0 }));
   it('rejects a fractional count', () => bad(FailureReport, { ...r, count: 1.5 }));
   it('rejects a token (reports are anonymous)', () => bad(FailureReport, { ...r, token }));
+  it('accepts "unknown" as the rules version (rules not loaded)', () =>
+    ok(FailureReport, { ...r, rulesVersion: 'unknown' }));
+});
+
+describe('RulesVersion (#64)', () => {
+  it.each(['2026-12-01.3', '2026-12-01', '2026-01-31.999', 'unknown'])('accepts %s', (v) =>
+    ok(RulesVersion, v),
+  );
+  it.each([
+    '',
+    '0.1.0-placeholder',
+    '2026-12-01.1234',
+    '2026-13-01.1',
+    '2026-12-00.1',
+    '2026-12-1.1',
+    ' 2026-12-01.1',
+    '2026-12-01.1\n',
+    'none',
+    'x'.repeat(33),
+  ])('rejects %j', (v) => bad(RulesVersion, v));
+  it('is enforced on Contribution and FailureReport', () => {
+    bad(Contribution, { ...contribution(), rulesVersion: 'free text' });
+    bad(FailureReport, {
+      contractVersion: 1,
+      retailer: 'coles',
+      pageType: 'product',
+      field: 'gtin',
+      rulesVersion: 'free text',
+      extVersion: '1.0.0',
+      count: 1,
+    });
+  });
+  it('the bundled extract-rules.json uses the format', () =>
+    ok(RulesVersion, bundledRules.rulesVersion));
+  it('stays lenient on the manifest, which the client reads', () => {
+    const m = manifest();
+    m.rules.version = 'v2-some-future-format';
+    ok(Manifest, m);
+  });
 });
 
 describe('Manifest', () => {

@@ -72,7 +72,10 @@ export type ReadProperty = (typeof READ_PROPERTIES)[number];
 export const PRICE_KINDS = ['unit', 'line'] as const;
 export type PriceKind = (typeof PRICE_KINDS)[number];
 
-/** Same constraint as RulesVersion in src/contract (duplicated to keep this file zod-only). */
+/**
+ * Lenient, like the manifest's rules.version: the stricter RulesVersion in src/contract
+ * applies to what is sent (`YYYY-MM-DD.N`; a test checks the bundled file against it).
+ */
 const RulesVersion = z.string().min(1).max(64);
 
 // ── Paths ────────────────────────────────────────────────────────────────────

@@ -46,6 +46,12 @@ export interface IngredientToken {
    * An additive that is also a vitamin ("Riboflavin" in a vitamins list) keeps `additive`.
    */
   fortificant?: true;
+  /**
+   * Named like an additive ("Calcium Carbonate", "Fumaric Acid") but no additives.yaml
+   * entry matches: not yet assessed (#68). Listed in `unresolvedAdditiveLike`, and the
+   * NOVA classifier never counts it as a group 1 food.
+   */
+  unresolvedAdditive?: true;
 }
 
 export interface ProposedMarker {
@@ -148,6 +154,21 @@ function inlineClassCode(text: string): [FunctionalClass, string] | undefined {
   const cls = classOf(m[1]);
   const ins = cls && parseCode(m[2]);
   return cls && ins ? [cls, ins] : undefined;
+}
+
+/**
+ * A bare chemical name that is not in additives.yaml yet: a mineral salt
+ * ("Calcium Carbonate", "Ferrous Gluconate", "Trisodium Phosphate") or an "-ic acid"
+ * ("Fumaric Acid"). Checked only after resolution, fortificants and NOVA markers, so
+ * "Folic Acid" (a fortificant) and "Citric Acid" (an entry) never get here.
+ */
+const SALT_NAME =
+  /^(?:mono|di|tri|tetra)?(?:sodium|potassium|calcium|magnesium|ammonium|ferrous|ferric|iron|zinc|copper|cupric|manganese|aluminium|aluminum)\s+(?:\p{L}+\s+)*\p{L}+(?:ate|ite|ide)s?$/u;
+const ACID_NAME = /^\p{L}+ic acid$/u;
+
+function isChemicalName(text: string): boolean {
+  const name = normaliseName(text);
+  return SALT_NAME.test(name) || ACID_NAME.test(name);
 }
 
 function isAdditiveLike(item: RawItem): boolean {
@@ -349,7 +370,12 @@ class Builder {
    * additive declaration. `describes` marks children that only describe an
    * already-resolved additive ("322 (soy lecithin)"): they are not resolved again.
    */
-  token(item: RawItem, parent: { text: string } | null, describes = false): IngredientToken {
+  token(
+    item: RawItem,
+    parent: { text: string } | null,
+    describes = false,
+    inFortificantGroup = false,
+  ): IngredientToken {
     let head = headText(item)
       .replace(/[.:]+$/, '')
       .trim();
@@ -393,11 +419,25 @@ class Builder {
     }
 
     if (isFortificant(head, false)) token.fortificant = true;
+    // A bare chemical name with no entry (a class's children are reported above).
+    if (
+      !parent &&
+      !describes &&
+      !token.additive &&
+      !token.classLabel &&
+      !token.novaMarker &&
+      !isFortificant(head, inFortificantGroup) &&
+      isChemicalName(head)
+    ) {
+      token.unresolvedAdditive = true;
+      this.report(token.text);
+    }
     if (childItems.length > 0) {
       const under = token.classLabel ? { text: token.text } : null;
       const describing = describes || (!!token.additive && !token.classLabel);
-      token.children = childItems.map((c) => this.token(c, under, describing));
-      if (isFortificantGroup(head)) markFortificantGroup(token, token.children);
+      const fortificantGroup = isFortificantGroup(head);
+      token.children = childItems.map((c) => this.token(c, under, describing, fortificantGroup));
+      if (fortificantGroup) markFortificantGroup(token, token.children);
     }
     return token;
   }

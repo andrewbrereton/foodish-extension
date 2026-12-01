@@ -45,6 +45,11 @@ export interface PanelModel {
   watchlist: FoundAdditive[];
   /** The user has a watch-list but the ingredient list couldn't be read. */
   watchlistUnchecked: boolean;
+  /**
+   * Additives with an INS number but no evidence entry yet, in label order. They don't affect
+   * the colour (docs/methodology.md), so the panel says they are not yet assessed.
+   */
+  unassessed: FoundAdditive[];
   nutrition: Nutrition | null;
   servingSize: Quantity | null;
   hsr: number | null;
@@ -93,6 +98,7 @@ export function buildPanelModel(
     ingredients,
     watchlist: hits,
     watchlistUnchecked: settings.watchlist.length > 0 && parsed.status !== 'parsed',
+    unassessed: additives.filter((a) => a.level === null),
     nutrition: fields.nutrition ?? null,
     servingSize: fields.servingSize ?? null,
     hsr: fields.hsr ?? null,
