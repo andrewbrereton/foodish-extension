@@ -36,6 +36,9 @@ export type IngredientsView =
   | { kind: 'parsed'; tokens: IngredientToken[] };
 
 export interface PanelModel {
+  /** Retailer SKU and GTIN of the listing, if known (for the canary markers, not shown). */
+  sku: string | null;
+  gtin: string | null;
   name: string | null;
   nova: NovaResult;
   colour: ColourResult;
@@ -99,6 +102,8 @@ export function buildPanelModel(
   else ingredients = { kind: 'missing' };
 
   return {
+    sku: fields.sku ?? null,
+    gtin: fields.gtin ?? null,
     name: fields.name ?? null,
     nova,
     colour,
