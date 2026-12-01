@@ -2010,12 +2010,12 @@ additives:
         url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3089
     evidence_level: 2
     summary: >-
-      In a French cohort of about 105,000 adults, higher intake of total sorbates
-      (sorbic acid, potassium sorbate and calcium sorbate together) was associated
-      with higher cancer incidence and hypertension. Sorbic acid was eaten by few
-      participants and was not analysed on its own; the associations were mostly
-      driven by potassium sorbate (202). These are observational findings. EFSA
-      found no adverse effects in rats up to very high doses and set a group ADI.
+      In a French cohort of about 105,000 adults, sorbic acid was counted only as part
+      of total sorbates, which was associated with higher cancer incidence and
+      hypertension. Few participants ate it, so it was not analysed on its own; the
+      associations were mostly driven by potassium sorbate (202). No study outside the
+      NutriNet-Santé cohort has replicated these findings. EFSA found no adverse effects
+      in rats up to very high doses and set a group ADI.
     citations:
       - title: >-
           Intake of food additive preservatives and incidence of cancer: results from
@@ -2082,14 +2082,14 @@ additives:
           Generally recognised as safe (GRAS) at good manufacturing practice (21 CFR
           182.3795).
         url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3795
-    evidence_level: 2
+    evidence_level: 1
     summary: >-
-      Sodium sorbate releases the same sorbate as potassium sorbate (202), which a
-      French cohort of about 105,000 adults associated with higher cancer
-      incidence, hypertension and type 2 diabetes. Sodium sorbate itself has not
-      been studied in people, and the level rests on that read-across. These are
-      observational findings. It is not authorised in the EU; EFSA noted positive
-      genotoxicity tests for it in 2015. It is permitted in Australia.
+      Sodium sorbate has not been studied in people, and cohort findings for potassium
+      sorbate (202) are not read across: EFSA's group ADI covers only sorbic acid and
+      potassium sorbate, and its 2015 re-evaluation noted positive genotoxicity tests on
+      sodium sorbate in laboratory studies. The level rests on those laboratory
+      findings. Sodium sorbate is not authorised in the EU. It is permitted in
+      Australia.
     citations:
       - title: >-
           Intake of food additive preservatives and incidence of cancer: results from
@@ -2152,10 +2152,10 @@ additives:
     summary: >-
       In a French cohort of about 105,000 adults followed for around 8 years, higher
       potassium sorbate intake was associated with higher overall and breast cancer
-      incidence, hypertension and type 2 diabetes, compared with lower or no
-      intake. These are observational findings from one cohort and do not show
-      cause and effect. EFSA found no adverse effects in rats up to very high doses
-      and in 2019 set a group ADI of 11 mg/kg body weight a day.
+      incidence, hypertension and type 2 diabetes. These are observational findings and
+      do not show cause and effect. No study outside the NutriNet-Santé cohort has
+      replicated these findings. EFSA found no adverse effects in rats up to very high
+      doses and in 2019 set a group ADI of 11 mg/kg body weight a day.
     citations:
       - title: >-
           Intake of food additive preservatives and incidence of cancer: results from
@@ -2225,12 +2225,12 @@ additives:
         url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3225
     evidence_level: 2
     summary: >-
-      In a French cohort of about 105,000 adults, higher intake of total sorbates
-      was associated with higher cancer incidence and hypertension. Calcium sorbate
-      was counted in that total but was not analysed on its own; the associations
-      were mostly driven by potassium sorbate (202). These are observational
-      findings. The EU removed calcium sorbate in 2018 because genotoxicity data
-      were missing, not because harm was shown. It is permitted in Australia.
+      In a French cohort of about 105,000 adults, calcium sorbate was counted only as
+      part of total sorbates, which was associated with higher cancer incidence and
+      hypertension. It was not analysed on its own; the associations were mostly driven
+      by potassium sorbate (202). No study outside the NutriNet-Santé cohort has
+      replicated these findings. The EU removed calcium sorbate in 2018 because
+      genotoxicity data were missing, not because harm was shown.
     citations:
       - title: >-
           Intake of food additive preservatives and incidence of cancer: results from
@@ -2295,13 +2295,12 @@ additives:
         url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1021
     evidence_level: 2
     summary: >-
-      Benzoic acid forms the same benzoate as sodium benzoate (211). In a UK trial,
-      sodium benzoate was given with colour mixtures and slightly raised
-      hyperactivity scores; its own effect is unknown. Benzoic acid was not tested,
-      and the level rests on that read-across. EFSA judged the trial evidence
-      limited. In drinks with vitamin C, benzoates can form traces of benzene;
-      FSANZ found the risk very low. Reactions in people with chronic urticaria are
-      rare.
+      Evidence is from a trial of sodium benzoate (211); benzoic acid delivers the same
+      benzoate ion, and EFSA sets one group ADI for the benzoates. In that UK trial,
+      sodium benzoate was given with colour mixtures that slightly raised hyperactivity
+      scores, so its own effect is unknown; EFSA judged the evidence limited. In drinks
+      with vitamin C, benzoates can form traces of benzene; FSANZ found the risk very
+      low. Reactions in people with chronic urticaria are rare.
     citations:
       - title: >-
           Food additives and hyperactive behaviour in 3-year-old and 8/9-year-old
@@ -2455,12 +2454,12 @@ additives:
           sodium benzoate are). Its US status was not determined.
     evidence_level: 2
     summary: >-
-      Potassium benzoate forms the same benzoate as sodium benzoate (211). In a UK
-      trial, sodium benzoate was given with colour mixtures and slightly raised
-      hyperactivity scores; its own effect is unknown. Potassium benzoate was not
-      tested, and the level rests on that read-across. EFSA judged the trial
-      evidence limited. In drinks with vitamin C, benzoates can form traces of
-      benzene; FSANZ found the risk very low.
+      Evidence is from a trial of sodium benzoate (211); the potassium salt delivers the
+      same benzoate ion, and EFSA sets one group ADI for the benzoates. In that UK
+      trial, sodium benzoate was given with colour mixtures that slightly raised
+      hyperactivity scores, so its own effect is unknown; EFSA judged the evidence
+      limited. In drinks with vitamin C, benzoates can form traces of benzene; FSANZ
+      found the risk very low.
     citations:
       - title: >-
           Food additives and hyperactive behaviour in 3-year-old and 8/9-year-old
@@ -2519,12 +2518,12 @@ additives:
           sodium benzoate are). Its US status was not determined.
     evidence_level: 2
     summary: >-
-      Calcium benzoate forms the same benzoate as sodium benzoate (211). In a UK
-      trial, sodium benzoate was given with colour mixtures and slightly raised
-      hyperactivity scores; its own effect is unknown. Calcium benzoate was not
-      tested, and the level rests on that read-across, which EFSA also applies.
-      EFSA judged the trial evidence limited. In drinks with vitamin C, benzoates
-      can form traces of benzene; FSANZ found the risk very low.
+      Evidence is from a trial of sodium benzoate (211); the calcium salt delivers the
+      same benzoate ion, and EFSA sets one group ADI for the benzoates. In that UK
+      trial, sodium benzoate was given with colour mixtures that slightly raised
+      hyperactivity scores, so its own effect is unknown; EFSA judged the evidence
+      limited. In drinks with vitamin C, benzoates can form traces of benzene; FSANZ
+      found the risk very low.
     citations:
       - title: >-
           Food additives and hyperactive behaviour in 3-year-old and 8/9-year-old
@@ -2589,14 +2588,15 @@ additives:
           source of vitamin B1, or on fruit and vegetables to be served or sold raw
           (21 CFR 182.3862).
         url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3862
-    evidence_level: 2
+    evidence_level: 1
     summary: >-
-      In a French cohort of about 105,000 adults, higher intake of total sulphites
-      was associated with higher cancer incidence and hypertension. Analysed on its
-      own, sulphur dioxide was not associated with cancer. These are observational
-      findings. In 2022 EFSA withdrew its ADI and found a safety concern for high
-      consumers, based on nerve effects in animals. Some people, many with asthma,
-      react to sulphites; FSANZ requires them to be declared.
+      In a French cohort of about 105,000 adults, sulphur dioxide analysed on its own
+      was not associated with cancer, type 2 diabetes or hypertension. Total sulphites,
+      which include it, were associated with cancer and hypertension, driven by
+      potassium metabisulphite (224); this was not replicated outside NutriNet-Santé.
+      The level rests on EFSA's 2022 safety concern for high consumers, based on nerve
+      effects in animals. Some people, many with asthma, react to sulphites; FSANZ
+      requires them to be declared.
     citations:
       - title: >-
           Intake of food additive preservatives and incidence of cancer: results from
@@ -2613,6 +2613,14 @@ additives:
         year: 2026
         journal: European Heart Journal 47(39):5788-5804
         doi: 10.1093/eurheartj/ehag308
+        type: cohort
+      - title: >-
+          Associations between preservative food additives and type 2 diabetes
+          incidence in the NutriNet-Santé prospective cohort
+        authors: Hasenböhler A, Javaux G, Payen de la Garanderie M, et al.
+        year: 2026
+        journal: Nature Communications 16:11199
+        doi: 10.1038/s41467-025-67360-w
         type: cohort
       - title: >-
           Follow-up of the re-evaluation of sulfur dioxide (E 220), sodium sulfite
@@ -2675,12 +2683,12 @@ additives:
         url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3798
     evidence_level: 2
     summary: >-
-      Sulphites release the same sulphite in food and the body. In a French cohort
-      of about 105,000 adults, higher intake of total sulphites was associated with
-      higher cancer incidence and hypertension; sodium sulphite was counted in that
-      total but not analysed on its own. These are observational findings. EFSA
-      withdrew its ADI in 2022, citing a safety concern based on nerve effects in
-      animals. Some people, many with asthma, react to sulphites.
+      Sulphites release the same sulphite in food and the body. In a French cohort of
+      about 105,000 adults, sodium sulphite was counted only as part of total sulphites,
+      which was associated with higher cancer incidence and hypertension; it was not
+      analysed on its own. No study outside the NutriNet-Santé cohort has replicated
+      these findings. EFSA withdrew its ADI in 2022, citing a safety concern based on
+      nerve effects in animals. Some people, many with asthma, react to sulphites.
     citations:
       - title: >-
           Intake of food additive preservatives and incidence of cancer: results from
@@ -2761,13 +2769,13 @@ additives:
         url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3739
     evidence_level: 2
     summary: >-
-      Sulphites release the same sulphite in food and the body. In a French
-      cohort of about 105,000 adults, higher intake of total sulphites was
-      associated with higher cancer incidence and hypertension; sodium
-      bisulphite was counted in that total but not analysed on its own. These
-      are observational findings. EFSA withdrew its ADI in 2022, citing a safety
-      concern based on nerve effects in animals. Some people, many with asthma,
-      react to sulphites.
+      Sulphites release the same sulphite in food and the body. In a French cohort of
+      about 105,000 adults, sodium bisulphite was counted only as part of total
+      sulphites, which was associated with higher cancer incidence and hypertension; it
+      was not analysed on its own. No study outside the NutriNet-Santé cohort has
+      replicated these findings. EFSA withdrew its ADI in 2022, citing a safety concern
+      based on nerve effects in animals. Some people, many with asthma, react to
+      sulphites.
     citations:
       - title: >-
           Intake of food additive preservatives and incidence of cancer: results from
@@ -2849,13 +2857,13 @@ additives:
         url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3766
     evidence_level: 2
     summary: >-
-      Sulphites release the same sulphite in food and the body. In a French
-      cohort of about 105,000 adults, higher intake of total sulphites was
-      associated with higher cancer incidence and hypertension; sodium
-      metabisulphite was counted in that total but not analysed on its own.
-      These are observational findings. EFSA withdrew its ADI in 2022, citing a
-      safety concern based on nerve effects in animals. Some people, many with
-      asthma, react to sulphites.
+      Sulphites release the same sulphite in food and the body. In a French cohort of
+      about 105,000 adults, sodium metabisulphite was counted only as part of total
+      sulphites, which was associated with higher cancer incidence and hypertension; it
+      was not analysed on its own. No study outside the NutriNet-Santé cohort has
+      replicated these findings. EFSA withdrew its ADI in 2022, citing a safety concern
+      based on nerve effects in animals. Some people, many with asthma, react to
+      sulphites.
     citations:
       - title: >-
           Intake of food additive preservatives and incidence of cancer: results from
@@ -2937,13 +2945,13 @@ additives:
         url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3637
     evidence_level: 2
     summary: >-
-      In a French cohort of about 105,000 adults, higher potassium
-      metabisulphite intake was associated with higher overall and breast cancer
-      incidence, hypertension and type 2 diabetes. These are observational
-      findings from one cohort. EFSA withdrew its ADI for sulphites in 2022,
-      citing a safety concern for high consumers based on nerve effects in
-      animals. Some people, many with asthma, react to sulphites; FSANZ requires
-      them to be declared.
+      In a French cohort of about 105,000 adults, higher potassium metabisulphite intake
+      was associated with higher overall and breast cancer incidence, hypertension and
+      type 2 diabetes. These are observational findings. No study outside the
+      NutriNet-Santé cohort has replicated these findings. EFSA withdrew its ADI for
+      sulphites in 2022, citing a safety concern for high consumers based on nerve
+      effects in animals. Some people, many with asthma, react to sulphites; FSANZ
+      requires them to be declared.
     citations:
       - title: >-
           Intake of food additive preservatives and incidence of cancer: results from
@@ -3027,13 +3035,12 @@ additives:
           used in food. Its US status was not determined.
     evidence_level: 2
     summary: >-
-      Sulphites release the same sulphite in food and the body. In a French
-      cohort of about 105,000 adults, higher intake of total sulphites was
-      associated with higher cancer incidence and hypertension. Potassium
-      sulphite is not used in the EU and was not part of that total; the level
-      rests on read-across. These are observational findings. EFSA found a
-      safety concern for sulphites in 2022. Some people, many with asthma, react
-      to sulphites.
+      Evidence is from studies of other sulphites; potassium sulphite delivers the same
+      sulphite ion, and JECFA sets one group ADI for the sulphites. A French cohort
+      counted it as part of total sulphites, which was associated with higher cancer
+      incidence and hypertension, but almost no participants ate it. No study outside
+      the NutriNet-Santé cohort has replicated these findings. EFSA found a safety
+      concern for sulphites in 2022. Some people, many with asthma, react to sulphites.
     citations:
       - title: >-
           Intake of food additive preservatives and incidence of cancer: results from
@@ -3051,6 +3058,11 @@ additives:
         journal: European Heart Journal 47(39):5788-5804
         doi: 10.1093/eurheartj/ehag308
         type: cohort
+      - title: "JECFA database: Potassium sulfite (group ADI for sulfur dioxide and sulfites)"
+        authors: Joint FAO/WHO Expert Committee on Food Additives (JECFA)
+        year: 1998
+        url: https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2483
+        type: regulatory
       - title: >-
           Follow-up of the re-evaluation of sulfur dioxide (E 220), sodium sulfite
           (E 221), sodium bisulfite (E 222), sodium metabisulfite (E 223), potassium
@@ -3114,13 +3126,13 @@ additives:
         url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-182/subpart-D/section-182.3616
     evidence_level: 2
     summary: >-
-      Sulphites release the same sulphite in food and the body. In a French
-      cohort of about 105,000 adults, higher intake of total sulphites was
-      associated with higher cancer incidence and hypertension; potassium
-      bisulphite was counted in that total but not analysed on its own. These
-      are observational findings. EFSA withdrew its ADI in 2022, citing a safety
-      concern based on nerve effects in animals. Some people, many with asthma,
-      react to sulphites.
+      Sulphites release the same sulphite in food and the body. In a French cohort of
+      about 105,000 adults, potassium bisulphite was counted only as part of total
+      sulphites, which was associated with higher cancer incidence and hypertension; it
+      was not analysed on its own. No study outside the NutriNet-Santé cohort has
+      replicated these findings. EFSA withdrew its ADI in 2022, citing a safety concern
+      based on nerve effects in animals. Some people, many with asthma, react to
+      sulphites.
     citations:
       - title: >-
           Intake of food additive preservatives and incidence of cancer: results from
@@ -3317,13 +3329,13 @@ additives:
       url: https://publications.iarc.who.int/112
     evidence_level: 2
     summary: >-
-      In a French cohort of about 100,000 adults, higher intake of total nitrite
-      additives was associated with hypertension. Potassium nitrite was counted in
-      that total but eaten by few participants; the associations were driven by
-      sodium nitrite (250). These are observational findings. IARC classifies
-      processed meat as a cause of bowel cancer, but that finding cannot be
-      attributed to nitrite alone. Nitrite can form N-nitroso compounds in the
-      stomach, which IARC rates as a probable cancer hazard.
+      In a French cohort of about 100,000 adults, potassium nitrite was counted only as
+      part of total nitrites, which was associated with hypertension; few participants
+      ate it and the association was driven by sodium nitrite (250). No study outside
+      the NutriNet-Santé cohort has replicated these findings. IARC classifies processed
+      meat as a cause of bowel cancer, but that cannot be attributed to nitrite alone.
+      Nitrite can form N-nitroso compounds in the stomach, which IARC rates as a
+      probable cancer hazard.
     citations:
       - title: >-
           Preservative food additives, hypertension, and cardiovascular diseases: the
@@ -3398,12 +3410,12 @@ additives:
     evidence_level: 2
     summary: >-
       In a French cohort of about 100,000 adults, higher sodium nitrite intake from
-      additives was associated with type 2 diabetes, hypertension and prostate
-      cancer. Nitrite from vegetables and water was not associated with cancer or
-      hypertension. These are observational findings. IARC classifies processed
-      meat as a cause of bowel cancer, but that finding cannot be attributed to
-      nitrite alone. Nitrite can form N-nitroso compounds in the stomach, which
-      IARC rates as a probable cancer hazard.
+      additives was associated with type 2 diabetes, hypertension and prostate cancer.
+      Nitrite from vegetables and water was not associated with cancer or hypertension.
+      No study outside the NutriNet-Santé cohort has replicated these findings. IARC
+      classifies processed meat as a cause of bowel cancer, but that cannot be
+      attributed to nitrite alone. Nitrite can form N-nitroso compounds in the stomach,
+      which IARC rates as a probable cancer hazard.
     citations:
       - title: >-
           Nitrites and nitrates from food additives and natural sources and cancer
@@ -3503,12 +3515,12 @@ additives:
       url: https://publications.iarc.who.int/112
     evidence_level: 2
     summary: >-
-      In a French cohort of about 100,000 adults, higher intake of nitrate
-      additives was associated with higher breast cancer incidence. Sodium nitrate
-      was counted in that total but eaten by few participants; the association was
-      driven by potassium nitrate (252). Nitrate from vegetables and water was not
-      associated. These are observational findings. Additives supply under 5% of
-      dietary nitrate. Nitrate can be converted to nitrite in the body.
+      In a French cohort of about 100,000 adults, sodium nitrate was counted only as
+      part of total nitrate additives, which was associated with higher breast cancer
+      incidence; few participants ate it and the association was driven by potassium
+      nitrate (252). Nitrate from vegetables and water was not associated. No study
+      outside the NutriNet-Santé cohort has replicated these findings. Additives supply
+      under 5% of dietary nitrate. Nitrate can be converted to nitrite in the body.
     citations:
       - title: >-
           Nitrites and nitrates from food additives and natural sources and cancer
@@ -3586,12 +3598,12 @@ additives:
       url: https://publications.iarc.who.int/112
     evidence_level: 2
     summary: >-
-      In a French cohort of about 100,000 adults, higher potassium nitrate intake
-      from additives was associated with higher breast cancer incidence and, in a
-      later analysis of the same cohort, overall cancer. Nitrate from vegetables
-      and water was not associated. These are observational findings. Additives
-      supply under 5% of dietary nitrate. Nitrate can be converted to nitrite in
-      the body, which IARC links to a probable cancer hazard.
+      In a French cohort of about 100,000 adults, higher potassium nitrate intake from
+      additives was associated with higher breast cancer incidence and, in a later
+      analysis, overall cancer. Nitrate from vegetables and water was not associated. No
+      study outside the NutriNet-Santé cohort has replicated these findings. Additives
+      supply under 5% of dietary nitrate. Nitrate can be converted to nitrite in the
+      body, which IARC links to a probable cancer hazard.
     citations:
       - title: >-
           Nitrites and nitrates from food additives and natural sources and cancer
@@ -3657,12 +3669,12 @@ additives:
         url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1081
     evidence_level: 2
     summary: >-
-      In a French cohort of about 108,000 adults, higher intake of total
-      propionates was associated with type 2 diabetes. Propionic acid was counted
-      in that total but eaten by very few participants; the association was driven
-      by calcium propionate (282). These are observational findings. Propionate is
-      also made naturally in the gut. EFSA could not set an ADI in 2014 but found
-      no safety concern at permitted levels.
+      In a French cohort of about 108,000 adults, propionic acid was counted only as
+      part of total propionates, which was associated with type 2 diabetes. Very few
+      participants ate it, and the association was driven by calcium propionate (282).
+      No study outside the NutriNet-Santé cohort has replicated these findings.
+      Propionate is also made naturally in the gut. EFSA could not set an ADI in 2014
+      but found no safety concern at permitted levels.
     citations:
       - title: >-
           Associations between preservative food additives and type 2 diabetes
@@ -3716,12 +3728,12 @@ additives:
         url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1784
     evidence_level: 2
     summary: >-
-      In a French cohort of about 108,000 adults, higher intake of total
-      propionates was associated with type 2 diabetes. Sodium propionate was
-      counted in that total but eaten by very few participants; the association was
-      driven by calcium propionate (282). These are observational findings.
-      Propionate is also made naturally in the gut. EFSA could not set an ADI in
-      2014 but found no safety concern at permitted levels.
+      In a French cohort of about 108,000 adults, sodium propionate was counted only as
+      part of total propionates, which was associated with type 2 diabetes. Very few
+      participants ate it, and the association was driven by calcium propionate (282).
+      No study outside the NutriNet-Santé cohort has replicated these findings.
+      Propionate is also made naturally in the gut. EFSA could not set an ADI in 2014
+      but found no safety concern at permitted levels.
     citations:
       - title: >-
           Associations between preservative food additives and type 2 diabetes
@@ -3777,13 +3789,12 @@ additives:
         url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-184/subpart-B/section-184.1221
     evidence_level: 2
     summary: >-
-      In a French cohort, higher calcium propionate intake was associated with type
-      2 diabetes but not cancer. In a small randomised trial, a propionate meal
-      briefly raised glucagon and insulin in healthy adults. In a 2002 Australian
-      trial, 27 children whose behaviour had improved on an additive-free diet
-      showed no overall difference on propionate bread, though more worsened than
-      improved. These findings are observational, short-term or in a selected
-      group.
+      In a French cohort, higher calcium propionate intake was associated with type 2
+      diabetes but not cancer; this has not been replicated outside NutriNet-Santé. In a
+      small randomised trial, one propionate meal briefly raised glucagon and insulin in
+      healthy adults. In a 2002 Australian trial, 27 children whose behaviour had
+      improved on an additive-free diet showed no overall difference on propionate
+      bread, though more worsened than improved.
     citations:
       - title: >-
           Associations between preservative food additives and type 2 diabetes
@@ -3860,12 +3871,12 @@ additives:
           calcium salts are). Its US status was not determined.
     evidence_level: 2
     summary: >-
-      Potassium propionate releases the same propionate as calcium propionate
-      (282), which a French cohort of about 108,000 adults associated with type 2
-      diabetes. Potassium propionate was not part of that analysis, and the level
-      rests on read-across. These are observational findings. Propionate is also
-      made naturally in the gut. EFSA could not set an ADI in 2014 but found no
-      safety concern at permitted levels.
+      Evidence is from studies of calcium propionate (282); the potassium salt delivers
+      the same propionate ion, and EFSA assessed all four propionates as one group. A
+      French cohort of about 108,000 adults associated calcium propionate with type 2
+      diabetes; potassium propionate itself was not studied. No study outside the
+      NutriNet-Santé cohort has replicated these findings. Propionate is also made
+      naturally in the gut. EFSA found no safety concern at permitted levels.
     citations:
       - title: >-
           Associations between preservative food additives and type 2 diabetes
