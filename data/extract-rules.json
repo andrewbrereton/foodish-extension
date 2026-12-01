@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "rulesVersion": "2026-12-01.3",
+  "rulesVersion": "2026-12-01.4",
   "retailers": {
     "coles": {
       "product": {
@@ -239,39 +239,80 @@
         "items": [
           {
             "source": "dom",
-            "selector": "[data-testid=\"trolley-item\"]",
-            "verified": false
+            "selector": "[data-testid^=\"trolley-productItem-\"]",
+            "verified": true,
+            "note": "Each line in the trolley drawer; skips the promo-group wrappers (#21)"
           }
         ],
         "fields": {
+          "sku": [
+            {
+              "source": "dom",
+              "selector": "a[data-testid=\"product_in_trolley__title\"]",
+              "read": {
+                "attr": "id"
+              },
+              "post": ["number"],
+              "verified": true,
+              "note": "id is \"<sku>-trolley-product-title\"; also present on unavailable lines"
+            }
+          ],
           "name": [
             {
               "source": "dom",
-              "selector": "h3",
+              "selector": "[data-testid=\"product_in_trolley__title\"] h4",
               "post": ["trim"],
-              "verified": false
+              "verified": true,
+              "note": "\"Brand Name | size\""
             }
           ],
           "quantity": [
             {
               "source": "dom",
-              "selector": "input[type=\"number\"]",
+              "selector": "select[data-testid=\"quantity-picker-select\"]",
               "read": {
-                "attr": "value"
+                "kind": "property",
+                "name": "value"
               },
               "post": ["number"],
-              "verified": false
+              "verified": true,
+              "note": "The chosen value is a DOM property. Never the sr-only label: its first number is the pack size. Unavailable lines have no select"
             }
           ],
           "price": [
             {
               "source": "dom",
-              "selector": "[data-testid=\"price\"]",
+              "selector": "[data-testid=\"product-pricing\"]",
               "post": ["number"],
-              "verified": false
+              "verified": true,
+              "note": "Unit price or line total is unconfirmed (every captured line had quantity 1), so priceIs is unset"
+            }
+          ],
+          "packSize": [
+            {
+              "source": "dom",
+              "selector": "[data-testid=\"product_in_trolley__title\"] h4",
+              "post": ["titleSuffixPackSize"],
+              "verified": true,
+              "note": "The text after the last \"|\" in the title"
             }
           ]
-        }
+        },
+        "cartRoot": [
+          {
+            "selector": "section[data-testid=\"trolley-drawer\"]",
+            "verified": true,
+            "note": "The MUI drawer, mounted only while open"
+          }
+        ],
+        "cartSummaryAnchor": [
+          {
+            "selector": "[data-testid=\"drawer-body-trolley-drawer\"]",
+            "position": "first",
+            "verified": true,
+            "note": "Top of the drawer body, inside the modal (outside it would be outside the focus trap)"
+          }
+        ]
       }
     },
     "woolworths": {
@@ -553,7 +594,14 @@
               "verified": false
             }
           ]
-        }
+        },
+        "cartRoot": [
+          {
+            "selector": "wow-side-cart-container",
+            "verified": false,
+            "note": "Placeholder: the side cart was not captured (needs a logged-in session)"
+          }
+        ]
       }
     }
   }

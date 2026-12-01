@@ -104,6 +104,24 @@ for (const scheme of SCHEMES) {
       }
     });
 
+    test('cart summary in the Coles trolley drawer, collapsed and expanded', async ({
+      page,
+      context,
+      serviceWorker,
+      extensionId,
+    }) => {
+      await waitForSync(context, serviceWorker, extensionId);
+      await page.goto(PAGES.colesWithTrolley);
+      await page.getByRole('button', { name: /View trolley/ }).click();
+      const summary = page.locator('foodish-cart-summary section.cart');
+      await expect(summary).toContainText('of this shop’s energy');
+      const passes = await audit(page, 'foodish-cart-summary');
+      expect(contrastChecked(passes, 'foodish-cart-summary')).toBeGreaterThan(2);
+      await summary.getByRole('button', { name: 'Show details' }).click();
+      await expect(summary.locator('.body')).toBeVisible();
+      await audit(page, 'foodish-cart-summary');
+    });
+
     test('popup, with search results showing', async ({ context, extensionId }) => {
       const page = await context.newPage();
       await page.emulateMedia({ colorScheme: scheme });

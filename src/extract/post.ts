@@ -3,8 +3,8 @@
  * function of its input. They return null when the input can't be processed, which makes
  * the alternative fail so the next one is tried.
  *
- * Scalar processors (trim, number, lastNumber, lowercase, stripHtml, parsePackSize) map
- * over arrays. splitLines and splitComma flatten. parseNutritionTable, colesNutrition,
+ * Scalar processors (trim, number, lastNumber, lowercase, stripHtml, parsePackSize,
+ * titleSuffixPackSize) map over arrays. splitLines and splitComma flatten. parseNutritionTable, colesNutrition,
  * woolworthsNutrition and splitAllergenStatement consume the whole value.
  *
  * Wrong-but-silent values are worse than unknown: the nutrition and pack-size parsers
@@ -218,6 +218,22 @@ export function packSizeOf(raw: unknown): Quantity | ApproxQuantity | null {
 
 export function parsePackSize(v: Value): Value {
   return mapScalar(v, packSizeOf);
+}
+
+/**
+ * The pack size from the end of a product title: the text after the last "|", read with
+ * packSizeOf. "Coles Baby Spinach | 120g" → 120 g. A title with no "|" gives null (the
+ * size is never guessed from elsewhere in the name).
+ */
+export function titleSuffixPackSizeOf(raw: unknown): Quantity | ApproxQuantity | null {
+  const s = asText(raw);
+  if (s === null) return null;
+  const bar = s.lastIndexOf('|');
+  return bar < 0 ? null : packSizeOf(s.slice(bar + 1));
+}
+
+export function titleSuffixPackSize(v: Value): Value {
+  return mapScalar(v, titleSuffixPackSizeOf);
 }
 
 // ── Nutrition table ──────────────────────────────────────────────────────────
@@ -680,4 +696,5 @@ export const POST: Record<PostProcessor, (v: Value) => Value> = {
   splitAllergenStatement: allergenStatementOf,
   colesNutrition: colesNutritionOf,
   woolworthsNutrition: woolworthsNutritionOf,
+  titleSuffixPackSize,
 };

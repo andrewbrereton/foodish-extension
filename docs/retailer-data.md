@@ -126,6 +126,8 @@ Running candidate rules over the fixture with `applyItemRules` (items `[data-tes
 - **packSize fails** (`invalid`), because `parsePackSize` is anchored at the start of the string. It needs an "after last `|`" post-processor, or for `parsePackSize` to accept a trailing size.
 - Nothing in the drawer DOM gives the unit price separately from the line total. Until a line with quantity > 1 is checked, treat the DOM price as unconfirmed.
 
+**Update (#21):** quantity and packSize are now expressible: `read: { "kind": "property", "name": "value" }` reads the select's chosen value, and `titleSuffixPackSize` parses the text after the last `|` in the title. The bundled Coles cart rules use them and are verified against the fixture (`tests/extract/cart-fixture.test.ts`). The cart keys `cartRoot` (the drawer section) and `cartSummaryAnchor` (the drawer body) drive the cart summary. `priceIs` is left unset until a line with quantity ≥ 2 shows whether the DOM price is the unit price or the line total, so the summary hides its spend figures for now.
+
 The `/checkout` review page wasn't viewed.
 
 ## SPA navigation (both sites)

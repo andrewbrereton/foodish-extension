@@ -8,9 +8,12 @@ export {
   applyItemRules,
   applyRules,
   type BadgePlacement,
+  cartPriceIs,
+  cartRootSelectors,
   type FieldFailure,
   type FieldValues,
   findBadgeAnchor,
+  findCartSummaryAnchor,
   findPanelAnchor,
   type ItemResult,
   itemSelectors,
@@ -21,4 +24,12 @@ export {
   readItemFields,
   resultsContainerSelectors,
 } from './rules';
-export { ExtractRules, FIELD_NAMES, PAGE_TYPES, POST_PROCESSORS } from './rules-schema';
+export {
+  ExtractRules,
+  FIELD_NAMES,
+  PAGE_TYPES,
+  POST_PROCESSORS,
+  PRICE_KINDS,
+  type PriceKind,
+  READ_PROPERTIES,
+} from './rules-schema';
