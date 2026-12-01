@@ -73,6 +73,11 @@ describe('createProductPanel', () => {
     expect(container.querySelector('.status')?.textContent).toBe('Unconfirmed');
     expect(container.querySelector('.nova')?.textContent).toBe('Ultra-processed (NOVA 4)');
     expect(container.querySelector('table')).not.toBeNull();
+    // Extraction markers for the live canary (foodish-web), identity included.
+    const section = container.querySelector<HTMLElement>('section.panel');
+    expect(section?.dataset.foodishSku).toBe('1234567');
+    expect(section?.dataset.foodishGtin).toBe('9300000000002');
+    expect(section?.dataset.foodishName).toBe('found');
     expect(d.report).not.toHaveBeenCalled();
     // A complete extraction is handed to the background for compare-and-contribute.
     expect(d.contribute).toHaveBeenCalledTimes(1);
@@ -102,6 +107,13 @@ describe('createProductPanel', () => {
     expect(d.contribute).not.toHaveBeenCalled();
     expect(container.querySelector('.chip')?.getAttribute('data-colour')).toBe('grey');
     expect(container.querySelector('.status')?.textContent).toBe('Not yet in Foodish');
+    expect(container.querySelector<HTMLElement>('section.panel')?.dataset).toMatchObject({
+      foodishName: 'missing',
+      foodishIngredients: 'missing',
+      foodishNutrition: 'missing',
+      foodishNutritionPer100: '0',
+    });
+    expect(container.querySelector('[data-foodish-sku]')).toBeNull();
     // No anchor matched: the floating tab.
     expect(placements).toEqual([null]);
     expect(container.querySelector('.panel.floating')).not.toBeNull();

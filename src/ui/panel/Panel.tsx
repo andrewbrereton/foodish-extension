@@ -85,6 +85,7 @@ export function Panel({ model, floating = false }: PanelProps) {
       class={`panel${floating ? ' floating' : ''}${open ? ' open' : ''}`}
       aria-label="Foodish"
       onKeyDown={onKeyDown}
+      {...extractionMarkers(model)}
     >
       <style>{PANEL_CSS}</style>
       <h2 class="heading">
@@ -150,6 +151,28 @@ export function Panel({ model, floating = false }: PanelProps) {
       </div>
     </section>
   );
+}
+
+/**
+ * What was extracted, as data attributes on the panel's root, for the live canary in the
+ * private web repo (Playwright reads them through the open shadow root). Identity and states
+ * only, never page text, and nothing is sent anywhere. Treat the names and values as a stable
+ * interface: renaming one breaks the canary.
+ */
+export function extractionMarkers(model: PanelModel): Record<string, string> {
+  const { nutrition } = model;
+  const per100 = nutrition
+    ? Object.values(nutrition.per100).filter((v) => v !== null && v !== undefined).length
+    : 0;
+  const markers: Record<string, string> = {
+    'data-foodish-name': model.name ? 'found' : 'missing',
+    'data-foodish-ingredients': model.ingredients.kind,
+    'data-foodish-nutrition': nutrition ? nutrition.basis : 'missing',
+    'data-foodish-nutrition-per100': String(per100),
+  };
+  if (model.sku) markers['data-foodish-sku'] = model.sku;
+  if (model.gtin) markers['data-foodish-gtin'] = model.gtin;
+  return markers;
 }
 
 /** "Foodish: Ultra-processed (NOVA 4). No flagged additives. Unconfirmed." */

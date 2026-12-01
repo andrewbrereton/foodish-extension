@@ -189,6 +189,28 @@ describe('header and content', () => {
   });
 });
 
+describe('canary markers', () => {
+  it('marks identity and what was extracted on the panel root, with no page text', () => {
+    show({ ...FIELDS, sku: '1234567', gtin: '9300000000002' });
+    expect($('section.panel')?.dataset).toMatchObject({
+      foodishSku: '1234567',
+      foodishGtin: '9300000000002',
+      foodishName: 'found',
+      foodishIngredients: 'parsed',
+      foodishNutrition: '100g',
+      foodishNutritionPer100: '8',
+    });
+  });
+
+  it('marks an unreadable list as unparsed and missing fields as missing', () => {
+    show({ ingredients: 'See pack (for details' });
+    expect($('section.panel')?.dataset.foodishIngredients).toBe('unparsed');
+    expect($('section.panel')?.dataset.foodishNutrition).toBe('missing');
+    expect($('section.panel')?.dataset.foodishName).toBe('missing');
+    expect($('[data-foodish-sku]')).toBeNull();
+  });
+});
+
 describe('watch-list', () => {
   it('lists watch-list hits first in the body', () => {
     const model = show(FIELDS, { watchlist: ['E171'] });
