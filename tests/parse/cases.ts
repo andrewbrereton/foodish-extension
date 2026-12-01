@@ -612,7 +612,8 @@ export const cases: ParseCase[] = [
     additives: ['270:both'],
     markers: [],
     proposed: ['acidity_regulator'],
-    unresolved: ['Lactic Acid (270)'],
+    // Ascorbic (300), acetic (260) and sorbic (200) acids have no entry yet (#68).
+    unresolved: ['Ascorbic Acid', 'Acetic Acid', 'Lactic Acid (270)', 'Sorbic Acid'],
   },
   {
     label: 'review: nested seasoning in square brackets',

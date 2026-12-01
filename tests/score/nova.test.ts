@@ -166,8 +166,8 @@ describe('classifyNova: fortificants and preambles (#39)', () => {
     [
       'ferrous gluconate outside a minerals list is counted, not set aside (579 in olives)',
       'Olives, Ferrous Gluconate',
-      1,
-      ['whole_foods:Olives', 'whole_foods:Ferrous Gluconate'],
+      3,
+      ['unassessed:Ferrous Gluconate'],
     ],
     [
       'a vitamins heading with an unknown item is counted as before',
@@ -242,5 +242,43 @@ describe('data/fresh-categories.yaml', () => {
     expect(FreshCategoriesFileSchema.safeParse({ ...file, exclude_terms: ['Kit'] }).success).toBe(
       false,
     );
+  });
+});
+
+describe('classifyNova: additives not yet assessed (#68)', () => {
+  it.each<[string, string, 1 | 2 | 3 | 4, string[]]>([
+    ['a mineral salt name', 'Milk, Calcium Carbonate', 3, ['unassessed:Calcium Carbonate']],
+    ['an "-ic acid" name', 'Apples, Fumaric Acid', 3, ['unassessed:Fumaric Acid']],
+    [
+      'beside a group 2 ingredient: not the anticaking exception',
+      'Salt, Calcium Carbonate',
+      3,
+      ['unassessed:Calcium Carbonate', 'culinary:Salt'],
+    ],
+    ['a NOVA 4 marker still wins', 'Milk, Calcium Carbonate, Flavour', 4, ['marker:Flavour']],
+    [
+      'the same name in a minerals list is a fortificant',
+      'Milk, Minerals (Calcium Carbonate)',
+      1,
+      ['single_ingredient:Milk'],
+    ],
+    ['salt by its chemical name is still salt', 'Sodium Chloride', 2, ['culinary:Sodium Chloride']],
+    [
+      'food names are not chemical names',
+      'Dark Chocolate, Dates',
+      1,
+      ['whole_foods:Dark Chocolate', 'whole_foods:Dates'],
+    ],
+  ])('%s', (_label, text, group, reasons) => {
+    const r = nova(text);
+    expect(r.group).toBe(group);
+    expect(r.reasons.map((x) => `${x.kind}:${x.text}`)).toEqual(reasons);
+  });
+
+  it('lists the unresolved name in unresolvedAdditiveLike', () => {
+    const parsed = parseIngredients('Olives, Water, Ferrous Gluconate');
+    expect(parsed.status === 'parsed' && parsed.unresolvedAdditiveLike).toEqual([
+      'Ferrous Gluconate',
+    ]);
   });
 });
