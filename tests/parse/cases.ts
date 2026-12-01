@@ -609,11 +609,11 @@ export const cases: ParseCase[] = [
     label: 'review: acids are never accepted markers',
     input:
       'Ascorbic Acid, Acetic Acid, Lactic Acid (270), Sorbic Acid, Omega-3 Fatty Acids (DHA), Folic Acid',
-    additives: ['270:both'],
+    additives: ['270:both', '200:name'],
     markers: [],
     proposed: ['acidity_regulator'],
-    // Ascorbic (300), acetic (260) and sorbic (200) acids have no entry yet (#68).
-    unresolved: ['Ascorbic Acid', 'Acetic Acid', 'Lactic Acid (270)', 'Sorbic Acid'],
+    // Ascorbic (300) and acetic (260) acids have no entry yet (#68).
+    unresolved: ['Ascorbic Acid', 'Acetic Acid', 'Lactic Acid (270)'],
   },
   {
     label: 'review: nested seasoning in square brackets',
@@ -628,11 +628,19 @@ export const cases: ParseCase[] = [
     markers: ['vegetable_oil', 'salt', 'maltodextrin', 'flavour_enhancer', 'colour'],
   },
   {
+    label: 'preservatives named rather than numbered, with US spellings',
+    input:
+      'Pork (80%), Water, Salt, Preservatives (Sodium Metabisulfite, Sodium Nitrite), Calcium Propanoate, Potassium Sorbate, Natamycin',
+    additives: ['223:name', '250:name', '282:name', '202:name', '235:name'],
+    entries: ['223', '250', '282', '202', '235'],
+    unresolved: [],
+  },
+  {
     label: 'review: deli meat with nested number and E-number',
     input:
       'Beef (75%), Salt, Preservative (223 (Sulphites)), Antioxidant (E301), Colour (Cochineal (120)). Contains: Sulphites.',
     additives: ['223:both', '301:number', '120:both'],
-    unresolved: ['Preservative (223)', 'Antioxidant (E301)'],
+    unresolved: ['Antioxidant (E301)'],
     contains: ['Sulphites'],
   },
   {
