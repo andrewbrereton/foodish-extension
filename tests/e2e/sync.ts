@@ -12,12 +12,14 @@ declare const chrome: typeof browser;
  * Wait until the background holds the stubbed snapshot. The first sync runs on install, which
  * can happen before the routes exist; it then fails (every host is unresolvable). So ask the
  * background for its status through the real message API, and fire the retry alarm whenever
- * the last attempt failed.
+ * the last attempt failed. `expected` defaults to the stub's snapshot; pass another when a
+ * caller serves its own (the store screenshots do).
  */
 export async function waitForSync(
   context: BrowserContext,
   serviceWorker: Worker,
   extensionId: string,
+  expected = { version: SNAPSHOT_VERSION, records: SNAPSHOT_RECORDS.length },
 ) {
   const popup = await context.newPage();
   await popup.goto(`chrome-extension://${extensionId}/popup.html`);
@@ -31,7 +33,7 @@ export async function waitForSync(
     .poll(
       async () => {
         const reply = await status();
-        if (reply.ok && reply.value.snapshotVersion === SNAPSHOT_VERSION) return reply.value;
+        if (reply.ok && reply.value.snapshotVersion === expected.version) return reply.value;
         if (reply.ok && reply.value.lastError !== null) {
           await serviceWorker.evaluate(
             (name) => chrome.alarms.create(name, { when: Date.now() }),
@@ -43,8 +45,8 @@ export async function waitForSync(
       { timeout: 20_000, intervals: [250, 500, 1000] },
     )
     .toMatchObject({
-      snapshotVersion: SNAPSHOT_VERSION,
-      records: SNAPSHOT_RECORDS.length,
+      snapshotVersion: expected.version,
+      records: expected.records,
       rulesVersion: '2026-11-30',
       lastError: null,
     });

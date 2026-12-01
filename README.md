@@ -66,7 +66,7 @@ pnpm install
 pnpm dev              # Chrome, with hot reload
 pnpm dev:firefox      # Firefox, with hot reload
 pnpm build            # production builds in .output/chrome-mv3 and .output/firefox-mv3
-pnpm zip              # store-ready zips for both browsers
+pnpm zip              # store-ready zips for both browsers, plus the AMO sources zip
 pnpm test             # unit tests (Vitest)
 pnpm typecheck        # TypeScript, strict
 pnpm typecheck:contract  # src/contract alone, as the Workers backend sees it
@@ -75,6 +75,7 @@ pnpm format           # apply Biome fixes
 pnpm validate:data    # schema-check data/
 pnpm build:icons      # regenerate public/icon/*.png from assets/icon.svg (dev-only; PNGs are committed)
 pnpm e2e              # end-to-end tests with the unpacked extension (Playwright)
+pnpm store:screenshots # regenerate the store screenshots and promo tile in store/
 ```
 
 To try a build, load `.output/chrome-mv3` as an unpacked extension in Chrome, or `.output/firefox-mv3/manifest.json` as a temporary add-on in Firefox.

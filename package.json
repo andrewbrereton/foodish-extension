@@ -1,7 +1,7 @@
 {
   "name": "foodish-extension",
   "description": "What's actually in it: processing level and additive evidence for Coles and Woolworths online.",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "license": "GPL-3.0-only",
   "type": "module",
@@ -13,7 +13,9 @@
     "dev": "wxt",
     "dev:firefox": "wxt -b firefox",
     "build": "wxt build -b chrome && wxt build -b firefox",
-    "zip": "wxt zip -b chrome && wxt zip -b firefox",
+    "zip": "pnpm zip:chrome && pnpm zip:firefox",
+    "zip:chrome": "wxt zip -b chrome",
+    "zip:firefox": "wxt zip -b firefox",
     "test": "vitest run",
     "typecheck": "wxt prepare && tsc --noEmit",
     "typecheck:contract": "tsc -p tsconfig.contract.json && tsc -p tsconfig.contract.workers.json",
@@ -22,7 +24,8 @@
     "validate:data": "node scripts/validate-data.ts",
     "postinstall": "wxt prepare",
     "e2e": "wxt build -b chrome && playwright test",
-    "build:icons": "node scripts/build-icons.ts"
+    "build:icons": "node scripts/build-icons.ts",
+    "store:screenshots": "wxt build -b chrome && playwright test -c store/screenshots/playwright.config.ts"
   },
   "dependencies": {
     "idb": "^8.0.4",

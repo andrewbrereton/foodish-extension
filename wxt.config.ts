@@ -13,6 +13,11 @@ const HOST_PERMISSIONS = [
 export default defineConfig({
   manifestVersion: 3,
   vite: () => ({ plugins: [yamlPlugin()] }),
+  // `pnpm zip:firefox` also writes foodish-extension-<version>-sources.zip for AMO review.
+  // SOURCE_README.md (included) gives the exact build steps. Store artwork isn't needed to build.
+  zip: {
+    excludeSources: ['store/**', 'playwright-report/**', 'test-results/**'],
+  },
   manifest: ({ browser }) => ({
     name: 'Foodish',
     description:
