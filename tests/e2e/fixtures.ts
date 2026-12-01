@@ -35,6 +35,8 @@ export const PAGES = {
   woolworthsList: 'https://www.woolworths.com.au/shop/search/products?searchTerm=crackers',
   /** Any Coles page: the trolley is a drawer, not a route. */
   colesWithTrolley: 'https://www.coles.com.au/synthetic-trolley-page',
+  /** Any Woolworths page: the cart is a side drawer (/shop/cart redirects to /). */
+  woolworthsWithCart: 'https://www.woolworths.com.au/synthetic-cart-page',
 } as const;
 
 const PAGE_ROUTES: { host: string; prefix: string; file: string }[] = [
@@ -47,6 +49,7 @@ const PAGE_ROUTES: { host: string; prefix: string; file: string }[] = [
     file: 'woolworths-product.html',
   },
   { host: 'www.woolworths.com.au', prefix: '/shop/search/', file: 'woolworths-list.html' },
+  { host: 'www.woolworths.com.au', prefix: '/synthetic-cart-page', file: 'woolworths-cart.html' },
 ];
 
 /** Version of the synthetic snapshot served by the data.foodish.fyi stub. */
@@ -71,6 +74,27 @@ export const SNAPSHOT_RECORDS = [
         sugarsG: 0.4,
         dietaryFibreG: 2.2,
         sodiumMg: 79,
+      },
+      perServe: null,
+    },
+  }),
+  // A NOVA 1 Woolworths product for the cart summary (one ingredient).
+  record(5, {
+    name: 'Synthetic Rolled Oats 500 g',
+    packSize: { value: 500, unit: 'g' },
+    ingredientsRaw: 'Wholegrain Rolled Oats.',
+    categoryPath: ['Pantry', 'Breakfast', 'Oats'],
+    nutrition: {
+      basis: '100g',
+      per100: {
+        energyKj: 1500,
+        proteinG: 11,
+        fatTotalG: 8.5,
+        fatSaturatedG: 1.5,
+        carbohydrateG: 56,
+        sugarsG: 1,
+        dietaryFibreG: 10,
+        sodiumMg: 5,
       },
       perServe: null,
     },

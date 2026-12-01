@@ -103,11 +103,12 @@ describe('createCartSummary (Coles trolley drawer)', () => {
     // Docked at the top of the drawer body (cartSummaryAnchor, position first).
     expect(host.parentElement?.getAttribute('data-testid')).toBe('drawer-body-trolley-drawer');
     expect(host.parentElement?.firstElementChild).toBe(host);
-    // 120 g × 100 kJ = 120 kJ (NOVA 1); 175 g × 400 kJ = 700 kJ (NOVA 4); sugar not in snapshot.
+    // 120 g × 100 kJ = 120 kJ (NOVA 1); 175 g × 400 kJ = 700 kJ (NOVA 4); kiwifruit and sugar
+    // are not in the snapshot.
     expect(summaryText()).toContain(
       '85% of this shop’s energy comes from ultra-processed food (NOVA 4).',
     );
-    expect(summaryText()).toContain('Based on 2 of 3 items with known data.');
+    expect(summaryText()).toContain('Based on 2 of 4 items with known data.');
     expect(summaryText()).toContain('Coles Simply Australian Raw Sugar | 1Kg');
     expect(summaryText()).toContain('not yet in Foodish');
     expect(summaryText()).toContain('1 line without a quantity');
@@ -147,6 +148,7 @@ describe('createCartSummary (Coles trolley drawer)', () => {
     expect(deps.lookupMany).toHaveBeenCalledWith('coles', [
       '3974092',
       '1499340',
+      '6979376',
       '8078500',
       '294182',
     ]);
@@ -159,7 +161,7 @@ describe('createCartSummary (Coles trolley drawer)', () => {
     cart.update(HOME);
     await cart.flush();
     expect(summaryText()).toContain('Not enough data for this shop yet');
-    expect(summaryText().match(/Foodish data unavailable/g)).toHaveLength(3);
+    expect(summaryText().match(/Foodish data unavailable/g)).toHaveLength(4);
   });
 
   it('reads lines on a checkout page with no drawer, as a floating card', async () => {

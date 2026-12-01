@@ -1,0 +1,61 @@
+{
+  "_source": "woolworths.com.au side cart, logged in (captured 2026-12-01)",
+  "items": [
+    {
+      "sku": "317455",
+      "gtin": null,
+      "name": "Oreo Mini Cookies Original Bags 204g 10 pack",
+      "quantity": 2,
+      "lineTotal": 8.0,
+      "unitPrice": 4.0,
+      "packSize": {
+        "value": 204,
+        "unit": "g"
+      }
+    },
+    {
+      "sku": "307682",
+      "gtin": null,
+      "name": "Allen's Retro Party Mix Lollies 190g",
+      "quantity": 3,
+      "lineTotal": 7.5,
+      "unitPrice": 2.5,
+      "packSize": {
+        "value": 190,
+        "unit": "g"
+      }
+    },
+    {
+      "sku": "785629",
+      "gtin": null,
+      "name": "Toscano Waffles 4 pack",
+      "quantity": 1,
+      "lineTotal": 6.8,
+      "unitPrice": 6.8,
+      "packSize": {
+        "value": 4,
+        "unit": "each"
+      }
+    },
+    {
+      "sku": "758286",
+      "gtin": null,
+      "name": "Dolmio Extra Bolognese Tomato Pasta Sauce 500g",
+      "quantity": 1,
+      "lineTotal": 4.6,
+      "unitPrice": 4.6,
+      "packSize": {
+        "value": 500,
+        "unit": "g"
+      }
+    }
+  ],
+  "_notes": [
+    "Lines are wow-cart-item, in document order. Lines in a promotion are wrapped in shared-cart-item-offer-group > section.offer-group > div.cart-items-container; the item selector skips the wrapper.",
+    "sku: the first number of a.cart-item-name@href ('/shop/productdetails/307682/allen-s-retro-party-mix-lollies'). No GTIN in the DOM.",
+    "quantity: input.cartControls-quantityInput (type=number, aria-label 'Quantity'); the value is a DOM property, never an attribute.",
+    "price: shared-price .price is the LINE TOTAL. 307682 at quantity 3 showed $7.50 'Was $15.00' (unit $2.50, was $5.00); 317455 at quantity 2 showed $8.00 on 'Pick any at $4.00 each'; the eight lines summed to the header total and their quantities to the header item count. The bootstrap API agrees: SalePrice is the line total (7.5) and ListPrice the unit price (5).",
+    "packSize: only as the tail of the display name ('190g', '4 pack', '204g 10 pack'); the API has PackageSize ('190g'). The rules don't read it (a name tail such as '204g 10 pack' is ambiguous), so the cart summary uses the snapshot record's pack size. packSize here is read by hand from the display name, for reference (307682's matches the API PackageSize '190g').",
+    "unitPrice is lineTotal / quantity (from the promotion text and 'Was' price), not read from the DOM."
+  ]
+}
