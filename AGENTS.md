@@ -100,7 +100,8 @@ pnpm install                    # also runs `wxt prepare` (generates .wxt/ types
 pnpm dev                        # Chrome, with hot reload
 pnpm dev:firefox                # Firefox, with hot reload
 pnpm build                      # .output/chrome-mv3 and .output/firefox-mv3
-pnpm zip                        # store-ready zips for both browsers in .output/
+pnpm zip                        # store-ready zips for both browsers in .output/, plus the AMO sources zip
+pnpm zip:chrome / zip:firefox   # one browser; zip:firefox also writes foodish-extension-<version>-sources.zip
 pnpm test                       # Vitest (tests/**/*.test.ts(x), src/**/*.test.ts(x))
 pnpm typecheck                  # wxt prepare && tsc --noEmit
 pnpm typecheck:contract         # src/contract alone, without DOM: WebWorker lib, then @cloudflare/workers-types
@@ -109,11 +110,16 @@ pnpm format                     # Biome check --write
 pnpm validate:data              # schema-check data/*.yaml and extract-rules.json
 pnpm build:icons                # regenerate public/icon/*.png from assets/icon.svg (PNGs are committed)
 pnpm e2e                        # build Chrome, then Playwright end-to-end tests (tests/e2e)
+pnpm store:screenshots          # build Chrome, then regenerate store/ screenshots and promo tile
 ```
 
 `pnpm typecheck && pnpm lint && pnpm test` must pass before a PR. CI (`.github/workflows/ci.yml`) runs typecheck, typecheck:contract, lint, test, validate:data and build for both browsers on every PR and push to `main`, plus a separate `e2e` job.
 
-**End-to-end tests** (`pnpm e2e`, `tests/e2e/`): Playwright launches Chromium (new headless mode, `channel: 'chromium'`) with a fresh profile and the unpacked `.output/chrome-mv3`. Route handlers in `tests/e2e/fixtures.ts` serve synthetic pages from `tests/e2e/pages/` on the real retailer hostnames (so content scripts inject as on the live site), a synthetic manifest and snapshot for `data.foodish.fyi`, and 204s for `api.foodish.fyi`. Everything else is aborted, and `--host-resolver-rules` makes every hostname unresolvable, so the tests never reach the network. Content scripts set `data-foodish="ready"` on `<html>` when they run. First run locally: `pnpm exec playwright install chromium`. Reports land in `playwright-report/` (uploaded as a CI artifact on failure). `tests/e2e/a11y.spec.ts` runs axe-core on the panel, badges, popup and onboarding in light and dark and fails on serious or critical violations; see `docs/accessibility.md`, and add new UI surfaces to both. The live-site canary is separate and runs on a private runner. Update this section and README.md if the scripts change.
+**End-to-end tests** (`pnpm e2e`, `tests/e2e/`): Playwright launches Chromium (new headless mode, `channel: 'chromium'`) with a fresh profile and the unpacked `.output/chrome-mv3`. Route handlers in `tests/e2e/fixtures.ts` serve synthetic pages from `tests/e2e/pages/` on the real retailer hostnames (so content scripts inject as on the live site), a synthetic manifest and snapshot for `data.foodish.fyi`, and 204s for `api.foodish.fyi`. Everything else is aborted, and `--host-resolver-rules` makes every hostname unresolvable, so the tests never reach the network. Content scripts set `data-foodish="ready"` on `<html>` when they run. First run locally: `pnpm exec playwright install chromium`. Reports land in `playwright-report/` (uploaded as a CI artifact on failure). `tests/e2e/a11y.spec.ts` runs axe-core on the panel, badges, popup and onboarding in light and dark and fails on serious or critical violations; see `docs/accessibility.md`, and add new UI surfaces to both. The live-site canary is separate and runs on a private runner. `pnpm store:screenshots` reuses the same fixtures with its own unbranded pages (`store/screenshots/`) to produce the committed store artwork; it is not part of `pnpm e2e`.
+
+**Releases:** pushing a tag `v<version>` (matching `package.json`) runs `.github/workflows/release.yml`, which builds the Chrome, Firefox and sources zips and attaches them to a GitHub Release. Store submission is manual: `docs/release-checklist.md`, with the copy in `docs/store-listing.md`. `SOURCE_README.md` (in the sources zip) gives AMO reviewers the exact build steps. Keep it accurate when the Node or pnpm version changes.
+
+Update this section and README.md if the scripts change.
 
 ## Working agreements
 

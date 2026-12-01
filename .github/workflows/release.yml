@@ -1,0 +1,76 @@
+name: Release
+
+# Push a tag like v1.0.0 to build the store packages and attach them to a GitHub Release.
+# Store submission stays manual (docs/release-checklist.md): nothing here uploads to the
+# Chrome Web Store or addons.mozilla.org.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    # GitHub-hosted runners only: this repo is public.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          # No dependency cache: release builds start clean.
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Check the tag matches package.json
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match package.json version ${version}"
+            exit 1
+          fi
+          echo "VERSION=${version}" >> "$GITHUB_ENV"
+
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm validate:data
+
+      # Chrome zip, Firefox zip, and the Firefox sources zip for AMO review.
+      - run: pnpm zip
+
+      - name: Check the artefacts
+        run: |
+          cd .output
+          for f in chrome firefox sources; do test -f "foodish-extension-${VERSION}-${f}.zip"; done
+          for b in chrome firefox; do
+            v="$(node -p "require('./${b}-mv3/manifest.json').version")"
+            test "$v" = "$VERSION" || { echo "::error::${b} manifest version ${v}"; exit 1; }
+          done
+          unzip -l "foodish-extension-${VERSION}-sources.zip" SOURCE_README.md
+          sha256sum foodish-extension-*.zip | tee SHA256SUMS.txt
+
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Foodish $GITHUB_REF_NAME" \
+            --generate-notes \
+            --verify-tag \
+            ".output/foodish-extension-${VERSION}-chrome.zip" \
+            ".output/foodish-extension-${VERSION}-firefox.zip" \
+            ".output/foodish-extension-${VERSION}-sources.zip" \
+            .output/SHA256SUMS.txt
