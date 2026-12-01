@@ -206,6 +206,66 @@ describe('badge rendering', () => {
     expect(host.shadowRoot?.querySelector('.tip')?.textContent).toBe(m.line);
   });
 
+  it('shows the line in the top layer when popovers are supported, so it is not clipped', () => {
+    const proto = HTMLElement.prototype as Partial<HTMLElement>;
+    const had = 'showPopover' in proto;
+    let open = false;
+    const show = vi.fn(() => {
+      open = true;
+    });
+    const hide = vi.fn(() => {
+      open = false;
+    });
+    if (!had) {
+      Object.assign(proto, { showPopover: show, hidePopover: hide });
+    }
+    const matches = vi.spyOn(Element.prototype, 'matches').mockImplementation(function (
+      this: Element,
+      sel: string,
+    ) {
+      if (sel === ':popover-open') return open;
+      return false;
+    });
+    try {
+      // A clipping wrapper, as on the retailer's image box.
+      const wrap = document.createElement('div');
+      wrap.style.overflow = 'hidden';
+      const host = createBadge(document, models.amber, 'corner');
+      wrap.append(host);
+      document.body.append(wrap);
+      const badge = host.shadowRoot?.querySelector<HTMLElement>('.badge');
+      const tip = host.shadowRoot?.querySelector<HTMLElement>('.tip');
+      if (had) return; // a real implementation: covered by the e2e test
+      expect(tip?.getAttribute('popover')).toBe('manual');
+      badge?.dispatchEvent(new FocusEvent('focus'));
+      expect(show).toHaveBeenCalledTimes(1);
+      expect(tip?.style.top).toMatch(/px$/);
+      expect(tip?.style.left).toMatch(/px$/);
+      badge?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+      expect(hide).toHaveBeenCalledTimes(1);
+      expect(badge?.classList.contains('dismissed')).toBe(true);
+      badge?.dispatchEvent(new MouseEvent('mouseenter'));
+      expect(show).toHaveBeenCalledTimes(1); // dismissed until blur or mouseleave
+      badge?.dispatchEvent(new FocusEvent('blur'));
+      badge?.dispatchEvent(new MouseEvent('mouseenter'));
+      expect(show).toHaveBeenCalledTimes(2);
+      window.dispatchEvent(new Event('scroll'));
+      expect(hide).toHaveBeenCalledTimes(2);
+    } finally {
+      matches.mockRestore();
+      if (!had) {
+        delete (proto as { showPopover?: unknown }).showPopover;
+        delete (proto as { hidePopover?: unknown }).hidePopover;
+      }
+    }
+  });
+
+  it('without popover support, keeps the line in place with no popover attribute', () => {
+    if ('showPopover' in HTMLElement.prototype) return;
+    const host = createBadge(document, models.green, 'corner');
+    expect(host.shadowRoot?.querySelector('.tip')?.hasAttribute('popover')).toBe(false);
+  });
+
   it('does not follow the tile link when clicked, and Escape hides the line', () => {
     const link = document.createElement('a');
     link.href = '/product/x-1';

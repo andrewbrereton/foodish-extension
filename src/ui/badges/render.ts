@@ -111,9 +111,55 @@ export function createBadge(
   const reset = () => badge.classList.remove('dismissed');
   badge.addEventListener('blur', reset);
   badge.addEventListener('mouseleave', reset);
+  attachPopoverTip(badge, tip);
 
   updateBadge(host, model);
   return host;
+}
+
+/**
+ * Show the line in the top layer (Popover API) on hover and focus, so a retailer's image
+ * wrapper with overflow: hidden can't clip it. Without popover support the CSS fallback
+ * shows it in place. The badge is measured only when the line is shown, and the line hides
+ * on scroll rather than following the badge.
+ */
+function attachPopoverTip(badge: HTMLElement, tip: HTMLElement): void {
+  if (typeof tip.showPopover !== 'function') return;
+  tip.setAttribute('popover', 'manual');
+  const view = badge.ownerDocument.defaultView;
+  const gap = 4;
+
+  const hide = () => {
+    view?.removeEventListener('scroll', hide, true);
+    if (tip.matches(':popover-open')) tip.hidePopover();
+  };
+  const show = () => {
+    if (badge.classList.contains('dismissed') || !badge.isConnected) return;
+    if (!tip.matches(':popover-open')) tip.showPopover();
+    const b = badge.getBoundingClientRect();
+    const w = tip.offsetWidth;
+    const h = tip.offsetHeight;
+    const vw = view?.innerWidth ?? 0;
+    const vh = view?.innerHeight ?? 0;
+    const left = Math.max(gap, Math.min(b.right - w, vw - w - gap));
+    const below = b.bottom + gap;
+    const top = below + h > vh - gap ? Math.max(gap, b.top - h - gap) : below;
+    tip.style.left = `${left}px`;
+    tip.style.top = `${top}px`;
+    view?.addEventListener('scroll', hide, { capture: true, passive: true });
+  };
+
+  badge.addEventListener('mouseenter', show);
+  badge.addEventListener('focus', show);
+  badge.addEventListener('mouseleave', () => {
+    if (!badge.matches(':focus')) hide();
+  });
+  badge.addEventListener('blur', () => {
+    if (!badge.matches(':hover')) hide();
+  });
+  badge.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') hide();
+  });
 }
 
 /**

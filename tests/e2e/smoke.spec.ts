@@ -195,6 +195,10 @@ test('tile badges render on a Coles list page', async ({
   await expect(known).toBeFocused();
   await expect(known.locator('.tip')).toBeVisible();
   await expect(known.locator('.tip')).toHaveText('NOVA 4 · No flagged additives');
+  // The line is in the top layer, so a clipping image wrapper can't hide it.
+  await expect(known.locator('.tip')).toHaveAttribute('popover', 'manual');
+  expect(await known.locator('.tip').evaluate((t) => t.matches(':popover-open'))).toBe(true);
+  await expect(known.locator('.tip')).toBeInViewport();
   await page.keyboard.press('Escape');
   await expect(known.locator('.tip')).toBeHidden();
 
