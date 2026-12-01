@@ -95,6 +95,11 @@ export function watchlistAlert(a: { ins: string; name: string }): string {
   return `Contains ${what} — on your watch-list`;
 }
 
+/** "1 watch-list match" (panel announcement). */
+export function watchlistCount(count: number): string {
+  return `${count} watch-list ${count === 1 ? 'match' : 'matches'}`;
+}
+
 const numberFormat = new Intl.NumberFormat('en-AU', { maximumFractionDigits: 1 });
 
 export function formatNumber(n: number): string {

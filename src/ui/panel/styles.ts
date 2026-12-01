@@ -177,4 +177,10 @@ mark.upf, .additive.upf { background: var(--upf-bg); color: var(--upf-fg); paddi
 @media (prefers-reduced-motion: reduce) {
   .panel *, .panel *::before, .panel *::after { transition: none !important; animation: none !important; }
 }
+/* Windows High Contrast and other forced-colour modes: keep shapes and tags visible. */
+@media (forced-colors: active) {
+  .shape { fill: CanvasText; stroke: CanvasText; }
+  .chip-grey .shape { fill: none; }
+  .additive { border-bottom-color: LinkText; }
+}
 `;

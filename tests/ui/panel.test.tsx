@@ -9,7 +9,7 @@ import type { FieldValues } from '../../src/extract';
 import { withDefaults } from '../../src/score';
 import { formatDate, statusText } from '../../src/ui/panel/copy';
 import { buildPanelModel, dataStatus } from '../../src/ui/panel/model';
-import { Panel } from '../../src/ui/panel/Panel';
+import { announceText, Panel } from '../../src/ui/panel/Panel';
 
 const NUTRITION: FieldValues['nutrition'] = {
   basis: '100g',
@@ -316,6 +316,28 @@ describe('keyboard', () => {
     show(FIELDS);
     press($('button.toggle') as Element, 'Escape');
     expect($('button.toggle')?.getAttribute('aria-expanded')).toBe('true');
+  });
+});
+
+describe('screen readers', () => {
+  it('announces the result in a polite live region filled after it is rendered', async () => {
+    show(FIELDS, { watchlist: ['171'] });
+    const region = $('[role="status"]');
+    expect(region).not.toBeNull();
+    // Empty at first: a live region announces changes, not its initial content.
+    expect(region?.textContent).toBe('');
+    await act(async () => {
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    });
+    expect(region?.textContent).toMatch(
+      /^Foodish: Ultra-processed \(NOVA 4\)\. .+\. Confirmed 3 Dec 2026\. 1 watch-list match\.$/,
+    );
+  });
+
+  it('says unknown when nothing was extracted', () => {
+    expect(announceText(buildPanelModel({}, record(), withDefaults()))).toBe(
+      'Foodish: Processing level unknown. Ingredients unknown. Confirmed 3 Dec 2026.',
+    );
   });
 });
 
