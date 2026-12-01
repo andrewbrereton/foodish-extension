@@ -24,6 +24,7 @@ import {
   statusText,
   unassessedText,
   watchlistAlert,
+  watchlistCount,
 } from './copy';
 import type { IngredientsView, PanelModel } from './model';
 import { PANEL_CSS } from './styles';
@@ -47,6 +48,14 @@ export function Panel({ model, floating = false }: PanelProps) {
   const [card, setCard] = useState<OpenCard | null>(null);
   const root = useRef<HTMLElement>(null);
   const refocus = useRef<string | null>(null);
+  const [announcement, setAnnouncement] = useState('');
+
+  // Announce the result once the panel is in the page. A live region is only read out when its
+  // content changes after it is rendered, so it starts empty and is filled on the next frame.
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setAnnouncement(announceText(model)));
+    return () => cancelAnimationFrame(id);
+  }, [model]);
 
   // After the card closes, give focus back to the additive that opened it.
   useEffect(() => {
@@ -98,6 +107,9 @@ export function Panel({ model, floating = false }: PanelProps) {
           <span class="chevron" aria-hidden="true" />
         </button>
       </h2>
+      <p class="sr-only" role="status">
+        {announcement}
+      </p>
       <div id="foodish-panel-body" class="body" hidden={!open}>
         {(model.watchlist.length > 0 || model.watchlistUnchecked) && (
           <ul class="alerts" aria-label="Watch-list">
@@ -138,6 +150,14 @@ export function Panel({ model, floating = false }: PanelProps) {
       </div>
     </section>
   );
+}
+
+/** "Foodish: Ultra-processed (NOVA 4). No flagged additives. Unconfirmed." */
+export function announceText(model: PanelModel): string {
+  const parts = [novaWords(model.nova), model.colour.label, statusText(model.status)];
+  if (model.unassessed.length > 0) parts.push(unassessedText(model.unassessed.length));
+  if (model.watchlist.length > 0) parts.push(watchlistCount(model.watchlist.length));
+  return `Foodish: ${parts.join('. ')}.`;
 }
 
 // ── Header ───────────────────────────────────────────────────────────────────
@@ -256,6 +276,14 @@ function Token({
         {!additive.entry && <span class="tag tag-unassessed">{NOT_YET_ASSESSED}</span>}
         {upfTag}
       </button>
+    );
+  } else if (token.unresolvedAdditive) {
+    // Named like an additive but with no entry (#68): no INS number, so no card to open.
+    label = (
+      <span>
+        {token.text}
+        <span class="tag tag-unassessed">{NOT_YET_ASSESSED}</span>
+      </span>
     );
   } else if (upf) {
     label = (

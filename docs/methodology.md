@@ -112,7 +112,7 @@ Each product gets one colour on search pages and product tiles. The colour is a 
 
 The highest matching rule wins: red over amber over green. Grey is never treated as green. A grey product stays grey even if you have a watch-list, because the list could not be checked; Foodish says so next to the label. The label next to the colour gives its reason, such as "2 additives at level 2", "On your watch-list", "No flagged additives" or "Ingredients unknown"; the product panel and the list-page badges use the same label.
 
-Additives that Foodish has not yet assessed do not affect the colour. An additive identified by its INS number but with no entry in `additives.yaml` has no evidence level, so a product with such additives can still be green. The product panel marks each one "Not yet assessed" and says how many there are next to the colour (for example, "1 additive not yet assessed"). An additive named only by its class, such as "Emulsifier", cannot be identified at all; it is shown as "not specified" and also does not change the colour.
+Additives that Foodish has not yet assessed do not affect the colour. An additive identified by its INS number but with no entry in `additives.yaml`, or a chemical name with no entry such as "Calcium Carbonate" or "Fumaric Acid", has no evidence level, so a product with such additives can still be green (the name still makes it at least NOVA 3). The product panel marks each one "Not yet assessed" and says how many there are next to the colour (for example, "1 additive not yet assessed"). The list-page badges show the colour's label only. An additive named only by its class, such as "Emulsifier", cannot be identified at all; it is shown as "not specified" and also does not change the colour.
 
 ## Cart summary
 

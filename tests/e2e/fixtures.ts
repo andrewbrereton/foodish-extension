@@ -23,7 +23,7 @@ import {
 import { buildServer, record, snapshotFile } from '../store/fixtures';
 
 export const EXTENSION_PATH = path.resolve(import.meta.dirname, '../../.output/chrome-mv3');
-const PAGES_DIR = path.resolve(import.meta.dirname, 'pages');
+export const PAGES_DIR = path.resolve(import.meta.dirname, 'pages');
 
 /** Synthetic pages, by retailer host and path prefix. */
 export const PAGES = {

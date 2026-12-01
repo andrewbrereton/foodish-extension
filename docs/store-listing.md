@@ -80,7 +80,7 @@ Category names below are from the Privacy practices tab as I know it; recheck th
 | Financial and payment information | No | Prices and cart contents are not sent |
 | Authentication information | No | |
 | Personal communications | No | |
-| Location | No | No geolocation. IP addresses are not stored. |
+| Location | No | No geolocation. IP addresses are not stored. Confirmation records keep a 16-bit value derived from the network prefix and a daily salt, which can't be linked back to a network once the salt is deleted (privacy.md, "Network values"). |
 | Web history | **No** (decision for Andrew, see below) | No URLs, titles or visit lists are sent |
 | User activity | No | No clicks, keystrokes or scrolling. Failure counts are aggregated per field, with no user or page attached, and sent only while the "Send anonymous error counts" setting is on (the default, shown on the welcome screen). |
 | Website content | **Yes** | Contributions contain text read from product pages: ingredients, allergens, nutrition, name, brand, pack size, HSR, category |

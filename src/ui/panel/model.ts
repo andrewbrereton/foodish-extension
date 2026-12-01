@@ -46,13 +46,21 @@ export interface PanelModel {
   /** The user has a watch-list but the ingredient list couldn't be read. */
   watchlistUnchecked: boolean;
   /**
-   * Additives with an INS number but no evidence entry yet, in label order. They don't affect
-   * the colour (docs/methodology.md), so the panel says they are not yet assessed.
+   * Additives not yet assessed, in label order, de-duplicated: an INS number with no evidence
+   * entry, or a name that looks like an additive but has no entry ("Calcium Carbonate",
+   * "Fumaric Acid"; `unresolvedAdditive`, #68). They don't affect the colour
+   * (docs/methodology.md), so the panel says they are not yet assessed.
    */
-  unassessed: FoundAdditive[];
+  unassessed: UnassessedAdditive[];
   nutrition: Nutrition | null;
   servingSize: Quantity | null;
   hsr: number | null;
+}
+
+/** An additive not yet assessed. `ins` is null for one named only ("Calcium Carbonate"). */
+export interface UnassessedAdditive {
+  name: string;
+  ins: string | null;
 }
 
 export function dataStatus(record: RecordLookup): DataStatus {
@@ -98,9 +106,38 @@ export function buildPanelModel(
     ingredients,
     watchlist: hits,
     watchlistUnchecked: settings.watchlist.length > 0 && parsed.status !== 'parsed',
-    unassessed: additives.filter((a) => a.level === null),
+    unassessed: unassessedIn(parsed, additives),
     nutrition: fields.nutrition ?? null,
     servingSize: fields.servingSize ?? null,
     hsr: fields.hsr ?? null,
   };
+}
+
+/**
+ * INS additives with no evidence entry, then merged in label order with additive-like names
+ * that have no entry. Walks the tokens once so the order follows the label.
+ */
+function unassessedIn(
+  parsed: IngredientsParse,
+  additives: readonly FoundAdditive[],
+): UnassessedAdditive[] {
+  if (parsed.status !== 'parsed') return [];
+  const noEntry = new Map(additives.filter((a) => a.level === null).map((a) => [a.ins, a]));
+  const out: UnassessedAdditive[] = [];
+  const seen = new Set<string>();
+  const walk = (tokens: readonly IngredientToken[]) => {
+    for (const t of tokens) {
+      const found = t.additive ? noEntry.get(t.additive.ins) : undefined;
+      if (found && !seen.has(`ins:${found.ins}`)) {
+        seen.add(`ins:${found.ins}`);
+        out.push({ name: found.name, ins: found.ins });
+      } else if (t.unresolvedAdditive && !seen.has(`name:${t.text.toLowerCase()}`)) {
+        seen.add(`name:${t.text.toLowerCase()}`);
+        out.push({ name: t.text, ins: null });
+      }
+      if (t.children) walk(t.children);
+    }
+  };
+  walk(parsed.ingredients);
+  return out;
 }

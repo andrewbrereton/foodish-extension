@@ -9,7 +9,7 @@ import type { FieldValues } from '../../src/extract';
 import { withDefaults } from '../../src/score';
 import { formatDate, statusText } from '../../src/ui/panel/copy';
 import { buildPanelModel, dataStatus } from '../../src/ui/panel/model';
-import { Panel } from '../../src/ui/panel/Panel';
+import { announceText, Panel } from '../../src/ui/panel/Panel';
 
 const NUTRITION: FieldValues['nutrition'] = {
   basis: '100g',
@@ -252,6 +252,34 @@ describe('additive card', () => {
     expect(tags[0]?.textContent).toBe('Not yet assessed');
     expect(tags[0]?.closest('button.additive')?.textContent).toMatch(/^153/);
   });
+
+  it('counts additive-like names with no entry as not yet assessed (#70)', () => {
+    // A mineral salt name and an "-ic acid" name with no entry; the repeat is counted once.
+    show({ ingredients: 'Apples, Calcium Carbonate, Fumaric Acid, calcium carbonate' });
+    expect(text('.unassessed')).toBe('2 additives not yet assessed');
+    expect(text('.nova')).toBe('Processed (NOVA 3)');
+    expect(text('.chip')).toBe('No flagged additives');
+    const tags = $$('.tag-unassessed');
+    expect(tags.map((t) => t.parentElement?.textContent)).toEqual([
+      'Calcium CarbonateNot yet assessed',
+      'Fumaric AcidNot yet assessed',
+      'calcium carbonateNot yet assessed',
+    ]);
+    // A name has no INS number, so it is not a button and opens no card.
+    expect(tags[0]?.closest('button')).toBeNull();
+  });
+
+  it('lists not-yet-assessed additives in label order, once each', () => {
+    const m = buildPanelModel(
+      { ingredients: 'Fumaric Acid, Colour (153), Water, Colour (153), FUMARIC ACID' },
+      null,
+      withDefaults(),
+    );
+    expect(m.unassessed).toEqual([
+      { name: 'Fumaric Acid', ins: null },
+      { name: '153', ins: '153' },
+    ]);
+  });
 });
 
 describe('keyboard', () => {
@@ -316,6 +344,28 @@ describe('keyboard', () => {
     show(FIELDS);
     press($('button.toggle') as Element, 'Escape');
     expect($('button.toggle')?.getAttribute('aria-expanded')).toBe('true');
+  });
+});
+
+describe('screen readers', () => {
+  it('announces the result in a polite live region filled after it is rendered', async () => {
+    show(FIELDS, { watchlist: ['171'] });
+    const region = $('[role="status"]');
+    expect(region).not.toBeNull();
+    // Empty at first: a live region announces changes, not its initial content.
+    expect(region?.textContent).toBe('');
+    await act(async () => {
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    });
+    expect(region?.textContent).toMatch(
+      /^Foodish: Ultra-processed \(NOVA 4\)\. .+\. Confirmed 3 Dec 2026\. 1 watch-list match\.$/,
+    );
+  });
+
+  it('says unknown when nothing was extracted', () => {
+    expect(announceText(buildPanelModel({}, record(), withDefaults()))).toBe(
+      'Foodish: Processing level unknown. Ingredients unknown. Confirmed 3 Dec 2026.',
+    );
   });
 });
 
