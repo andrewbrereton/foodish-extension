@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- Synthetic fixture (not a retailer page) for the end-to-end tests: a Coles-shaped page with a
+     trolley drawer. As on the live site (tests/fixtures/coles/cart, docs/retailer-data.md), the
+     drawer (div[role=dialog][aria-modal=true] > section[data-testid=trolley-drawer]) is mounted
+     only while open, the URL never changes, and the quantity is a select's value property.
+     Lines: 100002 (in the stubbed snapshot, NOVA 4, quantity 2), 100004 (in the snapshot, NOVA 1)
+     and 9999991 (not in the snapshot). -->
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Synthetic Coles fixture with a trolley drawer</title>
+</head>
+<body>
+<header><button type="button" data-testid="header-trolley-tablet-up" aria-label="View trolley and checkout. 4 items. $14.50">Trolley</button></header>
+<main><h1>Synthetic Coles page</h1></main>
+<template id="drawer">
+<div role="dialog" aria-modal="true" class="MuiPaper-root MuiDrawer-paper">
+<section data-testid="trolley-drawer" role="dialog" aria-labelledby="drawer-heading">
+<h2 id="drawer-heading" data-testid="drawer-heading"><div data-testid="trolley-header">Trolley - 4 items</div></h2>
+<button type="button" data-testid="drawer-close">Close</button>
+<div data-testid="drawer-body-trolley-drawer" class="drawer-body">
+<div data-testid="trolley-drawer-content">
+<ul>
+<li><div data-testid="trolley-productItem-100002"><a data-testid="product_in_trolley__title" id="100002-trolley-product-title" class="product__link" href="/product/synthetic-wholemeal-crackers-250g-100002"><h4>Synthetic Wholemeal Crackers | 250g</h4></a><fieldset data-testid="quantity-utils"><label><span class="sr-only">Synthetic Wholemeal Crackers | 250g quantity is 2 items</span><select data-testid="quantity-picker-select" name="100002-quantity-utils" id="100002-quantity-utils"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label></fieldset><span class="price__value" data-testid="product-pricing">$7.00</span></div></li>
+<li><div data-testid="trolley-productItem-100004"><a data-testid="product_in_trolley__title" id="100004-trolley-product-title" class="product__link" href="/product/synthetic-baby-spinach-500g-100004"><h4>Synthetic Baby Spinach | 500g</h4></a><fieldset data-testid="quantity-utils"><label><span class="sr-only">Synthetic Baby Spinach | 500g quantity is 1 item</span><select data-testid="quantity-picker-select" name="100004-quantity-utils" id="100004-quantity-utils"><option value="1">1</option><option value="2">2</option></select></label></fieldset><span class="price__value" data-testid="product-pricing">$5.50</span></div></li>
+<li><div data-testid="trolley-productItem-9999991"><a data-testid="product_in_trolley__title" id="9999991-trolley-product-title" class="product__link" href="/product/synthetic-rice-crackers-100g-9999991"><h4>Synthetic Rice Crackers | 100g</h4></a><fieldset data-testid="quantity-utils"><label><span class="sr-only">Synthetic Rice Crackers | 100g quantity is 1 item</span><select data-testid="quantity-picker-select" name="9999991-quantity-utils" id="9999991-quantity-utils"><option value="1">1</option><option value="2">2</option></select></label></fieldset><span class="price__value" data-testid="product-pricing">$2.00</span></div></li>
+</ul>
+</div>
+</div>
+</section>
+</div>
+</template>
+<script>
+  // Mount the drawer on open and unmount it on close, like the live MUI drawer.
+  document.querySelector('[data-testid="header-trolley-tablet-up"]').addEventListener('click', () => {
+    const drawer = document.getElementById('drawer').content.firstElementChild.cloneNode(true);
+    document.body.append(drawer);
+    // The chosen quantity is a property, not a selected attribute.
+    drawer.querySelector('select[name="100002-quantity-utils"]').value = '2';
+    drawer.querySelector('[data-testid="drawer-close"]').addEventListener('click', () => drawer.remove());
+  });
+</script>
+</body>
+</html>

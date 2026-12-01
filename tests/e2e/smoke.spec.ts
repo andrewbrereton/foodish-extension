@@ -240,5 +240,58 @@ test('tile badges render on a Woolworths list page', async ({
 
 // Placeholders for UI that doesn't exist yet. Fill these in as the features land.
 test.fixme('product panel renders on a Woolworths product page', async () => {});
-test.fixme('cart summary renders on the Coles cart', async () => {});
 test.fixme('cart summary renders on the Woolworths cart', async () => {});
+
+test('cart summary renders in the Coles trolley drawer', async ({
+  page,
+  context,
+  serviceWorker,
+  extensionId,
+  stub,
+}) => {
+  await waitForSync(context, serviceWorker, extensionId);
+  const requestsBefore = stub.requests.length;
+  await page.goto(PAGES.colesWithTrolley);
+  await expect(page.locator('html')).toHaveAttribute('data-foodish', 'ready');
+  await expect(page.locator('foodish-cart-summary')).toHaveCount(0);
+
+  // Open the drawer: the summary docks at the top of the drawer body.
+  await page.getByRole('button', { name: /View trolley/ }).click();
+  const summary = page.locator('foodish-cart-summary');
+  await expect(summary).toHaveCount(1);
+  expect(await summary.evaluate((h) => h.parentElement?.getAttribute('data-testid'))).toBe(
+    'drawer-body-trolley-drawer',
+  );
+
+  // 100002: 2 × 250 g × 1950 kJ = 9750 kJ (NOVA 4); 100004: 500 g × 1500 kJ = 7500 kJ (NOVA 1);
+  // 9999991 is not in the snapshot. 9750 ÷ 17 250 = 57%.
+  const region = page.getByRole('region', { name: 'Foodish trolley summary' });
+  await expect(region).toContainText(
+    '57% of this shop’s energy comes from ultra-processed food (NOVA 4).',
+  );
+  await expect(region).toContainText('Based on 2 of 3 items with known data.');
+
+  // Details open from the keyboard.
+  const toggle = region.getByRole('button', { name: 'Show details' });
+  await toggle.focus();
+  await page.keyboard.press('Enter');
+  await expect(region.getByRole('button', { name: 'Hide details' })).toHaveAttribute(
+    'aria-expanded',
+    'true',
+  );
+  await expect(region.locator('.drivers')).toContainText('Synthetic Wholemeal Crackers | 250g');
+  await expect(region.locator('.unknown')).toContainText('Synthetic Rice Crackers | 100g');
+  await expect(region.locator('.unknown')).toContainText('not yet in Foodish');
+
+  // Change a quantity: 1 × 250 g → 4875 ÷ 12 375 = 39%.
+  await page.locator('select[name="100002-quantity-utils"]').selectOption('1');
+  await expect(region).toContainText('39% of this shop’s energy');
+
+  // Close the drawer: the summary goes with it.
+  await page.getByRole('button', { name: 'Close' }).click();
+  await expect(summary).toHaveCount(0);
+
+  // Computed locally: nothing went to Foodish's hosts (or anywhere) while the cart was read.
+  expect(stub.requests.slice(requestsBefore)).toEqual([]);
+  expect(stub.blocked.filter((u) => /100002|100004|9999991/.test(u))).toEqual([]);
+});

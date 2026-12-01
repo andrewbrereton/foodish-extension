@@ -53,8 +53,24 @@ export const POST_PROCESSORS = [
   'splitAllergenStatement',
   'colesNutrition',
   'woolworthsNutrition',
+  'titleSuffixPackSize',
 ] as const;
 export type PostProcessor = (typeof POST_PROCESSORS)[number];
+
+/**
+ * DOM properties a `dom` alternative may read with `read: { kind: 'property', name }`. A closed
+ * allow-list of form-control state that has no attribute (a select's chosen value is a
+ * property, not an attribute). Never arbitrary: no innerHTML, no functions, no prototype walk.
+ */
+export const READ_PROPERTIES = ['value', 'selectedIndex', 'checked'] as const;
+export type ReadProperty = (typeof READ_PROPERTIES)[number];
+
+/**
+ * Cart pages: whether a line's price is the unit price (multiply by quantity) or already the
+ * line total. Absent means not confirmed, and the cart summary then shows no spend figures.
+ */
+export const PRICE_KINDS = ['unit', 'line'] as const;
+export type PriceKind = (typeof PRICE_KINDS)[number];
 
 /** Same constraint as RulesVersion in src/contract (duplicated to keep this file zod-only). */
 const RulesVersion = z.string().min(1).max(64);
@@ -157,7 +173,11 @@ function usesUnknownVocabulary(entry: unknown): boolean {
   if (Array.isArray(e.post) && e.post.some((p) => unknownName(p, POST_PROCESSORS))) return true;
   const read = e.read;
   if (unknownName(read, READS)) return true;
-  return !!read && typeof read === 'object' && !Array.isArray(read) && !('attr' in read);
+  if (!read || typeof read !== 'object' || Array.isArray(read)) return false;
+  if ('attr' in read) return false;
+  const r = read as Record<string, unknown>;
+  // A property read is known only for a property on the allow-list.
+  return !(r.kind === 'property' && !unknownName(r.name, READ_PROPERTIES));
 }
 
 function dropUnknownEntries(value: unknown): unknown {
@@ -247,6 +267,11 @@ function buildSchema(mode: RulesMode) {
         .string()
         .regex(/^[a-zA-Z_:][a-zA-Z0-9_.:-]{0,63}$/)
         .refine((a) => !/^on/i.test(a), 'event-handler attributes are not readable'),
+    }),
+    /** A DOM property from the READ_PROPERTIES allow-list (a select's chosen `value`). */
+    obj({
+      kind: z.literal('property'),
+      name: z.enum(READ_PROPERTIES),
     }),
   ]);
 
@@ -346,10 +371,31 @@ function buildSchema(mode: RulesMode) {
     resultsContainer: entries(ResultsContainer, 8).optional(),
   });
 
+  /** An unknown priceIs value (from a later release) reads as absent: spend stays hidden. */
+  const priceIs = z.enum(PRICE_KINDS).optional();
+
+  /**
+   * Cart pages also take: `cartRoot`, the element that holds the cart lines, matched on the
+   * whole page (the Coles trolley is a drawer that exists only while open, so the summary
+   * watches for it to appear and disappear); `cartSummaryAnchor`, where the summary docks
+   * (panelAnchor's shape, matched inside the cart root first, then the page; with none, a
+   * floating card); and `priceIs`, whether a line's price is the unit price or the line total.
+   */
+  const CartPageRules = ItemPageRules.extend({
+    cartRoot: entries(ResultsContainer, 8).optional(),
+    cartSummaryAnchor: entries(PanelAnchor, 8).optional(),
+    priceIs: compatible
+      ? (z.preprocess(
+          (v) => ((PRICE_KINDS as readonly unknown[]).includes(v) ? v : undefined),
+          priceIs,
+        ) as unknown as typeof priceIs)
+      : priceIs,
+  });
+
   const RetailerRules = obj({
     product: ProductPageRules.optional(),
     list: ListPageRules.optional(),
-    cart: ItemPageRules.optional(),
+    cart: CartPageRules.optional(),
   });
 
   const ExtractRules = obj({

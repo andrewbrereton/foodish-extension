@@ -128,6 +128,20 @@ For drinks, kJ per 100 mL and pack size in 100 mL units are used.
 - Items with any of these unknown are left out of the percentage. They are listed separately as "unknown", with their count and their share of the cart's price.
 - The figure is energy, not weight or price, because the dietary share of ultra-processed food is commonly reported as a share of energy intake [2].
 
+- Pack sizes come from the cart line (on Coles, the size after the last "|" in the title), else from Foodish's product record. A size given as approximate ("approx. 170g") is used and the summary says how many items use one. A size given as a count ("16 Pack", "each") is unknown, because it isn't an amount.
+- Energy per 100 g and per 100 mL are treated alike: the pack size is read in 100 g or 100 mL units, whichever the pack states.
+- Lines without a quantity (Coles shows none for unavailable items) are not part of the shop and are not counted.
+
+The summary also shows, from the same data:
+
+- **Share of spend on NOVA 4:** NOVA 4 lines' spend ÷ the spend on lines with known data. A line's spend is its price × quantity if the site shows unit prices, or its price if it shows line totals. Until that is confirmed for a site, spend figures are not shown.
+- **Protein, fibre and sugars** in grams: per 100 × pack size in 100 g or 100 mL units × quantity, over every line with that nutrient and a pack size (whatever its NOVA group), with the number of items counted.
+- **Watch-list:** how many items contain an additive on your watch-lists, and which.
+- **Unknown items:** each one with the reason (not yet in Foodish, processing level, pack size or energy unknown) and, when spend is shown, their share of it.
+- **Largest contributions:** up to five NOVA 4 items with the most energy, with each one's share of the known energy.
+
+Everything is worked out in the browser from the local product data. Nothing about the cart is sent anywhere.
+
 Example: a cart has 2 × 500 g of a NOVA 4 cereal at 1600 kJ/100 g (16 000 kJ) and 1 × 2 L of plain milk at 270 kJ/100 mL (5400 kJ). NOVA 4 share = 16 000 ÷ 21 400 ≈ 75%.
 
 ## Data verification (outline)

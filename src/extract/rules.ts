@@ -25,8 +25,10 @@ import {
   type PageType,
   type PanelAnchor,
   type PathSegment,
+  type PriceKind,
   parsePath,
   parseRules,
+  type ReadProperty,
   type ScriptIdentity,
 } from './rules-schema';
 
@@ -278,6 +280,21 @@ function scriptTrust(root: ParentNode, el: Element, cache: Cache): ScriptTrust {
   return trust;
 }
 
+/**
+ * One allow-listed DOM property (READ_PROPERTIES): a select's chosen `value`, its
+ * `selectedIndex`, a checkbox's `checked`. Only own plain values come back (strings, finite
+ * numbers, booleans as "true"/"false"); anything else, such as a property the element type
+ * doesn't have, is undefined.
+ */
+function readProperty(el: Element, name: ReadProperty): string | number | undefined {
+  if (!(name in el)) return undefined;
+  const v: unknown = (el as unknown as Record<ReadProperty, unknown>)[name];
+  if (typeof v === 'string') return v;
+  if (typeof v === 'number') return Number.isFinite(v) ? v : undefined;
+  if (typeof v === 'boolean') return String(v);
+  return undefined;
+}
+
 function readDom(root: ParentNode, alt: DomAlternative): unknown {
   let elements: Element[];
   try {
@@ -290,6 +307,7 @@ function readDom(root: ParentNode, alt: DomAlternative): unknown {
   const values = elements.map((el) => {
     if (alt.read === 'text') return el.textContent ?? '';
     if (alt.read === 'html') return el.innerHTML;
+    if ('kind' in alt.read) return readProperty(el, alt.read.name);
     return el.getAttribute(alt.read.attr) ?? undefined;
   });
   const present = values.filter((v) => v !== undefined);
@@ -652,4 +670,48 @@ export function resultsContainerSelectors(
   rules: ExtractRules = active.rules,
 ): string[] {
   return (rules.retailers[retailer]?.list?.resultsContainer ?? []).map((c) => c.selector);
+}
+
+/**
+ * The `cartRoot` selectors for a retailer, in rule order (empty if none): the element that
+ * holds the cart lines (the Coles trolley drawer, mounted only while open).
+ */
+export function cartRootSelectors(
+  retailer: Retailer,
+  rules: ExtractRules = active.rules,
+): string[] {
+  return (rules.retailers[retailer]?.cart?.cartRoot ?? []).map((c) => c.selector);
+}
+
+/**
+ * Where the cart summary docks: the first `cartSummaryAnchor` selector that matches, looked up
+ * inside `root` (the cart root) first and then on the whole page, or null (a floating card).
+ * An invalid selector is skipped.
+ */
+export function findCartSummaryAnchor(
+  doc: ParentNode,
+  retailer: Retailer,
+  root: ParentNode | null = null,
+  rules: ExtractRules = active.rules,
+): PanelPlacement | null {
+  for (const anchor of rules.retailers[retailer]?.cart?.cartSummaryAnchor ?? []) {
+    for (const scope of root ? [root, doc] : [doc]) {
+      let element: Element | null = null;
+      try {
+        element = scope.querySelector(anchor.selector);
+      } catch {
+        break;
+      }
+      if (element) return { element, position: anchor.position };
+    }
+  }
+  return null;
+}
+
+/** Whether the retailer's cart line price is the unit price or the line total; null: unconfirmed. */
+export function cartPriceIs(
+  retailer: Retailer,
+  rules: ExtractRules = active.rules,
+): PriceKind | null {
+  return rules.retailers[retailer]?.cart?.priceIs ?? null;
 }

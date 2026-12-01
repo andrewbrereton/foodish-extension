@@ -1,4 +1,17 @@
 export {
+  type CartLine,
+  type CartMetrics,
+  cartMetrics,
+  type Driver,
+  hundreds,
+  lineSpend,
+  MAX_DRIVERS,
+  type NutrientTotal,
+  type PriceIs,
+  type UnknownLine,
+  type UnknownReason,
+} from './cart';
+export {
   additivesIn,
   type Colour,
   type ColourInput,

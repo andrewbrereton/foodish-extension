@@ -32,11 +32,14 @@ export const PAGES = {
     'https://www.woolworths.com.au/shop/productdetails/7654321/example-wholemeal-crackers-250g',
   colesList: 'https://www.coles.com.au/search/products?q=crackers',
   woolworthsList: 'https://www.woolworths.com.au/shop/search/products?searchTerm=crackers',
+  /** Any Coles page: the trolley is a drawer, not a route. */
+  colesWithTrolley: 'https://www.coles.com.au/synthetic-trolley-page',
 } as const;
 
 const PAGE_ROUTES: { host: string; prefix: string; file: string }[] = [
   { host: 'www.coles.com.au', prefix: '/product/', file: 'coles-product.html' },
   { host: 'www.coles.com.au', prefix: '/search/', file: 'coles-list.html' },
+  { host: 'www.coles.com.au', prefix: '/synthetic-trolley-page', file: 'coles-cart.html' },
   {
     host: 'www.woolworths.com.au',
     prefix: '/shop/productdetails/',
@@ -47,7 +50,31 @@ const PAGE_ROUTES: { host: string; prefix: string; file: string }[] = [
 
 /** Version of the synthetic snapshot served by the data.foodish.fyi stub. */
 export const SNAPSHOT_VERSION = 7;
-export const SNAPSHOT_RECORDS = [record(2), record(3)];
+export const SNAPSHOT_RECORDS = [
+  record(2),
+  record(3),
+  // A NOVA 1 Coles product for the cart summary (fresh produce, one ingredient).
+  record(4, {
+    name: 'Synthetic Baby Spinach 500 g',
+    packSize: { value: 500, unit: 'g' },
+    ingredientsRaw: 'Spinach.',
+    categoryPath: ['Fruit & Vegetables', 'Vegetables', 'Salad'],
+    nutrition: {
+      basis: '100g',
+      per100: {
+        energyKj: 1500,
+        proteinG: 2.9,
+        fatTotalG: 0.4,
+        fatSaturatedG: 0.1,
+        carbohydrateG: 3.6,
+        sugarsG: 0.4,
+        dietaryFibreG: 2.2,
+        sodiumMg: 79,
+      },
+      perServe: null,
+    },
+  }),
+];
 
 export interface FoodishStub {
   /** Every URL requested from data.foodish.fyi or api.foodish.fyi, in order. */

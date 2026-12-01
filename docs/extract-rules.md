@@ -22,7 +22,7 @@ The rules are **data only** (Chrome MV3 remote-code policy; AGENTS.md non-negoti
         "scriptIdentity": [ /* where each embedded script names its product (stale guard) */ ]
       },
       "list":    { "items": [ /* dom alternatives */ ], "fields": { "<field>": [ /* dom alternatives */ ] }, "badgeAnchor": [ /* optional */ ], "resultsContainer": [ /* optional */ ] },
-      "cart":    { "items": [ /* dom alternatives */ ], "fields": { "<field>": [ /* dom alternatives */ ] } }
+      "cart":    { "items": [ /* dom alternatives */ ], "fields": { "<field>": [ /* dom alternatives */ ] }, "cartRoot": [ /* optional */ ], "cartSummaryAnchor": [ /* optional */ ], "priceIs": "unit" | "line" /* optional */ }
     },
     "woolworths": { /* same */ }
   }
@@ -52,6 +52,17 @@ In the bundled file every object is strict: an unknown key, retailer, page type,
 ```
 
 **Results container (list pages, optional):** `resultsContainer` is a list of `{ "selector": "…" }` entries (plus `verified` and `note`), matched on the whole page: the element that holds the main results grid. The tile badges' observer watches only that subtree, so a carousel or sponsored strip that renders before the grid can't capture it. The first entry whose match contains a tile wins. With none (or the key absent), the observer narrows to the first tiles' lowest common ancestor, and if a rule's container later fills in, it switches to that within a second. Every tile on the page still gets a badge on the first scan. Added in #65.
+
+**Cart pages (optional keys, #21):**
+
+- `cartRoot`: `{ "selector": "…" }` entries (plus `verified` and `note`), matched on the whole page: the element that holds the cart lines. The Coles trolley is a drawer that exists only while open, so the cart summary watches `<body>` for it to appear and disappear, then reads lines only inside it. On a cart route (`/checkout`) with no match, lines found anywhere on the page are read.
+- `cartSummaryAnchor`: where the cart summary docks. `panelAnchor`'s shape; matched inside the cart root first, then on the whole page. With none, the summary is a floating card.
+- `priceIs`: `"unit"` (the line price is per unit; the summary multiplies by quantity) or `"line"` (it is already the line total). Absent means unconfirmed, and the summary shows no spend figures. In compatible mode an unknown value reads as absent.
+
+```json
+"cartRoot": [{ "selector": "section[data-testid=\"trolley-drawer\"]" }],
+"cartSummaryAnchor": [{ "selector": "[data-testid=\"drawer-body-trolley-drawer\"]", "position": "first" }]
+```
 
 ## Alternatives
 
@@ -90,7 +101,7 @@ A CSS selector and what to read from the match:
 | Key | Default | Meaning |
 | --- | --- | --- |
 | `selector` | (required) | CSS selector, up to 300 chars. An invalid selector makes the alternative fail, not the page |
-| `read` | `"text"` | `"text"` (textContent), `"html"` (innerHTML, usually followed by `stripHtml`) or `{ "attr": "<name>" }`. `on*` attributes are refused |
+| `read` | `"text"` | `"text"` (textContent), `"html"` (innerHTML, usually followed by `stripHtml`), `{ "attr": "<name>" }` (`on*` attributes are refused) or `{ "kind": "property", "name": "<name>" }`: a DOM property from a closed allow-list, `value`, `selectedIndex` or `checked` (as `"true"`/`"false"`), for form-control state that has no attribute, such as a select's chosen value. Any other property name is refused |
 | `all` | `false` | Read every match as an array, instead of the first |
 
 ```json
@@ -151,6 +162,7 @@ A closed list implemented in `src/extract/post.ts`. Each is a pure function with
 | `splitLines` | Split on newlines, drop blank lines. Flattens arrays |
 | `splitComma` | Split on commas outside `()` and `[]`, so `Emulsifier (322, 471)` stays whole. Flattens arrays |
 | `parsePackSize` | `"500g"`, `"1.25L"`, `"6 x 375mL"` (→ 2250 mL), `"12 pack"` (→ 12 each), `"each"` → `{ value, unit }` with unit `g`, `kg`, `mL`, `L` or `each`. `"approx. 170g"`, `"Approx. 50g (2 pieces)"` and `"170g approx"` give the quantity marked approximate (listed in the result's `approximate`). After the unit only a `( … )` note or plain words may follow; `"500g + 100g"`, ranges and unknown units give nothing. Maps over arrays |
+| `titleSuffixPackSize` | The text after the last `\|` in a title, read as `parsePackSize`: `"Coles Baby Spinach \| 120g"` → 120 g (approximate sizes marked as above). No `\|` gives nothing. Maps over arrays |
 | `lastNumber` | Last number in the text, never negative: `"/product/nut-bars-180g-8221386"` → 8221386. Maps over arrays |
 | `parseNutritionTable` | A nutrition information panel → `{ basis, per100, perServe }` (see below) |
 | `colesNutrition` | Coles `product.nutrition` → `{ basis, per100, perServe }` (see below) |
@@ -211,10 +223,10 @@ Remote rules exist so that a broken selector can be fixed without a store releas
 
 This is still data only (AGENTS.md non-negotiable 3): an older build ignores what it doesn't know and never interprets it. Adding vocabulary (a post-processor, source, position or key) is a code change and a store release; only builds that have it use it.
 
-History: `[key=value]`, `scriptIdentity`, `lastNumber`, `splitAllergenStatement`, `colesNutrition` and `woolworthsNutrition` were added in #51, list `badgeAnchor` in #20, and list `resultsContainer`, the `top-right`/`bottom-right` badge positions and compatible mode in #65. Builds from before #65 parse remote files strictly and reject any file with vocabulary they don't know; until those builds are gone, files published to R2 should use only their vocabulary (or rely on them falling back to bundled rules).
+History: `[key=value]`, `scriptIdentity`, `lastNumber`, `splitAllergenStatement`, `colesNutrition` and `woolworthsNutrition` were added in #51, list `badgeAnchor` in #20, list `resultsContainer`, the `top-right`/`bottom-right` badge positions and compatible mode in #65, and the `property` read kind, `titleSuffixPackSize` and the cart keys `cartRoot`, `cartSummaryAnchor` and `priceIs` in #21. Builds from before #65 parse remote files strictly and reject any file with vocabulary they don't know; until those builds are gone, files published to R2 should use only their vocabulary (or rely on them falling back to bundled rules).
 
 ## Status of the bundled rules
 
 The product-page and list-page rules for both retailers were written against the real pages captured in #2 ([retailer-data.md](retailer-data.md)) and are `"verified": true` where `tests/extract/fixtures.test.ts` checks them: `applyRules` / `applyItemRules` on every fixture under `tests/fixtures/<retailer>/` must equal its `expected.json` exactly. `tests/extract/stale-guard.test.ts` simulates an SPA navigation (product B's ld+json with product A's `__NEXT_DATA__`) and checks that nothing of A comes back.
 
-Still `"verified": false`: the `dom` fallbacks on product pages (the rendered panel wasn't captured), `categoryPath`, the `gtin13`/`gtin14`/alternative `offers` and `brand` paths, and all cart rules (carts need a logged-in session). Coles has no `hsr` rule: no HSR was found in any Coles sample. Generic post-processor tests use synthetic fixtures in `tests/fixtures/synthetic/`, including `generic-rules.json` (the pre-#51 placeholder rules).
+Still `"verified": false`: the `dom` fallbacks on product pages (the rendered panel wasn't captured), `categoryPath`, the `gtin13`/`gtin14`/alternative `offers` and `brand` paths, and the Woolworths cart rules (placeholders: its cart needs a logged-in capture). The Coles cart rules are verified against `tests/fixtures/coles/cart/` (`tests/extract/cart-fixture.test.ts`, run in happy-dom because linkedom has no select `value` property); `priceIs` stays unset until a line with quantity ≥ 2 is checked. Coles has no `hsr` rule: no HSR was found in any Coles sample. Generic post-processor tests use synthetic fixtures in `tests/fixtures/synthetic/`, including `generic-rules.json` (the pre-#51 placeholder rules).

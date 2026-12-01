@@ -4,7 +4,7 @@
  * on it is marked verified, and vice versa, so `verified: true` in data/extract-rules.json
  * always means "checked against a real page".
  */
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseHTML } from 'linkedom';
 import { describe, expect, it } from 'vitest';
@@ -92,9 +92,13 @@ describe('verified flags', () => {
       for (const alts of Object.values(r?.product?.fields ?? {})) {
         for (const a of alts ?? []) if (a.source === 'dom') expect(a.verified).toBe(false);
       }
+      // Cart rules are verified only for a retailer with a captured cart (Coles, #21; checked
+      // in cart-fixture.test.ts). Woolworths' are placeholders until its cart is captured.
+      const cartCaptured = existsSync(join(ROOT, retailer, 'cart'));
       for (const alts of Object.values(r?.cart?.fields ?? {})) {
-        for (const a of alts ?? []) expect(a.verified).toBe(false);
+        for (const a of alts ?? []) if (!cartCaptured) expect(a.verified).toBe(false);
       }
+      for (const a of r?.cart?.cartRoot ?? []) if (!cartCaptured) expect(a.verified).toBe(false);
     }
   });
 });
