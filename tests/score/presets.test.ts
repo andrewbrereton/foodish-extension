@@ -28,7 +28,7 @@ describe('data/presets.yaml', () => {
     expect(byId('benzoates')).toEqual(range(210, 213));
     for (const code of byId('intense-sweeteners') ?? []) {
       expect(Number(code)).toBeGreaterThanOrEqual(950);
-      expect(Number(code)).toBeLessThanOrEqual(962);
+      expect(Number(code)).toBeLessThanOrEqual(969);
     }
     expect(byId('artificial-colours')).toEqual(
       expect.arrayContaining(['102', '110', '129', '133']),
@@ -65,6 +65,26 @@ describe('data/presets.yaml', () => {
     expect(benzoates).toEqual(['210', '211', '212', '213']);
     expect(byId('sulphites')).toEqual(expect.arrayContaining(sulphites));
     expect(byId('benzoates')).toEqual(expect.arrayContaining(benzoates));
+  });
+
+  it('lists every intense sweetener in the evidence data', () => {
+    const intense = additives
+      .filter((a) => a.class.includes('intense sweetener'))
+      .map((a) => a.ins);
+    expect(intense).toEqual([
+      '950',
+      '951',
+      '952',
+      '954',
+      '955',
+      '956',
+      '957',
+      '960',
+      '961',
+      '962',
+      '969',
+    ]);
+    expect(byId('intense-sweeteners')).toEqual(intense);
   });
 
   it('rejects malformed presets', () => {

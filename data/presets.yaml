@@ -73,12 +73,16 @@ presets:
 
   - id: intense-sweeteners
     name: Intense sweeteners
-    description: Intense sweeteners numbered INS 950 to 962.
+    description: Intense sweeteners permitted in Australia and New Zealand (INS 950 to 969).
     # 950 acesulphame potassium, 951 aspartame, 952 cyclamates, 954 saccharin,
     # 955 sucralose, 956 alitame, 957 thaumatin, 960 steviol glycosides,
-    # 961 neotame, 962 aspartame-acesulphame salt. (953, 958 and 959 are not
-    # INS intense sweeteners.)
-    codes: ["950", "951", "952", "954", "955", "956", "957", "960", "961", "962"]
+    # 961 neotame, 962 aspartame-acesulphame salt, 969 advantame. Each has an
+    # entry in additives.yaml. Polyols (420, 421, 953, 965 to 968) are bulk
+    # sweeteners, not intense sweeteners, and are left out. 958 and 959 are not
+    # permitted by FSANZ (not in Schedule 8). The class adds any later entry
+    # with the intense sweetener class.
+    codes: ["950", "951", "952", "954", "955", "956", "957", "960", "961", "962", "969"]
+    class: intense sweetener
 
   - id: emulsifiers
     name: Emulsifiers
