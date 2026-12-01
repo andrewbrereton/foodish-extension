@@ -130,6 +130,7 @@ export const AdditiveEntrySchema = z
       message: `summary must be ${SUMMARY_MAX_WORDS} words or fewer`,
     }),
     citations: z.array(CitationSchema).min(1, 'at least one citation'),
+    /** null = not reviewed by a named expert (entries are compiled from cited sources). */
     reviewed_by: nonEmpty.nullable(),
     reviewed_at: isoDate.nullable(),
     updated_at: isoDate,

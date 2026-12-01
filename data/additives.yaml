@@ -26,8 +26,12 @@
 #   Level 0 may rest on regulatory citations alone.
 # - summary: plain, neutral English, 80 words or fewer. Facts, not verdicts.
 # - Australian English. Dates are YYYY-MM-DD. URLs are https.
-# - Agents may draft entries but must leave reviewed_by and reviewed_at null
-#   until Andrew (or the named reviewer) signs off.
+# - reviewed_by / reviewed_at: null means the entry has NOT been reviewed by a
+#   named nutrition expert. Entries are compiled from the cited regulator
+#   documents and peer-reviewed studies using the rules above (see
+#   docs/methodology.md, "How entries are compiled"). Set them only when a named,
+#   qualified reviewer has actually checked the entry. Never fill them in to
+#   imply a review that did not happen; agents must always leave them null.
 
 additives:
   - ins: "100"

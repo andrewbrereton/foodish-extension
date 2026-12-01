@@ -223,6 +223,9 @@ describe('additive card', () => {
     const link = $<HTMLAnchorElement>('.card a');
     expect(link?.getAttribute('href')).toBe('https://foodish.fyi/additives/296');
     expect(link?.textContent).toContain('Read more');
+    expect(text('.card .sources')).toBe(
+      'Compiled from public sources. Not reviewed by a nutrition professional.',
+    );
   });
 
   it('shows regulatory differences as separate badges', () => {

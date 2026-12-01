@@ -3,7 +3,7 @@
 Status: draft, 30 November 2026 (#26). Copy for the developer dashboards, plus the decisions behind the privacy answers. Everything here must stay consistent with [privacy.md](privacy.md) and the built manifest.
 
 Privacy policy URL (both stores): <https://foodish.fyi/privacy> (rendered from `docs/privacy.md`).
-Homepage: <https://foodish.fyi>. Support: <https://github.com/andrewbrereton/foodish-extension/issues>.
+Homepage: <https://foodish.fyi>. Support: <https://github.com/andrewbrereton/foodish-extension/issues>. Privacy contact: <privacy@foodish.fyi>.
 Licence (AMO): GPL-3.0-only. Category: Chrome "Shopping"; AMO "Shopping".
 
 ## Name

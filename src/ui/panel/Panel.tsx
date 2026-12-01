@@ -21,6 +21,7 @@ import {
   novaWords,
   REGULATORS,
   REGULATORY_WORDS,
+  SOURCES_NOTE,
   statusText,
   unassessedText,
   watchlistAlert,
@@ -361,6 +362,7 @@ function AdditiveCard({ card, onClose }: { card: OpenCard; onClose: () => void }
               Read more about INS {additive.ins} on foodish.fyi
             </a>
           </p>
+          <p class="sources">{SOURCES_NOTE}</p>
         </>
       ) : (
         <p class="unknown">

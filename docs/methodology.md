@@ -1,7 +1,14 @@
 # Foodish methodology
 
 Status: draft, 1 December 2026
-Reviewed by: pending. The interpretation choices on this page are provisional until a named nutrition reviewer checks them before launch; see [Provisional decisions](#provisional-decisions-dec-2026).
+
+## How entries are compiled
+
+Each additive entry is compiled from regulators' documents (FSANZ, EFSA, JECFA, FDA, IARC) and peer-reviewed studies, using the published rules on this page. Every source is cited on the entry's page. The entries and this methodology have **not** been reviewed by a nutrition professional. Some interpretation choices are still open to correction; see [Provisional decisions](#provisional-decisions-dec-2026).
+
+**Corrections are welcome.** If an entry misstates a source, misses a stronger one, or sits at the wrong level, [open an evidence correction](https://github.com/andrewbrereton/foodish-extension/issues/new?template=evidence-correction.yml) on the public repository with the additive number, the claim, and a link to the source (a peer-reviewed paper or a regulator's document).
+
+**Call for reviewers.** Qualified people, such as accredited practising dietitians and researchers in nutrition or food science, are invited to review entries or the rules. Open an issue on the [public repository](https://github.com/andrewbrereton/foodish-extension/issues) to get in touch. A review is recorded on an entry only when a named reviewer has actually checked it.
 
 Licence: [CC BY-SA 4.0](../data/LICENSE). Copyright Foodish contributors.
 
@@ -198,7 +205,7 @@ Product data comes from what contributors' browsers read on retailer pages, whil
 
 ## Provisional decisions (Dec 2026)
 
-These choices were made in December 2026 by the maintainer, who is not a nutrition specialist. The guiding principle was caution: never overstate evidence, and be slow to call a food ultra-processed. All of them are **provisional**. A named nutrition reviewer will check them before launch, and they may change.
+These choices were made in December 2026 by the maintainer, who is not a nutrition specialist. The guiding principle was caution: never overstate evidence, and be slow to call a food ultra-processed. All of them are **provisional** and open to correction: if you can show one is wrong, please [open an evidence correction](https://github.com/andrewbrereton/foodish-extension/issues/new?template=evidence-correction.yml).
 
 - **Rules A to E** (attribution, dose and population, allergy and intolerance, disputed studies, read-across) are confirmed as written above.
 - **Level-3 bar:** a controlled human trial of the additive on its own (not a mixture) that reports an adverse clinical outcome or symptom, not only a change in a biomarker, and that is not contradicted by a larger, placebo-controlled trial of similar or higher dose.
@@ -208,7 +215,7 @@ These choices were made in December 2026 by the maintainer, who is not a nutriti
 - **NOVA markers:** only markers in the NOVA authors' identification lists are counted. Candidates beyond them are not adopted (kept in the file for reference). Golden syrup and gelatine are ordinary group 2 ingredients.
 - **Watch-list preset:** "Synthetic dyes" stays as it is and does not include synthetic carotenoids.
 
-Every entry in `additives.yaml` still has `reviewed_by: null` until that review.
+Every entry in `additives.yaml` has `reviewed_by: null`, which means it has not been reviewed by a named expert.
 
 ## References
 
