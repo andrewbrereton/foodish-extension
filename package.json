@@ -21,7 +21,8 @@
     "format": "biome check --write .",
     "validate:data": "node scripts/validate-data.ts",
     "postinstall": "wxt prepare",
-    "e2e": "wxt build -b chrome && playwright test"
+    "e2e": "wxt build -b chrome && playwright test",
+    "build:icons": "node scripts/build-icons.ts"
   },
   "dependencies": {
     "idb": "^8.0.4",
@@ -33,6 +34,7 @@
     "@biomejs/biome": "^2.6.9",
     "@cloudflare/workers-types": "^5.20261129.1",
     "@playwright/test": "^1.65.1",
+    "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^26.6.11",
     "fake-indexeddb": "^6.2.8",
     "happy-dom": "^21.0.4",

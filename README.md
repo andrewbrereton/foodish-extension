@@ -73,6 +73,7 @@ pnpm typecheck:contract  # src/contract alone, as the Workers backend sees it
 pnpm lint             # Biome lint and format check
 pnpm format           # apply Biome fixes
 pnpm validate:data    # schema-check data/
+pnpm build:icons      # regenerate public/icon/*.png from assets/icon.svg (dev-only; PNGs are committed)
 pnpm e2e              # end-to-end tests with the unpacked extension (Playwright)
 ```
 
