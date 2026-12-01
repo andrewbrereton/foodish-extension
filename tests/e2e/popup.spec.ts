@@ -36,3 +36,27 @@ test('the popup saves a watch-list preset and a threshold to storage.local', asy
     'https://foodish.fyi/methodology',
   );
 });
+
+test('a long watch-list scrolls in its own box, so the settings below stay in reach (#61)', async ({
+  context,
+  extensionId,
+}) => {
+  const page = await context.newPage();
+  await page.setViewportSize({ width: 400, height: 600 });
+  await page.goto(`chrome-extension://${extensionId}/popup.html`);
+  for (const name of ['Synthetic dyes', 'Sulphites', 'Intense sweeteners', 'Emulsifiers']) {
+    await page.getByRole('button', { name: `Add ${name}` }).click();
+  }
+  const list = page.getByRole('list', { name: 'Your watch-list' });
+  expect(await list.getByRole('listitem').count()).toBeGreaterThan(30);
+  const { scrollHeight, clientHeight } = await list.evaluate((l) => ({
+    scrollHeight: l.scrollHeight,
+    clientHeight: l.clientHeight,
+  }));
+  expect(scrollHeight).toBeGreaterThan(clientHeight);
+  expect(clientHeight).toBeLessThanOrEqual(14 * 16);
+  // The last row is still reachable by keyboard: focusing it scrolls it into view.
+  const last = list.getByRole('button', { name: /^Remove/ }).last();
+  await last.focus();
+  await expect(last).toBeInViewport();
+});

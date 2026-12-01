@@ -324,6 +324,26 @@ describe('CartSummary', () => {
     expect(el.querySelector('section')?.getAttribute('data-share')).toBe('unknown');
   });
 
+  it('hides the spend and driver shares too when fewer than half the lines are known (#21)', () => {
+    const sparse = new Map(Object.entries(RECORDS).filter(([sku]) => sku === '8078500'));
+    const model = buildCartSummary(items, sparse, withDefaults({ watchlist: [] }), 'line');
+    // The figures exist in the metrics; the summary just doesn't show them.
+    expect(model.metrics.drivers.length).toBeGreaterThan(0);
+    expect(model.metrics.spend?.upfShare).not.toBeNull();
+    const el = shown(model);
+    expect(el.querySelector('.drivers')).toBeNull();
+    expect(el.textContent).not.toContain('Largest NOVA 4 energy contributions');
+    expect(el.textContent).not.toMatch(/of spend on items with known data/);
+    expect(el.textContent).toContain(
+      'Spend share and largest NOVA 4 contributions are shown once at least half the items have known data.',
+    );
+  });
+
+  it('shows no placeholder line when enough lines are known', () => {
+    const el = shown(buildCartSummary(items, lookups, withDefaults({ watchlist: [] }), 'line'));
+    expect(el.textContent).not.toContain('are shown once at least half');
+  });
+
   it('renders page text as text, never markup', () => {
     const evil = [
       { fields: { sku: '1', name: '<img src=x onerror=alert(1)> | 100g', quantity: 1 } },

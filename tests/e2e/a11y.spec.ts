@@ -279,3 +279,38 @@ test('badges are at least 24 by 24 CSS px and have a solid backing', async ({
     }
   }
 });
+
+/** Computed font size, in px, of the first match inside the panel. */
+const fontPx = (el: Locator) => el.evaluate((e) => Number.parseFloat(getComputedStyle(e).fontSize));
+
+test('panel text follows the browser font size, not the retailer root font size (#75)', async ({
+  page,
+}) => {
+  // A retailer that shrinks rem (html { font-size: 62.5% }) does not shrink the panel.
+  await page.route(PAGES.colesProduct, async (route) => {
+    const html = readFileSync(path.join(PAGES_DIR, 'coles-product.html'), 'utf8');
+    await route.fulfill({
+      contentType: 'text/html; charset=utf-8',
+      body: html.replace('<head>', '<head><style>html { font-size: 62.5%; }</style>'),
+    });
+  });
+  await page.goto(PAGES.colesProduct);
+  const panel = page.locator('foodish-panel section.panel');
+  await expect(panel).toBeVisible();
+  expect(await fontPx(panel)).toBeCloseTo(14, 1);
+  expect(await fontPx(panel.locator('.footer'))).toBeCloseTo(12, 1);
+});
+
+test.describe('at 200% browser font size (32px default)', () => {
+  test.use({ defaultFontSize: 32 });
+
+  test('panel text doubles, still passes axe, and reflows', async ({ page }) => {
+    await page.goto(PAGES.colesProduct);
+    const panel = page.locator('foodish-panel section.panel');
+    await expect(panel).toBeVisible();
+    expect(await fontPx(panel)).toBeCloseTo(28, 1);
+    expect(await fontPx(panel.locator('.footer'))).toBeCloseTo(24, 1);
+    await audit(page, 'foodish-panel');
+    expect(await overflow(panel)).toBeLessThanOrEqual(0);
+  });
+});

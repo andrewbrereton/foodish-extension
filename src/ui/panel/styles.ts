@@ -2,9 +2,15 @@
  * Panel CSS. Self-contained: it lives in the shadow root, so retailer styles can't reach it
  * and it can't reach the page. System fonts only. Text colours meet WCAG AA (4.5:1) on their
  * backgrounds in both schemes; shapes and borders meet 3:1.
+ *
+ * Font sizes (#75) scale with the user's browser font-size setting. The base is set on the
+ * shadow host as "medium" (the browser's default size, 16px unless the user changes it), and
+ * every size below is in em from there, written as calc(<px at the default>em / <parent px>)
+ * so the intended size stays readable. Not rem: rem follows the retailer's <html> font-size,
+ * which the page controls.
  */
 export const PANEL_CSS = `
-:host { all: initial; }
+:host { all: initial; font-size: medium; }
 .panel {
   --bg: #ffffff;
   --fg: #1f2328;
@@ -25,7 +31,7 @@ export const PANEL_CSS = `
 
   box-sizing: border-box;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 14px;
+  font-size: calc(14em / 16);
   line-height: 1.45;
   color: var(--fg);
   background: var(--bg);
@@ -72,8 +78,8 @@ export const PANEL_CSS = `
 }
 .panel.floating:not(.open) { width: 220px; }
 h2, h3, h4, p, ul, table { margin: 0; padding: 0; font: inherit; }
-h3 { font-weight: 600; margin: 12px 0 4px; font-size: 14px; }
-h4 { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+h3 { font-weight: 600; margin: 12px 0 4px; font-size: 1em; }
+h4 { font-weight: 600; font-size: calc(15em / 14); margin-bottom: 4px; }
 ul { list-style: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
 a { color: var(--link); }
@@ -91,7 +97,7 @@ a { color: var(--link); }
 .brand { font-weight: 700; flex: none; }
 .summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; flex: 1; }
 .nova { font-weight: 600; }
-.status, .unassessed { color: var(--muted); font-size: 13px; }
+.status, .unassessed { color: var(--muted); font-size: calc(13em / 14); }
 .chevron {
   flex: none; width: 8px; height: 8px;
   border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
@@ -101,7 +107,7 @@ a { color: var(--link); }
 
 .chip {
   display: inline-flex; align-items: center; gap: 5px;
-  padding: 1px 8px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  padding: 1px 8px; border-radius: 999px; font-size: calc(13em / 14); font-weight: 600;
   border: 1px solid currentColor;
 }
 .shape { flex: none; }
@@ -124,8 +130,8 @@ a { color: var(--link); }
   border-left: 4px solid currentColor; padding: 6px 8px; border-radius: 4px; font-weight: 600;
 }
 .alert-mark {
-  flex: none; display: inline-grid; place-items: center; width: 18px; height: 18px;
-  border: 2px solid currentColor; border-radius: 3px; font-size: 12px; line-height: 1;
+  flex: none; display: inline-grid; place-items: center; width: calc(18em / 12); height: calc(18em / 12);
+  border: 2px solid currentColor; border-radius: 3px; font-size: calc(12em / 14); line-height: 1;
 }
 
 .ingredients { line-height: 1.9; }
@@ -140,31 +146,32 @@ a { color: var(--link); }
 mark.upf, .additive.upf { background: var(--upf-bg); color: var(--upf-fg); padding: 0 2px; }
 .tag {
   display: inline-block; margin-left: 3px; padding: 0 4px; border-radius: 3px;
-  font-size: 11px; font-weight: 700; line-height: 1.5; vertical-align: 1px;
+  font-size: calc(11em / 14); font-weight: 700; line-height: 1.5; vertical-align: 1px;
   border: 1px solid currentColor;
 }
 .tag-additive { color: var(--additive-line); }
 .tag-upf { color: var(--upf-fg); }
 .tag-unassessed { color: var(--muted); font-weight: 400; border-style: dashed; }
-.legend { margin-top: 4px; font-size: 12px; color: var(--muted); }
+.legend { margin-top: 4px; font-size: calc(12em / 14); color: var(--muted); }
+.legend .tag { font-size: calc(11em / 12); /* in the 12px legend */ }
 
 .card {
   margin-top: 8px; padding: 10px 12px; border: 1px solid var(--border);
   border-left: 4px solid var(--additive-line); border-radius: 6px;
 }
 .card p { margin: 4px 0; }
-.card .ins { color: var(--muted); font-weight: 400; font-size: 13px; }
+.card .ins { color: var(--muted); font-weight: 400; font-size: calc(13em / 15); /* in the 15px h4 */ }
 .label { font-weight: 600; }
 .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
 .badge {
-  font-size: 12px; padding: 1px 8px; border: 1px solid var(--border); border-radius: 4px;
+  font-size: calc(12em / 14); padding: 1px 8px; border: 1px solid var(--border); border-radius: 4px;
 }
 .close {
   margin-top: 4px; padding: 3px 10px; background: transparent;
   border: 1px solid var(--border); border-radius: 4px;
 }
 
-.nutrition { border-collapse: collapse; width: 100%; font-size: 13px; }
+.nutrition { border-collapse: collapse; width: 100%; font-size: calc(13em / 14); }
 .nutrition th, .nutrition td {
   padding: 3px 6px; border-bottom: 1px solid var(--border); text-align: right;
 }
@@ -172,7 +179,7 @@ mark.upf, .additive.upf { background: var(--upf-bg); color: var(--upf-fg); paddi
 .nutrition th[scope="row"].sub { padding-left: 18px; }
 .nutrition thead th { font-weight: 600; }
 .hsr { margin-top: 6px; }
-.footer { margin-top: 12px; font-size: 12px; color: var(--muted); }
+.footer { margin-top: 12px; font-size: calc(12em / 14); color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) {
   .panel *, .panel *::before, .panel *::after { transition: none !important; animation: none !important; }
