@@ -107,6 +107,7 @@ pnpm typecheck:contract         # src/contract alone, without DOM: WebWorker lib
 pnpm lint                       # Biome check (lint + format + import order)
 pnpm format                     # Biome check --write
 pnpm validate:data              # schema-check data/*.yaml and extract-rules.json
+pnpm build:icons                # regenerate public/icon/*.png from assets/icon.svg (PNGs are committed)
 pnpm e2e                        # build Chrome, then Playwright end-to-end tests (tests/e2e)
 ```
 

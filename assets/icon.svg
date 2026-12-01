@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Foodish icon: a plain leaf on a rounded tile. Original artwork. Source for public/icon/*.png
+       (regenerate with `pnpm build:icons`). -->
+  <title>Foodish</title>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#1f6f5c"/>
+  <path d="M24 104 C24 50 50 24 104 24 C104 78 78 104 24 104 Z" fill="#ffffff"/>
+  <path d="M34 94 L80 48" stroke="#1f6f5c" stroke-width="11" stroke-linecap="round"/>
+</svg>
