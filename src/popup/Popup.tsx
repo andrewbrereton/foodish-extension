@@ -247,11 +247,14 @@ function Watchlist({ firefox, inTab, watchlist, update, deps }: WatchlistProps) 
         </ul>
       )}
 
-      <h3>On your watch-list</h3>
+      <h3>
+        {watchlist.length === 0 ? 'On your watch-list' : `On your watch-list (${watchlist.length})`}
+      </h3>
       {watchlist.length === 0 ? (
         <p class="hint">Your watch-list is empty.</p>
       ) : (
-        <ul class="rows" aria-label="Your watch-list">
+        // Scrolls inside its own box once long, so the settings below stay in reach (#61).
+        <ul class="rows watchlist" aria-label="Your watch-list">
           {watchlist.map((code) => (
             <li key={code}>
               <span>{codeLabel(code)}</span>

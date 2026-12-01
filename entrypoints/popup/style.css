@@ -113,6 +113,15 @@ select {
   border-bottom: 1px solid var(--border);
 }
 
+/* A long watch-list scrolls inside its own box (#61). Its Remove buttons are focusable, so
+   keyboard users can reach every row. */
+.rows.watchlist {
+  max-height: 14rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 0.25rem;
+}
+
 .presets {
   list-style: none;
   margin: 0;

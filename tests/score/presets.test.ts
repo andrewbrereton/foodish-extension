@@ -35,6 +35,16 @@ describe('data/presets.yaml', () => {
     );
   });
 
+  it('labels the colour preset by what it holds: synthetic dyes, no carotenoids (#61)', () => {
+    expect(presets.find((p) => p.id === 'artificial-colours')?.name).toBe('Synthetic dyes');
+    const colours = new Set(additives.filter((a) => a.class.includes('colour')).map((a) => a.ins));
+    for (const code of byId('artificial-colours') ?? []) {
+      expect(colours.has(code), code).toBe(true);
+      // Carotenoids (160a to 161g) are a separate decision, not part of this preset.
+      expect(code).not.toMatch(/^16[01]/);
+    }
+  });
+
   it('resolves the emulsifier preset from the evidence data', () => {
     const emulsifiers = additives.filter((a) => a.class.includes('emulsifier')).map((a) => a.ins);
     expect(emulsifiers.length).toBeGreaterThan(0);

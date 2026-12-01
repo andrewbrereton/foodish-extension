@@ -176,6 +176,14 @@ describe('watch-list', () => {
     expect((await loadSettings()).watchlist).toEqual(['415']);
   });
 
+  it('shows the watch-list count and marks the list as its own scroll box (#61)', async () => {
+    await saveSettings(withDefaults({ watchlist: ['153', '415'] }));
+    await mount();
+    const list = $('ul[aria-label="Your watch-list"]');
+    expect(list?.classList.contains('watchlist')).toBe(true);
+    expect(container.textContent).toContain('On your watch-list (2)');
+  });
+
   it('applies a preset by adding its codes, without duplicates', async () => {
     await saveSettings(withDefaults({ watchlist: ['E220'] }));
     await mount();

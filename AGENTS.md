@@ -59,7 +59,7 @@ data/                     CC BY-SA 4.0 (see data/LICENSE)
   additives.yaml          the evidence file: one entry per additive (INS number)
   nova-markers.yaml       UPF marker classes and ingredients
   extract-rules.json      bundled default rules; the R2 copy overrides it at runtime
-  presets.yaml            watch-list presets (artificial colours, sulphites, benzoates, …)
+  presets.yaml            watch-list presets (synthetic dyes, sulphites, benzoates, …)
   fortificants.yaml       vitamins and minerals that are neutral for NOVA
   preambles.yaml          leading non-ingredient sentences ("Made in Australia …")
 docs/
