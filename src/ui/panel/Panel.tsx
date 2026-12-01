@@ -277,6 +277,14 @@ function Token({
         {upfTag}
       </button>
     );
+  } else if (token.unresolvedAdditive) {
+    // Named like an additive but with no entry (#68): no INS number, so no card to open.
+    label = (
+      <span>
+        {token.text}
+        <span class="tag tag-unassessed">{NOT_YET_ASSESSED}</span>
+      </span>
+    );
   } else if (upf) {
     label = (
       <mark class="upf">

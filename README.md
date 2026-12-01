@@ -53,6 +53,8 @@ v1 supports Coles and Woolworths on desktop Chrome and Firefox.
 | Count of page fields the extension failed to read | With your consent, at most hourly, aggregated. Firefox: the optional "technical and interaction data" choice when you install (or later in Add-ons Manager). Chrome: "Send anonymous error counts", on by default and shown on the welcome screen | No |
 | Daily dataset download | Daily | Cloudflare sees your IP address, as with any download |
 
+Foodish does not store IP addresses. With each contribution and confirmation, the server keeps a 16-bit value derived from the network part of the IP address (IPv4 /24 or IPv6 /48) and a salt that changes daily, so that one network can't pose as many contributors. Once that day's salt is deleted, the value can't be linked back to a network. These records are deleted after 30 days. Details: [privacy policy](docs/privacy.md#network-values).
+
 What never leaves your device: your cart, your browsing history, your watch-lists, your settings and your install ID.
 
 ## Development

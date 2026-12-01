@@ -106,6 +106,7 @@ describe('badge model', () => {
     ],
     ['amber', 'Water, Sugar, Thickeners (412, 415), Salt.', 'NOVA 4 · 2 additives at level 2'],
     ['red', 'Milk, Sugar, Thickener (407), Flavour.', 'NOVA 4 · 1 additive at level 3'],
+    ['green', 'Milk, Calcium Carbonate.', 'NOVA 3 · No flagged additives'],
     ['grey', null, 'Ingredients unknown'],
   ] as const)('%s: %s', (state, raw, line) => {
     const m = badgeModel(rec('coles:1', raw), settings);
@@ -149,6 +150,10 @@ describe('badge model', () => {
       'Water, Sugar, Thickeners (412, 415), Salt.',
       'Milk, Sugar, Thickener (407), Flavour.',
       'Rolled Oats (100%).',
+      // Not yet assessed (#70): an INS number with no entry, a mineral salt and an "-ic acid" name.
+      'Water, Colour (153).',
+      'Milk, Calcium Carbonate.',
+      'Apples, Fumaric Acid.',
     ]) {
       const r = rec('coles:1', raw);
       const panel = buildPanelModel({ ingredients: raw }, r, settings);
