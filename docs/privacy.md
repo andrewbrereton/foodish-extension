@@ -1,6 +1,6 @@
 # Foodish privacy policy
 
-Status: draft, 1 December 2026. Not yet in force.
+Effective: 2 December 2026.
 Applies to: the Foodish browser extension for Chrome and Firefox, and the Foodish servers it talks to (`data.foodish.fyi` and `api.foodish.fyi`).
 
 Foodish reads the Coles and Woolworths product pages you open and describes the products on your device. This policy explains exactly what leaves your device, why, and what happens to it.
