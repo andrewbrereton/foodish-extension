@@ -10,6 +10,7 @@ import { withDefaults } from '../../src/score';
 import { formatDate, statusText } from '../../src/ui/panel/copy';
 import { buildPanelModel, dataStatus } from '../../src/ui/panel/model';
 import { announceText, Panel } from '../../src/ui/panel/Panel';
+import { PANEL_CSS } from '../../src/ui/panel/styles';
 
 const NUTRITION: FieldValues['nutrition'] = {
   basis: '100g',
@@ -386,5 +387,16 @@ describe('no innerHTML (AGENTS.md non-negotiable 6)', () => {
         ),
       );
     expect(offenders).toEqual([]);
+  });
+});
+
+describe('panel font sizes (#75)', () => {
+  it('sets a "medium" base on the shadow host and sizes text in em, never px or rem', () => {
+    expect(PANEL_CSS).toMatch(/:host\s*\{[^}]*font-size:\s*medium/);
+    const sizes = [...PANEL_CSS.matchAll(/font-size:\s*([^;]+);/g)].map((m) => (m[1] ?? '').trim());
+    expect(sizes.length).toBeGreaterThan(5);
+    expect(
+      sizes.filter((v) => v !== 'medium' && !/^(\d*\.?\d+em|calc\(\d+em \/ \d+\))$/.test(v)),
+    ).toEqual([]);
   });
 });

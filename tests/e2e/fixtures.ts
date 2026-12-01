@@ -11,7 +11,8 @@
  *   hostname unresolvable, so a request that slips past the routes fails instead of reaching
  *   the network.
  */
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import {
   type BrowserContext,
@@ -129,15 +130,32 @@ async function installRoutes(context: BrowserContext): Promise<FoodishStub> {
   return stub;
 }
 
+/**
+ * Write a profile whose Preferences set the browser's default font size (Settings > Appearance
+ * > Font size), so tests can check that Foodish respects it. Chromium's default is 16.
+ */
+function profileWithFontSize(px: number): string {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'foodish-e2e-'));
+  mkdirSync(path.join(dir, 'Default'));
+  writeFileSync(
+    path.join(dir, 'Default', 'Preferences'),
+    JSON.stringify({ webkit: { webprefs: { default_font_size: px } } }),
+  );
+  return dir;
+}
+
 export const test = base.extend<{
+  /** The browser's default font size in px, as a user would set it. Unset: Chromium's 16. */
+  defaultFontSize: number | undefined;
   context: BrowserContext;
   stub: FoodishStub;
   serviceWorker: Worker;
   extensionId: string;
 }>({
-  // biome-ignore lint/correctness/noEmptyPattern: Playwright fixtures must destructure.
-  context: async ({}, use) => {
-    const context = await chromium.launchPersistentContext('', {
+  defaultFontSize: [undefined, { option: true }],
+  context: async ({ defaultFontSize }, use) => {
+    const profile = defaultFontSize ? profileWithFontSize(defaultFontSize) : '';
+    const context = await chromium.launchPersistentContext(profile, {
       // The full Chromium build in new headless mode; the headless shell can't load extensions.
       channel: 'chromium',
       args: [
@@ -148,6 +166,7 @@ export const test = base.extend<{
     });
     await use(context);
     await context.close();
+    if (profile) rmSync(profile, { recursive: true, force: true });
   },
   // auto: every test gets the routes, whether or not it reads the stub.
   stub: [
