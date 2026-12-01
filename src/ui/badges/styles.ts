@@ -3,6 +3,11 @@
  * Browsers share the parsed stylesheet between shadow roots whose <style> text is identical,
  * so a page of badges costs one parse. Shape colours match the panel's (WCAG 3:1 for
  * graphics against the badge background in both schemes).
+ *
+ * The badge sits on product images, so it carries its own opaque background: the shape's
+ * contrast never depends on the image. Its light-scheme border (#6e7781) is at least 3:1
+ * against white and the retailers' light greys (down to #e5e5e5), so the badge's edge is
+ * visible too. 24 × 24 CSS px including the border: the WCAG 2.2 minimum target size.
  */
 export const BADGE_CSS = `
 :host { all: initial; }
@@ -19,10 +24,10 @@ export const BADGE_CSS = `
   display: inline-block; position: relative; vertical-align: middle; margin: 0 4px;
 }
 .badge {
-  --bg: #ffffff; --fg: #1f2328; --border: #c9ced4; --focus: #0b57d0;
+  --bg: #ffffff; --fg: #1f2328; --border: #6e7781; --focus: #0b57d0;
   --green: #1e7b34; --amber: #a35f00; --red: #b42318; --grey: #5f6b76; --missing: #4b535c;
   position: relative; display: inline-grid; place-items: center;
-  width: 22px; height: 22px; border-radius: 999px;
+  box-sizing: border-box; width: 24px; height: 24px; border-radius: 999px;
   background: var(--bg); border: 1px solid var(--border);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
   cursor: default; outline: none;
@@ -61,4 +66,10 @@ export const BADGE_CSS = `
 :host([data-placement="bottom-right"]) .tip:not([popover]) { top: auto; bottom: calc(100% + 4px); }
 .badge:hover .tip:not([popover]), .badge:focus .tip:not([popover]) { display: block; }
 .badge.dismissed .tip:not([popover]) { display: none; }
+/* Windows High Contrast and other forced-colour modes: keep the shapes visible. */
+@media (forced-colors: active) {
+  .badge { border-color: CanvasText; }
+  .shape { fill: CanvasText; stroke: CanvasText; }
+  .badge[data-state="missing"] .shape { fill: none; }
+}
 `;
