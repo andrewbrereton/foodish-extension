@@ -1,17 +1,26 @@
 name: Release
 
-# Push a tag like v1.0.0 to build the store packages and attach them to a GitHub Release.
-# Store submission stays manual (docs/release-checklist.md): nothing here uploads to the
-# Chrome Web Store or addons.mozilla.org.
+# Builds the store packages for a tag like v1.0.0 and attaches them to a GitHub Release, with
+# the tag's CHANGELOG.md section as the release notes. Normally called by auto-release.yml,
+# which creates the tag when a new package.json version reaches main (a tag pushed with
+# GITHUB_TOKEN doesn't trigger other workflows, so it calls this one directly). Pushing a tag by
+# hand still runs it too. Nothing here uploads to the Chrome Web Store or addons.mozilla.org:
+# the private foodish-web repo submits new GitHub Releases to the stores.
 on:
   push:
     tags: ["v*"]
+  workflow_call:
+    inputs:
+      tag:
+        description: Tag to release, e.g. v1.0.2 (must already exist and match package.json)
+        type: string
+        required: true
 
 permissions:
   contents: write
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-${{ inputs.tag || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -19,9 +28,12 @@ jobs:
     # GitHub-hosted runners only: this repo is public.
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
           persist-credentials: false
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -36,8 +48,8 @@ jobs:
       - name: Check the tag matches package.json
         run: |
           version="$(node -p "require('./package.json').version")"
-          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
-            echo "::error::Tag ${GITHUB_REF_NAME} does not match package.json version ${version}"
+          if [ "v${version}" != "${TAG}" ]; then
+            echo "::error::Tag ${TAG} does not match package.json version ${version}"
             exit 1
           fi
           echo "VERSION=${version}" >> "$GITHUB_ENV"
@@ -61,14 +73,31 @@ jobs:
           unzip -l "foodish-extension-${VERSION}-sources.zip" SOURCE_README.md
           sha256sum foodish-extension-*.zip | tee SHA256SUMS.txt
 
+      # The "## <version>" section of CHANGELOG.md, up to the next "## " heading.
+      - name: Release notes from CHANGELOG.md
+        run: |
+          notes="$RUNNER_TEMP/release-notes.md"
+          if [ -f CHANGELOG.md ]; then
+            awk -v want="## ${VERSION}" '
+              /^## / { if (found) exit; if ($0 == want) { found = 1; next } }
+              found { print }
+            ' CHANGELOG.md | sed -e '/./,$!d' > "$notes"
+          fi
+          if [ ! -s "$notes" ] || ! grep -q '[^[:space:]]' "$notes"; then
+            echo "::warning::No '## ${VERSION}' section in CHANGELOG.md; using the default notes"
+            echo "Bug fixes and improvements." > "$notes"
+          fi
+          echo "NOTES_FILE=${notes}" >> "$GITHUB_ENV"
+          cat "$notes"
+
       - name: Create the GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" \
+          gh release create "$TAG" \
             --repo "$GITHUB_REPOSITORY" \
-            --title "Foodish $GITHUB_REF_NAME" \
-            --generate-notes \
+            --title "Foodish $TAG" \
+            --notes-file "$NOTES_FILE" \
             --verify-tag \
             ".output/foodish-extension-${VERSION}-chrome.zip" \
             ".output/foodish-extension-${VERSION}-firefox.zip" \

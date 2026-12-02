@@ -1,6 +1,6 @@
 # Release checklist: submitting to the Chrome Web Store and AMO
 
-For Andrew, by hand. Nothing here is automated: the release workflow only builds the files and attaches them to a GitHub Release. All copy to paste is in [store-listing.md](store-listing.md). Paths are relative to the repository root. In your main clone that is `~/Code/foodish/foodish-extension/`.
+For Andrew, by hand: the first submission of each store listing. Later releases are automatic: bump `package.json`, add a `CHANGELOG.md` section and push to `main`; `auto-release.yml` tags the commit and builds the GitHub Release, and the web repo submits it to both stores. Section 1 below describes tagging by hand, which still works. All copy to paste is in [store-listing.md](store-listing.md). Paths are relative to the repository root. In your main clone that is `~/Code/foodish/foodish-extension/`.
 
 ## 0. Before tagging
 
@@ -96,7 +96,7 @@ Developer Hub: <https://addons.mozilla.org/developers/>.
 
 - [ ] Install from each store into a clean profile. Open a Coles and a Woolworths product page and check that the panel, the welcome page and the popup work.
 - [ ] Add the store links to foodish.fyi and README.md.
-- [ ] Next release: bump `package.json`, tag, and upload the new zips as new versions of the same items. The Chrome listing and privacy answers carry over; AMO needs the sources zip again every time.
+- [ ] Next release: bump `package.json`, add a `CHANGELOG.md` section and push to `main`. Tagging, the GitHub Release and both store submissions are then automatic.
 
 ## Decisions for Andrew
 
