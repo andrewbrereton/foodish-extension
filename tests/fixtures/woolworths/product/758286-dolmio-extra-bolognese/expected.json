@@ -1,0 +1,49 @@
+{
+  "_source": "https://www.woolworths.com.au/shop/productdetails/758286 (captured 2026-12-02 by the live canary, foodish-web#40)",
+  "gtin": "19310012038778",
+  "sku": "758286",
+  "name": "Dolmio Extra Bolognese Tomato Pasta Sauce 500g",
+  "brand": "Dolmio",
+  "price": 4.6,
+  "packSize": {
+    "value": 500,
+    "unit": "g"
+  },
+  "servingSize": {
+    "value": 125,
+    "unit": "g"
+  },
+  "ingredientsRaw": "Tomatoes (from Paste) 92%, Onion 3%, Sugar, Thickener (Modified Cornstarch), Garlic 1%, Salt, Acidity Regulator (Citric Acid), Basil 0.2%, Pepper.",
+  "ingredientsIsImage": false,
+  "allergens": {
+    "contains": [],
+    "mayContain": ["Peanuts"]
+  },
+  "nutrition": {
+    "basis": "100g",
+    "per100": {
+      "energyKj": 180,
+      "proteinG": 1.4,
+      "fatTotalG": 0.2,
+      "fatSaturatedG": 0.1,
+      "carbohydrateG": 8.2,
+      "sugarsG": 4.8,
+      "dietaryFibreG": null,
+      "sodiumMg": 284
+    },
+    "perServe": {
+      "energyKj": 230,
+      "proteinG": 1.7,
+      "fatTotalG": 0.2,
+      "fatSaturatedG": null,
+      "carbohydrateG": 10.3,
+      "sugarsG": 6,
+      "dietaryFibreG": null,
+      "sodiumMg": 355
+    }
+  },
+  "hsr": 4,
+  "_notes": [
+    "Dietary Fibre is \"-\": not stated. Saturated fat per serve is \"< 0.1g\": a bound, so null."
+  ]
+}

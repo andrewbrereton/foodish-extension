@@ -1,0 +1,48 @@
+{
+  "_source": "https://www.woolworths.com.au/shop/productdetails/317455 (captured 2026-12-02 by the live canary, foodish-web#40)",
+  "gtin": "29300650452545",
+  "sku": "317455",
+  "name": "Oreo Mini Cookies Original Bags 204g 10 pack",
+  "brand": "Oreo",
+  "price": 3,
+  "packSize": null,
+  "servingSize": {
+    "value": 20.4,
+    "unit": "g"
+  },
+  "ingredientsRaw": "Chocolate flavoured sandwich cookies with vanilla flavoured creme (28%).Ingredients: Wheat Flour, Sugar, Vegetable Oil, Cocoa Powder, Fructose Syrup, Cornstarch, Salt, Raising Agents (500, 503), Emulsifier (Soy Lecithin), Flavour, Antioxidant (319), Minerals (Iron, Zinc), Vitamins (Riboflavin, Thiamin, Folate).",
+  "ingredientsIsImage": false,
+  "allergens": {
+    "contains": ["Gluten", "Soy", "Wheat"],
+    "mayContain": []
+  },
+  "nutrition": {
+    "basis": "100g",
+    "per100": {
+      "energyKj": 2070,
+      "proteinG": 4.9,
+      "fatTotalG": 20.4,
+      "fatSaturatedG": 10.1,
+      "carbohydrateG": 71.1,
+      "sugarsG": 37.8,
+      "dietaryFibreG": null,
+      "sodiumMg": 532
+    },
+    "perServe": {
+      "energyKj": 422,
+      "proteinG": null,
+      "fatTotalG": 4.2,
+      "fatSaturatedG": 2.1,
+      "carbohydrateG": 14.5,
+      "sugarsG": 7.7,
+      "dietaryFibreG": null,
+      "sodiumMg": 108
+    }
+  },
+  "hsr": null,
+  "_invalid": ["packSize"],
+  "_notes": [
+    "Dietary Fibre is \"-\": not stated. Protein per serve is \"< 1.0g\": a bound, so null.",
+    "PackageSize \"204g 10 pack\" is rejected (invalid): a second number after the unit is never guessed at, so packSize is null."
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "rulesVersion": "2026-12-01.5",
+  "rulesVersion": "2026-12-02.1",
   "retailers": {
     "coles": {
       "product": {
@@ -455,7 +455,8 @@
               "scriptId": "__NEXT_DATA__",
               "path": "props.pageProps.pdDetails.NutritionalInformation",
               "post": ["woolworthsNutrition"],
-              "verified": true
+              "verified": true,
+              "note": "\"-\" means not stated (null); a panel of \"-\" only is not found. Before 2026-12-02.1 one \"-\" row (often Dietary Fibre) rejected the whole panel (foodish-web#40)."
             },
             {
               "source": "dom",

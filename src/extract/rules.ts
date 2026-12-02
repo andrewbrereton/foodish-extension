@@ -14,7 +14,7 @@ import {
   Quantity as QuantitySchema,
   type Retailer,
 } from '@/src/contract';
-import { type AllergenSplit, isAllergenSplit, isApproximate, POST } from './post';
+import { type AllergenSplit, isAllergenSplit, isApproximate, NOT_STATED, POST } from './post';
 import {
   type Alternative,
   type BadgeAnchor,
@@ -472,8 +472,9 @@ function applyField(
     if (isEmpty(v)) continue;
     for (const name of alt.post) {
       v = POST[name](v);
-      if (isEmpty(v)) break;
+      if (isEmpty(v) || v === NOT_STATED) break;
     }
+    if (v === NOT_STATED) continue; // the page states none: not found, not invalid
     if (isAllergenSplit(v)) {
       if (field !== 'allergensContains' && field !== 'allergensMayContain') {
         reason = 'invalid';

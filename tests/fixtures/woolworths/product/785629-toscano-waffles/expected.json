@@ -1,0 +1,25 @@
+{
+  "_source": "https://www.woolworths.com.au/shop/productdetails/785629 (captured 2026-12-02 by the live canary, foodish-web#40)",
+  "gtin": "19417986938865",
+  "sku": "785629",
+  "name": "Toscano Waffles 4 pack",
+  "brand": "Toscano",
+  "price": 7,
+  "packSize": {
+    "value": 4,
+    "unit": "each"
+  },
+  "servingSize": null,
+  "ingredientsRaw": null,
+  "ingredientsIsImage": false,
+  "allergens": {
+    "contains": ["Egg", "Gluten", "Soy", "Wheat"],
+    "mayContain": ["Milk"]
+  },
+  "nutrition": null,
+  "hsr": null,
+  "_notes": [
+    "The page publishes no ingredients (null) and a nutrition panel of \"-\" only, with no serving size: nutrition is not stated, so it is unknown (not-found, not invalid).",
+    "PackageSize \"4 pack\" is a count, as published."
+  ]
+}

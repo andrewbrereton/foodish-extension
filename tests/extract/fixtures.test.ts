@@ -25,6 +25,14 @@ function expectedOf(dir: string): Record<string, unknown> {
   return Object.fromEntries(Object.entries(raw).filter(([k]) => !k.startsWith('_')));
 }
 
+/** expected.json's _invalid: fields the page gives but the parsers rightly reject. */
+function invalidOf(dir: string): string[] {
+  const raw = JSON.parse(readFileSync(join(dir, 'expected.json'), 'utf8')) as {
+    _invalid?: string[];
+  };
+  return raw._invalid ?? [];
+}
+
 /** The product-page fields in expected.json's shape (an ExtractedProduct subset). */
 function asProduct(f: FieldValues) {
   return {
@@ -57,8 +65,12 @@ describe.each(RETAILERS)('%s product fixtures', (retailer) => {
     expect(asProduct(fields)).toEqual(expectedOf(dir));
     // Never a stale or unverifiable script on a full page load.
     expect(failures.filter((f) => f.field === 'page')).toEqual([]);
-    // Nothing was found and then rejected: every miss is a true absence.
-    expect(failures.filter((f) => f.reason === 'invalid')).toEqual([]);
+    // Nothing was found and then rejected, except what expected.json's _invalid lists (a
+    // value the page gives that the parsers deliberately won't guess at): every other miss
+    // is a true absence.
+    expect(failures.filter((f) => f.reason === 'invalid').map((f) => f.field)).toEqual(
+      invalidOf(dir),
+    );
   });
 });
 
