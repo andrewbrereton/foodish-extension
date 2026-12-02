@@ -46,6 +46,15 @@ Field names are camelCase on the wire, the same as in TypeScript, so payloads ne
 - All URLs in the manifest must be `https:`.
 - `SnapshotRecord.status`: `confirmed` (enough independent contributors agreed), `unconfirmed` (one source so far), `pending` (a newer version awaits confirmation). To apply a `Delta`, remove its `removes` keys, then upsert its `upserts`.
 
+### Files on R2
+
+The manifest, snapshot, deltas and extract rules are static files on `data.foodish.fyi` (R2). The publish job (backend) must follow these rules, because the client checks them:
+
+- **Checksums cover the stored bytes.** Every `sha256` in the manifest (`snapshot.sha256`, `deltas[].sha256`, `rules.sha256`) is the lowercase hex SHA-256 of the object's bytes exactly as stored in R2 and served. For a gzip file that is the **compressed** bytes, not the JSON inside. `snapshot.bytes` is the stored (compressed) size.
+- **Serve gzip as an opaque file.** Upload `.gz` objects with `Content-Type: application/gzip` and **no** `Content-Encoding` header (in R2's `httpMetadata`: set `contentType`, leave `contentEncoding` unset). With `Content-Encoding: gzip` the browser would decompress the body before the extension sees it, the checksum of what it receives would not match, and every sync would fail with a checksum error. Don't let a CDN rule or transform add it either.
+- The client decides whether to gunzip from the gzip magic bytes (`1f 8b`), not from the URL or headers, so an uncompressed JSON file also works; its checksum is then over the uncompressed bytes, because those are what is stored.
+- **Snapshot layout.** The snapshot is a single JSON object (`Snapshot`), gzip-compressed, not NDJSON. The client streams it: it gunzips and splits it incrementally, validating each element of `records` as it completes and writing them to IndexedDB in batches, so it never holds the whole file decompressed. Any top-level key may come before or after `records`, and whitespace between tokens is allowed. `records` must appear exactly once and must be an array.
+
 ### Size limit
 
 A serialised `Contribution` must be at most `MAX_CONTRIBUTION_BYTES` (16384) bytes of UTF-8 JSON. `serializeContribution()` validates the contribution against the schema, serialises it with `JSON.stringify`, and throws `ContributionTooLargeError` if it is too big. Always send what it returns. The server applies the same limit to the raw request body with `parseContributionBody()`, which checks the byte length before parsing.

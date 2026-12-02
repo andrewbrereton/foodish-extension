@@ -1,5 +1,5 @@
 /**
- * Daily sync of the local snapshot from R2 (issue #15).
+ * Daily sync of the local snapshot from R2 (issues #15 and #41).
  *
  * 1. GET the manifest (no-cache) and validate it. Every file URL in it must be on
  *    data.foodish.fyi, or the whole manifest is rejected.
@@ -7,16 +7,39 @@
  * 3. Listings: nothing to do if the local version equals the manifest's; otherwise apply the
  *    chain of deltas from the local version, or download the full snapshot on first run,
  *    when the local copy is more than 30 days old, or when no delta chain exists.
- * 4. Every file's SHA-256 is checked against the manifest before it is parsed. Everything is
- *    downloaded and parsed first, then written in one IndexedDB transaction, so any failure
- *    (network, checksum, format) leaves the local copy exactly as it was.
+ * 4. Every file's SHA-256 is checked against the manifest before it is parsed. The checksum
+ *    covers the bytes as stored and served (gzip-compressed for `.gz`); see
+ *    src/contract/README.md, "Files on R2".
+ * 5. Deltas are small: they are downloaded and parsed first, then written with the meta in
+ *    one IndexedDB transaction.
+ * 6. The full snapshot is large (tens of MB of JSON at ~50k listings), so it is never held
+ *    parsed or decompressed in memory. Only the compressed bytes are kept (to check the
+ *    checksum, which WebCrypto can't compute incrementally); they are gunzipped as a stream,
+ *    split into records by JsonObjectStream, and written to the staging listing store in
+ *    batches of SNAPSHOT_BATCH_SIZE. Once every batch is written and the header checks out,
+ *    one transaction flips meta.activeListings to the staging store along with the version,
+ *    salt and rules (see db.ts). The old store is then cleared.
+ *
+ * Any failure (network, checksum, format, storage) leaves the live copy exactly as it was.
+ * The staging store is cleared when a full sync fails, and at the start of every sync in
+ * case a previous one was cut short (the service worker can be stopped at any time).
  *
  * Records are parsed one at a time and invalid ones are skipped (src/contract/README.md,
  * compatibility rule 5), so an old install survives enum values added by a newer contract.
  */
 import { z } from 'zod';
 import { Delta, ListingKey, Manifest, Snapshot, SnapshotRecord } from '@/src/contract';
-import { type Db, getMeta, type MetaKey, type MetaValues, type StoredRules } from './db';
+import {
+  activeListingStore,
+  type Db,
+  getMeta,
+  type ListingStore,
+  type MetaKey,
+  type MetaValues,
+  otherListingStore,
+  type StoredRules,
+} from './db';
+import { JsonObjectStream } from './json-stream';
 
 export const DATA_HOST = 'data.foodish.fyi';
 export const MANIFEST_URL = `https://${DATA_HOST}/manifest.json`;
@@ -24,7 +47,17 @@ export const MANIFEST_URL = `https://${DATA_HOST}/manifest.json`;
 /** A local copy older than this is replaced by the full snapshot instead of deltas. */
 export const MAX_DELTA_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 
-export type SyncErrorCode = 'network' | 'http' | 'manifest' | 'domain' | 'checksum' | 'format';
+/** Records per IndexedDB transaction while streaming a full snapshot into staging. */
+export const SNAPSHOT_BATCH_SIZE = 2000;
+
+export type SyncErrorCode =
+  | 'network'
+  | 'http'
+  | 'manifest'
+  | 'domain'
+  | 'checksum'
+  | 'format'
+  | 'storage';
 
 export class SyncError extends Error {
   constructor(
@@ -42,6 +75,8 @@ export interface SyncDeps {
   now?: () => Date;
   /** Where to report skipped records. Defaults to console.warn. */
   warn?: (message: string) => void;
+  /** Records per staging transaction. Defaults to SNAPSHOT_BATCH_SIZE (tests set it lower). */
+  batchSize?: number;
 }
 
 export interface SyncResult {
@@ -138,14 +173,19 @@ async function fetchManifest(fetchFn: typeof fetch): Promise<Manifest> {
   return manifest;
 }
 
-/**
- * Download a file, check its SHA-256 against the manifest, then decode it as text
- * (gunzipping it first if it starts with the gzip magic bytes, whatever the URL says, so a
- * file the browser already decompressed still decodes). The checksum covers the bytes as served.
- */
-async function downloadVerified(fetchFn: typeof fetch, url: string, sha256: string) {
+/** Download a file and check its SHA-256 (over the bytes as served) against the manifest. */
+async function downloadVerifiedBytes(
+  fetchFn: typeof fetch,
+  url: string,
+  sha256: string,
+): Promise<ArrayBuffer> {
   const res = await get(fetchFn, url, {});
-  const bytes = await res.arrayBuffer();
+  let bytes: ArrayBuffer;
+  try {
+    bytes = await res.arrayBuffer();
+  } catch (e) {
+    throw new SyncError('network', `GET ${url} failed: ${(e as Error).message}`);
+  }
   const actual = await sha256Hex(bytes);
   if (actual !== sha256) {
     throw new SyncError(
@@ -153,9 +193,18 @@ async function downloadVerified(fetchFn: typeof fetch, url: string, sha256: stri
       `SHA-256 mismatch for ${url}: expected ${sha256}, got ${actual}`,
     );
   }
+  return bytes;
+}
+
+function isGzip(bytes: ArrayBuffer): boolean {
+  const head = new Uint8Array(bytes, 0, Math.min(2, bytes.byteLength));
+  return head[0] === 0x1f && head[1] === 0x8b;
+}
+
+/** Bytes to UTF-8 text, gunzipped first if they start with the gzip magic bytes. */
+async function decodeText(bytes: ArrayBuffer, url: string): Promise<string> {
   try {
-    const head = new Uint8Array(bytes, 0, Math.min(2, bytes.byteLength));
-    if (head[0] === 0x1f && head[1] === 0x8b) {
+    if (isGzip(bytes)) {
       const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
       return await new Response(stream).text();
     }
@@ -163,6 +212,38 @@ async function downloadVerified(fetchFn: typeof fetch, url: string, sha256: stri
   } catch (e) {
     throw new SyncError('format', `cannot decode ${url}: ${(e as Error).message}`);
   }
+}
+
+/**
+ * Download a small file (rules, delta), check its SHA-256 against the manifest, then decode
+ * it as text (gunzipping it first if it starts with the gzip magic bytes, whatever the URL
+ * says, so an uncompressed file at a `.gz` URL still decodes).
+ */
+async function downloadVerified(fetchFn: typeof fetch, url: string, sha256: string) {
+  return decodeText(await downloadVerifiedBytes(fetchFn, url, sha256), url);
+}
+
+const STREAM_CHUNK_BYTES = 64 * 1024;
+
+/**
+ * The bytes as a stream of text chunks, gunzipped on the fly if they start with the gzip
+ * magic bytes. The source chunks are views of `bytes`, not copies.
+ */
+function textChunks(bytes: ArrayBuffer): ReadableStream<string> {
+  let offset = 0;
+  const source = new ReadableStream<Uint8Array<ArrayBuffer>>({
+    pull(controller) {
+      if (offset >= bytes.byteLength) {
+        controller.close();
+        return;
+      }
+      const end = Math.min(offset + STREAM_CHUNK_BYTES, bytes.byteLength);
+      controller.enqueue(new Uint8Array(bytes, offset, end - offset));
+      offset = end;
+    },
+  });
+  const plain = isGzip(bytes) ? source.pipeThrough(new DecompressionStream('gzip')) : source;
+  return plain.pipeThrough(new TextDecoderStream('utf-8', { fatal: true }));
 }
 
 function parseJson(text: string, url: string): unknown {
@@ -173,8 +254,9 @@ function parseJson(text: string, url: string): unknown {
   }
 }
 
-/** Envelopes validated as a whole; the records inside are validated one by one. */
-const SnapshotEnvelope = Snapshot.extend({ records: z.array(z.unknown()) });
+/** The snapshot's fields other than `records`, which are streamed and validated one by one. */
+const SnapshotHeader = Snapshot.omit({ records: true });
+/** Delta envelopes are validated as a whole; the records inside one by one. */
 const DeltaEnvelope = Delta.extend({
   upserts: z.array(z.unknown()),
   removes: z.array(z.unknown()),
@@ -221,15 +303,87 @@ function parseDelta(json: unknown, entry: ManifestDelta): ParsedDelta {
   return { upserts: records, removes, skipped: skipped + badRemoves };
 }
 
+/**
+ * Stream the verified snapshot bytes into the (empty) staging store in batches. Throws
+ * SyncError on a format or storage problem; the caller clears the staging store.
+ * Returns the number of records skipped as invalid.
+ */
+async function streamSnapshotInto(
+  db: Db,
+  staging: ListingStore,
+  bytes: ArrayBuffer,
+  url: string,
+  version: number,
+  batchSize: number,
+): Promise<number> {
+  const batch: SnapshotRecord[] = [];
+  let skipped = 0;
+  const parser = new JsonObjectStream('records', (item) => {
+    const r = SnapshotRecord.safeParse(item);
+    if (r.success) batch.push(r.data);
+    else skipped++;
+  });
+
+  /** Write `records` to the staging store in one transaction. */
+  const write = async (records: SnapshotRecord[]) => {
+    try {
+      const tx = db.transaction(staging, 'readwrite');
+      await Promise.all([...records.map((r) => tx.store.put(r)), tx.done]);
+    } catch (e) {
+      throw new SyncError('storage', `cannot write the snapshot: ${(e as Error).message}`);
+    }
+  };
+
+  const reader = textChunks(bytes).getReader();
+  try {
+    for (;;) {
+      let chunk: ReadableStreamReadResult<string>;
+      try {
+        chunk = await reader.read();
+        if (!chunk.done) parser.push(chunk.value);
+        else parser.end();
+      } catch (e) {
+        throw new SyncError('format', `cannot read snapshot ${url}: ${(e as Error).message}`);
+      }
+      // Write full batches before reading on, so at most about one batch is held in memory.
+      while (batch.length >= batchSize) await write(batch.splice(0, batchSize));
+      if (chunk.done) {
+        if (batch.length > 0) await write(batch.splice(0));
+        break;
+      }
+    }
+  } catch (e) {
+    // Stop the decompressor rather than leave it holding buffers until garbage collection.
+    await reader.cancel().catch(() => {});
+    throw e;
+  }
+
+  const header = SnapshotHeader.safeParse(parser.fields);
+  if (!header.success || !parser.sawArray) {
+    throw new SyncError('format', `invalid snapshot ${url}`);
+  }
+  if (header.data.version !== version) {
+    throw new SyncError('format', `snapshot ${url} does not match the manifest version`);
+  }
+  return skipped;
+}
+
 type Plan =
   | { kind: 'up-to-date' }
   | { kind: 'delta'; deltas: ParsedDelta[] }
-  | { kind: 'full'; records: SnapshotRecord[] };
+  | { kind: 'full'; bytes: ArrayBuffer };
 
 export async function syncOnce(deps: SyncDeps): Promise<SyncResult> {
   const { db, fetch: fetchFn } = deps;
   const now = deps.now?.() ?? new Date();
   const warn = deps.warn ?? ((m: string) => console.warn(`[foodish] ${m}`));
+  const batchSize = deps.batchSize ?? SNAPSHOT_BATCH_SIZE;
+
+  // Syncs never overlap (createSyncRunner shares one run), so anything in the staging store
+  // is left over from a sync that was cut short.
+  const active = await activeListingStore(db);
+  const staging = otherListingStore(active);
+  await db.clear(staging);
 
   const manifest = await fetchManifest(fetchFn);
   const target = manifest.snapshot.version;
@@ -247,7 +401,7 @@ export async function syncOnce(deps: SyncDeps): Promise<SyncResult> {
     rules = { version, sha256, json: parseJson(await downloadVerified(fetchFn, url, sha256), url) };
   }
 
-  // Listings.
+  // Listings: download and verify (and for deltas, parse) before writing anything.
   let plan: Plan;
   let skipped = 0;
   if (localVersion === target) {
@@ -269,42 +423,67 @@ export async function syncOnce(deps: SyncDeps): Promise<SyncResult> {
       plan = { kind: 'delta', deltas };
     } else {
       const { url, sha256 } = manifest.snapshot;
-      const env = SnapshotEnvelope.safeParse(
-        parseJson(await downloadVerified(fetchFn, url, sha256), url),
+      plan = { kind: 'full', bytes: await downloadVerifiedBytes(fetchFn, url, sha256) };
+    }
+  }
+
+  if (plan.kind === 'full') {
+    try {
+      skipped = await streamSnapshotInto(
+        db,
+        staging,
+        plan.bytes,
+        manifest.snapshot.url,
+        target,
+        batchSize,
       );
-      if (!env.success) throw new SyncError('format', `invalid snapshot ${url}`);
-      if (env.data.version !== target) {
-        throw new SyncError('format', `snapshot ${url} does not match the manifest version`);
-      }
-      const parsed = parseRecords(env.data.records);
-      skipped = parsed.skipped;
-      plan = { kind: 'full', records: parsed.records };
+    } catch (e) {
+      await clearQuietly(db, staging, warn);
+      throw e;
     }
   }
   if (skipped > 0) warn(`sync skipped ${skipped} invalid record(s)`);
 
-  // Write everything in one transaction: all of it lands, or none of it.
-  const tx = db.transaction(['listings', 'meta'], 'readwrite');
-  const listings = tx.objectStore('listings');
+  // Commit in one transaction: all of it lands, or none of it. For a full snapshot this is
+  // the pointer flip; the records are already in the staging store.
+  const stores: ('meta' | ListingStore)[] = plan.kind === 'delta' ? ['meta', active] : ['meta'];
+  const tx = db.transaction(stores, 'readwrite');
   const meta = tx.objectStore('meta');
   const writes: Promise<unknown>[] = [];
   const putMeta = <K extends MetaKey>(key: K, value: MetaValues[K]) =>
     writes.push(meta.put(value, key));
 
-  if (plan.kind === 'full') {
-    writes.push(listings.clear());
-    for (const r of plan.records) writes.push(listings.put(r));
-  } else if (plan.kind === 'delta') {
+  if (plan.kind === 'delta') {
+    const listings = tx.objectStore(active);
     for (const d of plan.deltas) {
       for (const key of d.removes) writes.push(listings.delete(key));
       for (const r of d.upserts) writes.push(listings.put(r));
     }
+  } else if (plan.kind === 'full') {
+    putMeta('activeListings', staging);
   }
   putMeta('snapshotVersion', target);
   putMeta('lastSyncAt', now.toISOString());
   putMeta('salt', { dailySalt: manifest.dailySalt, saltDay: manifest.saltDay });
   if (rules) putMeta('rules', rules);
-  await Promise.all([...writes, tx.done]);
+  try {
+    await Promise.all([...writes, tx.done]);
+  } catch (e) {
+    if (plan.kind === 'full') await clearQuietly(db, staging, warn);
+    throw e;
+  }
+
+  // The old copy is no longer read. If this fails (or the worker stops first), the next
+  // sync clears it as a leftover staging store.
+  if (plan.kind === 'full') await clearQuietly(db, active, warn);
 
   return { kind: plan.kind, snapshotVersion: target, skipped, rulesUpdated: rules !== null };
+}
+
+async function clearQuietly(db: Db, store: ListingStore, warn: (m: string) => void) {
+  try {
+    await db.clear(store);
+  } catch (e) {
+    warn(`cannot clear ${store}: ${(e as Error).message}`);
+  }
 }
