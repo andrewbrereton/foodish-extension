@@ -1,8 +1,23 @@
 import 'fake-indexeddb/auto';
+import { openDB } from 'idb';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { type Db, getMeta, openFoodishDb } from '../../src/store/db';
+import {
+  activeListingStore,
+  type Db,
+  getMeta,
+  type ListingStore,
+  openFoodishDb,
+  otherListingStore,
+} from '../../src/store/db';
 import { findByGtin, findBySku, readSyncStatus } from '../../src/store/lookup';
-import { findDeltaChain, isDataUrl, MANIFEST_URL, SyncError, syncOnce } from '../../src/store/sync';
+import {
+  findDeltaChain,
+  isDataUrl,
+  MANIFEST_URL,
+  SNAPSHOT_BATCH_SIZE,
+  SyncError,
+  syncOnce,
+} from '../../src/store/sync';
 import {
   BASE,
   buildServer,
@@ -26,8 +41,9 @@ function run(fetchFn: typeof fetch, now = NOW, warn = vi.fn()) {
   return syncOnce({ db, fetch: fetchFn, now: () => now, warn });
 }
 
+/** Keys in the live listing store. */
 async function keys(): Promise<string[]> {
-  return (await db.getAllKeys('listings')).sort();
+  return (await db.getAllKeys(await activeListingStore(db))).sort();
 }
 
 /** Seed the local store at version 1 with records 1..4, as if synced at `at`. */
@@ -251,7 +267,7 @@ describe('subsequent syncs', () => {
 describe('failures leave the local copy unchanged', () => {
   async function snapshotOfDb() {
     return {
-      listings: await db.getAll('listings'),
+      listings: await db.getAll(await activeListingStore(db)),
       meta: await Promise.all(
         (['snapshotVersion', 'lastSyncAt', 'salt', 'rules'] as const).map((k) => getMeta(db, k)),
       ),
@@ -346,6 +362,197 @@ describe('failures leave the local copy unchanged', () => {
     await expectSyncError(mismatched.fetch, 'format');
     expect(await getMeta(db, 'snapshotVersion')).toBeUndefined();
   });
+});
+
+describe('full snapshot: staging and swap', () => {
+  /**
+   * Count the staging batches written to a listing store: readwrite transactions on it,
+   * minus the ones db.clear() opens.
+   */
+  function spyBatches(store: ListingStore, failOn?: number) {
+    const transaction = db.transaction.bind(db);
+    const clear = db.clear.bind(db);
+    let txs = 0;
+    let clears = 0;
+    let failed = false;
+    vi.spyOn(db, 'clear').mockImplementation(((name: never) => {
+      if (name === store) clears++;
+      return clear(name);
+    }) as unknown as typeof db.clear);
+    vi.spyOn(db, 'transaction').mockImplementation(((names: never, mode: never) => {
+      if (names === store && mode === 'readwrite') {
+        txs++;
+        if (txs - clears === failOn && !failed) {
+          failed = true;
+          throw new DOMException('quota', 'QuotaExceededError');
+        }
+      }
+      return transaction(names, mode);
+    }) as unknown as typeof db.transaction);
+    return () => txs - clears;
+  }
+
+  function runBatched(fetchFn: typeof fetch, batchSize?: number) {
+    return syncOnce({ db, fetch: fetchFn, now: () => NOW, warn: vi.fn(), batchSize });
+  }
+
+  const recordsOf = (n: number, from = 100) =>
+    Array.from({ length: n }, (_, i) => record(from + i));
+
+  /** Seed version 1, and return the live store, the staging store and what the live one holds. */
+  async function seed() {
+    await seedV1();
+    const live = await activeListingStore(db);
+    return {
+      live,
+      staging: otherListingStore(live),
+      listings: await db.getAll(live),
+      meta: await Promise.all(
+        (['snapshotVersion', 'lastSyncAt', 'salt', 'rules'] as const).map((k) => getMeta(db, k)),
+      ),
+    };
+  }
+
+  async function expectUnchanged(before: Awaited<ReturnType<typeof seed>>) {
+    expect(await activeListingStore(db)).toBe(before.live);
+    expect(await db.getAll(before.live)).toEqual(before.listings);
+    expect(
+      await Promise.all(
+        (['snapshotVersion', 'lastSyncAt', 'salt', 'rules'] as const).map((k) => getMeta(db, k)),
+      ),
+    ).toEqual(before.meta);
+    expect(await db.count(before.staging)).toBe(0);
+  }
+
+  it('starts in `listings` and keeps an existing copy there until the next full sync', async () => {
+    // A copy written before the pointer existed (DB version 1) is read from `listings`.
+    await db.put('listings', record(1));
+    expect(await activeListingStore(db)).toBe('listings');
+    expect((await findBySku(db, 'woolworths', '100001'))?.versionId).toBe('v1');
+  });
+
+  it('upgrades a version-1 database in place, keeping its copy live in `listings`', async () => {
+    const name = `foodish-v1-${dbCounter++}`;
+    const v1 = await openDB(name, 1, {
+      upgrade(d) {
+        d.createObjectStore('listings', { keyPath: 'key' }).createIndex('gtin', 'gtin');
+        d.createObjectStore('meta');
+      },
+    });
+    await v1.put('listings', record(1));
+    await v1.put('meta', 1, 'snapshotVersion');
+    v1.close();
+
+    const upgraded = await openFoodishDb(name);
+    expect([...upgraded.objectStoreNames].sort()).toEqual(['listings', 'listingsAlt', 'meta']);
+    expect(await activeListingStore(upgraded)).toBe('listings');
+    expect((await findBySku(upgraded, 'woolworths', '100001'))?.versionId).toBe('v1');
+    expect(await getMeta(upgraded, 'snapshotVersion')).toBe(1);
+    upgraded.close();
+  });
+
+  it('streams into the staging store in batches, then flips the pointer and clears the old copy', async () => {
+    const { live, staging } = await seed();
+    const server = await buildServer({
+      snapshot: { version: 2, file: snapshotFile(2, recordsOf(10)), gzip: true },
+    });
+    const batches = spyBatches(staging);
+
+    const result = await runBatched(server.fetch, 3);
+
+    expect(result).toMatchObject({ kind: 'full', snapshotVersion: 2, skipped: 0 });
+    expect(batches()).toBe(4); // 3 + 3 + 3 + 1
+    expect(await activeListingStore(db)).toBe(staging);
+    expect(await db.count(staging)).toBe(10);
+    expect(await db.count(live)).toBe(0);
+    expect((await findBySku(db, 'coles', '100100'))?.versionId).toBe('v100');
+    expect(await readSyncStatus(db)).toMatchObject({ snapshotVersion: 2, records: 10 });
+
+    // The next full sync goes back the other way.
+    const next = await buildServer({
+      snapshot: { version: 5, file: snapshotFile(5, recordsOf(2, 500)) },
+    });
+    await runBatched(next.fetch, 3);
+    expect(await activeListingStore(db)).toBe(live);
+    expect(await keys()).toEqual(['coles:100500', 'woolworths:100501']);
+    expect(await db.count(staging)).toBe(0);
+  });
+
+  it('accepts the snapshot fields in any order', async () => {
+    const file = snapshotFile(3, recordsOf(2));
+    const { records, ...header } = file;
+    const raw = `{"records":${JSON.stringify(records)},${JSON.stringify(header).slice(1)}`;
+    const server = await buildServer({ snapshot: { version: 3, file, raw } });
+    expect((await run(server.fetch)).kind).toBe('full');
+    expect(await keys()).toHaveLength(2);
+  });
+
+  it('leaves the old copy untouched and staging empty when the stream breaks midway', async () => {
+    const before = await seed();
+    // A valid header and 10 records, then the file is cut off. The checksum matches what is
+    // served, so this gets past verification and fails while streaming.
+    const good = JSON.stringify(snapshotFile(2, recordsOf(10)));
+    const raw = `${good.slice(0, good.lastIndexOf(']'))},{"key":"coles:1"`;
+    const server = await buildServer({ snapshot: { version: 2, file: null, raw, gzip: true } });
+    const batches = spyBatches(before.staging);
+
+    const err = await runBatched(server.fetch, 3).catch((e: unknown) => e);
+
+    expect((err as SyncError).code).toBe('format');
+    expect(batches()).toBe(3); // three batches reached staging before the break
+    await expectUnchanged(before);
+  });
+
+  it('leaves the old copy untouched when the header disagrees after records were staged', async () => {
+    const before = await seed();
+    const server = await buildServer({
+      snapshot: { version: 2, file: snapshotFile(9, recordsOf(10)) },
+    });
+    const batches = spyBatches(before.staging);
+    const err = await runBatched(server.fetch, 3).catch((e: unknown) => e);
+    expect((err as SyncError).code).toBe('format');
+    expect(batches()).toBe(4);
+    await expectUnchanged(before);
+  });
+
+  it('reports a storage failure, keeps the old copy and clears staging', async () => {
+    const before = await seed();
+    const server = await buildServer({
+      snapshot: { version: 2, file: snapshotFile(2, recordsOf(10)) },
+    });
+    spyBatches(before.staging, 2);
+    const err = await runBatched(server.fetch, 3).catch((e: unknown) => e);
+    expect((err as SyncError).code).toBe('storage');
+    await expectUnchanged(before);
+  });
+
+  it('clears staging left behind by a sync that was cut short', async () => {
+    const before = await seed();
+    // As if the service worker stopped halfway through a full sync.
+    await db.put(before.staging, record(77));
+    const server = await buildServer({ snapshot: { version: 1, file: snapshotFile(1, []) } });
+    expect((await run(server.fetch)).kind).toBe('up-to-date');
+    expect(await db.count(before.staging)).toBe(0);
+    expect(await keys()).toHaveLength(4);
+  });
+
+  it('streams a synthetic 50k-record snapshot in bounded batches', async () => {
+    const total = 50_000;
+    const file = snapshotFile(1, recordsOf(total));
+    const server = await buildServer({ snapshot: { version: 1, file, gzip: true } });
+    const gzipBytes = server.manifest.snapshot.bytes;
+    const jsonBytes = JSON.stringify(file).length;
+    const batches = spyBatches('listingsAlt');
+
+    await runBatched(server.fetch);
+
+    expect(await db.count('listingsAlt')).toBe(total);
+    expect(batches()).toBe(Math.ceil(total / SNAPSHOT_BATCH_SIZE));
+    // The sync holds the compressed bytes plus about one batch of records at a time, not
+    // the decompressed text and every parsed record. These synthetic records compress far
+    // better than real ones, so this only checks the order of magnitude.
+    expect(gzipBytes).toBeLessThan(jsonBytes / 10);
+  }, 60_000);
 });
 
 describe('isDataUrl', () => {

@@ -216,12 +216,20 @@ export type FailureReport = z.infer<typeof FailureReport>;
 
 const SnapshotVersion = z.int().nonnegative();
 
+/**
+ * Every `sha256` in the manifest is the SHA-256 of the object's bytes as stored in R2 and
+ * served, i.e. of the gzip-compressed bytes for a `.gz` file, not of the JSON inside. R2 must
+ * serve `.gz` files with `Content-Type: application/gzip` and no `Content-Encoding`, so the
+ * browser hands over the compressed bytes unchanged. See README.md, "Files on R2".
+ */
 export const Manifest = z.looseObject({
   contractVersion: InboundContractVersion,
   snapshot: z.looseObject({
     version: SnapshotVersion,
     url: HttpsUrl,
+    /** SHA-256 of the stored (compressed) bytes. */
     sha256: Sha256Hex,
+    /** Size of the stored (compressed) object in bytes. */
     bytes: z.int().nonnegative(),
     records: z.int().nonnegative(),
   }),
@@ -261,6 +269,11 @@ export const SnapshotRecord = z.looseObject({
 });
 export type SnapshotRecord = z.infer<typeof SnapshotRecord>;
 
+/**
+ * The full snapshot: one JSON object (not NDJSON). Clients read it as a stream, handing each
+ * element of `records` over as it completes, so the other keys may come before or after
+ * `records`. See README.md, "Files on R2".
+ */
 export const Snapshot = z.looseObject({
   contractVersion: InboundContractVersion,
   version: SnapshotVersion,

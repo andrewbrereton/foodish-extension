@@ -76,9 +76,13 @@ export async function sha256(bytes: Uint8Array<ArrayBuffer>): Promise<string> {
   return Array.from(d, (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-export function jsonBytes(value: unknown, gzip = false): Uint8Array<ArrayBuffer> {
-  const raw = new TextEncoder().encode(JSON.stringify(value));
+export function textBytes(text: string, gzip = false): Uint8Array<ArrayBuffer> {
+  const raw = new TextEncoder().encode(text);
   return gzip ? new Uint8Array(gzipSync(raw)) : raw;
+}
+
+export function jsonBytes(value: unknown, gzip = false): Uint8Array<ArrayBuffer> {
+  return textBytes(JSON.stringify(value), gzip);
 }
 
 /** Serves a fixed set of URLs; anything else is a 404. Records every request. */
@@ -95,7 +99,8 @@ export function mockFetch(files: Map<string, Uint8Array>) {
 }
 
 export interface ServerSpec {
-  snapshot: { version: number; file: unknown; gzip?: boolean; url?: string };
+  /** `raw`, if given, is served as the snapshot's text instead of JSON.stringify(file). */
+  snapshot: { version: number; file: unknown; gzip?: boolean; url?: string; raw?: string };
   deltas?: { from: number; to: number; file: unknown; gzip?: boolean; url?: string }[];
   rules?: unknown;
   salt?: { dailySalt: string; saltDay: string };
@@ -107,8 +112,8 @@ export interface ServerSpec {
  */
 export async function buildServer(spec: ServerSpec, mutate?: (m: Manifest) => void) {
   const files = new Map<string, Uint8Array>();
-  const add = async (url: string, value: unknown, gzip = false) => {
-    const bytes = jsonBytes(value, gzip);
+  const add = async (url: string, value: unknown, gzip = false, raw?: string) => {
+    const bytes = raw === undefined ? jsonBytes(value, gzip) : textBytes(raw, gzip);
     files.set(url, bytes);
     return { url, sha256: await sha256(bytes), bytes: bytes.byteLength };
   };
@@ -118,6 +123,7 @@ export async function buildServer(spec: ServerSpec, mutate?: (m: Manifest) => vo
       `${BASE}/snapshot-${spec.snapshot.version}.json${spec.snapshot.gzip ? '.gz' : ''}`,
     spec.snapshot.file,
     spec.snapshot.gzip,
+    spec.snapshot.raw,
   );
   const deltas = [];
   for (const d of spec.deltas ?? []) {
