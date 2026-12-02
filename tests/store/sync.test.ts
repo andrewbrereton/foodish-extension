@@ -1,4 +1,5 @@
 import 'fake-indexeddb/auto';
+import { openDB } from 'idb';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   activeListingStore,
@@ -428,6 +429,26 @@ describe('full snapshot: staging and swap', () => {
     await db.put('listings', record(1));
     expect(await activeListingStore(db)).toBe('listings');
     expect((await findBySku(db, 'woolworths', '100001'))?.versionId).toBe('v1');
+  });
+
+  it('upgrades a version-1 database in place, keeping its copy live in `listings`', async () => {
+    const name = `foodish-v1-${dbCounter++}`;
+    const v1 = await openDB(name, 1, {
+      upgrade(d) {
+        d.createObjectStore('listings', { keyPath: 'key' }).createIndex('gtin', 'gtin');
+        d.createObjectStore('meta');
+      },
+    });
+    await v1.put('listings', record(1));
+    await v1.put('meta', 1, 'snapshotVersion');
+    v1.close();
+
+    const upgraded = await openFoodishDb(name);
+    expect([...upgraded.objectStoreNames].sort()).toEqual(['listings', 'listingsAlt', 'meta']);
+    expect(await activeListingStore(upgraded)).toBe('listings');
+    expect((await findBySku(upgraded, 'woolworths', '100001'))?.versionId).toBe('v1');
+    expect(await getMeta(upgraded, 'snapshotVersion')).toBe(1);
+    upgraded.close();
   });
 
   it('streams into the staging store in batches, then flips the pointer and clears the old copy', async () => {

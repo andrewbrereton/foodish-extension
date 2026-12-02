@@ -41,7 +41,7 @@ export interface SyncAttempts {
 export interface MetaValues {
   /** The listing store that holds the live data. Unset means `listings`. */
   activeListings: ListingStore;
-  /** Snapshot version the `listings` store currently holds. */
+  /** Snapshot version the active listing store currently holds. */
   snapshotVersion: number;
   /** ISO time of the last successful sync (including "already up to date"). */
   lastSyncAt: string;
