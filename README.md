@@ -4,7 +4,7 @@
 
 The Health Star Rating scores nutrients and ignores processing. Foodish fills that gap with facts you can check.
 
-> **Install:** [Firefox Add-ons](https://addons.mozilla.org/en-AU/firefox/addon/foodish/) · [Chrome Web Store](https://chromewebstore.google.com/detail/paneebnajjfblopiejccagggkehejdic) (in review)
+> **Install:** [Firefox Add-ons](https://addons.mozilla.org/en-AU/firefox/addon/foodish/) · [Chrome Web Store](https://chromewebstore.google.com/detail/paneebnajjfblopiejccagggkehejdic)
 
 ## What it does
 
