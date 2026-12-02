@@ -10,6 +10,8 @@
  * Wrong-but-silent values are worse than unknown: the nutrition and pack-size parsers
  * return null for anything they can't fully account for (an unknown unit, an unknown
  * column or block, a duplicated nutrient), and the rules engine reports that as `invalid`.
+ * A panel that is present but states nothing at all returns NOT_STATED, reported as
+ * `not-found`.
  */
 import type { Nutrients, Nutrition, Quantity } from '@/src/contract';
 import type { PostProcessor } from './rules-schema';
@@ -446,9 +448,20 @@ function structuredLabel(raw: unknown): { key: NutrientKey | null; unit: string 
 
 const SKIP = Symbol('skip');
 
+/** Empty, or only dashes ("-", "–", "—"): the panel's way of saying "not stated". */
+const isPlaceholder = (text: string): boolean => /^[-–—\s]*$/.test(text);
+
+/**
+ * Returned by a nutrition post-processor when the panel is there but states nothing at all
+ * (every value a placeholder). The rules engine treats it as not found, not invalid: the
+ * page has no nutrition data, and that is unknown, not an extraction failure.
+ */
+export const NOT_STATED: unique symbol = Symbol('notStated');
+
 /**
  * One nutrient value in the panel's own unit, converted to kJ, g or mg (sodium). Returns
- * null for "not stated" and for a value given only as a bound ("LESS THAN 1 g", "<1g"),
+ * null for "not stated" (empty, or a bare dash: Woolworths writes "-" for a nutrient the
+ * label doesn't give) and for a value given only as a bound ("LESS THAN 1 g", "<1g"),
  * SKIP for energy given in Cal/kcal (never converted), and rejects anything else it can't
  * read: no number, a range, an unknown unit or a unit of the wrong kind.
  */
@@ -467,7 +480,7 @@ function structuredAmount(
     .toLowerCase()
     .replace(/(\d),(\d{3})/g, '$1$2')
     .trim();
-  if (text === '') return null;
+  if (isPlaceholder(text)) return null;
   if (/^(less than|<|lt\b)/.test(text)) return null;
   const m = /^(\d+(?:\.\d+)?)\s*([a-z]*)$/.exec(text);
   if (!m) return reject(`unreadable value for ${key}: ${raw}`);
@@ -593,7 +606,8 @@ export function colesNutritionOf(v: Value): Nutrition | null {
  * are told apart by their key, never by position; every row must give the same
  * ServingSize.
  */
-export function woolworthsNutritionOf(v: Value): Nutrition | null {
+export function woolworthsNutritionOf(v: Value): Nutrition | typeof NOT_STATED | null {
+  if (Array.isArray(v) && v.length > 0 && v.every(statesNothing)) return NOT_STATED;
   return guarded(() => {
     if (!Array.isArray(v) || v.length === 0) return reject('not a list of rows');
     const blocks = new Map<Column, Block>();
@@ -626,6 +640,16 @@ export function woolworthsNutritionOf(v: Value): Nutrition | null {
     }
     return assemble(blocks, heading100, servingSize);
   });
+}
+
+/** A Woolworths row whose every value is a placeholder ("-", empty or null). */
+function statesNothing(row: unknown): boolean {
+  if (!row || typeof row !== 'object' || Array.isArray(row)) return false;
+  const { Values } = row as Record<string, unknown>;
+  if (!Values || typeof Values !== 'object' || Array.isArray(Values)) return false;
+  return Object.values(Values).every(
+    (raw) => raw === null || raw === undefined || (typeof raw === 'string' && isPlaceholder(raw)),
+  );
 }
 
 // ── Allergen statement ───────────────────────────────────────────────────────

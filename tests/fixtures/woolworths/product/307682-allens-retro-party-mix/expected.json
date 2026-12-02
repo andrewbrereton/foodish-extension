@@ -1,0 +1,51 @@
+{
+  "_source": "https://www.woolworths.com.au/shop/productdetails/307682 (captured 2026-12-02 by the live canary, foodish-web#40)",
+  "gtin": "19300605099613",
+  "sku": "307682",
+  "name": "Allen's Retro Party Mix Lollies 190g",
+  "brand": "Allen's",
+  "price": 3.5,
+  "packSize": {
+    "value": 190,
+    "unit": "g"
+  },
+  "servingSize": {
+    "value": 20,
+    "unit": "g"
+  },
+  "ingredientsRaw": "<p>Ingredients Glucose Syrup, Cane Sugar, Thickener (Dextrin Roasted Starch, Acid Treated Starch Or Starch Acetate)( Wheat Or Corn), Gelatine, Food Acid (Citric), Flavours, Colours (Carminic Acid, Paprika Oleoresin, Copper Chlorophyllin, Turmeric, Carotene, Vegetable Carbon). Contains Wheat, Gluten. May Contain Milk. Made in Australia.</p>",
+  "ingredientsIsImage": false,
+  "allergens": {
+    "contains": ["Gluten", "Wheat"],
+    "mayContain": ["Milk"]
+  },
+  "nutrition": {
+    "basis": "100g",
+    "per100": {
+      "energyKj": 1410,
+      "proteinG": 3.8,
+      "fatTotalG": 1,
+      "fatSaturatedG": 1,
+      "carbohydrateG": 78.3,
+      "sugarsG": 48.4,
+      "dietaryFibreG": null,
+      "sodiumMg": 100
+    },
+    "perServe": {
+      "energyKj": 280,
+      "proteinG": 0.8,
+      "fatTotalG": null,
+      "fatSaturatedG": null,
+      "carbohydrateG": 15.7,
+      "sugarsG": 9.7,
+      "dietaryFibreG": null,
+      "sodiumMg": 20
+    }
+  },
+  "hsr": 1.5,
+  "_notes": [
+    "Dietary Fibre is \"-\" in both columns: not stated, so null. Before foodish-web#40 that one dash rejected the whole panel.",
+    "Fat and saturated fat per serve are \"< 1.0g\": a bound, not a value, so null.",
+    "ingredients keeps the <p> wrapper and leading \"Ingredients\" as published; the ingredient parser deals with them."
+  ]
+}

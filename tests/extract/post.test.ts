@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import type { Nutrition } from '@/src/contract';
 import {
   allergenStatementOf,
   colesNutritionOf,
   isApproximate,
   lastNumber,
   lowercase,
+  NOT_STATED,
   number,
   nutritionOf,
   packSizeOf,
@@ -360,6 +362,12 @@ describe('colesNutrition', () => {
 });
 
 describe('woolworthsNutrition', () => {
+  /** The parsed panel; fails the test on NOT_STATED. */
+  const parse = (v: unknown): Nutrition | null => {
+    const n = woolworthsNutritionOf(v);
+    if (n === NOT_STATED) throw new Error('unexpected NOT_STATED');
+    return n;
+  };
   const row = (Name: string, serve: string, per100: string, ServingSize = '40.0 G') => ({
     Name,
     Values: { 'Quantity Per Serving': serve, 'Quantity Per 100g / 100mL': per100 },
@@ -377,7 +385,7 @@ describe('woolworthsNutrition', () => {
   ];
 
   it('reads columns by key, never the ServingSize (the old silent bug)', () => {
-    const n = woolworthsNutritionOf(rows);
+    const n = parse(rows);
     expect(n?.basis).toBe('100g');
     expect(n?.per100).toEqual({
       energyKj: 1740,
@@ -392,7 +400,35 @@ describe('woolworthsNutrition', () => {
   });
 
   it('uses mL when the serving size is in mL', () => {
-    expect(woolworthsNutritionOf([row('Energy', '1kJ', '2kJ', '250.0 ML')])?.basis).toBe('100mL');
+    expect(parse([row('Energy', '1kJ', '2kJ', '250.0 ML')])?.basis).toBe('100mL');
+  });
+
+  // Live pages (canary, foodish-web#40): Woolworths writes "-" for a nutrient the label
+  // doesn't give, and "< 1.0g" for a bound. Neither may sink the rest of the panel.
+  it('reads "-" as not stated and "< 1.0g" as no value, keeping the other nutrients', () => {
+    const n = parse([...rows, row('Dietary Fibre', '-', '-'), row('Iron', '–', '—')]);
+    expect(n?.per100.dietaryFibreG).toBeNull();
+    expect(n?.per100.energyKj).toBe(1740);
+    const bound = parse([
+      row('Energy', '280.0kJ', '1410.0kJ'),
+      row('Fat, Total', '< 1.0g', '1.0g'),
+    ]);
+    expect(bound?.perServe?.fatTotalG).toBeNull();
+    expect(bound?.per100.fatTotalG).toBe(1);
+  });
+
+  it('returns NOT_STATED for a panel of placeholders only', () => {
+    const empty = (Name: string) => ({
+      Name,
+      Values: { 'Quantity Per Serving': '-', 'Quantity Per 100g / 100mL': '-' },
+      ServingSize: null,
+      ServingsPerPack: null,
+    });
+    expect(woolworthsNutritionOf([empty('Energy'), empty('Protein')])).toBe(NOT_STATED);
+  });
+
+  it('rejects a panel with per-serve values but only placeholders per 100', () => {
+    expect(parse([row('Energy', '696.0kJ', '-'), row('Protein', '10.1g', '-')])).toBeNull();
   });
 
   it.each([
@@ -402,6 +438,6 @@ describe('woolworthsNutrition', () => {
     ['no serving size to tell g from mL', [row('Energy', '1kJ', '2kJ', '')]],
     ['rows without Values', [{ Name: 'Energy', ServingSize: '40 G' }]],
   ])('rejects %s', (_, input) => {
-    expect(woolworthsNutritionOf(input)).toBeNull();
+    expect(parse(input)).toBeNull();
   });
 });
