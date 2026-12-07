@@ -36,7 +36,7 @@ import { lookupBySkus, MAX_BATCH_SKUS } from '@/src/store';
 import { loadSettings, SETTINGS_STORAGE_KEY } from '@/src/store/settings';
 import type { RecordLookup } from '@/src/ui/panel/model';
 import { badgeModel, type ScoredRecord, scoreRecord } from './model';
-import { BADGE_TAG, createBadge, placeBadge, updateBadge } from './render';
+import { BADGE_TAG, createBadge, placeBadge, removeBadge, updateBadge } from './render';
 
 /** The data attribute that marks a processed tile, holding the SKU it was processed for. */
 export const PROCESSED_ATTR = 'data-foodish-sku';
@@ -185,6 +185,8 @@ export function createListBadges(
       updateBadge(entry.host, model);
       return;
     }
+    // A badge the site's re-render removed: release the link it described, if any.
+    if (entry.host) removeBadge(entry.host);
     const anchor = findBadgeAnchor(tile, retailer, deps.rules);
     const host = createBadge(deps.doc, model, anchor ? anchor.position : 'corner');
     placeBadge(host, tile, anchor);
@@ -418,7 +420,7 @@ export function createListBadges(
     added.clear();
     touched.clear();
     for (const [tile, entry] of tracked) {
-      entry.host?.remove();
+      if (entry.host) removeBadge(entry.host);
       tile.removeAttribute(PROCESSED_ATTR);
     }
     tracked.clear();

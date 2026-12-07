@@ -8,9 +8,13 @@
  * contrast never depends on the image. Its light-scheme border (#6e7781) is at least 3:1
  * against white and the retailers' light greys (down to #e5e5e5), so the badge's edge is
  * visible too. 24 × 24 CSS px including the border: the WCAG 2.2 minimum target size.
+ *
+ * The line's text size (#75) follows the user's browser font-size setting, as the panel's
+ * does: em from a "medium" base on the host, not rem (which follows the retailer's <html>).
+ * The badge itself is a fixed-size graphic.
  */
 export const BADGE_CSS = `
-:host { all: initial; }
+:host { all: initial; font-size: medium; }
 /* Corners: out of the tile's layout, pinned to the (positioned) box the host is in. */
 :host([data-placement="top-right"]), :host([data-placement="bottom-right"]) {
   display: block; position: absolute; top: 0; right: 0; width: 0; height: 0; z-index: 2;
@@ -50,9 +54,9 @@ export const BADGE_CSS = `
 .badge[data-state="missing"] .shape { fill: none; stroke: var(--missing); }
 .tip {
   display: none; position: absolute; top: calc(100% + 4px); right: 0; z-index: 1;
-  width: max-content; max-width: 220px; padding: 4px 8px; border-radius: 4px;
+  width: max-content; max-width: calc(220em / 12); padding: 4px 8px; border-radius: 4px;
   background: var(--fg); color: var(--bg);
-  font-size: 12px; line-height: 1.4; font-weight: 500; text-align: left; white-space: normal;
+  font-size: calc(12em / 16); line-height: 1.4; font-weight: 500; text-align: left; white-space: normal;
   pointer-events: none;
 }
 /*
@@ -64,7 +68,8 @@ export const BADGE_CSS = `
 /* Fallback without popover support: shown in place by CSS. */
 :host([data-placement="inline"]) .tip:not([popover]) { right: auto; left: 0; }
 :host([data-placement="bottom-right"]) .tip:not([popover]) { top: auto; bottom: calc(100% + 4px); }
-.badge:hover .tip:not([popover]), .badge:focus .tip:not([popover]) { display: block; }
+.badge:hover .tip:not([popover]), .badge:focus .tip:not([popover]),
+.badge.open .tip:not([popover]) { display: block; }
 .badge.dismissed .tip:not([popover]) { display: none; }
 /* Windows High Contrast and other forced-colour modes: keep the shapes visible. */
 @media (forced-colors: active) {

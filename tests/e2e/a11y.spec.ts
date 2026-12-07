@@ -122,6 +122,24 @@ for (const scheme of SCHEMES) {
       await audit(page, 'foodish-cart-summary');
     });
 
+    test('cart summary in the Woolworths side cart, collapsed and expanded', async ({
+      page,
+      context,
+      serviceWorker,
+      extensionId,
+    }) => {
+      await waitForSync(context, serviceWorker, extensionId);
+      await page.goto(PAGES.woolworthsWithCart);
+      await page.getByRole('button', { name: 'View cart' }).click();
+      const summary = page.locator('foodish-cart-summary section.cart');
+      await expect(summary).toContainText('of this shop’s energy');
+      const passes = await audit(page, 'foodish-cart-summary');
+      expect(contrastChecked(passes, 'foodish-cart-summary')).toBeGreaterThan(2);
+      await summary.getByRole('button', { name: 'Show details' }).click();
+      await expect(summary.locator('.body')).toBeVisible();
+      await audit(page, 'foodish-cart-summary');
+    });
+
     test('popup, with search results showing', async ({ context, extensionId }) => {
       const page = await context.newPage();
       await page.emulateMedia({ colorScheme: scheme });
@@ -280,6 +298,117 @@ test('badges are at least 24 by 24 CSS px and have a solid backing', async ({
   }
 });
 
+// ── Badges and the product link: no nested interactive content ──────────────
+
+/**
+ * Serve a list page whose image wrapper (the bundled badge anchor) sits inside the product
+ * link, as when a site wraps the whole tile in its link: the badge lands inside the link.
+ */
+async function serveLinkedTiles(page: Page, url: string) {
+  const file = url === PAGES.colesList ? 'coles-list.html' : 'woolworths-list.html';
+  const original = readFileSync(path.join(PAGES_DIR, file), 'utf8');
+  let html = original;
+  if (url === PAGES.colesList) {
+    html = html.replace(
+      /<div class="(coles-targeting-ProductTileImageWrapper)" style="([^"]*)"><a class="product__link product__image" href="([^"]*)">Pack shot<\/a><\/div>/g,
+      '<a class="product__link product__image" href="$3"><div class="$1" style="$2">Pack shot</div></a>',
+    );
+  } else {
+    html = html.replace(
+      'tile.append(link);\n    return tile;',
+      "var wrap = document.createElement('a'); wrap.href = link.href; wrap.textContent = 'Pack shot'; wrap.prepend(image); tile.prepend(wrap); tile.append(link);\n    return tile;",
+    );
+  }
+  expect(html).not.toBe(original);
+  await page.route(url, (route) =>
+    route.fulfill({ contentType: 'text/html; charset=utf-8', body: html }),
+  );
+}
+
+/** Focusable elements inside a link or button, looking through open shadow roots. */
+const nestedFocusables = (page: Page) =>
+  page.evaluate(() => {
+    const found: string[] = [];
+    const walk = (root: ParentNode, inControl: boolean) => {
+      for (const el of root.querySelectorAll('*')) {
+        const control = el.closest('a[href], button') !== null || inControl;
+        const focusable =
+          (el as HTMLElement).tabIndex >= 0 &&
+          (el.hasAttribute('tabindex') || el.matches('a[href], button, input, select, textarea'));
+        if (control && focusable && el.closest('a[href], button') !== el) {
+          found.push(`${el.localName}.${el.className}`);
+        }
+        if (el.shadowRoot) walk(el.shadowRoot, control);
+      }
+    };
+    walk(document, false);
+    return found;
+  });
+
+/** axe's nested-interactive rule over the tiles (links included), not just the badge hosts. */
+async function auditNested(page: Page) {
+  const { violations, passes } = await new AxeBuilder({ page })
+    .withRules(['nested-interactive'])
+    .analyze();
+  expect(violations.map((v) => v.nodes.map((n) => n.target.join(' >> ')))).toEqual([]);
+  return passes;
+}
+
+test('badges add no focusable control inside a product link (bundled anchors)', async ({
+  page,
+  context,
+  serviceWorker,
+  extensionId,
+}) => {
+  await waitForSync(context, serviceWorker, extensionId);
+  for (const url of [PAGES.colesList, PAGES.woolworthsList]) {
+    await page.goto(url);
+    await expect(page.locator('foodish-badge .badge')).toHaveCount(2);
+    await auditNested(page);
+    expect(await nestedFocusables(page)).toEqual([]);
+    // The badge is its own control beside the link, reachable by keyboard.
+    for (const host of await page.locator('foodish-badge').all()) {
+      expect(await host.evaluate((h) => h.closest('a, button'))).toBeNull();
+    }
+    await expect(page.locator('[aria-describedby^="foodish-badge-desc-"]')).toHaveCount(0);
+  }
+});
+
+test('a badge inside a product link describes the link and is not focusable', async ({
+  page,
+  context,
+  serviceWorker,
+  extensionId,
+}) => {
+  await waitForSync(context, serviceWorker, extensionId);
+  for (const url of [PAGES.colesList, PAGES.woolworthsList]) {
+    await serveLinkedTiles(page, url);
+    await page.goto(url);
+    const badges = page.locator('foodish-badge .badge');
+    await expect(badges).toHaveCount(2);
+    for (const host of await page.locator('foodish-badge').all()) {
+      expect(await host.evaluate((h) => h.parentElement?.closest('a') !== null)).toBe(true);
+    }
+    await auditNested(page);
+    expect(await nestedFocusables(page)).toEqual([]);
+    await audit(page, 'foodish-badge');
+
+    // The link keeps its own name and carries the badge's words as its description.
+    const link = page.getByRole('link', { name: 'Pack shot' }).first();
+    await expect(link).toHaveAccessibleName('Pack shot');
+    await expect(link).toHaveAccessibleDescription(/^Foodish, (amber|not rated): /);
+
+    // Keyboard: focus goes to the link (never to the badge), and shows the line; Esc hides it.
+    await link.focus();
+    await expect(page.locator('foodish-badge .tip').first()).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('foodish-badge .tip').first()).toBeHidden();
+    await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => document.activeElement?.localName)).not.toBe('foodish-badge');
+    await page.unroute(url);
+  }
+});
+
 /** Computed font size, in px, of the first match inside the panel. */
 const fontPx = (el: Locator) => el.evaluate((e) => Number.parseFloat(getComputedStyle(e).fontSize));
 
@@ -312,5 +441,27 @@ test.describe('at 200% browser font size (32px default)', () => {
     expect(await fontPx(panel.locator('.footer'))).toBeCloseTo(24, 1);
     await audit(page, 'foodish-panel');
     expect(await overflow(panel)).toBeLessThanOrEqual(0);
+  });
+
+  test('badge line and cart summary text double too, and still pass axe', async ({
+    page,
+    context,
+    serviceWorker,
+    extensionId,
+  }) => {
+    await waitForSync(context, serviceWorker, extensionId);
+    await page.goto(PAGES.colesList);
+    await page.locator('foodish-badge .badge').first().focus();
+    const tip = page.locator('foodish-badge .tip').first();
+    await expect(tip).toBeVisible();
+    expect(await fontPx(tip)).toBeCloseTo(24, 1);
+    await audit(page, 'foodish-badge');
+
+    await page.goto(PAGES.colesWithTrolley);
+    await page.getByRole('button', { name: /View trolley/ }).click();
+    const summary = page.locator('foodish-cart-summary section.cart');
+    await expect(summary).toContainText('of this shop’s energy');
+    expect(await fontPx(summary)).toBeCloseTo(26, 1);
+    await audit(page, 'foodish-cart-summary');
   });
 });
