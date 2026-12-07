@@ -47,6 +47,30 @@ function shapeFor(doc: Document, state: BadgeState): SVGElement {
   }
 }
 
+/**
+ * Interactive content a focusable badge must not sit inside (WCAG 4.1.2, nested interactive
+ * content): a product link or a button around the place the rules put the badge.
+ */
+const CONTROL = 'a[href], button, [role="link"], [role="button"]';
+const DESC_PREFIX = 'foodish-badge-desc-';
+let descCount = 0;
+
+interface TipControls {
+  show: () => void;
+  hide: () => void;
+}
+const tips = new WeakMap<HTMLElement, TipControls>();
+
+/** A badge that describes the control it sits in, instead of being focusable itself. */
+interface Described {
+  control: Element;
+  desc: HTMLElement;
+  abort: AbortController;
+}
+const described = new WeakMap<HTMLElement, Described>();
+/** The badge currently describing each control, so a replacement badge takes over cleanly. */
+const describing = new WeakMap<Element, HTMLElement>();
+
 function parts(host: HTMLElement) {
   const root = host.shadowRoot;
   const badge = root?.querySelector<HTMLElement>('.badge');
@@ -64,6 +88,8 @@ export function updateBadge(host: HTMLElement, model: BadgeModel): void {
   svg.replaceChildren(shapeFor(host.ownerDocument, model.state));
   tip.textContent = model.line;
   host.dataset.state = model.state;
+  const d = described.get(host);
+  if (d) d.desc.textContent = model.ariaLabel;
 }
 
 /** A detached badge host (with its shadow root) showing `model`. */
@@ -105,36 +131,44 @@ export function createBadge(
     e.stopPropagation();
   });
   // WCAG 1.4.13: hover/focus content can be dismissed without moving focus.
+  const controls = attachTip(badge, tip);
+  tips.set(host, controls);
   badge.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') badge.classList.add('dismissed');
+    if (e.key !== 'Escape') return;
+    badge.classList.add('dismissed');
+    controls.hide();
   });
   const reset = () => badge.classList.remove('dismissed');
   badge.addEventListener('blur', reset);
   badge.addEventListener('mouseleave', reset);
-  attachPopoverTip(badge, tip);
 
   updateBadge(host, model);
   return host;
 }
 
 /**
- * Show the line in the top layer (Popover API) on hover and focus, so a retailer's image
- * wrapper with overflow: hidden can't clip it. Without popover support the CSS fallback
- * shows it in place. The badge is measured only when the line is shown, and the line hides
- * on scroll rather than following the badge.
+ * Show and hide the line on hover and focus. With the Popover API the line goes in the top
+ * layer, so a retailer's image wrapper with overflow: hidden can't clip it; without it, the
+ * CSS fallback shows it in place (`.open` covers focus on a surrounding link). The badge is
+ * measured only when the line is shown, and the line hides on scroll rather than following
+ * the badge.
  */
-function attachPopoverTip(badge: HTMLElement, tip: HTMLElement): void {
-  if (typeof tip.showPopover !== 'function') return;
-  tip.setAttribute('popover', 'manual');
+function attachTip(badge: HTMLElement, tip: HTMLElement): TipControls {
+  const popover = typeof tip.showPopover === 'function';
+  if (popover) tip.setAttribute('popover', 'manual');
   const view = badge.ownerDocument.defaultView;
   const gap = 4;
 
   const hide = () => {
+    badge.classList.remove('open');
+    if (!popover) return;
     view?.removeEventListener('scroll', hide, true);
     if (tip.matches(':popover-open')) tip.hidePopover();
   };
   const show = () => {
     if (badge.classList.contains('dismissed') || !badge.isConnected) return;
+    badge.classList.add('open');
+    if (!popover) return;
     if (!tip.matches(':popover-open')) tip.showPopover();
     const b = badge.getBoundingClientRect();
     const w = tip.offsetWidth;
@@ -157,9 +191,81 @@ function attachPopoverTip(badge: HTMLElement, tip: HTMLElement): void {
   badge.addEventListener('blur', () => {
     if (!badge.matches(':hover')) hide();
   });
-  badge.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') hide();
-  });
+  return { show, hide };
+}
+
+/**
+ * The badge sits inside a link or button: a second focusable control there is nested
+ * interactive content, which screen readers announce inconsistently (often as part of the
+ * link's name) and which axe flags inside buttons. So the badge stops being focusable and is
+ * hidden from the accessibility tree, and its words become the control's accessible
+ * description instead (aria-describedby pointing at a hidden text node in the host's light
+ * DOM, in the same tree scope as the control, so the IDREF resolves). Keyboard users still see
+ * the line: it shows while the control has focus, and Escape hides it.
+ */
+function describeControl(host: HTMLElement, control: Element): void {
+  const { badge } = parts(host);
+  badge.removeAttribute('tabindex');
+  badge.setAttribute('aria-hidden', 'true');
+
+  const doc = host.ownerDocument;
+  const desc = doc.createElement('span');
+  desc.id = `${DESC_PREFIX}${++descCount}`;
+  desc.hidden = true;
+  desc.textContent = badge.getAttribute('aria-label') ?? '';
+  host.append(desc);
+
+  // A badge the site removed may have left its id behind; a newer badge replaces it.
+  const previous = describing.get(control);
+  if (previous && previous !== host) undescribe(previous);
+  const ids = (control.getAttribute('aria-describedby') ?? '')
+    .split(/\s+/)
+    .filter((id) => id && !(id.startsWith(DESC_PREFIX) && !doc.getElementById(id)));
+  control.setAttribute('aria-describedby', [...ids, desc.id].join(' '));
+
+  const abort = new AbortController();
+  const tip = tips.get(host);
+  const { signal } = abort;
+  control.addEventListener('focusin', () => tip?.show(), { signal });
+  control.addEventListener(
+    'focusout',
+    () => {
+      badge.classList.remove('dismissed');
+      if (!badge.matches(':hover')) tip?.hide();
+    },
+    { signal },
+  );
+  control.addEventListener(
+    'keydown',
+    (e) => {
+      if ((e as KeyboardEvent).key !== 'Escape') return;
+      badge.classList.add('dismissed');
+      tip?.hide();
+    },
+    { signal },
+  );
+  described.set(host, { control, desc, abort });
+  describing.set(control, host);
+}
+
+/** Undo describeControl: drop the control's listeners and its reference to this badge. */
+function undescribe(host: HTMLElement): void {
+  const d = described.get(host);
+  if (!d) return;
+  d.abort.abort();
+  const ids = (d.control.getAttribute('aria-describedby') ?? '')
+    .split(/\s+/)
+    .filter((id) => id && id !== d.desc.id);
+  if (ids.length > 0) d.control.setAttribute('aria-describedby', ids.join(' '));
+  else d.control.removeAttribute('aria-describedby');
+  if (describing.get(d.control) === host) describing.delete(d.control);
+  described.delete(host);
+}
+
+/** Remove a badge host, and the description it gave a surrounding link. */
+export function removeBadge(host: HTMLElement): void {
+  undescribe(host);
+  host.remove();
 }
 
 /**
@@ -170,8 +276,19 @@ function attachPopoverTip(badge: HTMLElement, tip: HTMLElement): void {
  * collapses to zero width and the badge lands outside the tile). If that box is not
  * positioned, the badge would attach to some outer box instead, so it falls back to an
  * in-flow top-right host (`data-flow`), which works in block and grid tiles.
+ *
+ * The bundled anchors (both retailers' image wrappers) hold the product link rather than sit
+ * in it, so the badge is its own focusable control beside the link. Where a rule, the corner
+ * fallback or a site change puts it inside a link or button, it describes that control
+ * instead (describeControl): moving it out would break the placement the rule asked for.
  */
 export function placeBadge(host: HTMLElement, tile: Element, anchor: BadgePlacement | null): void {
+  insert(host, tile, anchor);
+  const control = host.parentElement?.closest(CONTROL);
+  if (control) describeControl(host, control);
+}
+
+function insert(host: HTMLElement, tile: Element, anchor: BadgePlacement | null): void {
   const position = anchor?.position ?? 'corner';
   const target = anchor?.element ?? tile;
   if (placementFor(position) !== 'inline') {

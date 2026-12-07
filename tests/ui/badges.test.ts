@@ -15,6 +15,8 @@ import {
   createListBadges,
   type ListBadgeDeps,
   PROCESSED_ATTR,
+  placeBadge,
+  removeBadge,
   updateBadge,
 } from '../../src/ui/badges';
 import { buildPanelModel } from '../../src/ui/panel/model';
@@ -316,7 +318,13 @@ describe.each(['coles', 'woolworths'] as const)('%s list fixture', (retailer) =>
       // The fixture has no stylesheet, so the anchor is not positioned: the in-flow fallback.
       expect(badgeOf(tile).host?.dataset.placement).toBe('top-right');
       expect(badgeOf(tile).host?.hasAttribute('data-flow')).toBe(true);
+      // The anchor holds the product link rather than sitting in it: no nested interactive
+      // content, so the badge is its own focusable control and links have no description.
+      expect(badgeOf(tile).host?.closest('a, button')).toBeNull();
+      expect(badgeOf(tile).badge?.tabIndex).toBe(0);
+      expect(badgeOf(tile).badge?.hasAttribute('aria-hidden')).toBe(false);
     }
+    expect(document.querySelectorAll('[aria-describedby]')).toHaveLength(0);
     expect(badgeOf(tiles[0] as Element).badge?.dataset.state).toBe('green');
     for (const tile of tiles.slice(1)) expect(badgeOf(tile).badge?.dataset.state).toBe('missing');
     badges.dispose();
@@ -347,6 +355,44 @@ describe('badge anchors from the rules', () => {
       expect((title.nextElementSibling as HTMLElement).dataset.placement).toBe('inline');
     }
     badges.dispose();
+  });
+
+  it('describes the product link instead of nesting a focusable badge inside it', async () => {
+    loadIntoDocument(join(FIXTURES, LIST.coles, 'page.html'));
+    // The title sits inside the product link, so this anchor puts the badge in the link.
+    const rules = withAnchor([{ selector: '.product__title', position: 'after' }]);
+    const [first] = expectedSkus('coles');
+    const db = { [`coles:${first}`]: rec(`coles:${first}`, 'Rolled Oats (100%).') };
+    const badges = createListBadges('coles', deps('coles', db, { rules }));
+    badges.update(listPage('coles'));
+    await badges.flush();
+
+    const titles = [...document.querySelectorAll('.product__title')];
+    expect(titles.length).toBeGreaterThan(0);
+    for (const title of titles) {
+      const host = title.nextElementSibling as HTMLElement;
+      const link = host.closest('a') as HTMLAnchorElement;
+      expect(link).not.toBeNull();
+      const badge = host.shadowRoot?.querySelector<HTMLElement>('.badge');
+      // Not a second control inside the link, and not part of the link's name.
+      expect(badge?.hasAttribute('tabindex')).toBe(false);
+      expect(badge?.getAttribute('aria-hidden')).toBe('true');
+      // Its words are the link's description, in a hidden node in the same tree as the link.
+      const id = link.getAttribute('aria-describedby') ?? '';
+      const desc = document.getElementById(id);
+      expect(desc?.parentElement).toBe(host);
+      expect(desc?.hidden).toBe(true);
+      expect(desc?.textContent).toBe(badge?.getAttribute('aria-label'));
+    }
+    const firstLink = titles[0]?.closest('a') as HTMLAnchorElement;
+    expect(
+      document.getElementById(firstLink.getAttribute('aria-describedby') ?? '')?.textContent,
+    ).toMatch(/^Foodish, green: /);
+    // The other links in the tile (the image link) are left alone.
+    expect(document.querySelectorAll('a[aria-describedby]')).toHaveLength(titles.length);
+
+    badges.dispose();
+    expect(document.querySelectorAll('[aria-describedby]')).toHaveLength(0);
   });
 
   it.each(['top-right', 'bottom-right'] as const)(
@@ -383,6 +429,89 @@ describe('badge anchors from the rules', () => {
     expect(() => withAnchor([{ selector: 'h2', position: 'replace' }])).toThrow();
     expect(() => withAnchor([])).toThrow();
     expect(() => withAnchor([{ selector: 'h2', position: 'top-left' }])).toThrow();
+  });
+});
+
+describe('a badge inside a link', () => {
+  const settings = withDefaults();
+  const amber = badgeModel(rec('coles:1', 'Wheat Flour, Emulsifier (Soy Lecithin).'), settings);
+  const red = badgeModel(rec('coles:1', 'Milk, Thickener (466).'), settings);
+
+  function linkedTile() {
+    const tile = document.createElement('section');
+    const link = document.createElement('a');
+    link.href = '/product/x-1';
+    link.setAttribute('aria-describedby', 'site-note');
+    link.textContent = 'Example product';
+    const note = document.createElement('span');
+    note.id = 'site-note';
+    tile.append(link, note);
+    document.body.append(tile);
+    return { tile, link };
+  }
+
+  const descOf = (link: Element) =>
+    (link.getAttribute('aria-describedby') ?? '')
+      .split(' ')
+      .map((id) => document.getElementById(id)?.textContent ?? `missing:${id}`);
+
+  it('keeps the site’s own description, and follows model updates', () => {
+    const { link } = linkedTile();
+    const host = createBadge(document, amber, 'first');
+    placeBadge(host, link, { element: link, position: 'first' });
+    expect(descOf(link)).toEqual(['', amber.ariaLabel]);
+    updateBadge(host, red);
+    expect(descOf(link)).toEqual(['', red.ariaLabel]);
+    removeBadge(host);
+    expect(link.getAttribute('aria-describedby')).toBe('site-note');
+  });
+
+  it('shows the line while the link has focus; Escape hides it', () => {
+    const { link } = linkedTile();
+    const host = createBadge(document, amber, 'first');
+    placeBadge(host, link, { element: link, position: 'first' });
+    const badge = host.shadowRoot?.querySelector<HTMLElement>('.badge');
+    link.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    expect(badge?.classList.contains('open')).toBe(true);
+    link.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(badge?.classList.contains('open')).toBe(false);
+    link.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    expect(badge?.classList.contains('open')).toBe(false); // dismissed until focus leaves
+    link.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    link.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    expect(badge?.classList.contains('open')).toBe(true);
+    // Once removed, the link no longer drives it.
+    removeBadge(host);
+    badge?.classList.remove('open');
+    link.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    expect(badge?.classList.contains('open')).toBe(false);
+  });
+
+  it('a corner badge in a tile that is itself a link describes it too', () => {
+    const { link } = linkedTile();
+    const host = createBadge(document, amber, 'corner');
+    placeBadge(host, link, null);
+    expect(host.parentElement).toBe(link);
+    expect(descOf(link)).toEqual(['', amber.ariaLabel]);
+  });
+
+  it('a badge the site removed is replaced without leaving a dangling reference', () => {
+    const { link } = linkedTile();
+    const old = createBadge(document, amber, 'first');
+    placeBadge(old, link, { element: link, position: 'first' });
+    old.remove(); // the site's re-render, not ours
+    const host = createBadge(document, red, 'first');
+    placeBadge(host, link, { element: link, position: 'first' });
+    expect(descOf(link)).toEqual(['', red.ariaLabel]);
+  });
+
+  it('stays focusable beside a link rather than in it', () => {
+    const { link } = linkedTile();
+    const host = createBadge(document, amber, 'after');
+    placeBadge(host, link, { element: link, position: 'after' });
+    expect(host.previousElementSibling).toBe(link);
+    expect(host.shadowRoot?.querySelector<HTMLElement>('.badge')?.tabIndex).toBe(0);
+    expect(link.getAttribute('aria-describedby')).toBe('site-note');
   });
 });
 
