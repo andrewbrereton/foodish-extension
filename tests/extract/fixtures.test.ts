@@ -44,7 +44,7 @@ function asProduct(f: FieldValues) {
     packSize: f.packSize ?? null,
     servingSize: f.servingSize ?? null,
     ingredientsRaw: f.ingredients ?? null,
-    // No image-only sample exists yet (docs/retailer-data.md); never guessed.
+    // Never inferred: image-only and no-data pages look the same (#62, docs/retailer-data.md).
     ingredientsIsImage: false,
     allergens: { contains: f.allergensContains ?? [], mayContain: f.allergensMayContain ?? [] },
     nutrition: f.nutrition ?? null,

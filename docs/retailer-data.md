@@ -195,6 +195,6 @@ These came from running candidate rules over the fixtures with `applyRules` / `a
 
 ## Not found or not captured
 
-- **Image-only ingredients:** no example found on either site. Coles 1840186 and Woolworths 571556 simply have none.
+- **Image-only ingredients (#62):** found at Woolworths: 6076224, Mr Chen's Frozen Korean Style Beef Noodles 650g (fixture `woolworths/product/6076224-mr-chens-beef-noodles`). The ingredients and nutrition panel appear only in the back-of-pack image (`6076224_2.jpg`). The page data has `AdditionalAttributes.ingredients: null`, `nutritionalinformation: null` and `NutritionalInformation: null`, and the rendered page has no ingredient text. That is exactly what a product with no ingredient data at all looks like (Coles 1840186, Woolworths 571556): only the picture differs. So there is no data signal for "image only", and no extract-rule field for it. Reading the image (OCR) is out of scope. The extension therefore never sets `ingredientsIsImage: true`. A product whose page has no ingredient text is contributed with `ingredientsRaw: null` (and nutrients null when the panel is absent too), so the backend can count it as "ingredients missing", and it scores grey/unknown. Coles not checked yet.
 - **Woolworths cart pack size:** only the tail of the display name; no rule (see Cart above).
 - **HSR at Coles:** absent from every sample.

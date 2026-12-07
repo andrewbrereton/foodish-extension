@@ -1,0 +1,21 @@
+{
+  "_source": "https://www.woolworths.com.au/apis/ui/product/detail/6076224 (captured 2026-12-02)",
+  "gtin": "19349673006314",
+  "sku": "6076224",
+  "name": "Mr Chen's Frozen Korean Style Beef Noodles 650g",
+  "brand": null,
+  "price": null,
+  "packSize": null,
+  "servingSize": null,
+  "ingredientsRaw": null,
+  "ingredientsIsImage": false,
+  "allergens": {
+    "contains": [],
+    "mayContain": []
+  },
+  "nutrition": null,
+  "hsr": null,
+  "_notes": [
+    "Ingredients and nutrition appear only in the back-of-pack image 6076224_2.jpg. The data is indistinguishable from a product with no ingredient data at all (compare 571556), so ingredientsIsImage stays false: no data signal says 'image only' (#62)."
+  ]
+}
