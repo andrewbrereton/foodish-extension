@@ -84,6 +84,16 @@ describe('toExtractedProduct', () => {
     expect(Object.values(p?.nutrition.per100 ?? {}).every((v) => v === null)).toBe(true);
   });
 
+  it.each(['ingredients', 'nutrition'] as const)(
+    'contributes nothing when only %s is absent (likely a half-read page)',
+    (field) => {
+      const { result, identity } = fixtureResult();
+      expect(
+        toExtractedProduct('coles', drop(result, field, 'not-found'), identity, NOW),
+      ).toBeNull();
+    },
+  );
+
   it('contributes an image-only product with ingredientsRaw null, never guessing "image"', () => {
     const { result, identity } = imageOnlyFixture();
     const p = toExtractedProduct('woolworths', result, identity, NOW);

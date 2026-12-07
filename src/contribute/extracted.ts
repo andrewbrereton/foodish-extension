@@ -6,8 +6,8 @@
  * or when a field the contentHash covers was found but unreadable, nothing is contributed: a
  * half-read page would otherwise look like a changed product.
  *
- * Ingredients and nutrition that are simply absent from the page data (not found, rather
- * than found and unreadable) are contributed as unknown: `ingredientsRaw: null` and every
+ * When ingredients and nutrition are both simply absent from the page data (not found, rather
+ * than found and unreadable), the product is contributed as unknown: `ingredientsRaw: null` and every
  * nutrient null. That lets the backend count products with no ingredient text (#62). Some
  * of them show their ingredients only in a pack image, but the page data looks the same
  * either way, so `ingredientsIsImage` stays false rather than guessed (docs/retailer-data.md).
@@ -60,6 +60,9 @@ export function toExtractedProduct(
   const retailerSku = fields.sku ?? identity?.sku;
   const name = fields.name ?? identity?.name;
   if (!retailerSku || !name) return null;
+  // Only the no-data case (neither ingredients nor nutrition) is sent as unknown. One without
+  // the other is more likely a half-read page or broken rules than a product with no data.
+  if (!fields.ingredients !== !fields.nutrition) return null;
 
   const gtin = fields.gtin ?? identity?.gtin;
   const candidate: ExtractedProduct = {
