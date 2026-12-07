@@ -5,6 +5,8 @@ import { describe, expect, it } from 'vitest';
 import { ExtractedProduct } from '../../src/contract';
 import { toExtractedProduct } from '../../src/contribute/extracted';
 import { type ApplyResult, applyRules, findProduct } from '../../src/extract';
+import { parseIngredients } from '../../src/parse';
+import { additivesIn, classifyNova, colourFor, DEFAULT_SETTINGS } from '../../src/score';
 
 const doc = (name: string): Document =>
   new DOMParser().parseFromString(
@@ -13,6 +15,21 @@ const doc = (name: string): Document =>
   ) as unknown as Document;
 
 const NOW = new Date('2026-12-01T01:02:03Z');
+
+/** Woolworths 6076224: ingredients and nutrition only in the back-of-pack image (#62). */
+function imageOnlyFixture() {
+  const d = new DOMParser().parseFromString(
+    readFileSync(
+      join(__dirname, '../fixtures/woolworths/product/6076224-mr-chens-beef-noodles/page.html'),
+      'utf8',
+    ),
+    'text/html',
+  ) as unknown as Document;
+  return {
+    result: applyRules(d, 'woolworths', 'product'),
+    identity: findProduct(d, 'woolworths'),
+  };
+}
 
 function fixtureResult() {
   const d = doc('product-embedded.html');
@@ -46,15 +63,59 @@ describe('toExtractedProduct', () => {
   };
 
   it.each([
-    ['ingredients not found', 'ingredients', 'not-found'],
     ['ingredients invalid', 'ingredients', 'invalid'],
-    ['nutrition not found', 'nutrition', 'not-found'],
     ['nutrition invalid', 'nutrition', 'invalid'],
     ['pack size invalid', 'packSize', 'invalid'],
     ['allergens invalid', 'allergensContains', 'invalid'],
   ] as const)('contributes nothing when %s', (_n, field, reason) => {
     const { result, identity } = fixtureResult();
     expect(toExtractedProduct('coles', drop(result, field, reason), identity, NOW)).toBeNull();
+  });
+
+  it('contributes absent ingredients and nutrition as unknown', () => {
+    const { result, identity } = fixtureResult();
+    let r = drop(result, 'ingredients', 'not-found');
+    r = drop(r, 'nutrition', 'not-found');
+    const p = toExtractedProduct('coles', r, identity, NOW);
+    expect(p).not.toBeNull();
+    expect(p?.ingredientsRaw).toBeNull();
+    expect(p?.ingredientsIsImage).toBe(false);
+    expect(p?.nutrition.perServe).toBeNull();
+    expect(Object.values(p?.nutrition.per100 ?? {}).every((v) => v === null)).toBe(true);
+  });
+
+  it('contributes an image-only product with ingredientsRaw null, never guessing "image"', () => {
+    const { result, identity } = imageOnlyFixture();
+    const p = toExtractedProduct('woolworths', result, identity, NOW);
+    expect(p).not.toBeNull();
+    expect(ExtractedProduct.parse(p)).toEqual(p);
+    expect(p).toMatchObject({
+      retailer: 'woolworths',
+      retailerSku: '6076224',
+      gtin: '19349673006314',
+      name: "Mr Chen's Frozen Korean Style Beef Noodles 650g",
+      brand: null,
+      packSize: null,
+      ingredientsRaw: null,
+      ingredientsIsImage: false,
+      allergens: { contains: [], mayContain: [] },
+      hsr: null,
+    });
+    expect(p?.nutrition.per100.energyKj).toBeNull();
+  });
+
+  it('scores the image-only product grey (unknown), never green', () => {
+    const { result, identity } = imageOnlyFixture();
+    const p = toExtractedProduct('woolworths', result, identity, NOW);
+    if (!p) throw new Error('expected a product');
+    const parsed = parseIngredients(p.ingredientsRaw);
+    const nova = classifyNova(parsed, p);
+    expect(nova.group).toBeNull();
+    const c = colourFor(
+      { nova, additives: additivesIn(parsed), watchlistHits: [] },
+      DEFAULT_SETTINGS,
+    );
+    expect(c.colour).toBe('grey');
   });
 
   it('contributes nothing without a SKU or a name', () => {
